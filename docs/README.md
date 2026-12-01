@@ -9,8 +9,8 @@
 | modules | [新增模块索引](modules/README.md)：七份FPGA十二章设计和一份软件设计 |
 | interfaces | [工程接口](interfaces/P1_INTERNAL_INTERFACES.md)、[机器目录](interfaces/UALINK_INTERFACE_CATALOG.json)、[ABI](interfaces/SHELL_HW_SW_ABI.md)、[HF复用引用](interfaces/hifm/HIFM_REFERENCE_INDEX.md)、buffer/时序合同 |
 | verification | [需求/设计/验收矩阵](verification/UALINK_DESIGN_VERIFICATION_MATRIX.md)、模型与端到端验收 |
-| operations | [实施计划](operations/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md)、[结构裁剪](operations/UALINK_DOCUMENT_TAILORING.md)、[目录迁移](operations/document-structure-migration-20261201.json) |
-| reviews | [新增设计Fullreview](reviews/fullreview-20261201/README.md)、[此前设计补齐复核](reviews/design-completion-20261201/REVIEW.md)与可行性研究 |
+| operations | [编码准入](operations/CODING_READINESS.md)、 [实施计划](operations/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md)、[结构裁剪](operations/UALINK_DOCUMENT_TAILORING.md)、[目录迁移](operations/document-structure-migration-20261201.json) |
+| reviews | [编码准入Fullreview](reviews/coding-readiness-20261201/README.md)、 [新增设计Fullreview](reviews/fullreview-20261201/README.md)、[此前设计补齐复核](reviews/design-completion-20261201/REVIEW.md)与可行性研究 |
 | assets | [图稿索引](assets/README.md)、PNG导出和图册清单 |
 
 时序经验和逐级开放方法保留在 [HIFM](../../HIFM/firmware/acu-fpga/docs/operations/timing-closure/README.md)，不复制回本项目。当前模块为Draft，正式codec/PHY和实板尚未通过；既有模型21项保持原范围。

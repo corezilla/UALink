@@ -107,10 +107,24 @@ TL 向 DL 交付的是按正式规则编码的 TL 内容及控制语义；公开
 
 LOCAL_RAM_BIST不进入Core。app的逻辑字节紧凑排列：beat b的byte k对应address+64*b+k，与address低6位无关；最后拍仅min(64,length-64*b)字节有效。WRITE的BE只有有效字节可置1，尾部BE必须0；ADD64要求低8位全1。beat_index从0递增、last只在最后一拍为1。READ/ADD64成功返回的有效字节由已接受length和beat_index确定，尾字节不检查/不计数，不要求新增keep字段。
 
-数据请求按被接受header的顺序收wdata，同一数据通道不交织；READ不占数据收集队列，不阻塞其后的合法数据收集；但READY并不越过此前事务的排序屏障。首版TX按全部header接受顺序发布到TL，另有仅含数据请求tag的数据收集顺序队列。接收后畸形数据在尚未执行时产生本地错误且无内存副作用；已经发出/不可确定副作用的请求返回UNKNOWN，不能释放后重试冒充未执行。
+数据请求按被接受header的顺序收wdata，同一数据通道不交织；READ不占数据收集队列，不阻塞其后的合法数据收集；但READY并不越过此前事务的排序屏障。首版TX按全部header接受顺序发布到TL，另有仅含数据请求tag的数据收集顺序队列。接收后畸形数据在尚未执行时按§9收束/隔离且无内存副作用；已经发出/不可确定副作用的请求返回UNKNOWN，不能释放后重试冒充未执行。
 
 工程status8：0 OK、1 BAD_REQUEST、2 NOT_SUPPORTED、3 ACCESS、4 MEMORY、5 UNKNOWN；与32bit job结果及标准响应码不同。成功READ/ADD64在全部子数据/状态收齐前不向app发布任何beat，因此后续错误不会混入已发布成功前缀。失败READ/ADD64只发一次终止app_rdata(error=1,last=1,beat_index=0)，有效payload字节数为0，data忽略；失败WRITE发一次非OK app_wrsp。部分子访问成功而后续失败时整笔请求失败，不承诺回滚。
 
 ## 8. 配置/target/快照跨模块约束
 
 target授权独立于本地job，入口由ABI v0.4的TARGET_COMMAND驱动；正常双端先停源、继续服务并排空在途，再关闭target和读回。force-close不能静默扣住已授信请求；故障不确定即隔离而非重新授权。完整配置包括描述符外的span/peer/timeout，跨域源保持到owner应答，不只复制64B。核心域快照一致，其他域的样本不宣称同一物理时刻。详见ABI与buffer合同。
+
+## 9. 编码冻结补充：畸形输入与响应边界
+
+本节明确工程app边界；不改变标准UPLI。非法/占用tag和不能确定操作/数据长度的header不产生req_fire，报告本地接口故障；上层不能以无限等待ready作为正常业务。有效tag/READ、WRITE、ADD64及1—256B包络内的合法header，才进入可计账事务。能力不足等可确定拒绝的操作在正确收齐其必要输入后返回NOT_SUPPORTED，不产生副作用。
+
+数据收集严格以数据header队首和该header推导的E=ceil(request_data_bytes/64)拍为界，按实际wdata_fire计0..E-1。正确tag但beat_index/last/尾BE/error异常时锁存BAD_REQUEST，继续接受并丢弃此头剩余的**预定拍数**，不因早last弹头，也不因最后拍缺last额外等一拍。收满E后只生成一次本地错误，再按header发布顺序推进；不向TL/内存发出该请求。即使一个事务出错，输入方仍须提供其余约定拍；缺beat不能编造已收齐，由测试watchdog/控制者进入故障收束。
+
+错tag、无数据header却来数据、或输入方提前切到下一事务造成关联丢失：立即锁存接口FAULT，停止新header及后续数据接管；不扫描/跳队首，不释放猜测的tag，不把错beat分派给另一个槽。已接受槽保持隔离与占用，只有本地通道协调隔离/重新初始化且旧引用已排除后才回收；不能用HIFM全局复位恢复。此类输入违约不承诺无条件继续正常流量。已接但尚未执行的请求无远端副作用；已发出者按实际结果或UNKNOWN处理。
+
+每个app实例的rdata在一笔响应首拍开始后锁定tag，直至该响应最后一拍真实消费，不在beat间交织其他tag；不同完整响应之间可乱序，wrsp是独立通道，可与rdata并行。rdata成功必须status=OK/error=0，按对应请求长度精确计拍；错误必须非OK/error=1且单拍last=1、beat_index=0。完整响应消费前保留tag，wrsp只允许对应WRITE返回一次。双通道同拍对不同tag可以完成，对同tag不合法。
+
+返回tag未知/未在WAIT_RESPONSE、错误操作通道、重复响应、跨tag插入或结构不符时，锁存本地响应接口FAULT，停止新准入并隔离相关未完成事务；不能将其计入正常completed、拿当前头猜身份或释放其他tag。任何已经输出的合法前缀都不构成整笔成功；已交付完整响应聚合规则仍适用。两类接口FAULT只表示工程通道违约，不自行生成正式线上恢复消息。
+
+冻结范围与编码门禁见 [编码准入](../operations/CODING_READINESS.md)。CRV-01/02为未来RTL必测项；本轮没有实现这些状态机。

@@ -14,3 +14,5 @@
 | M08 | [主机库/CLI/runner](host/UALINK_HOST_TEST_DESIGN.md) | 既有HIFM API之上的新增流程 | 05 |
 
 FPGA模块均按HIFM十二章结构，含端口、存储、私有状态、逐拍动作和周期例子；软件按十五章。当前为Draft，缺失标准/光口/真实HIFM绑定的项以OI标明，不代表已批准编码。系统入口见 [总体设计](../architecture/UALINK_SYSTEM_DESIGN.md)，机器索引见 [module_design_index.json](module_design_index.json)。
+
+编码开工范围以 [编码准入](../operations/CODING_READINESS.md) 为准，完整模块不因叶子开工而视为冻结。

@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_MANAGEMENT_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -95,3 +95,6 @@ shadow/active各64 B、结果128 B、快照区256 B为地址/逻辑内容预算�
 target通过0x128/12C/130独立控制/观察；本地JOB完成/ACK不关闭或重开target。SUBMIT pending/VALIDATE/PREPARED也处于配置写保护期；目的域停钟导致命令未确认时，管理只读仍可用，调用方报告未确认并查询，不自动重发。结果先完整复制到管理域保持槽再发布RESULT_SEQUENCE，ACK经owner确认才能回收。
 
 v0.4核心域计数在core时钟同一沿冻结；跨域快照只提供各域一致样本，不提供同时刻语义。未定义样本区间/时间戳及有效性的FEC计数保持valid-mask=0；必要时以后扩展ABI，而不是用单core tick计算跨域误码率。
+
+
+编码补充：ABI§10定义watchdog换算/起点、FAULT中未撤出offer与结果发布门禁、ACK后旧引用隔离。JOB回IDLE不自动允许SUBMIT；RESOURCE拒绝需检查本地offer/UNKNOWN/旧引用。result发布后迟到事实不改128B结果；完整配置和描述符归档支持首错窗口解码。

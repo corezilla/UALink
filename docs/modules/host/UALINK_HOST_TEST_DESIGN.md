@@ -1,6 +1,6 @@
 # UALink 主机控制库、CLI 与测试编排设计
 
-Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.2；Status：Draft；日期：2026-12-01。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。本项目软件尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
+Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.3；Status：Draft；日期：2026-12-01。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。本项目软件尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
 
 ## 1. 单元摘要：为什么存在
 
@@ -68,3 +68,6 @@ OI-03光口控制语义、OI-04真实HIFM API/同步与完成、OI-05资源范�
 提交元组中的REMOTE_SPAN/PEER_HANDLE/DRAIN_TIMEOUT_US与描述符同一次冻结；短锁要覆盖配置写/提交/owner确认，pending期间不能被其他控制命令覆盖。确认超时后先查序号/状态，不盲重试有副作用命令。快照报告不得把不同域样本用单个tick解释为同时刻或误码率。
 
 若用Core READ job进行后续验证：先把WRITE阶段结果完整归档，再ACK_RESULT释放本地job槽；保持对端target OPEN及DDR租用不变，再提交READ verify job。ACK_RESULT不归还DDR区/target授权。待所有必需阶段结束再CLOSE/收束/读回或交回资源，防止RESULT_HELD阻塞后续验证。
+
+
+编码补充：库按ABI§10解释首错窗口、mismatch_count事务单位、错误码和状态优先级；软件超时缺硬件结果时记录UNKNOWN及诊断，不能合成硬件结果。ACK后仍隔离/旧引用时新SUBMIT会RESOURCE拒绝，不自动reset重试。ABI/模式/算术叶子可先实现，真实设备CLI及报告schema待实际HIFM绑定冻结。

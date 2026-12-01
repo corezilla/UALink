@@ -30,5 +30,7 @@
     "docs/modules/host/UALINK_HOST_TEST_DESIGN.md"
   ],
   "review": "docs/reviews/fullreview-20261201/03-post-review.md",
-  "abi_candidate": "sw/abi/shell_abi_v0_4.json"
+  "abi_candidate": "sw/abi/shell_abi_v0_4.json",
+  "coding_review": "docs/reviews/coding-readiness-20261201/README.md",
+  "coding_gate": "docs/operations/coding_start_matrix.json"
 }

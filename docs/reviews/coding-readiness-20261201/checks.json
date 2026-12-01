@@ -1,0 +1,40 @@
+{
+  "scope": "portable static/spec examples, no DUT execution",
+  "abi_layout": "PASS",
+  "module_structure": "7x12 FPGA + 1x15 host",
+  "metadata_basic_consistency": 9,
+  "metadata_external_STD_schema": "NOT_CHECKED_BY_THIS_SCRIPT",
+  "literal_arithmetic_examples": 17,
+  "repository_links": 349,
+  "external_reference_targets_not_validated": [
+    "HIFM/firmware/acu-fpga/docs/architecture/ACU_FPGA_DESIGN_FC4.md",
+    "HIFM/firmware/acu-fpga/docs/interfaces/ACU_FPGA_REGISTER_INTERFACE.md",
+    "HIFM/firmware/acu-fpga/docs/interfaces/FC4_BOARD_CONNECTION_PLAN_20261109.md",
+    "HIFM/firmware/acu-fpga/docs/interfaces/FC4_PLATFORM_BINDING_V0_1.md",
+    "HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_IO_CP_DESIGN.md",
+    "HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_REGBANK_DESIGN.md",
+    "HIFM/firmware/acu-fpga/docs/operations/timing-closure/FC4_TIMING_LESSONS_2026-12-01.md",
+    "HIFM/firmware/acu-fpga/docs/operations/timing-closure/INCREMENTAL_TIMING_BRINGUP.md",
+    "HIFM/firmware/acu-fpga/docs/operations/timing-closure/README.md",
+    "HIFM/firmware/acu-fpga/tools/board_debug/README.md"
+  ],
+  "native_canvases_and_export_hashes": 17,
+  "coding_units": {
+    "STARTABLE_leaf_only": 6,
+    "BLOCKED": 7
+  },
+  "RTL_CDC_STA_board": "NOT_RUN",
+  "font_fit_and_native_app_export": "NOT_RUN_BY_THIS_SCRIPT",
+  "candidate_archive_without_git_build_tmp_or_sibling_repos": "PASS",
+  "negative_checker_examples": [
+    "ABI moved field rejected",
+    "BLOCKED unit missing dependencies rejected"
+  ],
+  "local_STD_schema_validation": {
+    "status": "PASS",
+    "records": 9,
+    "schema_sha256": "ee8713b9b95a5a4fc5ad73a427a0757fe145ee148e4f60edeceba5b72a9a3867",
+    "scope": "local schema validation; external schema not bundled by portable script"
+  },
+  "check_harness_note": "Initial archive runner failed only when normalizing macOS /var vs /private/var paths after successful checks; resolved path normalization and reran archive plus negative checks successfully."
+}

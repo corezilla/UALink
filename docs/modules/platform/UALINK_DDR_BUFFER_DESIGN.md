@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_DDR_BUFFER_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -105,3 +105,6 @@ app数据按逻辑地址紧凑排列，见工程接口§7。新增适配负责�
 ADD64的operand从低64bit提取；target内串行读改写仍需所有相关master互斥与可见性，不能因为只有一个app请求就宣称跨master原子。target控制和两阶段停止见ABI v0.4；LOCAL_IDLE仅本地事实，不是对端/链路排空证明。
 
 READ/ADD64返回先完整收集并确认所有子状态，再向app发布；不先发布部分成功数据后再发现尾部错误。任一子读错则一次终止错误、零有效payload字节。前述串行子访问只限制请求执行，不免除返回/错误关联。
+
+
+编码准入：允许先实现紧凑字节拆分/返回重组叶子，参数显式；不据64B算例生成虚构HIFM端口。target完整控制与真实DDR服务绑定仍受OI-04/05门禁。

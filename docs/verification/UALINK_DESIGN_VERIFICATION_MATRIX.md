@@ -30,3 +30,5 @@ PASS仅用于该范围实际执行且满足预期；NOT_RUN尚未运行；OPEN�
 ## Fullreview修订映射
 
 FRV-01对应DV-01/04；FRV-02/03对应DV-03/05；FRV-04对应DV-03/05；FRV-05/09对应DV-08/09；FRV-06对应DV-03/09；FRV-07对应DV-04/07；FRV-08对应静态图稿/接口核对。候选ABI更新为v0.4，v0.3保持历史。所有FRV的RTL/板上执行状态仍NOT_RUN。
+
+编码准入补充：CRV-01/02→DV-01/04/05；CRV-03/04→DV-05/08/09；CRV-05→DV-01/06/10；CRV-06→静态复现。详见[编码准入](../operations/CODING_READINESS.md)；全部实现验收NOT_RUN。

@@ -2,7 +2,7 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.2 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.3 |
 | Status / Date | Draft / 2026-12-01 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
@@ -89,3 +89,6 @@ DDR是静态业务区：staged/expected、peer-target和可选预留区互不重
 
 
 Fullreview修订：工程操作/紧凑字节/tag见P1接口§7；ABI候选v0.4增加独立target命令/状态/pending，完整配置冻结含描述符外span/peer/timeout。正常双端先停源、服务在途，再关闭target回收；job完成与target生命周期分离。WRITE job只确认完成，完整数据结论由独立读回验证；信用账本显式包含未花费授信。FR-01—09及复核证据见 [fullreview](../reviews/fullreview-20261201/01-findings.md)。
+
+
+第二轮编码准入见 [开工合同](../operations/CODING_READINESS.md)：6类工程叶子可先实现；完整Core/光口/HIFM绑定继续受OI门禁。畸形流/响应规则见工程接口§9，计时、UNKNOWN后隔离与结果定义见ABI§10。文档结构补齐与本轮静态检查均不代表U阶段或硬件通过。

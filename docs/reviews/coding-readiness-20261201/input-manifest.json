@@ -1,0 +1,467 @@
+{
+  "baseline_commit": "cdee6548a5701498d0c3fa0eae66d49993f42bbf",
+  "initial_worktree": "clean",
+  "scope": "coding readiness of new design; no HIFM base edits, RTL implementation, commit or push",
+  "files": [
+    {
+      "path": "docs/.DS_Store",
+      "sha256": "e05cec114ea4c6641ac6bc5a2415273a2bdb3a11ea3573189b15f54b6062679f"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "5965eab8e6213b481a1d6b33372621dcc5dcfba4e7925d475ca66362f2c891f7"
+    },
+    {
+      "path": "docs/architecture/.DS_Store",
+      "sha256": "4a39213f8db439413f0ad06e9b67687b75beed024bc4bfe350d10f3282a91ddd"
+    },
+    {
+      "path": "docs/architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md",
+      "sha256": "238a0bd8a6f604818424606c7c1a733e7b8261c3e3f12f0adaeab0f88a71d2fe"
+    },
+    {
+      "path": "docs/architecture/MA_X3_ENDPOINT_DESIGN_P1.md",
+      "sha256": "510d281bec9af27a8e192023e80bf881748dde35b5559a6b77ceab24c19e3b61"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "sha256": "641da4baf9f8df7d36bf71f97fc17a0114a2fea9c30ee5e564fbe619752af2ee"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+      "sha256": "7e5643812299a23fc685a8f3db8b169d9ff3ede5fb0f8173ca2f606dbb3e4f6b"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.metadata.json",
+      "sha256": "467b37e5d6edd987fa3d8349d97a6d6d43e14ff485bc09f02feea0da47ee6f5f"
+    },
+    {
+      "path": "docs/architecture/UALink_Logical_Architecture.graffle",
+      "sha256": "b7eba75ff5517e61ffff2ad5f917792a815493a08f42de1770733ca9bba98905"
+    },
+    {
+      "path": "docs/architecture/UALink_System_Architecture_and_Flows.graffle",
+      "sha256": "6bb7094034235cdc5f18f457457146dbc92e3bc67df7f9aff4d69e3c462fb47f"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR_0001_PLATFORM_VALIDATION_OWNERSHIP.md",
+      "sha256": "b0376347131a12f154ec3909941ad434492e10e84d92d88bd99c8f03193eb506"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR_0002_HIFM_BASE_BUSINESS_REPLACEMENT.md",
+      "sha256": "187a45709f9bf81bcbd0c53917054bde8c5312e39dcf45ef10a97de0ee5cccac"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR_0003_OPTICAL_SUBSYSTEM_OWNERSHIP.md",
+      "sha256": "ac724ae33ba7c3798ab0f1522308ffc28cb63d4f02fc6ae62783e95bd23ad813"
+    },
+    {
+      "path": "docs/architecture/decisions/README.md",
+      "sha256": "dc12e2abcb45343311c45444cc26a78973b13d4cca5c9bb16da697e19fb0c8f7"
+    },
+    {
+      "path": "docs/assets/01_Core_Architecture.png",
+      "sha256": "a57a2f465042e4a93c8f22730ded84925f93a26771369366dac56cb011d41f46"
+    },
+    {
+      "path": "docs/assets/02_Physical_Interface.png",
+      "sha256": "f7dca02d71baa7cfdf230031aae0bc38ff31b8020630f6e39e7a0afb68110c46"
+    },
+    {
+      "path": "docs/assets/03_System_Architecture.png",
+      "sha256": "4466cd60e970e17e2457345ce918cc4f505a49407ec2ee78ac81db813eba4a17"
+    },
+    {
+      "path": "docs/assets/04_FPGA_Test_Shell.png",
+      "sha256": "83dd3e723fc10cac66bdbc0ad4b725934e7e69f649172b14ee19a2d281d10899"
+    },
+    {
+      "path": "docs/assets/05_Host_Software.png",
+      "sha256": "b3e4d7cf23a99ab34ae4f88ffd5ab4a7246d6aa92124ff6b8c20c92ca80625a3"
+    },
+    {
+      "path": "docs/assets/06_End_to_End_Flow.png",
+      "sha256": "d8209f9368b725b09268cfbc005fd74d932fdf8c758f0441b5521bea8dc6d8d1"
+    },
+    {
+      "path": "docs/assets/07_Fault_Recovery_Flow.png",
+      "sha256": "24d1a55cc678db32fc506c2087c9b66f9ac6fa5bf0c4e59b9e9e6abf8801f9d9"
+    },
+    {
+      "path": "docs/assets/08_Test_Run_State_Machine.png",
+      "sha256": "f8146e2b75577df9a015c541502ce8e492619d431ac760f1d166956d4e8ae990"
+    },
+    {
+      "path": "docs/assets/09_Implementation_and_Verification.png",
+      "sha256": "7615e12fbc7cb9f945c0f8dcb569e97a5fe70a331ba5af27ae7bcf93452c4597"
+    },
+    {
+      "path": "docs/assets/10_Buffer_and_Optical.png",
+      "sha256": "cb191cf4511fd3fa99553d1da908e6c52f9a0a61eff5d1f07a20825a01f3294a"
+    },
+    {
+      "path": "docs/assets/11_App_Admission.png",
+      "sha256": "ceed4901814e2c3f5511e341068670b59bced9da3d900ecf23dd14f6fc2183ea"
+    },
+    {
+      "path": "docs/assets/12_TL.png",
+      "sha256": "2bf3819f87510617e2e74e482fd5612662dd7f3073f176c4b78bd2893af7ef25"
+    },
+    {
+      "path": "docs/assets/13_DL_Replay.png",
+      "sha256": "51c89c7a9eec6e104c673215d79eefab6d69491edbe2518e9b4a30c53737ffa7"
+    },
+    {
+      "path": "docs/assets/14_DDR_Buffer.png",
+      "sha256": "be8c3e53fc3b281b4a11eabbc95444aba6008769332f73a7cd44e3109c3e016b"
+    },
+    {
+      "path": "docs/assets/15_Optical.png",
+      "sha256": "7c1a298765d2b074fa1cf650116f3353b0a103695893f1cdba566c3fc62776fe"
+    },
+    {
+      "path": "docs/assets/16_Management.png",
+      "sha256": "5fe03b87b5d922cf1a3c78844c0e0bbe51193b478407890aa5026927fb522728"
+    },
+    {
+      "path": "docs/assets/17_Test_Engine.png",
+      "sha256": "82f24596f2c8ca45844bad5eba0ab6d1c054cfb29f559e0f780228f0c9bb93e6"
+    },
+    {
+      "path": "docs/assets/README.md",
+      "sha256": "f4b8595e3bc6070e0cb53384b15585de1be31ea60554409e1ddc6a6772eb76f0"
+    },
+    {
+      "path": "docs/assets/UALink_Logical_Architecture.png",
+      "sha256": "3d378a09a2c07607e6dc252d8cf07ca7431a857abf8b1f8b7585cf504cb9545e"
+    },
+    {
+      "path": "docs/assets/UALink_Physical_Interface.png",
+      "sha256": "73f4083a93c78e318d3bacc189ad04d389af85ce26e0753c2478c7310e95b2f1"
+    },
+    {
+      "path": "docs/assets/atlas_manifest.json",
+      "sha256": "c170c9f96c594a65ab099bc39fcce414821d6a71576b5b3c5081265c73220da3"
+    },
+    {
+      "path": "docs/interfaces/BUFFER_AND_OPTICAL_CONTRACT.md",
+      "sha256": "b352325d7923ca70e14a868d6052c6a73f26f26419551aec2848092aa8cad8f6"
+    },
+    {
+      "path": "docs/interfaces/INTERFACE_TIMING_CONTRACT.md",
+      "sha256": "d4839803397701da53ffa42be7008d2ecd8532ca2effa73e6624ab1f1286180b"
+    },
+    {
+      "path": "docs/interfaces/P1_DEBUG_REGISTERS.md",
+      "sha256": "0ac2c13876418eb1093b0936c826216dca70b79ae95c97bda83b5662ca3483f4"
+    },
+    {
+      "path": "docs/interfaces/P1_INTERNAL_INTERFACES.md",
+      "sha256": "ae56f88a2adebb3c661e694571bd41bc0333ece203135a6484f84616b9175c6b"
+    },
+    {
+      "path": "docs/interfaces/README.md",
+      "sha256": "dfffc410a8ae740cbbf200196ec9ecfc67e52210c42a04103c7906f64b20a4c1"
+    },
+    {
+      "path": "docs/interfaces/SHELL_HW_SW_ABI.md",
+      "sha256": "f3e1004a08080435b778825c040d5f7cfcc6cec5ef673ce8ae63f15f5f4da5bb"
+    },
+    {
+      "path": "docs/interfaces/UALINK_INTERFACE_CATALOG.json",
+      "sha256": "bd4843d4d2bdd5174df57a75c2fe7258b9b6f2774445dc705463309e9d111342"
+    },
+    {
+      "path": "docs/interfaces/hifm/HIFM_REFERENCE_INDEX.md",
+      "sha256": "b53a6cc1d030480e6152b92557ea56f8e2cf3274e2f5b2a2d369d2d54d11a15d"
+    },
+    {
+      "path": "docs/interfaces/hifm/README.md",
+      "sha256": "c6c6f8e7e0bd5b21ed3187408a1617816d497881bbbd6386f3265a563cc40879"
+    },
+    {
+      "path": "docs/interfaces/hifm/RESOURCE_BINDING.md",
+      "sha256": "e8c695cecc3b8b8c8cf0d2789190e694955b214d574358166c89f6d202f3cb69"
+    },
+    {
+      "path": "docs/modules/README.md",
+      "sha256": "e91e1f38bb5ea55d4f3adf7ed08b1dea1cef72888c87d277d8416633426ea2d5"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+      "sha256": "2aca7f5f300febd4980619b7a2b6c77f5afed81a185a62642c32a7973d20c7f8"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.metadata.json",
+      "sha256": "7d9bb13cff2ffc730bdf4f6e18aa7a50a1eed3c8742455992d91bb0e145ca0b5"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.md",
+      "sha256": "560570dc201f16a5f0c05684f742b258d121e5b00a6e3e055d2a3c0e4b7210d7"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.metadata.json",
+      "sha256": "5c53e873e99f5a7085591da6197256359ae228bec289b0273f80fa32cd88b315"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.md",
+      "sha256": "a9c004e4c6cc3ad0bed7e8524d6c023d23b800cfe96b04edcf596e1521d8bfde"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.metadata.json",
+      "sha256": "60b55192f67be7934c23c9b20ace9dc843bd33ac734b740882750ee0aaea0610"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.md",
+      "sha256": "f9edac915f23f111ce98b652fd82dc55072ca414566d0cee4d7e904b3712df16"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.metadata.json",
+      "sha256": "f6f4898ace6c954b2b59f6b39f1c03726d1194e9a05297ee7dd0f70fc552b3c3"
+    },
+    {
+      "path": "docs/modules/module_design_index.json",
+      "sha256": "fc5621754a30328fbacb3f3282aafca624f52a87e46a5c129c131195b90013f6"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md",
+      "sha256": "b27d8d8a6cfe90ef406955c231cbcfa9b790c1b68e96d1f4e5e687b7a418c0aa"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.metadata.json",
+      "sha256": "c96f3f135e9fb6f8f93c5254b2ae0a7fd9d014dec3f4cb2971bed6d331d74577"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+      "sha256": "686b5fc3f89082df9dbbaea7dc42d23a0d2661721450eb0bf40be90bd97ae4c3"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.metadata.json",
+      "sha256": "beccdfdaa1d7bbffc36e1f1eb43aa9634ec3673ea703b378b38e8c8abfed79c4"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.md",
+      "sha256": "13474d02933a04f4a998c15bbecc08a204a6f6b5adf91a53903d8af69e2eed24"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.metadata.json",
+      "sha256": "720af2b9da06c31a539d55ec163b30e21727e003f99299156d05853ab534dc59"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md",
+      "sha256": "399fa68ac465220396417b8365f1a8d1431ae2dcaecaa5e499419d115457689e"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.metadata.json",
+      "sha256": "a65214eaea66a442f58c453e0596e162152b472e36dd350b8e364111e26ec358"
+    },
+    {
+      "path": "docs/operations/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md",
+      "sha256": "a5b1d51471c2d11d2088d32e80f6e724cf8ded78a36c165d8da903c5341e72a0"
+    },
+    {
+      "path": "docs/operations/UALINK_DOCUMENT_TAILORING.md",
+      "sha256": "e1f00bc64152ba6f749b60c86ed25eec0c1db119394b4f3354c338f682e36fef"
+    },
+    {
+      "path": "docs/operations/document-structure-migration-20261201.json",
+      "sha256": "26255730f715e1363c9a5252106329f4ddedaeb77161b7062246648d199ad826"
+    },
+    {
+      "path": "docs/requirements/MA_X3_P0_REMAINING_INPUTS.md",
+      "sha256": "cbb76fc45e91fd8dec8ca6f3d612c95eae09eaa06bb1264249ad63813122b35e"
+    },
+    {
+      "path": "docs/requirements/PLATFORM_ROUTE.md",
+      "sha256": "ab78d19b3d2a7263563b3cd4210a092c967d84cbf66188c4c58858880a506739"
+    },
+    {
+      "path": "docs/requirements/README.md",
+      "sha256": "275f6cf6027e3ca8555af9802dfb612b852cfc56b62f885e6da1e02dbf256b29"
+    },
+    {
+      "path": "docs/requirements/UALINK_REQUIREMENTS.md",
+      "sha256": "89635707f69e97019838db5c71f24e8a70d7270166475c10787ad3ac142f2281"
+    },
+    {
+      "path": "docs/requirements/spec/P0_REQUIREMENTS_TRACE.md",
+      "sha256": "962421bfebed1ba67d72f504f3173837066f41c13c1e68e479858678052f5b0c"
+    },
+    {
+      "path": "docs/requirements/spec/README.md",
+      "sha256": "dc1180e0dba95ebf7076200ba0f847a19ffcb2493ae1f3d2e4db8a1abfd03de2"
+    },
+    {
+      "path": "docs/requirements/spec/SPEC_STATUS_2026-12-01.md",
+      "sha256": "7f51ea7701413685289fb2a3a8720b766c23183e39a2584b1d185edc065d298b"
+    },
+    {
+      "path": "docs/reviews/design-completion-20261201/REVIEW.md",
+      "sha256": "869ed5b524492152d676dabf3c5643407eb842b7aecba1cd68f229750e222355"
+    },
+    {
+      "path": "docs/reviews/design-completion-20261201/checks.json",
+      "sha256": "7b62690c7c98f1a2d4c8e8b231ceabb083c2ab9bf9f0a63d01d85c202e7e587e"
+    },
+    {
+      "path": "docs/reviews/design-completion-20261201/output_manifest.json",
+      "sha256": "a50925935af12ca7d1e7ee9ce417dec25fc780704596ec1a6922431f9394f3de"
+    },
+    {
+      "path": "docs/reviews/feasibility/FPGA_FEASIBILITY_2026-12-01.md",
+      "sha256": "8c674afe47c256922ae5ebcc201e985a8ac85f3f12bc3b51cf42298ec1e47319"
+    },
+    {
+      "path": "docs/reviews/feasibility/OPEN_QUESTIONS.md",
+      "sha256": "9ac00fc0883158584c7d141e20eecfea3211b698beb60f77a8a22b3c8d6f4d13"
+    },
+    {
+      "path": "docs/reviews/feasibility/README.md",
+      "sha256": "a015a92e5e7573750e2c824ac43fe32c160709d1ee87d390ff1f8c81fe01777a"
+    },
+    {
+      "path": "docs/reviews/feasibility/VENDOR_INTERCONNECTS_2026-12-01.md",
+      "sha256": "d5715c9e079ac20333dc6468beb0185aea674c1732097ed1824789c2737e088a"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/01-findings.md",
+      "sha256": "2f9430e332d2b22f50be6d57b7dbdb51ebf7a9a69fee2e2a2c1a0b4c3b0ffb7a"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/02-decisions-checklist.md",
+      "sha256": "8bed665064228b16613613bba9687c7a170878c1eb63a5b51b84067ba5b1bfc8"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/03-post-review.md",
+      "sha256": "cd032a03f80f7862eb4c5fdb8462771bf0ebd7334203ccd7bb9bbbf28011317f"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/README.md",
+      "sha256": "09561f8d6148429da75fc431fb4d7ed5e779c565b633fa7952d077c1a93eaeab"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/checks.json",
+      "sha256": "384947fcbb538eccd4009540e3fa776653b28d5050b1f97bc0f9a86b953fc24d"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/input-manifest.json",
+      "sha256": "aeb0c4b87baf2bfd74311ab621beabd1b006d2b7f7fbb02a10ef9bd252756aef"
+    },
+    {
+      "path": "docs/reviews/fullreview-20261201/output-manifest.json",
+      "sha256": "19d1e07e71fe998ebe64487d10059ed19b3add802a0e0c4ff3cf8608dead1a0f"
+    },
+    {
+      "path": "docs/verification/BRINGUP_GATES.md",
+      "sha256": "1f2cbe1d1c76effc8bc20f71e10090cd0ce1f9bfbe8b8dfedfb672364dd91e84"
+    },
+    {
+      "path": "docs/verification/P1_MODEL_VERIFICATION.md",
+      "sha256": "e3b1aebe8ed5ed18272f33873916c5dec7364c673f9ef07c02ef2379adaadf9e"
+    },
+    {
+      "path": "docs/verification/README.md",
+      "sha256": "3ef941f143f113e51d02255fdfa8bf1cfe24325d123fb3865f6cb8616c661e6a"
+    },
+    {
+      "path": "docs/verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "sha256": "d1674300702089f43dabca51eac5b73984fa1ae835bbd892e5c8979d20c41d34"
+    },
+    {
+      "path": "docs/verification/UALINK_DESIGN_VERIFICATION_MATRIX.md",
+      "sha256": "922f9efbca477e9a866ecde2d6149f331ee9faf8d42e14c8822dd1626f1067c0"
+    },
+    {
+      "path": "rtl/.DS_Store",
+      "sha256": "00fe3ad190e480cd48b069cfd1107fec40d902e75a4c32b0f2bfa5a740e744b7"
+    },
+    {
+      "path": "rtl/README.md",
+      "sha256": "6e2e7934022ec495e2dfc0daab2b4944f31108b12ca82bfc1f34940829270f8b"
+    },
+    {
+      "path": "rtl/common/README.md",
+      "sha256": "7cc570cf6051b39661274eee3b3db09f5a7c5bf6a69fd28066861a7e5336ea36"
+    },
+    {
+      "path": "rtl/interfaces/README.md",
+      "sha256": "98dfdea504c3d42d144b1b61de6dc9e4f74cd02c86eb42fc65fabde426ae9c5b"
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "e9463387b6ba1909803912d9c16264eaa382b83647e9312a2c2d812422beabca"
+    },
+    {
+      "path": "scripts/diagrams/build_ualink_atlas.py",
+      "sha256": "4dd098733702ec2ca25f58093d591e9fb141cd24d0a90ae482224bac1ea0ec85"
+    },
+    {
+      "path": "scripts/diagrams/export_ualink_atlas.applescript",
+      "sha256": "fa8e73e28828cdb8196951e42bfeccf75afe3acf9f2f0337f845a18083db3300"
+    },
+    {
+      "path": "scripts/ma_x3_inventory.py",
+      "sha256": "cb8edfde802d30da9ea14441bdd7dfc4a0fcac712cbb5b00de3f50049b251c0a"
+    },
+    {
+      "path": "scripts/ma_x3_p0_ooc.tcl",
+      "sha256": "cf75206ef85505ccf916d1ace1c1963a89aa889dd09eb85b9f1a60ed15b75989"
+    },
+    {
+      "path": "scripts/ma_x3_p0_sim.sh",
+      "sha256": "e2e2f2de0f073b2e17c02bc97d1729b6973aea5ab2f4c5616c8dcee7397fe297"
+    },
+    {
+      "path": "scripts/run_p1_model.py",
+      "sha256": "756be681ee613d05f77829c2ae129fa3ee28c18cecba40af716c4c07d76807b2"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_2.json",
+      "sha256": "feabbfefb48c855c81637be279783583aafc9d2fac32ffba24f762e510b18c31"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_3.json",
+      "sha256": "d235663b1e2333219e69071e78f95d668175ed1fc3b1dc4766fccee4c9ad3ce7"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_4.json",
+      "sha256": "238b58bc41a4c70a436f81e680a4e29bd6b0c61492361ed97fc2862de0ca297d"
+    },
+    {
+      "path": "verification/.DS_Store",
+      "sha256": "22a9ae195d742380a927e880b8240e83b3538bea082bfd7daf26059d4eb81f5a"
+    },
+    {
+      "path": "verification/formal/README.md",
+      "sha256": "22b2425c056bf0321c0af44cf17dc24a73dc19971636b021d8e36a2c472613d0"
+    },
+    {
+      "path": "verification/tb/README.md",
+      "sha256": "c326dd3d3eca9085880a9036b108a86297c6dd906eafed6b55ffb43d4905b02a"
+    },
+    {
+      "path": "verification/tb/ma_x3_p0_smoke_tb.sv",
+      "sha256": "fe6098fcaf10aba7f8e88a3a1a128075a21fbed3153e6b1b8db128b5b13b3dc0"
+    },
+    {
+      "path": "verification/tests/README.md",
+      "sha256": "a111e696479a37e24309777eb79d99a71e6e3d6aa0416d06ffd4efa9b5978c3a"
+    },
+    {
+      "path": "verification/tests/test_p1_budget.py",
+      "sha256": "00e16bb36b0d6d9e799845cdb233aad70819c873c8f176f1ae0fbc9f3135d552"
+    },
+    {
+      "path": "verification/tests/test_p1_model.py",
+      "sha256": "23459de999b89bc2495a490d6a458340d57d0c579b44140ce9577732fcfaafda"
+    },
+    {
+      "path": "verification/vectors/README.md",
+      "sha256": "cc028a233a06e82a696917101bdbc51c739425f9e710b3b8f969f21e7d06806d"
+    },
+    {
+      "path": "verification/vectors/p1_transaction_vectors.json",
+      "sha256": "45145a810d0753c67872f22a2a3c3ca25492a2db1d554e8975836eab044a321f"
+    }
+  ]
+}

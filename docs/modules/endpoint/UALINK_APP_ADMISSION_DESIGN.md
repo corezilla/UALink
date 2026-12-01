@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -96,3 +96,6 @@ N=128时两个tag顺序FIFO共256 B逻辑存储。仅128槽×最大256B payload�
 
 
 工程操作/字节/终止错误的唯一规则见 [工程接口§7](../../interfaces/P1_INTERNAL_INTERFACES.md#7-工程操作拍与tag合同)。ADD64的8B operand由app_wdata传入，READ绝不能等待last。调用者在req_fire前保留对应期望元数据，直到完整成功/错误响应消费才释放；receiver不再私下替换caller的tag。新增验收FRV-01覆盖READ无数据、ADD64和不合法tag。
+
+
+编码补充：工程接口§9冻结畸形流的预定拍数丢弃、错tag通道隔离与rdata整响应tag锁定。不能在缺beat/关联丢失时声称已经一次错误退休；尚有offer/旧引用的回收门禁见ABI§10。本轮只允许收集/保持叶子独立编码，完整UPLI/路由外壳仍阻塞。

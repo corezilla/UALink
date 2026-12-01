@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "limited_leaf_coding_ready_not_integrated",
+  "abi": "sw/abi/shell_abi_v0_4.json",
+  "authority": "docs/operations/CODING_READINESS.md",
+  "units": [
+    {
+      "id": "C01",
+      "name": "ABI constants and explicit LE codecs",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "C02",
+      "name": "Pattern/address/validation arithmetic",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "C03",
+      "name": "Local resource ledger",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "C04",
+      "name": "Request collector and response-hold leaves",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "C05",
+      "name": "Response scoreboard leaf",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "C06",
+      "name": "Compact byte split/gather planner",
+      "coding": "STARTABLE",
+      "implementation": "NOT_IMPLEMENTED",
+      "runtime_acceptance": "NOT_RUN",
+      "scope": "engineering_leaf_only"
+    },
+    {
+      "id": "B01",
+      "name": "Standard UPLI TL DL codec",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-01",
+        "OI-02"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B02",
+      "name": "Complete Core wrappers",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-01",
+        "OI-02",
+        "OI-06"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B03",
+      "name": "Optical IP and transport",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-03",
+        "OI-06"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B04",
+      "name": "HIFM CSR DDR host binding",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-04",
+        "OI-05"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B05",
+      "name": "Complete job mailbox and target control",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-03",
+        "OI-04",
+        "OI-05"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B06",
+      "name": "Device CLI runner report schema",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-04",
+        "OI-05"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "B07",
+      "name": "Full scale physical signoff",
+      "coding": "BLOCKED",
+      "dependencies": [
+        "OI-06"
+      ],
+      "runtime_acceptance": "NOT_RUN"
+    }
+  ]
+}

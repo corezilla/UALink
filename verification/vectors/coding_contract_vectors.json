@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "hand-specified engineering arithmetic examples; not RTL or wire vectors",
+  "patterns": [
+    {"base":4096,"address":4096,"seed":7,"bytes":8,"id":0,"expected_hex":"0707070707070707"},
+    {"base":4096,"address":4096,"seed":7,"bytes":8,"id":1,"expected_hex":"0708090a0b0c0d0e"},
+    {"base":4096,"address":4096,"seed":7,"bytes":8,"id":2,"expected_hex":"1716151413121110"}
+  ],
+  "timer_conversion": [
+    {"us":1,"hz":1,"ticks":1},
+    {"us":1,"hz":250000001,"ticks":251},
+    {"us":3,"hz":333333333,"ticks":1000},
+    {"us":4294967295,"hz":4294967295,"ticks":18446744065120}
+  ],
+  "timer_wrap": [
+    {"start":18446744073709551612,"now":3,"elapsed":7,"threshold":7,"expired":true},
+    {"start":100,"now":106,"elapsed":6,"threshold":7,"expired":false}
+  ],
+  "byte_footprints": [
+    {"address":63,"length":256,"word_bytes":64,"words":5},
+    {"address":64,"length":256,"word_bytes":64,"words":4},
+    {"address":4095,"length":2,"word_bytes":64,"words":2}
+  ],
+  "short_error_windows": [
+    {"transaction_address":63,"length":65,"first_error_address":127,"valid_bytes":1},
+    {"transaction_address":4096,"length":64,"first_error_address":4100,"valid_bytes":8},
+    {"transaction_address":4096,"length":8,"first_error_address":4101,"valid_bytes":3}
+  ],
+  "transfer_count_bounds": [
+    {"count":72057594037927935,"bytes":256,"accepted":true},
+    {"count":72057594037927936,"bytes":256,"accepted":false}
+  ],
+  "future_rtl_cases": [
+    {"id":"CRV-01","status":"NOT_RUN"},
+    {"id":"CRV-02","status":"NOT_RUN"},
+    {"id":"CRV-03","status":"NOT_RUN"},
+    {"id":"CRV-04","status":"NOT_RUN"},
+    {"id":"CRV-05","status":"NOT_RUN"},
+    {"id":"CRV-06","status":"NOT_RUN"}
+  ]
+}

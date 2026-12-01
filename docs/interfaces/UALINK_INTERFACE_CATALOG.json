@@ -162,7 +162,10 @@
       "UNKNOWN": 5
     },
     "status_note": "project application code, not UALink wire status nor 32-bit test-result status",
-    "error_response": "READ/ADD64 exactly one terminal app_rdata with error=1,last=1,beat_index=0 and zero valid payload bytes; WRITE one non-OK app_wrsp; whole request fails"
+    "error_response": "READ/ADD64 exactly one terminal app_rdata with error=1,last=1,beat_index=0 and zero valid payload bytes; WRITE one non-OK app_wrsp; whole request fails",
+    "response_order": "rdata: whole-response tag lock until last consumed; different transactions may complete out of order; wrsp independent, never same tag on both channels",
+    "malformed_stream": "expected header-derived beat count; known-head framing errors drain exactly E beats before local error; loss of association faults/quarantines channel, no tag-scan resync",
+    "coding_supplement": "docs/interfaces/P1_INTERNAL_INTERFACES.md#9-编码冻结补充畸形输入与响应边界"
   },
   "credit_accounting": {
     "receive_pool_invariant": "capacity = free_unpromised + granted_unspent + local_reserved + occupied",

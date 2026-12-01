@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Portable static/spec-example checks. Does not execute an RTL or host DUT."""
+import hashlib
+import json
+import plistlib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(name):
+    return json.loads((ROOT / name).read_text())
+
+
+def check():
+    abi = read('sw/abi/shell_abi_v0_4.json')
+    old = read('sw/abi/shell_abi_v0_3.json')
+    assert abi['abi_version'] == int(abi['abi_version_hex'], 16) == 0x10004
+    # New semantics must not accidentally move any previously reviewed fields.
+    for key in ('registers', 'descriptor', 'result', 'regions', 'reserved_regions', 'core_view'):
+        if key == 'registers':
+            by_name = {x['name']: x for x in abi[key]}
+            assert len(by_name) == len(abi[key])
+            for entry in old[key]:
+                assert by_name[entry['name']] == entry
+        else:
+            assert abi[key] == old[key]
+    spans = [(v['offset'], v['offset'] + v['bits'] // 8) for v in abi['registers']]
+    for key in ('descriptor', 'result'):
+        v = abi[key]
+        covered = [b for f in v['fields'] for b in range(f['offset'], f['offset'] + f['bytes'])]
+        assert sorted(covered) == list(range(v['bytes']))
+        spans.append((v['offset'], v['offset'] + v['bytes']))
+    for v in abi['regions'] + abi['reserved_regions']:
+        spans.append((v['offset'], v['offset'] + v['bytes']))
+    v = abi['core_view']
+    spans.append((v['base'], v['base'] + v['bytes']))
+    spans.sort()
+    assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:]))
+    assert max(e for _, e in spans) <= abi['minimum_management_bytes']
+    assert list(abi['result_error_codes'].values()) == list(range(9))
+    assert sorted(abi['descriptor_flag_bits'].values()) == list(range(3))
+    assert sorted(abi['result_flag_bits'].values()) == list(range(5))
+    catalog = read('docs/interfaces/UALINK_INTERFACE_CATALOG.json')
+    assert catalog['interfaces']['IF-JOB-ABI']['authority'] == 'sw/abi/shell_abi_v0_4.json'
+    assert 'response_order' in catalog['application_contract']
+    assert 'malformed_stream' in catalog['application_contract']
+
+    matrix = read('docs/operations/coding_start_matrix.json')
+    assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
+    ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
+    blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
+    assert len(ready) == 6 and len(blocked) == 7
+    assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
+    assert all(u.get('dependencies') for u in blocked)
+    assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in matrix['units'])
+
+    vectors = read('verification/vectors/coding_contract_vectors.json')
+    examples = 0
+    for v in vectors['patterns']:
+        data = []
+        for a in range(v['address'], v['address'] + v['bytes']):
+            if v['id'] == 0:
+                value = v['seed'] & 255
+            elif v['id'] == 1:
+                value = (v['seed'] + a - v['base']) & 255
+            else:
+                value = 0
+                for b in a.to_bytes(8, 'little') + v['seed'].to_bytes(4, 'little'):
+                    value ^= b
+            data.append(value)
+        assert bytes(data).hex() == v['expected_hex']
+        examples += 1
+    for v in vectors['timer_conversion']:
+        assert (v['us'] * v['hz'] + 999999) // 1000000 == v['ticks']
+        assert 1 <= v['ticks'] < 2**63
+        examples += 1
+    for v in vectors['timer_wrap']:
+        elapsed = (v['now'] - v['start']) % 2**64
+        assert elapsed == v['elapsed']
+        assert (elapsed >= v['threshold']) == v['expired']
+        examples += 1
+    for v in vectors['byte_footprints']:
+        assert (v['address'] % v['word_bytes'] + v['length'] + v['word_bytes'] - 1) // v['word_bytes'] == v['words']
+        examples += 1
+    for v in vectors['short_error_windows']:
+        assert min(8, v['transaction_address'] + v['length'] - v['first_error_address']) == v['valid_bytes']
+        examples += 1
+    for v in vectors['transfer_count_bounds']:
+        assert (v['count'] * v['bytes'] <= 2**64 - 1) == v['accepted']
+        examples += 1
+    assert all(v['status'] == 'NOT_RUN' for v in vectors['future_rtl_cases'])
+
+    index = read('docs/modules/module_design_index.json')
+    for name in index['documents']:
+        heads = re.findall(r'^## (\d+)\. (.+)$', (ROOT / name).read_text(), re.M)
+        assert [int(n) for n, _ in heads] == list(range(1, 13))
+        assert [s for _, s in heads] == index['required_sections']
+    for name in index['software_documents']:
+        assert [int(n) for n in re.findall(r'^## (\d+)\.', (ROOT / name).read_text(), re.M)] == list(range(1, 16))
+    metadata = list((ROOT / 'docs').rglob('*.metadata.json'))
+    for path in metadata:
+        m = json.loads(path.read_text())
+        source = ROOT / m['source_path']
+        assert source.exists()
+        assert m['document_version'] in source.read_text()
+        assert m['status'] == 'draft'
+    # Native structure/hash checks are portable; font fit and actual export are not.
+    atlas = read('docs/assets/atlas_manifest.json')
+    native = (ROOT / 'docs/assets' / atlas['native_file']).resolve()
+    assert hashlib.sha256(native.read_bytes()).hexdigest() == atlas['native_sha256']
+    sheets = plistlib.loads(native.read_bytes())['Sheets']
+    assert len(sheets) == len(atlas['canvases']) == 17
+    for canvas, sheet in zip(atlas['canvases'], sheets):
+        png = ROOT / 'docs/assets' / canvas['preview']
+        assert hashlib.sha256(png.read_bytes()).hexdigest() == canvas['sha256']
+        ids = {g['ID'] for g in sheet['GraphicsList']}
+        if canvas['canvas'] >= 3:
+            for g in sheet['GraphicsList']:
+                if g['Class'] == 'LineGraphic':
+                    assert g['Head']['ID'] in ids and g['Tail']['ID'] in ids
+
+    links = 0
+    external = set()
+    files = [ROOT / 'README.md']
+    for directory in ('docs', 'reports', 'sw'):
+        files.extend((ROOT / directory).rglob('*.md'))
+    for path in files:
+        source = path.read_text()
+        assert sum(line.startswith('```') for line in source.splitlines()) % 2 == 0, path
+        for url in re.findall(r'\]\(([^)]+)\)', source):
+            if url.startswith('#') or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', url):
+                continue
+            target = (path.parent / url.split('#')[0]).resolve()
+            if not target.is_relative_to(ROOT):
+                external.add(str(target))
+                continue
+            assert target.exists(), (path.relative_to(ROOT), url)
+            links += 1
+    return {
+        'scope': 'portable static/spec examples, no DUT execution',
+        'abi_layout': 'PASS', 'module_structure': '7x12 FPGA + 1x15 host',
+        'metadata_basic_consistency': len(metadata),
+        'metadata_external_STD_schema': 'NOT_CHECKED_BY_THIS_SCRIPT',
+        'literal_arithmetic_examples': examples, 'repository_links': links,
+        'external_reference_targets_not_validated': sorted(external),
+        'native_canvases_and_export_hashes': 17,
+        'coding_units': {'STARTABLE_leaf_only': len(ready), 'BLOCKED': len(blocked)},
+        'RTL_CDC_STA_board': 'NOT_RUN', 'font_fit_and_native_app_export': 'NOT_RUN_BY_THIS_SCRIPT'
+    }
+
+
+if __name__ == '__main__':
+    print(json.dumps(check(), ensure_ascii=False, indent=2))

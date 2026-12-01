@@ -740,5 +740,29 @@
     "workflow_data_pass": "independent full requested-byte readback/check after completion; any mismatch fails overall workflow",
     "verify_false": "completion or measurement scope only, no data-integrity claim",
     "cross_domain_snapshot": "core-domain coherent sample; other domains not simultaneous; unsupported FEC interval samples mask=0"
+  },
+  "result_error_codes": {
+    "NONE": 0,
+    "DATA_MISMATCH": 1,
+    "APP_CONTRACT": 2,
+    "MEMORY_ERROR": 3,
+    "ATOMIC_VERIFY": 4,
+    "JOB_TIMEOUT": 5,
+    "DRAIN_TIMEOUT": 6,
+    "LINK_FAULT": 7,
+    "COUNTER_OVERFLOW": 8
+  },
+  "coding_semantics_reference": "docs/interfaces/SHELL_HW_SW_ABI.md#10-编码冻结补充计时隔离和结果精确定义",
+  "descriptor_flag_bits": {
+    "VERIFY": 0,
+    "STOP_ON_FIRST_ERROR": 1,
+    "USE_STAGED_PAYLOAD": 2
+  },
+  "result_flag_bits": {
+    "TIMING_VALID": 0,
+    "ERROR_ADDRESS_VALID": 1,
+    "ERROR_TAG_VALID": 2,
+    "COMPARE_VALUES_VALID": 3,
+    "DMA_QUIESCED": 4
   }
 }

@@ -1,0 +1,136 @@
+{
+  "baseline_commit": "cdee6548a5701498d0c3fa0eae66d49993f42bbf",
+  "findings": {
+    "P1": 5,
+    "P2": 1
+  },
+  "document_fixes": 6,
+  "coding_decision": "limited engineering leaf implementation only",
+  "commit_push": "not performed",
+  "files": [
+    {
+      "path": "docs/README.md",
+      "sha256": "58440ae6e5e7819202ba98c22d0f446a6c44c5736dbd2027c0fa02636858f2a0"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+      "sha256": "83ab7b055d8586b7158cbeb0bdbfbf030649266b62abdf8089474fffc9ab87be"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.metadata.json",
+      "sha256": "cbf16526d946957e9c4269897631c00610a8dd8d8f7a763f6131fc4e9faa33a9"
+    },
+    {
+      "path": "docs/interfaces/P1_INTERNAL_INTERFACES.md",
+      "sha256": "86171c6f57e730b3e2c7b456e139a0b93c534a1977abcddf4983e6f044b42f06"
+    },
+    {
+      "path": "docs/interfaces/SHELL_HW_SW_ABI.md",
+      "sha256": "4e186b4e2513cfdc524c7f84e4b45628c629020ca59f26688941f7676a3e905a"
+    },
+    {
+      "path": "docs/interfaces/UALINK_INTERFACE_CATALOG.json",
+      "sha256": "072194a4883f967bae9878c4a096405b0bfc2020f2caf353eabde60cd3f18a26"
+    },
+    {
+      "path": "docs/modules/README.md",
+      "sha256": "28abe6f25ad67bd88668f64f31f4ab13c8c68ac63f9dea59ea16585c83259661"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+      "sha256": "64e270cd477360e87d33abe54d1c5ba9453e5b1d3253afcf88d41c028a7cd4ff"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.metadata.json",
+      "sha256": "b5399f1b15031b72d8038f693d3fd20404627d37768d0072b38debce6e174f8e"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.md",
+      "sha256": "b7eb8f90a1ac0b79e41c75cc38d9336c3a33cfff6759996dec87499b0ab1337b"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.metadata.json",
+      "sha256": "177f6460e7f4981efa9c9cc3f17899e11aed0070fc3b60b9419688d33877f3ab"
+    },
+    {
+      "path": "docs/modules/module_design_index.json",
+      "sha256": "e05a54d8679cbe396978f94ee8eee2ab2d1ba4ca94a028edc08aa75dd013de06"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md",
+      "sha256": "2bd72d69ff82d11cc057aae64d56d3c0a97d4c3542fd898ce894831257c45de4"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.metadata.json",
+      "sha256": "5bdd0bc951cbc516b527123f523a7dc8b0aeb0320e197422e8066264403e973c"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+      "sha256": "849b1e5419658737c317953928233b10b14bd5089ab44eeb6052a3859431651e"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.metadata.json",
+      "sha256": "0949172fe3d4558ff31c6fe633d21b6e3466a7a8fe40f4f6cf3071255712a992"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md",
+      "sha256": "41fdc4bc18208d787723da4d90b1690a46c06e365dab23fa6f8d9bc400e2b7c9"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.metadata.json",
+      "sha256": "73d2a0bbcbd361922851cec33848bb494d6fcdbb620e098684bf371daca7f1a8"
+    },
+    {
+      "path": "docs/operations/CODING_READINESS.md",
+      "sha256": "a70fd77361b551e3daa72287091e1c6528982070ccb39901aba74dfec73d5aa1"
+    },
+    {
+      "path": "docs/operations/coding_start_matrix.json",
+      "sha256": "c42419d048c11f01e19a041856e56c280bea2a6e62a9abf88d9dbe0ab42c9513"
+    },
+    {
+      "path": "docs/reviews/coding-readiness-20261201/01-findings-and-decisions.md",
+      "sha256": "78e97489c735640fc87b101970699558d6fa16022e7b1a92b1959db43c642ccb"
+    },
+    {
+      "path": "docs/reviews/coding-readiness-20261201/02-post-review.md",
+      "sha256": "a1dbe4a59549e91eb42cdda12ae5042e15ba352f52869880faffe4a4a500da92"
+    },
+    {
+      "path": "docs/reviews/coding-readiness-20261201/README.md",
+      "sha256": "fb72b3dd12db69a9730ec6e5e932892180cde1968b3edba4d18727df9cc89961"
+    },
+    {
+      "path": "docs/reviews/coding-readiness-20261201/checks.json",
+      "sha256": "9362da592a762dceaddc68ed399ced6f025181dced740c456a161107538a40be"
+    },
+    {
+      "path": "docs/reviews/coding-readiness-20261201/input-manifest.json",
+      "sha256": "95956f48ce5669ae588e77656810dc363cc07e9c10fce6659de2ac5b8d3b227a"
+    },
+    {
+      "path": "docs/verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "sha256": "3a88375a7afd72c9eba4c7744930b7e085a0eea59b18ae25c9ca50fd39816d81"
+    },
+    {
+      "path": "docs/verification/UALINK_DESIGN_VERIFICATION_MATRIX.md",
+      "sha256": "d7435c59753f949763883683121b9018ba8a91772456314a1d19164d492948c0"
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "69d59e48e90a95e6b81201ea57c7eaa93b5aaced1687d636ab84158d1e472825"
+    },
+    {
+      "path": "scripts/check_design_contracts.py",
+      "sha256": "de16093ce25156651394fb79dcf22320c0adb1764bceabcad85cb2d8e4e80c57"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_4.json",
+      "sha256": "ab66668e85272ff911a00f84d5393ef9f94cfd603c0667a1830906bddf6692ba"
+    },
+    {
+      "path": "verification/vectors/coding_contract_vectors.json",
+      "sha256": "fb8ad4617e675f9ba249c49e9a75a19b14fe4d8a08951828480387df2cb63cc5"
+    }
+  ]
+}

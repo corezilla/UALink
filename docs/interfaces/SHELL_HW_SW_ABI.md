@@ -127,8 +127,8 @@ SUBMIT 接受时锁存完整有效配置：64 B mailbox、REMOTE_SPAN、PEER_HAN
 | 64 | first_error_address | u64 | 首错地址，有效性由 flags 指示 |
 | 72 | first_error_local_tag | u32 | 本地 tag；不假定标准 tag 宽度 |
 | 76 | error_code | u32 | 壳错误分类，非标准响应码 |
-| 80 | expected_low64 | u64 | 首错前 8 B 期望值，有效长度不足时标明 |
-| 88 | actual_low64 | u64 | 对应实际值 |
+| 80 | expected_low64 | u64 | 从首错字节起最多8B期望值，短尾高位填0；有效长度按§10重建 |
+| 88 | actual_low64 | u64 | 对应实际字节窗口，短尾高位填0 |
 | 96 | unresolved_count | u64 | 可能已提交但没有可靠完整结果的数量 |
 | 104 | tx_payload_bytes | u64 | 有效业务发送，不重复统计重放 |
 | 112 | rx_payload_bytes | u64 | 有效业务接收，不重复统计重放 |
@@ -205,3 +205,27 @@ LOCAL_IDLE仅在target owner已初始化且本地target请求、内存访问/返
 正常双端停机：先停双方发生器并保持target服务，等双方本地job在途完成；再各端CLOSE，等LOCAL_IDLE与本区其他引用清空，再管理读回。JOB abort/自然完成只处理本地job，不隐式关闭对端仍在用的target，也不等待无关远端工作。Core disable/reset/资源重绑必须另外通过target关闭、引用收束与必要DL/profile隔离门槛。
 
 v0.3保留原文件为历史草案；旧客户端与v0.4精确版本不兼容，不试探性写新地址。新能力尚未实现时不得置位。光口专有配置字段仍未分配。
+
+## 10. 编码冻结补充：计时、隔离和结果精确定义
+
+以下补齐尚未实现的v0.4草案语义，寄存器/64B描述符/128B结果布局不变；v0.2/v0.3历史文件不改。机器常量由ABI JSON读取，本文语义对照 [编码准入](../operations/CODING_READINESS.md)，不借此宣布ABI已部署。
+
+### 计时与停止
+
+`timeout_us`和`DRAIN_TIMEOUT_US`必须非0，TIMER_HZ必须非0。阈值 `ticks=ceil(us×TIMER_HZ/1_000_000)`，用至少64bit无符号中间值计算，不用32bit乘法；要求1<=ticks<2^63，否则TIMEOUT_CONFIG拒绝。64bit单调tick按模2^64差值计算经过时间，达到阈值的沿到期；约束实际等待不超过半周期，不能用有符号绝对deadline比较处理回绕。计时域需持续运行；若core停钟不能继续保证硬件watchdog，此时管理访问仍可达，由主机有界等待报告UNKNOWN，不伪称已由硬件超时/停止。
+
+job watchdog从core owner接受完整SUBMIT、进入VALIDATE时开始，包含验证后预取/等待准入与RUNNING，不由第一笔req_fire启动；无首笔仍可能超时。拒绝的命令不启动job。首次进入DRAINING时单独启动drain watchdog，后续abort/重复命令不能重置此计时；正常计时不因背压暂停。起止性能tick仍以结果字段定义为准，与watchdog起点不同。
+
+超时只停止产生新的请求，不撤销已经公布但未握手的valid。仍有未握手offer时必须保留其数据、tag和预留；若无法在drain期限内握手或通过协调通道隔离确认其永不被接受，保持FAULT/不可回收，不能发布暗示该offer已安全消失的硬件终态结果。主机超时可以先返回UNKNOWN及实时诊断，缺少硬件结果时不得伪造128B结果。对已握手但结果未知的请求，可锁存TIMEOUT_UNKNOWN，保留原tag、返回路由和区引用。
+
+RESULT_HELD的128B发布后不再被迟到响应修改。迟到事实只更新仍保留的本地占用/故障/诊断；ACK_RESULT仅消费结果槽，不解除隔离，也不清未完成路由。即使JOB状态回IDLE，仍有本地offer、UNKNOWN隔离、旧任务引用时SUBMIT拒绝RESOURCE；重新使用tag/DDR区还需原有target和链路隔离条件。禁止为了下一任务把未知槽或计数清零。
+
+### 校验、首错与计数
+
+`mismatch_count`为数据比对失败的**事务数**，一笔READ即使多个beat/字节不同也只加1；ADD64旧值重复/越界/缺失归为原子验证失败，使用ATOMIC_VERIFY而不增加普通字节mismatch_count。协议/内存非OK是另一错误分类，不伪装成字节差异。verify=0时verified_bytes/mismatch_count均0；开启verify时verified_bytes只统计实际执行比对的成功返回有效字节，包含被比对但值不匹配的字节；错误终止无数据字节不计。WRITE始终verified_bytes=0。
+
+首错数据地址是该事务最低逻辑偏移处的不匹配字节地址；该事务收齐后才提交一次首错，跨事务按完整校验完成事件先到者优先，同拍按较小tag确定。expected_low64/actual_low64从该地址起按小端收录min(8,本事务末地址-首错地址+1)字节，余高字节填0。软件根据锁存描述符/地址生成规则求其事务内偏移与有效长度；描述符保持可读至ACK，库归档时连同完整配置保存。比对值有效flag仅用于普通字节比对且地址/长度可重建的情况；原子集合/协议/内存错误清此flag，不输出含义不明的“前8B”。地址/tag有效位各按是否确知独立设置。
+
+result_error_codes及descriptor_flag_bits/result_flag_bits已登记在ABI JSON，未列flag位必须0。结果error_code工程枚举：0 NONE、1 DATA_MISMATCH、2 APP_CONTRACT、3 MEMORY_ERROR、4 ATOMIC_VERIFY、5 JOB_TIMEOUT、6 DRAIN_TIMEOUT、7 LINK_FAULT、8 COUNTER_OVERFLOW；不与命令reject码或app status8混用。首错只存一次，新故障优先同拍clear；出现更严重UNKNOWN仍保留最初原因，不用最终status反推首错。最终status优先序：未解决已发事务→TIMEOUT_UNKNOWN；否则硬件/通道FAULT→FAULT；否则测试超时/数据或确定操作错误/计数溢出→FAIL；否则主动停止且全部已发已收束→ABORTED；否则全部期望事务及本job引用收束才PASS。SUBMIT前不支持应拒绝；已接受job不能静默少做count后PASS。
+
+VALIDATE检查`transaction_count>0`、1<=max_outstanding<=构建上限、合法flags/操作/长度/模式。保守要求`transaction_count×transfer_bytes<=2^64-1`，避免payload/校验字节计数先天溢出；按操作验证remote span、base+span-1不溢出、local子区及ADD64已有包络。运行期64bit统计饱和并置overflow，出现溢出不得PASS或发布有效吞吐。issued/completed只按真实事件增加，不能为凑count在超时补记；已发请求未知数至少与issued-completed及具体tag事实一致。

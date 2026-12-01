@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TEST_ENGINE_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -95,3 +95,6 @@ ADD64 bitmap最多4096 bit=512 B；staged256 B与tag期望表另计。理论应�
 READ请求不发wdata；ADD64由atomic_operand生成一拍低8B/低8BE有效操作数。caller自己选择并保留空闲tag，预先建立期望，再向Core公布req_valid。错误READ/ADD64是零有效数据字节的终止响应，不按transfer_bytes虚增verified_bytes。
 
 job PASS与完整工作流数据PASS分开：WRITE只确认完成，runner必须独立读取实际目标字节并比较；ADD64旧值bitmap通过后还需读最终值；未verify的测量只声明completion/measurement范围。内存被故意破坏却返回WRITE成功的负例必须让最终工作流FAIL，不能仅检查job状态。
+
+
+编码补充：计时/状态优先级、mismatch_count事务单位、首错字节窗口及error_code见ABI§10。原子集合校验失败使用ATOMIC_VERIFY，不增加普通字节mismatch_count；缺失集合在全部实际完成/收束时判定，不能用超时伪造缺失响应。未握手offer禁止静默撤销。返回整响应tag锁定、结构错误隔离遵循工程接口§9；完整run_ctrl受真实计时域/owner绑定门禁，叶子可先做。
