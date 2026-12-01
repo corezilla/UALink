@@ -23,12 +23,14 @@ vivado -mode batch -nojournal -log vivado.log -source "$task_repo/scripts/ma_x3_
 
 本轮独立执行位置为 a7048 的 `/home/a7048/ualink-ma-x3-p0-20261201/`，没有修改 HIFM 工程或重编其业务逻辑。
 
-## 补齐板级工程后执行
+## 复用HIFM基座的后续板级验证
 
 1. 核对实物 PCB/序列号、JTAG 型号和接入主机；按手册确认供电、风道、JTAG 跳帽及线序。
 2. 读取 JTAG 器件标识并记录；PCIe 枚举缺失不能单独证明板卡不存在。
-3. 固定可用时钟/复位、CIPS 初始化与 debug 访问方案，连接 smoke 核心；生成板级 top、BD 和 XDC。
+3. 复用HIFM现有可构建top、BD、基础XDC及管理机制，接入smoke/光口增量；仅补充新增模块的时钟复位、GT及光口约束。
 4. 完成完整实现、板级 DRC/时序及镜像生成后，按已核对步骤加载 PDI；本轮没有生成或加载 PDI。
 5. 经真实 debug 接口读取 BUILD_ID=`0x55414c30`、心跳和 RAM done/failed，执行复位重测。当前这些是 RTL 信号，尚未承诺寄存器地址或 JTAG VIO 已存在。
 
-厂家网络出厂程序不是此工程的依赖；缺少可重建的时钟/启动/板级连接时应补齐这些连接资料，不能用业务空壳或恒定 ready 代替。
+HIFM基座已由用户确认具备，不再要求重新交付或重复基础验证。厂家光口例程只用于新增GT/时钟/模块控制参考；当前等待的是[100G光口增量资料](../../../docs/requirements/MA_X3_100G_VENDOR_QUESTIONS.md)。
+
+100G独立示例与复现入口见[实施报告](../../../reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md)；生成示例不等于已经绑定MA-X3管脚或打通真实光口。

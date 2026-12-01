@@ -1,0 +1,29 @@
+Time resolution is 1 fs
+################################################################- MRMAC Example Design Simulation Started - ##################################################################
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance mrmac_100g_gtm_exdes_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+############ 1x100G TEST STARTED
+INFO : SET GT RATE PORT
+INFO : SYS_RESET APPLIED TO GT and MRMAC IP(AXI4-LIte)
+INFO : SYS_RESET RELEASED TO GT and MRMAC IP(AXI4-LIte)
+INFO : WAITING FOR MST RESET DONE FROM GT..........
+INFO : GT LOCKED..........
+INFO : READ MRMAC CORE VERSION ..........
+ Core_Version  =  1
+INFO : START MRMAC CONFIGURATION ..........
+INFO : SET CORE SPEED 1x100GE ..........
+INFO : WAITING FOR RX ALIGNED ..........
+INFO : RX ALIGNED ..........
+
+          PORT - 0 Statistics
+               STAT_TX_TOTAL_PACKETS           =                   28,     STAT_RX_TOTAL_PACKETS           =                   28
+               STAT_TX_TOTAL_GOOD_PACKETS      =                   28,     STAT_RX_TOTAL_GOOD_PACKETS      =                   28
+               STAT_TX_TOTAL_BYTES             =                 8624,     STAT_RX_TOTAL_BYTES             =                 8624
+               STAT_TX_TOTAL_GOOD_BYTES        =                 8624,     STAT_RX_TOTAL_GOOD_BYTES        =                 8624
+
+INFO : Counters matched in Loopback Mode
+INFO  : Test PASS
+############ 1x100G TEST COMPLETE...
+INFO : Test Completed Successfully
+################################################################- MRMAC Example Design Simulation Finished- ##################################################################
+$finish called at time : 378440 ns : File "/home/a7048/ualink-mrmac-example-20261201-r1/example/mrmac_100g_gtm_ex/imports/mrmac_100g_gtm_exdes_tb.v" Line 581
+INFO: xsimkernel Simulation Memory Usage: 850308 KB (Peak: 901704 KB), Simulation CPU Usage: 2991210 ms

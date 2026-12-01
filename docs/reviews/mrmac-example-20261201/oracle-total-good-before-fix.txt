@@ -1,0 +1,17 @@
+test_loopback_oracle_requires_complete_success (verification.tests.test_optical_ip_probe.OpticalProbeTests.test_loopback_oracle_requires_complete_success) ... FAIL
+
+======================================================================
+FAIL: test_loopback_oracle_requires_complete_success (verification.tests.test_optical_ip_probe.OpticalProbeTests.test_loopback_oracle_requires_complete_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ip_probe.py", line 54, in test_loopback_oracle_requires_complete_success
+    self.assertEqual(run.stderr,'')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 'failed or incomplete log accepted\n' != ''
+- failed or incomplete log accepted
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)

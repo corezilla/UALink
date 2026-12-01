@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.4 |
+| Document Version | 0.1.0-draft.5 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -37,6 +37,8 @@
 
 
 候选IP已实测：100G使用MRMAC3.2、400G使用DCMAC3.1，均在精确VP1502器件上以GTM/156.25 MHz完成生成与IP独立综合。该结果未冻结实际板级GT位置、用户总线时钟或原生UALink承载；100G MRMAC免费许可已生效，重新生成后状态为Purchased，独立综合通过；400G DCMAC仍保留历史Design_Linking状态。本阶段按用户选择只做100G独立光口bring-up，DCMAC许可不是当前门禁；具体证据见[MRMAC许可生效报告](../../../reports/ma_x3/MRMAC_LICENSE_ACTIVATION_2026-12-01.md)。配置、证据及待确认项见[光口确认报告](../../../reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md)。缓存仍按真实IP的不可停顿区间、完整单元与跨域速率确定，不能由400G端口名直接套用既定宽度/容量。
+
+完整MRMAC+gtwiz_versal示例已生成，接口/初始化和移植边界见[100G调试增量合同](../../interfaces/MRMAC_100G_BRINGUP_CONTRACT.md)。示例不是HIFM替代基座，不合入其CIPS管理系统；其AXIS请求390.625 MHz，不代表板级时序签核。
 
 ## 3. 全部端口定义
 

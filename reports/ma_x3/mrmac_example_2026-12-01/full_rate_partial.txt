@@ -1,0 +1,12 @@
+Time resolution is 1 fs
+################################################################- MRMAC Example Design Simulation Started - ##################################################################
+****************
+INFO : Simulation time may be longer. For faster simulation, please use SIM_SPEED_UP option. For more information refer product guide.
+****************
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance mrmac_100g_gtm_exdes_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+############ 1x100G TEST STARTED
+INFO : SET GT RATE PORT
+INFO : SYS_RESET APPLIED TO GT and MRMAC IP(AXI4-LIte)
+INFO : SYS_RESET RELEASED TO GT and MRMAC IP(AXI4-LIte)
+INFO : WAITING FOR MST RESET DONE FROM GT..........
+INFO : GT LOCKED..........

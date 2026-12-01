@@ -1,0 +1,8 @@
+d139e1717ae4b290ee1f2ef7011f406bfb8e8a043826dbedc4ed4988e04b2ca8  /home/a7048/ualink-ma-x3-p0-20261201/scripts/ma_x3_mrmac_example_r2.tcl
+5db2fe836a745c712f65573340c568de698197993b13c3c3ec96ff11b407456e  /home/a7048/ualink-ma-x3-p0-20261201/scripts/ma_x3_mrmac_example_sim_r3.tcl
+/home/a7048/ualink-ma-x3-p0-20261201/xsim-thread-values.log:# puts "MT_VALUES=[list_property_value xsim.elaborate.mt_level [get_filesets sim_1]]"
+/home/a7048/ualink-ma-x3-p0-20261201/xsim-thread-values.log:MT_VALUES=auto off 2 4 8 16 32
+/home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r3-console.log:# puts "MRMAC_LOOPBACK_MODE=$mode DEFINES=[get_property verilog_define $simset]"
+/home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r3-console.log:MRMAC_LOOPBACK_MODE=fast DEFINES=SIM_SPEED_UP
+/home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r3-console.log:Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot mrmac_100g_gtm_exdes_tb_behav xil_defaultlib.mrmac_100g_gtm_exdes_tb xil_defaultlib.glbl -log elaborate.log
+/home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r3-console.log:Using 8 slave threads.

@@ -67,7 +67,24 @@
       "regenerate_and_OOC": "PASS",
       "report": "reports/ma_x3/MRMAC_LICENSE_ACTIVATION_2026-12-01.md",
       "bearer_protocol": "NOT_SELECTED",
-      "400G": "DEFERRED"
+      "400G": "DEFERRED",
+      "complete_AMD_example": {
+        "generation": "PASS",
+        "GT": "gtwiz_versal 1.0, GTM NRZ 25.78125 Gb/s, four lanes",
+        "refclk_MHz": 156.25,
+        "AXIS_requested_MHz": 390.625,
+        "board_binding": "OPEN",
+        "interface_contract": "docs/interfaces/MRMAC_100G_BRINGUP_CONTRACT.md",
+        "report": "reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md",
+        "fast_loopback": "PASS_28_GOOD_FRAMES_8624_GOOD_BYTES_EACH_DIRECTION",
+        "full_rate_loopback": "OPEN_INTERRUPTED",
+        "physical_and_board": "NOT_RUN"
+      },
+      "vendor_board_mapping": {
+        "status": "LOCAL_FILES_ABSENT_USER_CONFIRMED_VENDOR_REPLY_PENDING",
+        "earliest_reply_date": "2026-12-02",
+        "checklist": "docs/requirements/MA_X3_100G_VENDOR_QUESTIONS.md"
+      }
     }
   }
 }

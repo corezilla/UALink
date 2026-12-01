@@ -103,7 +103,13 @@
         "OI-03",
         "OI-06"
       ],
-      "runtime_acceptance": "NOT_RUN"
+      "runtime_acceptance": "NOT_RUN",
+      "partial_progress": {
+        "independent_AMD_example": "GENERATED",
+        "vendor_loopback": "FAST_SIM_PASS_NOT_FULL_RATE_OR_BOARD",
+        "evidence": "reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md",
+        "product_wrapper_transport": "NOT_IMPLEMENTED_BLOCKED_INPUTS_REMAIN"
+      }
     },
     {
       "id": "B04",

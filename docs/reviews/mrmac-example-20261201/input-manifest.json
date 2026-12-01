@@ -1,0 +1,24 @@
+{
+  "base_commit": "484d94ac59389355867fcd7abbe7fa7a12dcfc55",
+  "scope": "isolated AMD MRMAC example generation and interface freeze, no HIFM or board programming",
+  "files": [
+    {
+      "path": "scripts/ma_x3_mrmac_example.tcl",
+      "sha256": "acfea86564db4528844086dd4465df6e80fda922ad4f0131933a5240fd1f963b"
+    }
+  ],
+  "additional_input_before_ME06": [
+    {
+      "path": "fpga/targets/ma_x3/README.md",
+      "sha256": "a92512d1e499a1f7436556bc8602d42dad315c1edfc9a58a07994db82b99e272"
+    },
+    {
+      "path": "fpga/targets/ma_x3/platform_baseline.json",
+      "sha256": "bd6879cf55f11c592f3bd9db957429e54e15a537c8cf8df1491e4870cacf62d1"
+    },
+    {
+      "path": "fpga/ip/README.md",
+      "sha256": "02ecb8ded1cb888498f8ce7a11d14eea796ab39aa58f8b7157e4a6c890b0a10b"
+    }
+  ]
+}

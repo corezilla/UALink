@@ -1,0 +1,31 @@
+LOG /home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r1-console.log SHA256 8096a2ff317f10bdd0f0b21d01ae62dbec9f87b38310d8562660a9eac1739c86
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt auto -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot mrmac_100g_gtm_exdes_tb_behav xil_defaultlib.mrmac_100g_gtm_exdes_tb xil_defaultlib.glbl -log elaborate.log
+Multi-threading is on. Using 78 slave threads.
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance mrmac_100g_gtm_exdes_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+The simulator has terminated in an unexpected manner.  Please review the simulation log (xsim.log) for details.
+INFO: [USF-XSim-97] XSim simulation ran for 3 ms
+launch_simulation: Time (s): cpu = 00:40:54 ; elapsed = 00:07:38 . Memory (MB): peak = 1810.652 ; gain = 278.074 ; free physical = 119576 ; free virtual = 156533
+MRMAC_EXAMPLE_SIMULATION_RETURNED
+LOG /home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r2-console.log SHA256 b530ad5f981c494831097c0ae0b6dd0bbe84453a2ca33ea11fcc5785910d5461
+MRMAC_LOOPBACK_MODE=fast DEFINES=SIM_SPEED_UP
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt off -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot mrmac_100g_gtm_exdes_tb_behav xil_defaultlib.mrmac_100g_gtm_exdes_tb xil_defaultlib.glbl -log elaborate.log
+Turned off multi-threading.
+ERROR: [USF-XSim-62] 'elaborate' step failed with error(s) while executing '/home/a7048/ualink-mrmac-example-20261201-r1/example/mrmac_100g_gtm_ex/mrmac_100g_gtm_ex.sim/sim_1/behav/xsim/elaborate.sh' script. Please check that the file has the correct 'read/write/execute' permissions and the Tcl console output for any other possible errors or warnings.
+ERROR: [Vivado 12-4473] Detected error while running simulation. Please correct the issue and retry this operation.
+launch_simulation: Time (s): cpu = 00:06:35 ; elapsed = 00:06:42 . Memory (MB): peak = 1811.258 ; gain = 212.637 ; free physical = 119274 ; free virtual = 156671
+ERROR: [Common 17-39] 'launch_simulation' failed due to earlier errors.
+LOG /home/a7048/ualink-ma-x3-p0-20261201/mrmac-example-sim-r3-console.log SHA256 380892d9ca7ed72784aefec293a67c6631f59e7c4a93e4038a7dba0c4f818891
+MRMAC_LOOPBACK_MODE=fast DEFINES=SIM_SPEED_UP
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot mrmac_100g_gtm_exdes_tb_behav xil_defaultlib.mrmac_100g_gtm_exdes_tb xil_defaultlib.glbl -log elaborate.log
+Using 8 slave threads.
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance mrmac_100g_gtm_exdes_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+               STAT_TX_TOTAL_PACKETS           =                   28,     STAT_RX_TOTAL_PACKETS           =                   28
+               STAT_TX_TOTAL_GOOD_PACKETS      =                   28,     STAT_RX_TOTAL_GOOD_PACKETS      =                   28
+               STAT_TX_TOTAL_BYTES             =                 8624,     STAT_RX_TOTAL_BYTES             =                 8624
+               STAT_TX_TOTAL_GOOD_BYTES        =                 8624,     STAT_RX_TOTAL_GOOD_BYTES        =                 8624
+INFO  : Test PASS
+INFO : Test Completed Successfully
+INFO: [USF-XSim-97] XSim simulation ran for 1 ms
+launch_simulation: Time (s): cpu = 00:25:49 ; elapsed = 00:56:47 . Memory (MB): peak = 1811.262 ; gain = 212.637 ; free physical = 146890 ; free virtual = 181061
+INFO: xsimkernel Simulation Memory Usage: 850308 KB (Peak: 901704 KB), Simulation CPU Usage: 2991210 ms
+MRMAC_EXAMPLE_LOOPBACK_PASS mode=fast

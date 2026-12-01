@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-01",
+  "scope": "AMD independent 100G MRMAC+GTM example, no HIFM or board programming",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "generation_r1": "PASS",
+  "generation_r2_pre_post_readback": "PASS",
+  "full_rate_r1": "INTERRUPTED_NOT_PASS",
+  "fast_r2_single_thread_elaboration": "INTERRUPTED_NOT_PASS",
+  "fast_r3": "PASS",
+  "fast_r3_compile_threads": 8,
+  "fast_r3_finish_simulated_ns": 378440,
+  "fast_r3_launch_wall_time": "00:56:47",
+  "counters": {
+    "tx_packets": 28,
+    "rx_packets": 28,
+    "tx_good_packets": 28,
+    "rx_good_packets": 28,
+    "tx_bytes": 8624,
+    "rx_bytes": 8624,
+    "tx_good_bytes": 8624,
+    "rx_good_bytes": 8624
+  },
+  "full_rate_acceptance": "OPEN",
+  "board_pin_clock_module_binding": "OPEN_VENDOR_REPLY_PENDING",
+  "place_route_CDC_STA_PDI_board_native_UALink": "NOT_RUN",
+  "warnings": "AMD MMCME5 startup and vendor elaboration width/unused-port warnings retained; not waived as board clock signoff",
+  "normalization": "trailing whitespace and terminal blank lines only; downloaded hashes retained",
+  "scripts": [
+    {
+      "path": "scripts/ma_x3_mrmac_example.tcl",
+      "sha256": "d139e1717ae4b290ee1f2ef7011f406bfb8e8a043826dbedc4ed4988e04b2ca8"
+    },
+    {
+      "path": "scripts/ma_x3_mrmac_example_sim.tcl",
+      "sha256": "5db2fe836a745c712f65573340c568de698197993b13c3c3ec96ff11b407456e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/example_inventory.txt",
+      "downloaded_sha256": "065451871b72386102fe485a9b3d68081cdbfd3797e71a705988bc6240af36d9",
+      "sha256": "065451871b72386102fe485a9b3d68081cdbfd3797e71a705988bc6240af36d9"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/fast_loopback.txt",
+      "downloaded_sha256": "49cbe0a55f8b25fbccb3370308b0b128d3e94b06a873c4cb60c54888ea3c3322",
+      "sha256": "7f6c40180d74c410db72123dd7d26f4de4d1de79dec3c11f9b2dc5040a89f312"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/full_rate_partial.txt",
+      "downloaded_sha256": "4df0bb5899458f5a43a44a2068b38222208317431a5c61f8f4a0921e60b6f0b5",
+      "sha256": "acd8b4e35d70963568424b8fe26dd6f34e7d4557cf59dbe83c61927e9e88b14b"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/r2/example_inventory.txt",
+      "downloaded_sha256": "f549c8a46ca74c5879d3a944f7d78b7a9bd8a3b795c5bfb85dbb3f7524611018",
+      "sha256": "f549c8a46ca74c5879d3a944f7d78b7a9bd8a3b795c5bfb85dbb3f7524611018"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/r2/mrmac_config.txt",
+      "downloaded_sha256": "320b26952609d4253d2042971c04150da306bc9730744621d7b5d9dbd7437705",
+      "sha256": "320b26952609d4253d2042971c04150da306bc9730744621d7b5d9dbd7437705"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/r2/seed_ip_status.rpt",
+      "downloaded_sha256": "229cb29891c401af9b8f32a385408ace9fdc1226469aaa82f743e76dee3ae3d9",
+      "sha256": "fa3ed70ef744ee7aa9fc790de6bcbd64d57cb9518f91098bb26c1b42b27a272b"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/seed_ip_status.rpt",
+      "downloaded_sha256": "cec02160b05c3017f28f29dd1d9ec4b208ff49dfe0a80da31e76769ed46d2e87",
+      "sha256": "6007c046dd84f6a2c2f6e0e889736281ddcba8f21b9d119c86472abab6a463d1"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/selected_config.txt",
+      "downloaded_sha256": "d69571d98f738e0690661f5b24fb9c28a83e6936e27f0753f4d044a93154b072",
+      "sha256": "d69571d98f738e0690661f5b24fb9c28a83e6936e27f0753f4d044a93154b072"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/tool_execution.txt",
+      "downloaded_sha256": "e4ff8415d1534d004dbd5d92586171686eecc65effa70e9ce6233a95453be61b",
+      "sha256": "038a2a9f94a7e464f016d3eb728e7d1c996818fb60653edfe9bed9e00ba0a909"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_example_2026-12-01/trial_results.txt",
+      "downloaded_sha256": "f90f0b136df74b100df4c588b354dbc4526575e44224f2d834bf095d54323bfc",
+      "sha256": "8e5b6332de8fbccfd6235ff0ed6f474f7a1c0dfd218167ed2266b53262595372"
+    }
+  ]
+}

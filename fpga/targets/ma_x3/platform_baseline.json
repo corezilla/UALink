@@ -55,5 +55,12 @@
   "board_bd_tcl": null,
   "board_xdc": null,
   "generated_pdi": null,
-  "board_programming_test": "not_run"
+  "board_programming_test": "not_run",
+  "board_base_reuse": {
+    "status": "existing_buildable_HIFM_base_user_confirmed",
+    "missing_top_deliverable": false,
+    "current_dependency_record": "docs/operations/implementation_dependencies.json",
+    "P0_null_path_fields": "P0 did not enumerate HIFM top/BD/XDC paths; not a requirement to redeliver or revalidate the base",
+    "optical_incremental_mapping": "OPEN_VENDOR_REPLY_PENDING"
+  }
 }
