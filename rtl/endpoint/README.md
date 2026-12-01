@@ -31,3 +31,13 @@ collector先收全，再输出稳定out_req_valid；头消费后才能输出wdat
 response_hold的expect字段tag8/op16/length16，加META_W旁带；WRITE只收wrsp，READ/ADD64收rdata。输入整笔成功数据收齐才公布输出；非OK读取响应只能一拍且零有效数据，其他结构错误置fault不正常完成。单槽下不同时容纳不同tag的wrsp/rdata，多槽父级需分配独立保持资源；此限制不改变全局接口的双通道独立要求。
 
 两模块clk/rst为同域同步高有效；复位仅在协调隔离后。fault锁存后停止新输入；**已公布的输出valid仍保持并按握手消费，不能撤销或反复重复输出**。输出status=0/1/2..5沿用工程app状态，不是job或线上状态。状态边界切断下游ready回输入（输入ready只依赖本地槽/字段合法性），所有输出元数据随payload保持。现阶段浅4拍存储为局部寄存/选择结构，生产映射/目标时钟和setup/hold仍待实际物理检查，不能从本批仿真外推。
+
+## C07本地tag生命周期表
+
+`ualink_tag_table`记录caller选定的tag0..TAG_COUNT-1，未定义标准线上身份/路由，不含attrs/metadata副本。FREE→RESERVED→ISSUED→HELD→FREE分别由RESERVE/ISSUE/COMPLETE/CONSUME事实驱动；任何占用态可标UNKNOWN，UNKNOWN只能由RECOVER且isolation_proven确认旧链路/内存/返回/offer引用全部安全隔离后回收。迟到完成不会自动取消UNKNOWN。isolation_proven是父级可信事实，不是新线上epoch或“本地空闲”替代。
+
+单cmd通道每次完整接管tag8/action3/isolation_proven，QUERY0、RESERVE1、ISSUE2、COMPLETE3、CONSUME4、UNKNOWN5、RECOVER6；结果tag/action/before/after/code保持到消费。code0成功、1非法tag、2状态/动作不允许、3缺隔离事实，拒绝不改表/计数并置sticky fault。fault禁止新RESERVE，但真实在途的ISSUE/COMPLETE/CONSUME/UNKNOWN/RECOVER和QUERY仍可处理，不因诊断错误丢失完成事实。清fault仅可在全局协调隔离reset后进行。
+
+复位只清本地控制/计数，逐项清3bit槽表，initialized前不接命令；不产生128项同拍reset/clear扇出。同步读槽后检查/更新，再持有响应；同一槽没有多个写者。计数in_use/issued_pending/held/unknown_pending与表唯一对应，不包含DL replay或DDR控制器计数。真实无法暂停事件必须由父级有容量的事件保持/队列提供，不能将cmd_ready接物理RX。
+
+存储为TAG_COUNT×3bit，另有局部寄存/计数；本候选单命令多拍，生产吞吐/端口并发/物理映射尚待评估。它是独立tag拥有权单元，不是完整app admission或多tag scoreboard。协调reset不能取消仍实际存在的外部引用。

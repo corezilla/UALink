@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.4 |
+| Document Version | 0.1.0-draft.5 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -99,3 +99,5 @@ N=128时两个tag顺序FIFO共256 B逻辑存储。仅128槽×最大256B payload�
 
 
 编码补充：工程接口§9冻结畸形流的预定拍数丢弃、错tag通道隔离与rdata整响应tag锁定。不能在缺beat/关联丢失时声称已经一次错误退休；尚有offer/旧引用的回收门禁见ABI§10。本轮只允许收集/保持叶子独立编码，完整UPLI/路由外壳仍阻塞。
+
+C07已实现 [本地多tag拥有权表](../../../reports/implementation/C07_TAG_TABLE_2026-12-01.md)，尚未将其与多槽payload、响应调度及正式UPLI组装成完整admission。
