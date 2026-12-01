@@ -1,12 +1,12 @@
 <!-- STD_DOCUMENT_COVER_BEGIN -->
 # UALink 测试发生、校验与运行控制设计
 
-日期：2026-12-01。状态：Draft / 设计补齐，未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+日期：2026-12-01。状态：Draft / 部分叶子已实现，完整测试引擎未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
 
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TEST_ENGINE_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -98,3 +98,5 @@ job PASS与完整工作流数据PASS分开：WRITE只确认完成，runner必须
 
 
 编码补充：计时/状态优先级、mismatch_count事务单位、首错字节窗口及error_code见ABI§10。原子集合校验失败使用ATOMIC_VERIFY，不增加普通字节mismatch_count；缺失集合在全部实际完成/收束时判定，不能用超时伪造缺失响应。未握手offer禁止静默撤销。返回整响应tag锁定、结构错误隔离遵循工程接口§9；完整run_ctrl受真实计时域/owner绑定门禁，叶子可先做。
+
+C05已实现 [单事务READ校验叶子](../../../reports/implementation/C05_READ_CHECKER_2026-12-01.md)。完整ualink_scoreboard的多tag关联/ADD64 bitmap、模式/预取硬件源、运行控制仍未实现；数据比较与首错结果不是完整job结果。

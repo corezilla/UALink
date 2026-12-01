@@ -1,0 +1,22 @@
+{
+  "base_commit": "91cbc7f88f6848d39e37ad309284a2b4a58b3e48",
+  "scope": "C05 single transaction READ checker only",
+  "files": [
+    {
+      "path": "rtl/test/README.md",
+      "sha256": "bc3780e2aa95d713565818b51f7bf156cc47443ee8242008bc3b6d4df352c134"
+    },
+    {
+      "path": "rtl/test/ualink_read_checker.sv",
+      "sha256": "007b10f75df44b0c5eed99dacac58fcd7619ebff971cc03faceb163f42ca28d9"
+    },
+    {
+      "path": "verification/tb/ualink_read_checker_tb.sv",
+      "sha256": "997793e11af1c1d93291f02cb77263dc376e271871c26ebf3b166cdce6102b0c"
+    },
+    {
+      "path": "verification/tests/test_read_checker.py",
+      "sha256": "7b17eaea8a6e4171d432004bfdec86fa321515817b1079140928d4a6ca959d61"
+    }
+  ]
+}

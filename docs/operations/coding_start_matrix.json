@@ -48,9 +48,11 @@
       "id": "C05",
       "name": "Response scoreboard leaf",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "RTL_SINGLE_READ_CHECKER_ONLY",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "NOT_RUN",
+      "evidence": "reports/implementation/C05_READ_CHECKER_2026-12-01.md"
     },
     {
       "id": "C06",
