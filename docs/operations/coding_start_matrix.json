@@ -150,6 +150,19 @@
         "OI-06"
       ],
       "runtime_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "C11",
+      "name": "Standalone 384b debug frame store, XPM CDC and keep mapping",
+      "coding": "STARTABLE",
+      "implementation": "RTL_FRAME_CDC_AND_NON_SEGMENTED_KEEP_CODEC",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md",
+      "evidence": "reports/implementation/C11_FRAME_CDC_2026-12-02.md",
+      "boundary": "standalone_debug_frame_leaf_no_Core_bearer_or_board_binding",
+      "physical_evidence": "reports/implementation/frame_cdc_2026-12-02/confirmation.json"
     }
   ]
 }

@@ -51,15 +51,29 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert len(ready) == 6 and len(blocked) == 7
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11'}
+    assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        assert u['runtime_acceptance'] in ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] == 'C11' else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
+        if u['id'] != 'C11':
             assert u['physical_acceptance'] == 'NOT_RUN'
+        else:
+            assert u['boundary'] == 'standalone_debug_frame_leaf_no_Core_bearer_or_board_binding'
+            assert (ROOT / u['contract']).exists()
+            assert u['physical_acceptance'] in ('RUNNING_NOT_SIGNED_OFF', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD', 'OOC_INTERNAL_TIMING_FAIL_NOT_BOARD')
+            if u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD':
+                assert u['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                physical = read(u['physical_evidence'])['physical']
+                for direction in ('rx', 'tx'):
+                    assert physical[direction]['setup_slack_ns'] >= 0
+                    assert physical[direction]['hold_slack_ns'] >= 0
+                    assert physical[direction]['scope'] == 'registered_fixture_internal_only'
 
     vectors = read('verification/vectors/coding_contract_vectors.json')
     examples = 0

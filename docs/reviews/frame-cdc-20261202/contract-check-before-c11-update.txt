@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/scripts/check_design_contracts.py", line 160, in <module>
+    print(json.dumps(check(), ensure_ascii=False, indent=2))
+                     ~~~~~^^
+  File "/Users/ben/work/UALink/scripts/check_design_contracts.py", line 54, in check
+    assert len(ready) == 6 and len(blocked) == 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

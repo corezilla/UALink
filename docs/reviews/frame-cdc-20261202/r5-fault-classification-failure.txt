@@ -1,0 +1,93 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-frame-cdc-20261202-r1/rtl/platform/ualink_frame_cdc.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_frame_cdc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-frame-cdc-20261202-r1/rtl/platform/ualink_mrmac_keep_codec.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_keep_codec
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-frame-cdc-20261202-r1/verification/tb/ualink_frame_cdc_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_frame_cdc_case
+INFO: [VRFC 10-311] analyzing module ualink_frame_cdc_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/tools/amd/2025.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab -L xpm -L unisims_ver ualink_frame_cdc_tb glbl -s frame_cdc_tb -mt 8
+Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ualink_mrmac_keep_codec
+Compiling module xpm.xpm_cdc_async_rst(DEST_SYNC_FF=3...
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_fifo_rst(COMMON_CLOCK=0,CDC_...
+Compiling module xpm.xpm_fifo_reg_bit
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=6...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=5...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=5)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=5,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=6)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=2...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc(SLOT_COUNT=2)
+Compiling module work.ualink_frame_cdc_case(SLOTS=2)
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc_default
+Compiling module work.ualink_frame_cdc_case
+Compiling module work.ualink_frame_cdc(SLOT_COUNT=2,DR...
+Compiling module work.ualink_frame_cdc_case(SLOTS=2,RX...
+Compiling module work.ualink_frame_cdc(DROP_WHEN_FULL=...
+Compiling module work.ualink_frame_cdc_case(RX=1'b1)
+Compiling module work.ualink_frame_cdc_tb
+Compiling module work.glbl
+Built simulation snapshot frame_cdc_tb
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 02:49:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/frame_cdc_tb/xsim_script.tcl
+# xsim {frame_cdc_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/tx2/dut/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_102  Scope: ualink_frame_cdc_tb.tx2.dut.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/tx2/dut/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_195  Scope: ualink_frame_cdc_tb.tx2.dut.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/tx16/dut/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_321  Scope: ualink_frame_cdc_tb.tx16.dut.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/tx16/dut/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_414  Scope: ualink_frame_cdc_tb.tx16.dut.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/rx2/dut/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_102  Scope: ualink_frame_cdc_tb.rx2.dut.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/rx2/dut/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_195  Scope: ualink_frame_cdc_tb.rx2.dut.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/rx16/dut/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_321  Scope: ualink_frame_cdc_tb.rx16.dut.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/rx16/dut/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_414  Scope: ualink_frame_cdc_tb.rx16.dut.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Fatal: fault quarantine misclassified as capacity drop
+Time: 15914240 ps  Iteration: 0  Process: /ualink_frame_cdc_tb/rx2/Initial114_647  Scope: ualink_frame_cdc_tb.rx2  File: /home/a7048/ualink-frame-cdc-20261202-r1/verification/tb/ualink_frame_cdc_tb.sv Line: 195
+$finish called at time : 15914240 ps
+exit
+INFO: xsimkernel Simulation Memory Usage: 271760 KB (Peak: 337036 KB), Simulation CPU Usage: 2020 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 02:49:13 2026...

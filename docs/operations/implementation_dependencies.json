@@ -86,5 +86,13 @@
         "checklist": "docs/requirements/MA_X3_100G_VENDOR_QUESTIONS.md"
       }
     }
+  },
+  "C11_progress_2026_12_02": {
+    "scope": "standalone_debug_frame_leaf_only",
+    "runtime": "REAL_XPM_SIM_PASS_8_CONFIGURATIONS",
+    "physical": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+    "report": "reports/implementation/C11_FRAME_CDC_2026-12-02.md",
+    "complete_optical_binding": "OPEN",
+    "HIFM_modified": false
   }
 }

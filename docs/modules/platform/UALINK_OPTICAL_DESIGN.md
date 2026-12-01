@@ -1,17 +1,17 @@
 <!-- STD_DOCUMENT_COVER_BEGIN -->
 # UALink 光口子系统与承载适配设计
 
-日期：2026-12-01。状态：Draft / 设计补齐，未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+日期：2026-12-02。状态：Draft / C11独立帧buffer叶子已实现，完整光口未集成或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
 
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.5 |
+| Document Version | 0.1.0-draft.6 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -97,3 +97,13 @@ TX例：沿n接受单元首beat时已预留M_UNIT；连续/可停顿接到eof，
 
 
 停止顺序由ABI v0.4和buffer合同约束：正常先停源并继续RX/ACK/响应，双方在途完成后才关target与排空承载；CLOSE不能仅让已授信请求卡在ready=0。故障下无法确定拒绝/隔离时保持UNKNOWN，禁止新授权。光口FEC跨域计数在没有样本区间合同前不支持用core快照tick测误码率。
+
+## C11实现增量（2026-12-02）
+
+完整接口/容量/复位冻结见[帧buffer合同](../../interfaces/FRAME_CDC_DEBUG_PROFILE.md)。新增[ualink_frame_cdc](../../../rtl/platform/ualink_frame_cdc.sv)为TX/RX共用叶子，差异仅在满时反压或持续消费/整帧丢弃；[keep codec](../../../rtl/platform/ualink_mrmac_keep_codec.sv)按选定Non-Segmented元数据映射。
+
+每方向16×32×384bit=24 KiB payload、深32的长度/slot描述符与归还token XPM异步FIFO、读侧3项弹性队列。payload RAM不清零；数据/身份/末拍一起寄存。source首次接纳即占槽，最后输入沿n→n+1写RAM/解析→n+2长度/错误检查→n+3才允许描述符FIFO接受。异步宏完成发布后，读侧同步RAM读取再进入已计账队列；仅真正消费对应末拍才归还slot。没有从消费者ready到源ready的组合长链。
+
+wr_published/wr_dropped与分类计数仅在写域，rd_delivered在读域；管理快照尚未绑定。RX公共复位后先排至首个帧尾；TX源同步放弃旧半帧。两时钟须满足公共reset/busy合同，单域flush与未知时钟恢复不在已验证范围。
+
+真实XPM功能测试覆盖2/4/8/16槽、双方向、48种短尾、最大长度、100G wire节奏、满压/坏帧/超长、复位残留和停钟恢复。物理小样使用390.625/300MHz两个方向，结果见[实施报告](../../../reports/implementation/C11_FRAME_CDC_2026-12-02.md)。这不是完整光口wrapper、Core承载、DDR或板级通过；原§4/12的生产Core参数和集成门禁仍OPEN。

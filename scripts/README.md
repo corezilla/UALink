@@ -7,3 +7,9 @@
 `python3 scripts/generate_shell_abi.py`：从唯一v0.4 JSON生成Python/C/SV常量；`--check`只检查漂移，不写文件。生成字段布局不等于标准协议编码。
 
 `ma_x3_mrmac_example.tcl`：Vivado batch生成精确VP1502的100G MRMAC+GT完整AMD示例，参数为不存在的输出目录；不提供真实板级pin绑定。`ma_x3_mrmac_example_sim.tcl`：对该示例运行独立环回（默认full为3 ms；显式fast为官方SIM_SPEED_UP的1 ms模拟上限），验证非零收发统计及厂商完成标记，不访问硬件。实测和边界见[报告](../reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md)。
+
+`ma_x3_frame_cdc_sim.sh`：新目录中运行真实XPM的C11八配置回归，需加载Vivado2025.2。脚本检查全部PASS及错误，不用退出0替代成功。`python3 -m unittest verification.tests.test_frame_cdc_rtl -v`仅在真实工具可用时执行，否则明确SKIP。
+
+`ma_x3_frame_cdc_ooc.tcl <fresh-output-directory> rx|tx`：通过Vivado batch执行16槽、384bit测量夹具的综合/布局布线与内部setup/hold、CDC报告，两个方向交换390.625/300MHz请求时钟；外部IO和实际板卡不在签核范围。
+
+`ma_x3_frame_cdc_audit.tcl <routed-dcp> <fresh-report-directory>`：只读布局后检查点，核对四条XPM复位链的3级ASYNC_REG、时钟及FIFO reset第3级来源；不替代整系统CDC/RDC签核。

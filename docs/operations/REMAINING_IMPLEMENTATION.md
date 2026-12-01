@@ -1,10 +1,12 @@
 # 完整编码交付的剩余项
 
-2026-12-01；这是当前实现状态，不将独立叶子单元当作完整IP。用户要求所有编码完成，本目标尚未实现。逐批仍须fullreview/修正/验证/commit/push后才进入下一批。
+2026-12-02；这是当前实现状态，不将独立叶子单元当作完整IP。用户要求所有编码完成，本目标尚未实现。逐批仍须fullreview/修正/验证/commit/push后才进入下一批。
 
 ## 本轮已实现
 
 C07本地多tag拥有权/UNKNOWN隔离；C08 ADD64旧值集合；C09模式RTL；C10硬件准备算术/divider/watchdog。之前C01—06的编解码、资源计账、单槽组装/响应保持、READ校验和字节规划保持已有范围。每个实际文件/测试证据见对应reports/implementation与docs/reviews/code-batch-*，不是完整admission/scoreboard/DDR/协议/CLI。
+
+C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep映射；真实XPM八配置通过，VP1502双方向内部夹具setup/hold通过。见[实施报告](../../reports/implementation/C11_FRAME_CDC_2026-12-02.md)。这只完成独立工程叶子，完整光口/正式Core/HIFM薄绑定仍OPEN。
 
 ## 必须继续实现，不能标完成的部分
 
@@ -12,7 +14,7 @@ C07本地多tag拥有权/UNKNOWN隔离；C08 ADD64旧值集合；C09模式RTL；
 |---|---|---|
 | 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：目标版本/profile、合法取得正文/勘误、逐字段条款表与独立向量；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
-| 光口 | 已选控制器IP/生成参数、TX/RX用户口、PCS/FEC/SerDes连接、专用初始化/复位、CDC/整单元缓冲/诊断与单板/双板闭环 | OI-03：具体IP/版本/许可/模式、用户宽度/时钟/暂停/MTU、模块/通道/pin/refclk；顶层直接复用HIFM现有工程；本地只有硬件手册/资源候选，不能常量ready或自选隧道 |
+| 光口 | 真实MRMAC/GTM与C11帧buffer联接、MAC寄存器初始化、板级GT/时钟/模块控制、完整诊断与单板/双板闭环 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；仍缺模块/通道/pin/refclk/Si5341映射与正式Core承载；顶层直接复用HIFM，不能常量ready或自选隧道 |
 | HIFM寄存器/DDR绑定 | 新字段接真实管理分发、buffer分区/保护、payload硬件拆分/重组、prefetch/target仲裁、返回路由/真正可见性 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
 | 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
 | 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |

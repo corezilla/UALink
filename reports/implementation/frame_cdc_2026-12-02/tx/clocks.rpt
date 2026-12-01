@@ -1,0 +1,25 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 03:24:53 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_clock_interaction -file clocks.rpt
+| Design            : frame_cdc_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Interaction Report
+
+Clock Interaction Table
+-----------------------
+
+                            WNS                            TNS Failing  TNS Total    WNS Path         Clock-Pair           Inter-Clock
+From Clock    To Clock      Clock Edges  WNS(ns)  TNS(ns)    Endpoints    Endpoints  Requirement(ns)  Classification       Constraints
+------------  ------------  -----------  -------  -------  -----------  -----------  ---------------  -------------------  -----------------------
+frame_read    frame_read    rise - rise     0.37     0.00            0         4465             2.56  Clean                Timed
+frame_read    frame_write   rise - rise     9.27     0.00            0           16            10.00  Ignored              Max Delay Datapath Only
+frame_write   frame_read    rise - rise     9.05     0.00            0           32            10.00  Ignored              Max Delay Datapath Only
+frame_write   frame_write   rise - rise     0.81     0.00            0         2708             3.33  Clean                Timed

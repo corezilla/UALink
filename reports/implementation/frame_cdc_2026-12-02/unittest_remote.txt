@@ -1,0 +1,6 @@
+test_real_xpm_frames_reset_congestion_and_clocks (verification.tests.test_frame_cdc_rtl.FrameCDCTests.test_real_xpm_frames_reset_congestion_and_clocks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 17.719s
+
+OK

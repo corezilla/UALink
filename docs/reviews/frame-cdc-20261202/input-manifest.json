@@ -1,0 +1,40 @@
+{
+  "base_commit": "f3499e51f2ea62c959ba9437379d9a9c78aa61f8",
+  "scope": "C11 standalone 384-bit debug frame CDC, codec and physical mapping probes; no HIFM/GT/standard Core binding",
+  "files": [
+    {
+      "path": "docs/interfaces/MRMAC_100G_BRINGUP_CONTRACT.md",
+      "sha256": "0d528f951385a95705125a9760474b543ac530d74f515d6206c8f0a888984677"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.md",
+      "sha256": "f9db9d09942176c50d0050d6480728f86c442b13fc9806fcad0a561a4decd857"
+    },
+    {
+      "path": "docs/operations/coding_start_matrix.json",
+      "sha256": "5dd6d32df37d474a99c995e0f730036f29ffcbd2542200d1fec91abe4c93a262"
+    }
+  ],
+  "initial_code_before_review": [
+    {
+      "path": "rtl/platform/ualink_frame_cdc.sv",
+      "sha256": "9930d3e5385f02901434d6715c4627d035c2aafb52ef3909ff57aba36956eb0c"
+    },
+    {
+      "path": "rtl/platform/ualink_mrmac_keep_codec.sv",
+      "sha256": "42105d98b05762b75bf9c0004f63de5041a9781ee3727db8a051b6e86d7c4a30"
+    },
+    {
+      "path": "verification/tb/ualink_frame_cdc_tb.sv",
+      "sha256": "3ca686feadb0380ca3146b98c643a29ac25898b54bba93af9786699ef670c0ab"
+    },
+    {
+      "path": "scripts/ma_x3_frame_cdc_sim.sh",
+      "sha256": "54a401842509aad3531c9e79330be4018813fe8e23a168eb95d7837a41053a88"
+    }
+  ],
+  "contract_checker_before_C11_extension": {
+    "path": "scripts/check_design_contracts.py",
+    "sha256": "d3fa39b76657c1a0688e2db2e280ce6b325fea8da029ef84a68759f203656a9c"
+  }
+}

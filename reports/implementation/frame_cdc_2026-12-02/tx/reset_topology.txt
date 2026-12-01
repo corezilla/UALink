@@ -1,0 +1,15 @@
+REG dut/wr_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X290Y270
+REG dut/wr_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X290Y270
+REG dut/wr_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X290Y270
+REG dut/rd_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X295Y282
+REG dut/rd_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X295Y282
+REG dut/rd_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X295Y282
+REG dut/fifo_wr_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X292Y279
+REG dut/fifo_wr_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X292Y279
+REG dut/fifo_wr_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=frame_write LOC=SLICE_X292Y279
+REG dut/fifo_rd_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X288Y281
+REG dut/fifo_rd_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X288Y281
+REG dut/fifo_rd_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=frame_read LOC=SLICE_X288Y281
+FIFO_RESET dut/descriptors/rst STARTPOINTS=dut/fifo_wr_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/fifo_wr_reset_sync/syncstages_ff_reg[2]
+FIFO_RESET dut/releases/rst STARTPOINTS=dut/fifo_rd_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/fifo_rd_reset_sync/syncstages_ff_reg[2]
+RESET_TOPOLOGY_PASS: local XPM chains only; no whole-system RDC signoff

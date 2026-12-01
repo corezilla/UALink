@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 03:23:26 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : frame_cdc_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                  Instance                  |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| frame_cdc_probe                            |                          (top) |       1050 |       1034 |      16 |    0 | 3492 |      5 |      1 |    0 |          0 |
+|   (frame_cdc_probe)                        |                          (top) |          0 |          0 |       0 |    0 | 1081 |      0 |      0 |    0 |          0 |
+|   dut                                      |               ualink_frame_cdc |       1050 |       1034 |      16 |    0 | 2411 |      5 |      1 |    0 |          0 |
+|     (dut)                                  |               ualink_frame_cdc |        934 |        934 |       0 |    0 | 2151 |      5 |      1 |    0 |          0 |
+|     descriptors                            |                 xpm_fifo_async |         62 |         50 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|       gnuram_async_fifo.xpm_fifo_base_inst |                  xpm_fifo_base |         62 |         50 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|     releases                               | xpm_fifo_async__parameterized0 |         54 |         50 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
+|       gnuram_async_fifo.xpm_fifo_base_inst |  xpm_fifo_base__parameterized0 |         54 |         50 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
++--------------------------------------------+--------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "f3499e51f2ea62c959ba9437379d9a9c78aa61f8",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "remote_root": "/home/a7048/ualink-frame-cdc-20261202-final-r2",
+  "sources": {
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "verification/tb/ualink_frame_cdc_tb.sv": "46a1a1fda42c0e22defb02a1086882ebb8007a058eacfe0f166e0b1cb45d96a7",
+    "verification/physical/frame_cdc_probe.sv": "a9db5c6c11bc0591779c9b2e7f8085ee6460c52dc9056fabd5e66da03c4df748",
+    "scripts/ma_x3_frame_cdc_sim.sh": "875a0d49f0d07c7fd6b55946ff970d826c2e6b49961e985373c17693e9eaef86",
+    "scripts/ma_x3_frame_cdc_ooc.tcl": "bbf008b4e12260db49acb07dae26e265158a98a68fc54f66111c447eca84362c",
+    "scripts/ma_x3_frame_cdc_audit.tcl": "e98e26e3fa11eb3119a7f19c416eadf251add431ffbfc053112fafcbcf403397"
+  },
+  "simulation": {
+    "real_xpm": "PASS",
+    "configurations": 8,
+    "slot_counts": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "RX16_wire_rate_peak_owned": 13,
+    "TX16_peak_owned": 12,
+    "address_alias_mutation": "EXPECTED_FAIL_NEW_ORACLE; FALSE_PASS_OLD_ORACLE",
+    "postroute_SDF": "NOT_RUN"
+  },
+  "physical": {
+    "rx": {
+      "scope": "registered_fixture_internal_only",
+      "setup_slack_ns": 0.248,
+      "hold_slack_ns": 0.046,
+      "actual_write_period_ns": 2.56,
+      "actual_read_period_ns": 3.333,
+      "dut_resources": {
+        "LUT_total": 1050,
+        "LUTRAM": 16,
+        "FF": 2411,
+        "RAMB36": 5,
+        "RAMB18": 1
+      },
+      "cdc": {
+        "CDC-3_info": 4,
+        "CDC-15_warning": 24,
+        "CDC-26_warning": 4,
+        "review": "24 XPM FIFO data CE paths; 4 arst-to-first-reset-stage paths; raw report summary label is inconsistent with those 4 endpoints; not waived"
+      },
+      "drc": "one RTSTAT-10 no routable loads warning on fixture virtual outputs; no board DRC signoff"
+    },
+    "tx": {
+      "scope": "registered_fixture_internal_only",
+      "setup_slack_ns": 0.366,
+      "hold_slack_ns": 0.033,
+      "actual_write_period_ns": 3.333,
+      "actual_read_period_ns": 2.56,
+      "dut_resources": {
+        "LUT_total": 1068,
+        "LUTRAM": 16,
+        "FF": 2433,
+        "RAMB36": 5,
+        "RAMB18": 1
+      },
+      "cdc": {
+        "CDC-3_info": 4,
+        "CDC-15_warning": 24,
+        "CDC-26_warning": 4,
+        "review": "24 XPM FIFO data CE paths; 4 arst-to-first-reset-stage paths; raw report summary label is inconsistent with those 4 endpoints; not waived"
+      },
+      "drc": "one RTSTAT-10 no routable loads warning on fixture virtual outputs; no board DRC signoff"
+    }
+  },
+  "board_integration": "NOT_RUN",
+  "whole_system_CDC_RDC": "NOT_SIGNED_OFF",
+  "remote_source_hash_match": true,
+  "verification": {
+    "local_suite": {
+      "run": 61,
+      "passed": 60,
+      "skipped": 1,
+      "skip_reason": "Vivado/XPM unavailable on Mac; real XPM exercised remotely"
+    },
+    "remote_unittest": "PASS; 1 test covers 8 actual-XPM configurations",
+    "reset_topology_audit": {
+      "rx": "PASS",
+      "tx": "PASS",
+      "expected_FIFO_reset_source": "matching syncstages_ff_reg[2] cell"
+    },
+    "abi_generated_products": "PASS",
+    "contracts": "PASS"
+  }
+}

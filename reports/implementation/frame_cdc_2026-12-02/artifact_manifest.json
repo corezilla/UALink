@@ -1,0 +1,202 @@
+[
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/result.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/result.txt",
+    "downloaded_sha256": "b42d6cc71a583ceb8bbb403682196645709596b50cc156c6a12b37e6df5b5e8a",
+    "stored_sha256": "b42d6cc71a583ceb8bbb403682196645709596b50cc156c6a12b37e6df5b5e8a",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/utilization.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/utilization.rpt",
+    "downloaded_sha256": "014f70db24167967d498ec3649c299dfc9296a22d4dacf5d7d26ca2e5990e4c8",
+    "stored_sha256": "a567a55da6069a94666a10551d81453cab01dfa7ed5b3c883dc99ccb501a258d",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/timing.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/timing.rpt",
+    "downloaded_sha256": "301c5ea614f946d95c77358db053055882d20861282f6d094938e3df372a563d",
+    "stored_sha256": "2b945da857ab782ad0f8400abb4723dbda6be563de6131eebb1ec090e3b9e300",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/cdc.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/cdc.rpt",
+    "downloaded_sha256": "933069c3fd797c1b70b8e7053b12190e6f658a3c6bbdf886eeccde4266f65189",
+    "stored_sha256": "a21db4d1cd4cc40e554bb73e49095e655ad2e8df4074cc9596e6729e19d412b2",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/exceptions.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/exceptions.rpt",
+    "downloaded_sha256": "f1bffc8f0e23f4ee71ea70ef0d8f3714bf2a9ad594bbe77890d4f2ffd5e07b9e",
+    "stored_sha256": "fcab66afbbfc0a5e96cb1560e44d90ec6d8e377060f0f988bf139885963a8cb8",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/clocks.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/clocks.rpt",
+    "downloaded_sha256": "c734a074dc13b45481e375461f3ef47cfd472d69b897ae7309e19c6e9f24341b",
+    "stored_sha256": "7a493a811c4b4f646a2af2c5ac8100119ff228c547871123e1d2d9206c5a8cc7",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/route.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/route.rpt",
+    "downloaded_sha256": "2697e005468808dac3dcf0fbcda662122b51f9a1dd8d33c1a3e10ffcc6cfcf39",
+    "stored_sha256": "976500277490db160c5b12c890faa5581fbe36fe6f09ca1cf2edd7b2ae910454",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/drc.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/drc.rpt",
+    "downloaded_sha256": "146290447d766a83ca6a324319777e52cddb9e8339ca63b3f642e14d09380fa8",
+    "stored_sha256": "552183e82848aee9e0871969427418a51e7f2d3ceda682f9f46506829ec00206",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/setup_paths.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/setup_paths.rpt",
+    "downloaded_sha256": "8337214ea55d2a26080d26f0432d83e8d27dd4e281b43b85aa4a6d955bbeba02",
+    "stored_sha256": "69411dadd2f2546531cddba6c672a3e78725acfe838b28e6d8a9946161b0d60a",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/hold_paths.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/hold_paths.rpt",
+    "downloaded_sha256": "8a5bb3eb0995d09495715bc488dba7d000de8f39514a4b198ed595efaf9509c3",
+    "stored_sha256": "1ac8850e31d7d9403ecfa65ce2d90fee42e9a22af7b4156f2f5869388d87848d",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-rx/frame_cdc_routed.dcp",
+    "sha256": "90976c8bba40ca516262f74efd7b3231aa87328fca153f804744599b4bfb51c2",
+    "storage": "remote_only_binary"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/result.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/result.txt",
+    "downloaded_sha256": "0394e1741e64f8e9152e9176fe345f114c89f6021de5f4519e963c97e9e80751",
+    "stored_sha256": "0394e1741e64f8e9152e9176fe345f114c89f6021de5f4519e963c97e9e80751",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/utilization.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/utilization.rpt",
+    "downloaded_sha256": "b554667ba6ea2532473720cf4bd9fbeaee3883783a595127af2c2bc07584dfc0",
+    "stored_sha256": "1f3a906afa4b8c971eb40a441831a299344efdaf004d14da300f7208ed0f4931",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/timing.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/timing.rpt",
+    "downloaded_sha256": "35af8c086419c9384978a11eda2900e632209f2a3c63d48a02248a3a89d9a1ed",
+    "stored_sha256": "e069967a8b86ec2817dd5c2728c1562e659abf040a4e88b0b2b12f6727fd72ea",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/cdc.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/cdc.rpt",
+    "downloaded_sha256": "26006bf1d28ee0ba89b71baec5745fa09017d6a5969c6916b2cfe54f5fa20d1e",
+    "stored_sha256": "dae7b4d1a7ace22991f34c125f1966d637ba84ac9f6c4bfb0b3f707f8128b52c",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/exceptions.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/exceptions.rpt",
+    "downloaded_sha256": "6e09be8fb7661f3dd4c390729af2e46c4a0ffe08d7a05126eaf4552b125dd492",
+    "stored_sha256": "cee9586f8a8a950382e8f13a15b27f2ab40f6db06a43432d653bb8d351d6c35a",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/clocks.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/clocks.rpt",
+    "downloaded_sha256": "2242da2adb4fea33628e00e58de4de88fede3e1144882ade5fa91efa2984ccda",
+    "stored_sha256": "5a8a03e71fda98c96dc47aa18369a735ecd0367ee888cad96c288d13182470c5",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/route.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/route.rpt",
+    "downloaded_sha256": "05218f836b017b5e9287475fa96d365e5190146e354703754e008b1e05b6df15",
+    "stored_sha256": "660a4e69678fda2d83999d9cdde28ca878dc78705d66e4351bbd780bb9ea4d3d",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/drc.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/drc.rpt",
+    "downloaded_sha256": "81537381f335bacf86dd4634156199671d1bd7f2facff77a5c38cada67221928",
+    "stored_sha256": "79f939acf0362223ee89dc22e54185a93a6a1fd22ad6d354db98d63a774aca47",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/setup_paths.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/setup_paths.rpt",
+    "downloaded_sha256": "4920fbefe9000e89f087f5b7e7cb55c3715614b55922532f738a44a7f0536f98",
+    "stored_sha256": "81170df2c676558cccc0f5e8d81e2d366f29687126e78c2247b6e193e7f94675",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/hold_paths.rpt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/hold_paths.rpt",
+    "downloaded_sha256": "77e8078ba07a4a62e57b25c05f693961cee4922118445a9ef6f7f436b968d46a",
+    "stored_sha256": "0d2f3334b5640a2ad1079dda0b2236d810a5262e82da477e79c342935a46f0ea",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/ooc-tx/frame_cdc_routed.dcp",
+    "sha256": "84a85b3293c46e23f1f7710d5614e1564437b2b54c50026bfbce67c0a087a488",
+    "storage": "remote_only_binary"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/simulation.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/sim-evidence-new/console.txt",
+    "downloaded_sha256": "53dd826759061772001356386e782e1ed7191314c7d9a13c9d613ca7ac075220",
+    "stored_sha256": "b0d081bec488ed80fb5c5c20c484ce8fd71ccdb39a630c8b9c0dc261505e6540",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "docs/reviews/frame-cdc-20261202/alias-new-oracle-expected-failure.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-alias-mutation-old/sim-new/console.txt",
+    "downloaded_sha256": "19585781d65e824d27892d496145de3d5e40bcc8dce5353d24e7e723c1d53444",
+    "stored_sha256": "072c9d483017d895d50b899f4dd722b5e4b833b65808b7a094e452810700bbcb",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "docs/reviews/frame-cdc-20261202/locale-environment-failure.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/unittest-final-new.txt",
+    "downloaded_sha256": "281a49e68c4ff9c9655bbe2141031a9622a8d62e9b3654d58a265e30f1410309",
+    "stored_sha256": "281a49e68c4ff9c9655bbe2141031a9622a8d62e9b3654d58a265e30f1410309",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/rx/reset_topology.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/audit-rx-v3/reset_topology.txt",
+    "downloaded_sha256": "8f2e95c630202060f420e597576eba36f4671a42936aa239d4c4d2313521cb7c",
+    "stored_sha256": "8f2e95c630202060f420e597576eba36f4671a42936aa239d4c4d2313521cb7c",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/tx/reset_topology.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/audit-tx-v3/reset_topology.txt",
+    "downloaded_sha256": "3df3622aa894ffdcc290384086fb4f895e37395d461cac06e34f321f7b3e512d",
+    "stored_sha256": "3df3622aa894ffdcc290384086fb4f895e37395d461cac06e34f321f7b3e512d",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/unittest_remote.txt",
+    "remote_path": "/home/a7048/ualink-frame-cdc-20261202-final-r2/unittest-final-new-locale.txt",
+    "downloaded_sha256": "65e43dd582da55852ff062737aa82607a4931edbf8cadb190a6fcb31bf66a375",
+    "stored_sha256": "65e43dd582da55852ff062737aa82607a4931edbf8cadb190a6fcb31bf66a375",
+    "normalization": "trailing whitespace and final blank lines only"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/unittest_local.txt",
+    "stored_sha256": "fee780278d780e06b45e5536b549934e808e8ff41aca53bb8f37ff9ad4d5b108"
+  },
+  {
+    "path": "reports/implementation/frame_cdc_2026-12-02/contracts.json",
+    "stored_sha256": "1695d494ee937b1d159eee90d38c1d06ef23c79a947a3e9c74787d339a62b812"
+  }
+]

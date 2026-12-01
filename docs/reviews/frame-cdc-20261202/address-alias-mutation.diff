@@ -1,0 +1,8 @@
+--- a/rtl/platform/ualink_frame_cdc.sv
++++ b/rtl/platform/ualink_frame_cdc.sv
+@@ -86 +86 @@
+-    always @(posedge wr_clk) if(!wr_rst && p_store) memory[p_address]<=p_data;
++    always @(posedge wr_clk) if(!wr_rst && p_store) memory[p_address & ((SLOT_COUNT*32-1)^16)]<=p_data;
+@@ -192 +192 @@
+-    always @(posedge rd_clk) if(issue)ram_out<=memory[{r_slot,r_offset}];
++    always @(posedge rd_clk) if(issue)ram_out<=memory[{r_slot,r_offset} & ((SLOT_COUNT*32-1)^16)];
