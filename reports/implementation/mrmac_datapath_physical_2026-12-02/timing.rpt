@@ -1,0 +1,2534 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 07:50:10 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing_summary -report_unconstrained -file timing.rpt
+| Design            : mrmac_datapath_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze
+  Name    Max Paths  Min Paths
+  ------  ---------  ---------
+  Slow    Yes        Yes
+  Fast    Yes        Yes
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (889)
+6. checking no_output_delay (1197)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (889)
+--------------------------------
+ There are 889 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (1197)
+----------------------------------
+ There are 1197 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+      0.342        0.000                      0                13610        0.030        0.000                      0                13570        0.674        0.000                       0                  7432
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock   Waveform(ns)         Period(ns)      Frequency(MHz)
+-----   ------------         ----------      --------------
+app     {0.000 1.666}        3.333           300.030
+mac_rx  {0.000 1.280}        2.560           390.625
+mac_tx  {0.000 1.280}        2.560           390.625
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+app                 0.693        0.000                      0                 6029        0.036        0.000                      0                 6029        1.060        0.000                       0                  3389
+mac_rx              0.342        0.000                      0                 2924        0.030        0.000                      0                 2924        0.674        0.000                       0                  1923
+mac_tx              0.434        0.000                      0                 3856        0.034        0.000                      0                 3856        0.674        0.000                       0                  2120
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+mac_rx        app                 9.052        0.000                      0                   30
+mac_tx        app                 9.254        0.000                      0                   14
+app           mac_rx              9.304        0.000                      0                   14
+app           mac_tx              9.162        0.000                      0                   30
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+**async_default**  app                app                      1.604        0.000                      0                  329        0.163        0.000                      0                  329
+**async_default**  mac_rx             mac_rx                   1.317        0.000                      0                  258        0.142        0.000                      0                  258
+**async_default**  mac_tx             mac_tx                   1.335        0.000                      0                  174        0.187        0.000                      0                  174
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)                      app
+(none)        mac_rx        app
+(none)        mac_tx        app
+(none)                      mac_rx
+(none)        app           mac_rx
+(none)                      mac_tx
+(none)        app           mac_tx
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)        app
+(none)        mac_rx
+(none)        mac_tx
+(none)                      app
+(none)                      mac_rx
+(none)                      mac_tx
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  app
+  To Clock:  app
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.693ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.036ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.060ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.693ns  (required time - arrival time)
+  Source:                 dut/tx_frames/v_first_reg/C
+                            (rising edge-triggered cell FDCE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/tx_frames/wr_drop_bad_reg[4]/CE
+                            (rising edge-triggered cell FDCE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (app rise@3.333ns - app rise@0.000ns)
+  Data Path Delay:        2.257ns  (logic 0.695ns (30.798%)  route 1.562ns (69.202%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.216ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.155ns = ( 7.488 - 3.333 )
+    Source Clock Delay      (SCD):    4.701ns
+    Clock Pessimism Removal (CPR):    0.330ns
+  Clock Uncertainty:      0.078ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.555ns (routing 1.980ns, distribution 2.575ns)
+  Clock Net Delay (Destination): 4.035ns (routing 1.739ns, distribution 2.296ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.068     0.068    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.555     4.701    dut/tx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X106Y526       FDCE                                         r  dut/tx_frames/v_first_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X106Y526       FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.092     4.793 f  dut/tx_frames/v_first_reg/Q
+                         net (fo=25, routed)          0.371     5.163    dut/tx_frames/commit_data_reg[0]_i_1/I1
+    SLICE_X111Y527       LUTCY2 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.088     5.251 r  dut/tx_frames/commit_data_reg[0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     5.272    dut/tx_frames/commit_data_reg[1]_i_1/I4
+    SLICE_X111Y527       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     5.334 r  dut/tx_frames/commit_data_reg[1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     5.334    dut/tx_frames/commit_data_reg[1]_i_1_n_2
+    SLICE_X111Y527       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTD)
+                                                      0.113     5.447 r  dut/tx_frames/commit_data_reg[8]_i_2/COUTD
+                         net (fo=2, routed)           0.014     5.461    dut/tx_frames/commit_data_reg[4]_i_1/I4
+    SLICE_X111Y527       LUTCY1 (Prop_E5LUT_SLICEM_I4_O)
+                                                      0.065     5.526 r  dut/tx_frames/commit_data_reg[4]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.322     5.849    dut/tx_frames/commit_data_reg[4]_i_1_n_1
+    SLICE_X109Y527       LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.089     5.938 f  dut/tx_frames/frame_bytes[8]_i_4/O
+                         net (fo=10, routed)          0.294     6.231    dut/tx_frames/frame_bytes[8]_i_4_n_0
+    SLICE_X106Y527       LUT5 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.055     6.286 r  dut/tx_frames/frame_bad_i_3/O
+                         net (fo=10, routed)          0.241     6.527    dut/tx_frames/v_first_reg_1
+    SLICE_X108Y526       LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.131     6.658 r  dut/tx_frames/wr_drop_bad[0]_i_1/O
+                         net (fo=32, routed)          0.299     6.957    dut/tx_frames/wr_drop_bad[0]_i_1_n_0
+    SLICE_X111Y523       FDCE                                         r  dut/tx_frames/wr_drop_bad_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        3.333     3.333 r
+                                                      0.000     3.333 r  app_clk (IN)
+                         net (fo=0)                   0.057     3.390    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     3.453 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.035     7.488    dut/tx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X111Y523       FDCE                                         r  dut/tx_frames/wr_drop_bad_reg[4]/C
+                         clock pessimism              0.330     7.818
+                         clock uncertainty           -0.078     7.740
+    SLICE_X111Y523       FDCE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.090     7.650    dut/tx_frames/wr_drop_bad_reg[4]
+  -------------------------------------------------------------------
+                         required time                          7.650
+                         arrival time                          -6.957
+  -------------------------------------------------------------------
+                         slack                                  0.693
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.036ns  (arrival time - required time)
+  Source:                 dut/rx_frames/pend_keep_reg[12]/C
+                            (rising edge-triggered cell FDCE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/rx_frames/q_keep_reg[2][12]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.166ns  (logic 0.050ns (30.120%)  route 0.116ns (69.879%))
+  Logic Levels:           0
+  Clock Path Skew:        0.095ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.119ns
+    Source Clock Delay      (SCD):    2.613ns
+    Clock Pessimism Removal (CPR):    0.411ns
+  Clock Net Delay (Source):      2.525ns (routing 1.160ns, distribution 1.365ns)
+  Clock Net Delay (Destination): 3.002ns (routing 1.430ns, distribution 1.572ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.525     2.613    dut/rx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X347Y598       FDCE                                         r  dut/rx_frames/pend_keep_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X347Y598       FDCE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.050     2.663 r  dut/rx_frames/pend_keep_reg[12]/Q
+                         net (fo=3, routed)           0.116     2.779    dut/rx_frames/pend_keep[12]
+    SLICE_X349Y598       FDRE                                         r  dut/rx_frames/q_keep_reg[2][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.002     3.119    dut/rx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X349Y598       FDRE                                         r  dut/rx_frames/q_keep_reg[2][12]/C
+                         clock pessimism             -0.411     2.708
+    SLICE_X349Y598       FDRE (Hold_CFF_SLICEM_C_D)
+                                                      0.035     2.743    dut/rx_frames/q_keep_reg[2][12]
+  -------------------------------------------------------------------
+                         required time                         -2.743
+                         arrival time                           2.779
+  -------------------------------------------------------------------
+                         slack                                  0.036
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         app
+Waveform(ns):       { 0.000 1.666 }
+Period(ns):         3.333
+Sources:            { app_clk }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
+Min Period        n/a     RAMD32/CLK  n/a            1.213         3.333       2.120      SLICE_X351Y594  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.606         1.666       1.060      SLICE_X351Y594  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.606         1.666       1.060      SLICE_X351Y594  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_rx
+  To Clock:  mac_rx
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.342ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.030ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.674ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.069ns  (logic 0.708ns (34.219%)  route 1.361ns (65.781%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.664ns = ( 6.224 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.433ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.544ns (routing 2.172ns, distribution 1.372ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.282     6.118    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X343Y591       LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.088     6.206 r  dut/rx_frames/wr_busy_slots[3]_i_1__0/O
+                         net (fo=1, routed)           0.074     6.280    dut/rx_frames/wr_busy_slots[3]_i_1__0_n_0
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.544     6.224    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[3]/C
+                         clock pessimism              0.433     6.657
+                         clock uncertainty           -0.041     6.616
+    SLICE_X343Y591       FDCE (Setup_EFF2_SLICEM_C_D)
+                                                      0.006     6.622    dut/rx_frames/wr_busy_slots_reg[3]
+  -------------------------------------------------------------------
+                         required time                          6.622
+                         arrival time                          -6.280
+  -------------------------------------------------------------------
+                         slack                                  0.342
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.030ns  (arrival time - required time)
+  Source:                 dut/rx_user_r_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/p_keep_reg[40]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_rx rise@0.000ns - mac_rx rise@0.000ns)
+  Data Path Delay:        0.167ns  (logic 0.049ns (29.320%)  route 0.118ns (70.680%))
+  Logic Levels:           0
+  Clock Path Skew:        0.102ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.075ns
+    Source Clock Delay      (SCD):    2.519ns
+    Clock Pessimism Removal (CPR):    0.453ns
+  Clock Net Delay (Source):      2.431ns (routing 1.466ns, distribution 0.965ns)
+  Clock Net Delay (Destination): 2.958ns (routing 1.825ns, distribution 1.132ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.431     2.519    dut/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X343Y588       FDRE                                         r  dut/rx_user_r_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X343Y588       FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.049     2.568 r  dut/rx_user_r_reg[55]/Q
+                         net (fo=2, routed)           0.118     2.686    dut/rx_frames/p_error_reg_0[55]
+    SLICE_X344Y588       FDRE                                         r  dut/rx_frames/p_keep_reg[40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.958     3.075    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y588       FDRE                                         r  dut/rx_frames/p_keep_reg[40]/C
+                         clock pessimism             -0.453     2.621
+    SLICE_X344Y588       FDRE (Hold_EFF2_SLICEL_C_D)
+                                                      0.035     2.656    dut/rx_frames/p_keep_reg[40]
+  -------------------------------------------------------------------
+                         required time                         -2.656
+                         arrival time                           2.686
+  -------------------------------------------------------------------
+                         slack                                  0.030
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         mac_rx
+Waveform(ns):       { 0.000 1.280 }
+Period(ns):         2.560
+Sources:            { mac_rx_clk }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
+Min Period        n/a     RAMD32/CLK  n/a            1.213         2.560       1.347      SLICE_X347Y594  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.606         1.280       0.674      SLICE_X347Y594  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.606         1.280       0.674      SLICE_X347Y594  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_tx
+  To Clock:  mac_tx
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.434ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.034ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.674ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.434ns  (required time - arrival time)
+  Source:                 dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/rst_d1_inst/d_out_int_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/memory_reg_bram_4/ENARDENL
+                            (rising edge-triggered cell RAMB36E5_INT clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_tx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_tx rise@2.560ns - mac_tx rise@0.000ns)
+  Data Path Delay:        1.460ns  (logic 0.276ns (18.910%)  route 1.184ns (81.090%))
+  Logic Levels:           3  (LUT2=1 LUT5=2)
+  Clock Path Skew:        -0.338ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.272ns = ( 5.832 - 2.560 )
+    Source Clock Delay      (SCD):    3.873ns
+    Clock Pessimism Removal (CPR):    0.263ns
+  Clock Uncertainty:      0.057ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.115ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.727ns (routing 1.552ns, distribution 2.174ns)
+  Clock Net Delay (Destination): 3.152ns (routing 1.378ns, distribution 1.774ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.727     3.873    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/rst_d1_inst/wr_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/rst_d1_inst/d_out_int_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X108Y530       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     3.965 f  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/rst_d1_inst/d_out_int_reg/Q
+                         net (fo=2, routed)           0.218     4.183    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/rst_d1
+    SLICE_X108Y530       LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.087     4.270 f  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_rst_busy_INST_0/O
+                         net (fo=2, routed)           0.166     4.435    dut/tx_frames/releases_n_9
+    SLICE_X109Y530       LUT5 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.048     4.483 r  dut/tx_frames/observed_tx_control[1]_i_2/O
+                         net (fo=5, routed)           0.166     4.649    dut/tx_frames/p_32_in
+    SLICE_X107Y530       LUT5 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.049     4.698 r  dut/tx_frames/memory_reg_bram_0_i_1/O
+                         net (fo=11, routed)          0.634     5.332    dut/tx_frames/memory_reg_bram_0_i_1_n_0
+    RAMB36_X2Y130        RAMB36E5_INT                                 r  dut/tx_frames/memory_reg_bram_4/ENARDENL
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.152     5.832    dut/tx_frames/mac_tx_clk
+    SLR Crossing[0->1]
+    RAMB36_X2Y130        RAMB36E5_INT                                 r  dut/tx_frames/memory_reg_bram_4/CLKARDCLKL
+                         clock pessimism              0.263     6.095
+                         clock uncertainty           -0.057     6.037
+    RAMB36_X2Y130        RAMB36E5_INT (Setup_RAMB36_CLKARDCLKL_ENARDENL)
+                                                     -0.271     5.766    dut/tx_frames/memory_reg_bram_4
+  -------------------------------------------------------------------
+                         required time                          5.766
+                         arrival time                          -5.332
+  -------------------------------------------------------------------
+                         slack                                  0.434
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.034ns  (arrival time - required time)
+  Source:                 dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[2][1]/C
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/reg_out_i_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_tx
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_tx rise@0.000ns - mac_tx rise@0.000ns)
+  Data Path Delay:        0.208ns  (logic 0.086ns (41.346%)  route 0.122ns (58.654%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.139ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.720ns
+    Source Clock Delay      (SCD):    2.322ns
+    Clock Pessimism Removal (CPR):    0.259ns
+  Clock Net Delay (Source):      2.234ns (routing 0.907ns, distribution 1.327ns)
+  Clock Net Delay (Destination): 2.603ns (routing 1.086ns, distribution 1.517ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.234     2.322    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X104Y523       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[2][1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X104Y523       FDRE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.050     2.372 r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[2][1]/Q
+                         net (fo=2, routed)           0.106     2.478    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff[2][1]
+    SLICE_X105Y524       LUT5 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.036     2.514 r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_out_bin[0]_INST_0/O
+                         net (fo=1, routed)           0.016     2.530    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/D[0]
+    SLICE_X105Y524       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/reg_out_i_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.603     2.720    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/wr_clk
+    SLR Crossing[0->1]
+    SLICE_X105Y524       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/reg_out_i_reg[0]/C
+                         clock pessimism             -0.259     2.461
+    SLICE_X105Y524       FDRE (Hold_AFF2_SLICEM_C_D)
+                                                      0.035     2.496    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rpw_gray_reg/reg_out_i_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -2.496
+                         arrival time                           2.530
+  -------------------------------------------------------------------
+                         slack                                  0.034
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         mac_tx
+Waveform(ns):       { 0.000 1.280 }
+Period(ns):         2.560
+Sources:            { mac_tx_clk }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
+Min Period        n/a     RAMD32/CLK  n/a            1.213         2.560       1.347      SLICE_X107Y525  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.606         1.280       0.674      SLICE_X107Y525  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.606         1.280       0.674      SLICE_X107Y525  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_rx
+  To Clock:  app
+
+Setup :            0  Failing Endpoints,  Worst Slack        9.052ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             9.052ns  (required time - arrival time)
+  Source:                 dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (MaxDelay Path 10.000ns)
+  Data Path Delay:        0.955ns  (logic 0.322ns (33.717%)  route 0.633ns (66.283%))
+  Logic Levels:           0
+  Timing Exception:       MaxDelay Path 10.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X347Y594                                    0.000     0.000 r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/CLK
+    SLICE_X347Y594       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.322     0.322 r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/O
+                         net (fo=1, routed)           0.633     0.955    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[13]
+    SLICE_X347Y596       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   10.000    10.000
+    SLICE_X347Y596       FDRE (Setup_AFF2_SLICEM_C_D)
+                                                      0.007    10.007    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]
+  -------------------------------------------------------------------
+                         required time                         10.007
+                         arrival time                          -0.955
+  -------------------------------------------------------------------
+                         slack                                  9.052
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_tx
+  To Clock:  app
+
+Setup :            0  Failing Endpoints,  Worst Slack        9.254ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             9.254ns  (required time - arrival time)
+  Source:                 dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+                            (rising edge-triggered cell RAMD32 clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (MaxDelay Path 10.000ns)
+  Data Path Delay:        0.754ns  (logic 0.313ns (41.512%)  route 0.441ns (58.488%))
+  Logic Levels:           0
+  Timing Exception:       MaxDelay Path 10.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X107Y525                                    0.000     0.000 r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/CLK
+    SLICE_X107Y525       RAMD32 (Prop_B5LUT_SLICEM_CLK_O)
+                                                      0.313     0.313 r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA/O
+                         net (fo=1, routed)           0.441     0.754    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[0]
+    SLICE_X108Y525       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   10.000    10.000
+    SLICE_X108Y525       FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.008    10.008    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.008
+                         arrival time                          -0.754
+  -------------------------------------------------------------------
+                         slack                                  9.254
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  app
+  To Clock:  mac_rx
+
+Setup :            0  Failing Endpoints,  Worst Slack        9.304ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             9.304ns  (required time - arrival time)
+  Source:                 dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMB_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (MaxDelay Path 10.000ns)
+  Data Path Delay:        0.703ns  (logic 0.317ns (45.092%)  route 0.386ns (54.908%))
+  Logic Levels:           0
+  Timing Exception:       MaxDelay Path 10.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X351Y594                                    0.000     0.000 r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMB_D1/CLK
+    SLICE_X351Y594       RAMD32 (Prop_D6LUT_SLICEM_CLK_O)
+                                                      0.317     0.317 r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMB_D1/O
+                         net (fo=1, routed)           0.386     0.703    dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[3]
+    SLICE_X348Y592       FDRE                                         r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   10.000    10.000
+    SLICE_X348Y592       FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.007    10.007    dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                         10.007
+                         arrival time                          -0.703
+  -------------------------------------------------------------------
+                         slack                                  9.304
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  app
+  To Clock:  mac_tx
+
+Setup :            0  Failing Endpoints,  Worst Slack        9.162ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             9.162ns  (required time - arrival time)
+  Source:                 dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_14_19/RAMA/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_tx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (MaxDelay Path 10.000ns)
+  Data Path Delay:        0.845ns  (logic 0.313ns (37.041%)  route 0.532ns (62.959%))
+  Logic Levels:           0
+  Timing Exception:       MaxDelay Path 10.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X111Y531                                    0.000     0.000 r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_14_19/RAMA/CLK
+    SLICE_X111Y531       RAMD32 (Prop_B5LUT_SLICEM_CLK_O)
+                                                      0.313     0.313 r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_14_19/RAMA/O
+                         net (fo=1, routed)           0.532     0.845    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[14]
+    SLICE_X109Y530       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   10.000    10.000
+    SLICE_X109Y530       FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.007    10.007    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[14]
+  -------------------------------------------------------------------
+                         required time                         10.007
+                         arrival time                          -0.845
+  -------------------------------------------------------------------
+                         slack                                  9.162
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  app
+  To Clock:  app
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.604ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.163ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.604ns  (required time - arrival time)
+  Source:                 dut/tx_frames/wr_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/tx_frames/p_reason_reg[0]/CLR
+                            (recovery check against rising-edge clock app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            3.333ns  (app rise@3.333ns - app rise@0.000ns)
+  Data Path Delay:        1.474ns  (logic 0.091ns (6.174%)  route 1.383ns (93.826%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.069ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.172ns = ( 7.505 - 3.333 )
+    Source Clock Delay      (SCD):    4.665ns
+    Clock Pessimism Removal (CPR):    0.425ns
+  Clock Uncertainty:      0.078ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.519ns (routing 1.980ns, distribution 2.539ns)
+  Clock Net Delay (Destination): 4.052ns (routing 1.739ns, distribution 2.313ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.068     0.068    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.519     4.665    dut/tx_frames/wr_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X113Y535       FDPE                                         r  dut/tx_frames/wr_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X113Y535       FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.091     4.756 f  dut/tx_frames/wr_reset/arststages_ff_reg[2]/Q
+                         net (fo=201, routed)         1.383     6.139    dut/tx_frames/wr_rst
+    SLICE_X109Y525       FDCE                                         f  dut/tx_frames/p_reason_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        3.333     3.333 r
+                                                      0.000     3.333 r  app_clk (IN)
+                         net (fo=0)                   0.057     3.390    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     3.453 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.052     7.505    dut/tx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X109Y525       FDCE                                         r  dut/tx_frames/p_reason_reg[0]/C
+                         clock pessimism              0.425     7.929
+                         clock uncertainty           -0.078     7.852
+    SLICE_X109Y525       FDCE (Recov_AFF_SLICEM_C_CLR)
+                                                     -0.108     7.744    dut/tx_frames/p_reason_reg[0]
+  -------------------------------------------------------------------
+                         required time                          7.744
+                         arrival time                          -6.139
+  -------------------------------------------------------------------
+                         slack                                  1.604
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.163ns  (arrival time - required time)
+  Source:                 dut/rx_frames/rd_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/rx_frames/pend_keep_reg[10]/CLR
+                            (removal check against rising-edge clock app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.237ns  (logic 0.049ns (20.696%)  route 0.188ns (79.304%))
+  Logic Levels:           0
+  Clock Path Skew:        0.067ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.119ns
+    Source Clock Delay      (SCD):    2.604ns
+    Clock Pessimism Removal (CPR):    0.448ns
+  Clock Net Delay (Source):      2.516ns (routing 1.160ns, distribution 1.356ns)
+  Clock Net Delay (Destination): 3.002ns (routing 1.430ns, distribution 1.572ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.516     2.604    dut/rx_frames/rd_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X351Y595       FDPE                                         r  dut/rx_frames/rd_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X351Y595       FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.049     2.653 f  dut/rx_frames/rd_reset/arststages_ff_reg[2]/Q
+                         net (fo=145, routed)         0.188     2.841    dut/rx_frames/rd_rst
+    SLICE_X350Y596       FDCE                                         f  dut/rx_frames/pend_keep_reg[10]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.002     3.119    dut/rx_frames/app_clk
+    SLR Crossing[0->1]
+    SLICE_X350Y596       FDCE                                         r  dut/rx_frames/pend_keep_reg[10]/C
+                         clock pessimism             -0.448     2.671
+    SLICE_X350Y596       FDCE (Remov_CFF2_SLICEL_C_CLR)
+                                                      0.007     2.678    dut/rx_frames/pend_keep_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -2.678
+                         arrival time                           2.841
+  -------------------------------------------------------------------
+                         slack                                  0.163
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  mac_rx
+  To Clock:  mac_rx
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.317ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.142ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.317ns  (required time - arrival time)
+  Source:                 dut/rx_frames/wr_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/commit_valid_reg/CLR
+                            (recovery check against rising-edge clock mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.028ns  (logic 0.092ns (8.948%)  route 0.936ns (91.052%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.212ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.066ns (routing 2.498ns, distribution 1.568ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.066     4.212    dut/rx_frames/wr_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y587       FDPE                                         r  dut/rx_frames/wr_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X344Y587       FDPE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.092     4.304 f  dut/rx_frames/wr_reset/arststages_ff_reg[2]/Q
+                         net (fo=269, routed)         0.936     5.240    dut/rx_frames/wr_rst
+    SLICE_X345Y594       FDCE                                         f  dut/rx_frames/commit_valid_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y594       FDCE                                         r  dut/rx_frames/commit_valid_reg/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y594       FDCE (Recov_AFF2_SLICEM_C_CLR)
+                                                     -0.108     6.557    dut/rx_frames/commit_valid_reg
+  -------------------------------------------------------------------
+                         required time                          6.557
+                         arrival time                          -5.240
+  -------------------------------------------------------------------
+                         slack                                  1.317
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.142ns  (arrival time - required time)
+  Source:                 dut/rx_frames/wr_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/frame_bytes_reg[1]/CLR
+                            (removal check against rising-edge clock mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_rx rise@0.000ns - mac_rx rise@0.000ns)
+  Data Path Delay:        0.242ns  (logic 0.050ns (20.700%)  route 0.192ns (79.300%))
+  Logic Levels:           0
+  Clock Path Skew:        0.093ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.064ns
+    Source Clock Delay      (SCD):    2.518ns
+    Clock Pessimism Removal (CPR):    0.453ns
+  Clock Net Delay (Source):      2.430ns (routing 1.466ns, distribution 0.964ns)
+  Clock Net Delay (Destination): 2.947ns (routing 1.825ns, distribution 1.121ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.430     2.518    dut/rx_frames/wr_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y587       FDPE                                         r  dut/rx_frames/wr_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X344Y587       FDPE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.050     2.568 f  dut/rx_frames/wr_reset/arststages_ff_reg[2]/Q
+                         net (fo=269, routed)         0.192     2.759    dut/rx_frames/wr_rst
+    SLICE_X342Y591       FDCE                                         f  dut/rx_frames/frame_bytes_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.947     3.064    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X342Y591       FDCE                                         r  dut/rx_frames/frame_bytes_reg[1]/C
+                         clock pessimism             -0.453     2.611
+    SLICE_X342Y591       FDCE (Remov_EFF2_SLICEL_C_CLR)
+                                                      0.007     2.618    dut/rx_frames/frame_bytes_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -2.618
+                         arrival time                           2.759
+  -------------------------------------------------------------------
+                         slack                                  0.142
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  mac_tx
+  To Clock:  mac_tx
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.335ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.187ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.335ns  (required time - arrival time)
+  Source:                 dut/tx_frames/rd_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/remaining_reg[7]/CLR
+                            (recovery check against rising-edge clock mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_tx rise@2.560ns - mac_tx rise@0.000ns)
+  Data Path Delay:        0.916ns  (logic 0.092ns (10.047%)  route 0.824ns (89.953%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.144ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.398ns = ( 5.958 - 2.560 )
+    Source Clock Delay      (SCD):    3.880ns
+    Clock Pessimism Removal (CPR):    0.338ns
+  Clock Uncertainty:      0.057ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.115ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.734ns (routing 1.552ns, distribution 2.182ns)
+  Clock Net Delay (Destination): 3.278ns (routing 1.378ns, distribution 1.900ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.734     3.880    dut/tx_frames/rd_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y532       FDPE                                         r  dut/tx_frames/rd_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X108Y532       FDPE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.092     3.972 f  dut/tx_frames/rd_reset/arststages_ff_reg[2]/Q
+                         net (fo=179, routed)         0.824     4.796    dut/tx_frames/rd_rst
+    SLICE_X113Y529       FDCE                                         f  dut/tx_frames/remaining_reg[7]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.278     5.958    dut/tx_frames/mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X113Y529       FDCE                                         r  dut/tx_frames/remaining_reg[7]/C
+                         clock pessimism              0.338     6.296
+                         clock uncertainty           -0.057     6.239
+    SLICE_X113Y529       FDCE (Recov_AFF2_SLICEM_C_CLR)
+                                                     -0.108     6.131    dut/tx_frames/remaining_reg[7]
+  -------------------------------------------------------------------
+                         required time                          6.131
+                         arrival time                          -4.796
+  -------------------------------------------------------------------
+                         slack                                  1.335
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.187ns  (arrival time - required time)
+  Source:                 dut/tx_frames/rd_reset/arststages_ff_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/remaining_reg[0]_replica/CLR
+                            (removal check against rising-edge clock mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_tx rise@0.000ns - mac_tx rise@0.000ns)
+  Data Path Delay:        0.247ns  (logic 0.050ns (20.230%)  route 0.197ns (79.770%))
+  Logic Levels:           0
+  Clock Path Skew:        0.053ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.750ns
+    Source Clock Delay      (SCD):    2.337ns
+    Clock Pessimism Removal (CPR):    0.359ns
+  Clock Net Delay (Source):      2.249ns (routing 0.908ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.633ns (routing 1.086ns, distribution 1.546ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.249     2.337    dut/tx_frames/rd_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y532       FDPE                                         r  dut/tx_frames/rd_reset/arststages_ff_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X108Y532       FDPE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.050     2.387 f  dut/tx_frames/rd_reset/arststages_ff_reg[2]/Q
+                         net (fo=179, routed)         0.197     2.584    dut/tx_frames/rd_rst
+    SLICE_X110Y532       FDCE                                         f  dut/tx_frames/remaining_reg[0]_replica/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.633     2.750    dut/tx_frames/mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X110Y532       FDCE                                         r  dut/tx_frames/remaining_reg[0]_replica/C
+                         clock pessimism             -0.359     2.390
+    SLICE_X110Y532       FDCE (Remov_DFF2_SLICEL_C_CLR)
+                                                      0.007     2.397    dut/tx_frames/remaining_reg[0]_replica
+  -------------------------------------------------------------------
+                         required time                         -2.397
+                         arrival time                           2.584
+  -------------------------------------------------------------------
+                         slack                                  0.187
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  app
+
+Max Delay             8 Endpoints
+Min Delay             8 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/rx_frames/rd_reset/arststages_ff_reg[0]/PRE
+                            (recovery check against rising-edge clock app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        0.102ns  (logic 0.000ns (0.000%)  route 0.102ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.815ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.815ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.310ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.620ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 3.695ns (routing 1.738ns, distribution 1.957ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  arst (IN)
+                         net (fo=18, unset)           0.102     0.102    dut/rx_frames/rd_reset/src_arst
+    SLICE_X351Y595       FDPE                                         f  dut/rx_frames/rd_reset/arststages_ff_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.057     0.057    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.695     3.815    dut/rx_frames/rd_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X351Y595       FDPE                                         r  dut/rx_frames/rd_reset/arststages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.035ns  (logic 0.000ns (0.000%)  route 0.035ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.361ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.361ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 3.244ns (routing 1.430ns, distribution 1.814ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  arst (IN)
+                         net (fo=18, unset)           0.035     0.035    dut/tx_frames/fifo_wr_reset_sync/src_rst
+    SLICE_X116Y532       FDRE                                         r  dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.244     3.361    dut/tx_frames/fifo_wr_reset_sync/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X116Y532       FDRE                                         r  dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_rx
+  To Clock:  app
+
+Max Delay             2 Endpoints
+Min Delay            32 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.421ns  (logic 0.092ns (21.854%)  route 0.329ns (78.146%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.382ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.819ns
+    Source Clock Delay      (SCD):    4.201ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.088ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.176ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.055ns (routing 2.498ns, distribution 1.558ns)
+  Clock Net Delay (Destination): 3.699ns (routing 1.738ns, distribution 1.961ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.055     4.201    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_clk
+    SLR Crossing[0->1]
+    SLICE_X343Y592       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X343Y592       FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.092     4.293 r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/Q
+                         net (fo=2, routed)           0.329     4.622    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/src_rst
+    SLICE_X344Y593       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.057     0.057    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.699     3.819    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y593       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.177ns  (logic 0.049ns (27.684%)  route 0.128ns (72.316%))
+  Logic Levels:           0
+  Clock Path Skew:        0.579ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.098ns
+    Source Clock Delay      (SCD):    2.519ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.088ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.176ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.431ns (routing 1.466ns, distribution 0.965ns)
+  Clock Net Delay (Destination): 2.981ns (routing 1.430ns, distribution 1.551ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.431     2.519    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
+    SLR Crossing[0->1]
+    SLICE_X348Y592       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X348Y592       FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.049     2.568 r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]/Q
+                         net (fo=1, routed)           0.128     2.696    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[3]
+    SLICE_X348Y593       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.981     3.098    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X348Y593       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_tx
+  To Clock:  app
+
+Max Delay             2 Endpoints
+Min Delay            16 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.536ns  (logic 0.091ns (16.975%)  route 0.445ns (83.025%))
+  Logic Levels:           0
+  Clock Path Skew:        0.279ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.152ns
+    Source Clock Delay      (SCD):    3.873ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.097ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.193ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.727ns (routing 1.552ns, distribution 2.174ns)
+  Clock Net Delay (Destination): 4.032ns (routing 1.739ns, distribution 2.293ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.727     3.873    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/rd_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X108Y530       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.964 r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/Q
+                         net (fo=42, routed)          0.445     4.409    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/src_rst
+    SLICE_X115Y531       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.057     0.057    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.032     4.152    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X115Y531       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.253ns  (logic 0.116ns (45.850%)  route 0.137ns (54.150%))
+  Logic Levels:           0
+  Clock Path Skew:        1.083ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.370ns
+    Source Clock Delay      (SCD):    2.287ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.097ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.193ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.199ns (routing 0.907ns, distribution 1.291ns)
+  Clock Net Delay (Destination): 3.253ns (routing 1.430ns, distribution 1.823ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.199     2.287    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/WCLK
+    SLR Crossing[0->1]
+    SLICE_X107Y525       RAMD32                                       r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X107Y525       RAMD32 (Prop_B6LUT_SLICEM_CLK_O)
+                                                      0.116     2.403 r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/O
+                         net (fo=1, routed)           0.137     2.540    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[1]
+    SLICE_X108Y525       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.253     3.370    dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/clkb
+    SLR Crossing[0->1]
+    SLICE_X108Y525       FDRE                                         r  dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  mac_rx
+
+Max Delay             7 Endpoints
+Min Delay             7 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.103ns  (logic 0.000ns (0.000%)  route 0.103ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.668ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.668ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.303ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.606ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 3.548ns (routing 2.172ns, distribution 1.376ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  arst (IN)
+                         net (fo=18, unset)           0.103     0.103    dut/rx_frames/fifo_wr_reset_sync/src_rst
+    SLICE_X341Y592       FDRE                                         r  dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.548     3.668    dut/rx_frames/fifo_wr_reset_sync/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X341Y592       FDRE                                         r  dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/rx_boundary_reset/arststages_ff_reg[0]/PRE
+                            (removal check against rising-edge clock mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.046ns  (logic 0.000ns (0.000%)  route 0.046ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.068ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.068ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 2.951ns (routing 1.825ns, distribution 1.126ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  arst (IN)
+                         net (fo=18, unset)           0.046     0.046    dut/rx_boundary_reset/src_arst
+    SLICE_X340Y589       FDPE                                         f  dut/rx_boundary_reset/arststages_ff_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.951     3.068    dut/rx_boundary_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X340Y589       FDPE                                         r  dut/rx_boundary_reset/arststages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  app
+  To Clock:  mac_rx
+
+Max Delay             2 Endpoints
+Min Delay            16 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.871ns  (logic 0.093ns (10.682%)  route 0.778ns (89.318%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.643ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.675ns
+    Source Clock Delay      (SCD):    4.318ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.088ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.176ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.172ns (routing 1.981ns, distribution 2.192ns)
+  Clock Net Delay (Destination): 3.555ns (routing 2.172ns, distribution 1.383ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.068     0.068    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.172     4.318    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/rd_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y593       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X344Y593       FDRE (Prop_DFF2_SLICEL_C_Q)
+                                                      0.093     4.411 r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/Q
+                         net (fo=42, routed)          0.778     5.189    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/src_rst
+    SLICE_X344Y595       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.555     3.675    dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X344Y595       FDRE                                         r  dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.268ns  (logic 0.116ns (43.284%)  route 0.152ns (56.716%))
+  Logic Levels:           0
+  Clock Path Skew:        0.490ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.067ns
+    Source Clock Delay      (SCD):    2.577ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.088ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.176ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.489ns (routing 1.160ns, distribution 1.328ns)
+  Clock Net Delay (Destination): 2.950ns (routing 1.825ns, distribution 1.124ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.489     2.577    dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/WCLK
+    SLR Crossing[0->1]
+    SLICE_X351Y594       RAMD32                                       r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X351Y594       RAMD32 (Prop_B6LUT_SLICEM_CLK_O)
+                                                      0.116     2.693 r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_3/RAMA_D1/O
+                         net (fo=1, routed)           0.152     2.845    dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[1]
+    SLICE_X348Y592       FDRE                                         r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.950     3.067    dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/clkb
+    SLR Crossing[0->1]
+    SLICE_X348Y592       FDRE                                         r  dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[1]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  mac_tx
+
+Max Delay             4 Endpoints
+Min Delay             4 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/tx_frames/rd_reset/arststages_ff_reg[0]/PRE
+                            (recovery check against rising-edge clock mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        0.090ns  (logic 0.000ns (0.000%)  route 0.090ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.436ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.436ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.305ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.611ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 3.316ns (routing 1.378ns, distribution 1.937ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  arst (IN)
+                         net (fo=18, unset)           0.090     0.090    dut/tx_frames/rd_reset/src_arst
+    SLICE_X108Y532       FDPE                                         f  dut/tx_frames/rd_reset/arststages_ff_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.316     3.436    dut/tx_frames/rd_reset/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y532       FDPE                                         r  dut/tx_frames/rd_reset/arststages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 arst
+                            (input port)
+  Destination:            dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.035ns  (logic 0.000ns (0.000%)  route 0.035ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        2.744ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.744ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 2.627ns (routing 1.086ns, distribution 1.541ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  arst (IN)
+                         net (fo=18, unset)           0.035     0.035    dut/tx_frames/fifo_rd_reset_sync/src_rst
+    SLICE_X108Y530       FDRE                                         r  dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.627     2.744    dut/tx_frames/fifo_rd_reset_sync/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  app
+  To Clock:  mac_tx
+
+Max Delay             2 Endpoints
+Min Delay            32 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.535ns  (logic 0.092ns (17.207%)  route 0.443ns (82.793%))
+  Logic Levels:           0
+  Clock Path Skew:        -1.293ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.413ns
+    Source Clock Delay      (SCD):    4.705ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.097ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.193ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.559ns (routing 1.980ns, distribution 2.579ns)
+  Clock Net Delay (Destination): 3.293ns (routing 1.378ns, distribution 1.914ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.068     0.068    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.559     4.705    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/wr_clk
+    SLR Crossing[0->1]
+    SLICE_X114Y532       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X114Y532       FDRE (Prop_AFF2_SLICEL_C_Q)
+                                                      0.092     4.797 r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_wr_rst_ic_reg/Q
+                         net (fo=2, routed)           0.443     5.240    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/src_rst
+    SLICE_X112Y533       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.293     3.413    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/dest_clk
+    SLR Crossing[0->1]
+    SLICE_X112Y533       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wrst_rd_inst/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.219ns  (logic 0.110ns (50.228%)  route 0.109ns (49.772%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.075ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.736ns
+    Source Clock Delay      (SCD):    2.812ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.097ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.193ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.724ns (routing 1.161ns, distribution 1.563ns)
+  Clock Net Delay (Destination): 2.619ns (routing 1.086ns, distribution 1.533ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.724     2.812    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/WCLK
+    SLR Crossing[0->1]
+    SLICE_X109Y529       RAMD32                                       r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X109Y529       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.922 r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_0_13/RAMG_D1/O
+                         net (fo=1, routed)           0.109     3.031    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg0[13]
+    SLICE_X109Y530       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.619     2.736    dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/clkb
+    SLR Crossing[0->1]
+    SLICE_X109Y530       FDRE                                         r  dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_pipe.doutb_reg_reg[13]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  app
+  To Clock:
+
+Max Delay           567 Endpoints
+Min Delay           567 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 app_status_reg[73]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            app_status[73]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.114ns  (logic 0.092ns (80.701%)  route 0.022ns (19.298%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.310ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.620ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.570ns (routing 1.980ns, distribution 2.590ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.068     0.068    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.570     4.716    app_clk
+    SLR Crossing[0->1]
+    SLICE_X110Y524       FDRE                                         r  app_status_reg[73]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X110Y524       FDRE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.092     4.808 r  app_status_reg[73]/Q
+                         net (fo=0)                   0.022     4.830    app_status[73]
+                                                                      r  app_status[73] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 observed_rx_data_reg[344]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            observed_rx_data[344]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.058ns  (logic 0.049ns (84.483%)  route 0.009ns (15.517%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.310ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.620ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.502ns (routing 1.160ns, distribution 1.342ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        2.502     2.590    app_clk
+    SLR Crossing[0->1]
+    SLICE_X337Y592       FDRE                                         r  observed_rx_data_reg[344]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X337Y592       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.049     2.639 r  observed_rx_data_reg[344]/Q
+                         net (fo=0)                   0.009     2.648    observed_rx_data[344]
+                                                                      r  observed_rx_data[344] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_rx
+  To Clock:
+
+Max Delay           162 Endpoints
+Min Delay           162 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rx_status_reg[67]/C
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            rx_status[67]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.114ns  (logic 0.092ns (80.701%)  route 0.022ns (19.298%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.303ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.606ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.074ns (routing 2.498ns, distribution 1.576ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.074     4.220    mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y588       FDRE                                         r  rx_status_reg[67]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y588       FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.092     4.312 r  rx_status_reg[67]/Q
+                         net (fo=0)                   0.022     4.334    rx_status[67]
+                                                                      r  rx_status[67] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rx_status_reg[45]/C
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            rx_status[45]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.056ns  (logic 0.048ns (85.714%)  route 0.008ns (14.286%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.303ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.606ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.418ns (routing 1.466ns, distribution 0.952ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.418     2.506    mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X341Y584       FDRE                                         r  rx_status_reg[45]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X341Y584       FDRE (Prop_FFF2_SLICEM_C_Q)
+                                                      0.048     2.554 r  rx_status_reg[45]/Q
+                         net (fo=0)                   0.008     2.562    rx_status[45]
+                                                                      r  rx_status[45] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_tx
+  To Clock:
+
+Max Delay           468 Endpoints
+Min Delay           468 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 observed_tx_control_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            observed_tx_control[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        0.113ns  (logic 0.092ns (81.416%)  route 0.021ns (18.584%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.305ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.611ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.727ns (routing 1.552ns, distribution 2.174ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.727     3.873    mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  observed_tx_control_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X108Y530       FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     3.965 r  observed_tx_control_reg[1]/Q
+                         net (fo=0)                   0.021     3.986    observed_tx_control[1]
+                                                                      r  observed_tx_control[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 observed_tx_data_reg[336]/C
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            observed_tx_data[336]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.058ns  (logic 0.049ns (84.483%)  route 0.009ns (15.517%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.305ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.611ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.217ns (routing 0.907ns, distribution 1.310ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.217     2.305    mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X99Y516        FDRE                                         r  observed_tx_data_reg[336]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X99Y516        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.049     2.354 r  observed_tx_data_reg[336]/Q
+                         net (fo=0)                   0.009     2.363    observed_tx_data[336]
+                                                                      r  observed_tx_data[336] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  app
+
+Max Delay           435 Endpoints
+Min Delay           435 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 tx_data[265]
+                            (input port)
+  Destination:            app_tx_data_reg[265]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.103ns  (logic 0.000ns (0.000%)  route 0.103ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        4.149ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.149ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.310ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.620ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 4.029ns (routing 1.739ns, distribution 2.291ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  tx_data[265] (IN)
+                         net (fo=0)                   0.103     0.103    tx_data[265]
+    SLICE_X103Y535       FDRE                                         r  app_tx_data_reg[265]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.057     0.057    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        4.029     4.149    app_clk
+    SLR Crossing[0->1]
+    SLICE_X103Y535       FDRE                                         r  app_tx_data_reg[265]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 tx_data[100]
+                            (input port)
+  Destination:            app_tx_data_reg[100]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.034ns  (logic 0.000ns (0.000%)  route 0.034ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.348ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.348ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 3.231ns (routing 1.430ns, distribution 1.801ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  tx_data[100] (IN)
+                         net (fo=0)                   0.034     0.034    tx_data[100]
+    SLICE_X102Y529       FDRE                                         r  app_tx_data_reg[100]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  app_clk_BUFGCE_inst_LOPT_OOC/O
+    X5Y6 (CLOCK_ROOT)    net (fo=3388, routed)        3.231     3.348    app_clk
+    SLR Crossing[0->1]
+    SLICE_X102Y529       FDRE                                         r  app_tx_data_reg[100]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  mac_rx
+
+Max Delay           452 Endpoints
+Min Delay           452 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rx_data[368]
+                            (input port)
+  Destination:            mac_rx_data_reg[368]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.103ns  (logic 0.000ns (0.000%)  route 0.103ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.665ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.665ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.303ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.606ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 3.545ns (routing 2.172ns, distribution 1.373ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  rx_data[368] (IN)
+                         net (fo=0)                   0.103     0.103    rx_data[368]
+    SLICE_X341Y594       FDRE                                         r  mac_rx_data_reg[368]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.545     3.665    mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X341Y594       FDRE                                         r  mac_rx_data_reg[368]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rx_data[160]
+                            (input port)
+  Destination:            mac_rx_data_reg[160]/D
+                            (rising edge-triggered cell FDRE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.034ns  (logic 0.000ns (0.000%)  route 0.034ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.068ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.068ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 2.951ns (routing 1.825ns, distribution 1.125ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  rx_data[160] (IN)
+                         net (fo=0)                   0.034     0.034    rx_data[160]
+    SLICE_X340Y600       FDRE                                         r  mac_rx_data_reg[160]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        2.951     3.068    mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X340Y600       FDRE                                         r  mac_rx_data_reg[160]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  mac_tx
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 tx_ready
+                            (input port)
+  Destination:            mac_tx_ready_reg/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.080ns  (logic 0.000ns (0.000%)  route 0.080ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        3.427ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.427ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.305ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.611ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Destination): 3.307ns (routing 1.378ns, distribution 1.929ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  tx_ready (IN)
+                         net (fo=0)                   0.080     0.080    tx_ready
+    SLICE_X108Y530       FDRE                                         r  mac_tx_ready_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057     0.057    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     0.120 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        3.307     3.427    mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  mac_tx_ready_reg/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 tx_ready
+                            (input port)
+  Destination:            mac_tx_ready_reg/D
+                            (rising edge-triggered cell FDRE clocked by mac_tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.037ns  (logic 0.000ns (0.000%)  route 0.037ns (100.000%))
+  Logic Levels:           0
+  Clock Path Skew:        2.744ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.744ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 2.627ns (routing 1.086ns, distribution 1.541ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  tx_ready (IN)
+                         net (fo=0)                   0.037     0.037    tx_ready
+    SLICE_X108Y530       FDRE                                         r  mac_tx_ready_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_tx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk_BUFG_LOPT_OOC
+    BUFGCE_X6Y15         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  mac_tx_clk_BUFGCE_inst_LOPT_OOC/O
+    X3Y6 (CLOCK_ROOT)    net (fo=2119, routed)        2.627     2.744    mac_tx_clk
+    SLR Crossing[0->1]
+    SLICE_X108Y530       FDRE                                         r  mac_tx_ready_reg/C

@@ -1,0 +1,32 @@
+REG dut/tx_frames/wr_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=app LOC=SLICE_X113Y535
+REG dut/tx_frames/wr_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=app LOC=SLICE_X113Y535
+REG dut/tx_frames/wr_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=app LOC=SLICE_X113Y535
+REG dut/tx_frames/rd_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y532
+REG dut/tx_frames/rd_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y532
+REG dut/tx_frames/rd_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y532
+REG dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=app LOC=SLICE_X116Y532
+REG dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=app LOC=SLICE_X116Y532
+REG dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=app LOC=SLICE_X116Y532
+REG dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y530
+REG dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y530
+REG dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=mac_tx LOC=SLICE_X108Y530
+REG dut/rx_frames/wr_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X344Y587
+REG dut/rx_frames/wr_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X344Y587
+REG dut/rx_frames/wr_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X344Y587
+REG dut/rx_frames/rd_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=app LOC=SLICE_X351Y595
+REG dut/rx_frames/rd_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=app LOC=SLICE_X351Y595
+REG dut/rx_frames/rd_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=app LOC=SLICE_X351Y595
+REG dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X341Y592
+REG dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X341Y592
+REG dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X341Y592
+REG dut/rx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0] ASYNC_REG=1 CLOCK=app LOC=SLICE_X346Y595
+REG dut/rx_frames/fifo_rd_reset_sync/syncstages_ff_reg[1] ASYNC_REG=1 CLOCK=app LOC=SLICE_X346Y595
+REG dut/rx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2] ASYNC_REG=1 CLOCK=app LOC=SLICE_X346Y595
+REG dut/rx_boundary_reset/arststages_ff_reg[0] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X340Y589
+REG dut/rx_boundary_reset/arststages_ff_reg[1] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X340Y589
+REG dut/rx_boundary_reset/arststages_ff_reg[2] ASYNC_REG=1 CLOCK=mac_rx LOC=SLICE_X340Y589
+FIFO_RESET dut/tx_frames/descriptors/rst STARTPOINTS=dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/tx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2]
+FIFO_RESET dut/tx_frames/releases/rst STARTPOINTS=dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2]
+FIFO_RESET dut/rx_frames/descriptors/rst STARTPOINTS=dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[2]
+FIFO_RESET dut/rx_frames/releases/rst STARTPOINTS=dut/rx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2]/C CELLS=dut/rx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2]
+RESET_TOPOLOGY_PASS: local chains only; no whole-system RDC signoff

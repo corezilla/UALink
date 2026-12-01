@@ -1,0 +1,42 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 07:50:04 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : mrmac_datapath_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                   Instance                   |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| mrmac_datapath_probe                         |                             (top) |       2073 |       2041 |      32 |    0 | 7321 |     10 |      2 |    0 |          0 |
+|   (mrmac_datapath_probe)                     |                             (top) |          0 |          0 |       0 |    0 | 2085 |      0 |      0 |    0 |          0 |
+|   dut                                        |       ualink_mrmac_debug_datapath |       2073 |       2041 |      32 |    0 | 5236 |     10 |      2 |    0 |          0 |
+|     (dut)                                    |       ualink_mrmac_debug_datapath |          9 |          9 |       0 |    0 |  452 |      0 |      0 |    0 |          0 |
+|     rx_frames                                |  ualink_frame_cdc__parameterized0 |       1056 |       1040 |      16 |    0 | 2415 |      5 |      1 |    0 |          0 |
+|       (rx_frames)                            |  ualink_frame_cdc__parameterized0 |        942 |        942 |       0 |    0 | 2155 |      5 |      1 |    0 |          0 |
+|       descriptors                            |                    xpm_fifo_async |         61 |         49 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|         gnuram_async_fifo.xpm_fifo_base_inst |                     xpm_fifo_base |         61 |         49 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|       releases                               |    xpm_fifo_async__parameterized0 |         53 |         49 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
+|         gnuram_async_fifo.xpm_fifo_base_inst |     xpm_fifo_base__parameterized0 |         53 |         49 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
+|     tx_frames                                |                  ualink_frame_cdc |       1008 |        992 |      16 |    0 | 2366 |      5 |      1 |    0 |          0 |
+|       (tx_frames)                            |                  ualink_frame_cdc |        887 |        887 |       0 |    0 | 2106 |      5 |      1 |    0 |          0 |
+|       descriptors                            |                 xpm_fifo_async__1 |         65 |         53 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|         gnuram_async_fifo.xpm_fifo_base_inst |                  xpm_fifo_base__1 |         65 |         53 |      12 |    0 |  140 |      0 |      0 |    0 |          0 |
+|       releases                               | xpm_fifo_async__parameterized0__1 |         56 |         52 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
+|         gnuram_async_fifo.xpm_fifo_base_inst |  xpm_fifo_base__parameterized0__1 |         56 |         52 |       4 |    0 |  108 |      0 |      0 |    0 |          0 |
++----------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

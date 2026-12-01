@@ -1,0 +1,140 @@
+{
+  "base_commit": "d2c474bc9e186f3ce3e89c05a36c82d90c78e009",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "sources": {
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "verification/physical/mrmac_datapath_probe.sv": "9afe70e075ef1adc931cbbd849d23f46f5c93ca38afcb6f72b96b674120609cb",
+    "scripts/ma_x3_mrmac_datapath_ooc.tcl": "052f29d14ba4b05e494b5a2d2f98f0ee963da6dc6bc851d5793bf375430ef05a"
+  },
+  "remote_source_hash_match": true,
+  "physical": {
+    "duplex": {
+      "scope": "registered_fixture_internal_only",
+      "setup_slack_ns": 0.342,
+      "hold_slack_ns": 0.03,
+      "period_ns": {
+        "app": 3.333,
+        "mac_tx": 2.56,
+        "mac_rx": 2.56
+      },
+      "dut_resources": {
+        "LUT_total": 2073,
+        "LUTRAM": 32,
+        "FF": 5236,
+        "RAMB36": 10,
+        "RAMB18": 2
+      },
+      "CDC": {
+        "CDC-3_info": 8,
+        "CDC-15_warning": 48,
+        "CDC-26_warning": 9
+      },
+      "reset_audit": "PASS: 9 chains x 3 ASYNC_REG FF; 4 FIFO rst from proper third-stage cells",
+      "DRC": "1 RTSTAT-10 warning on virtual output nets",
+      "no_clock": 0,
+      "unconstrained_internal_endpoints": 0
+    }
+  },
+  "DCP": {
+    "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/mrmac_datapath_routed.dcp",
+    "sha256": "9dbf2d0d2a5c8cd45106ab94bb4a5f30f1d423bf64771976563413a6d14562dc"
+  },
+  "postroute_SDF": "NOT_RUN",
+  "whole_system_CDC_RDC": "NOT_SIGNED_OFF",
+  "MAC_GT_board": "NOT_RUN",
+  "artifacts": [
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/result.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/result.txt",
+      "downloaded_sha256": "a7ca0e1dd68ea29c790ae2657191efdc16df6d249b41dfc1856ec1663fb50c93",
+      "stored_sha256": "a7ca0e1dd68ea29c790ae2657191efdc16df6d249b41dfc1856ec1663fb50c93",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/utilization.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/utilization.rpt",
+      "downloaded_sha256": "22d95d4645bf7f0f367e96bf3888e8687829861173dda67fd03f7f1689a1a83d",
+      "stored_sha256": "8b0174f920a182ef7a7c2308ebb24656d16e9c3be4471ce8f8f123d2ecbf6b25",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/timing.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/timing.rpt",
+      "downloaded_sha256": "bee307f0cde29c64af064531d92a48afaa5dd1127a0f5718a05ef4c43858ea78",
+      "stored_sha256": "96a4ce2e64ab74d07b495af0646d0cafd4a52cfa473ad6a9982638d30b4c313d",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/cdc.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/cdc.rpt",
+      "downloaded_sha256": "7f145f256f653c37683af89b2ba6f434a931747018c8135202bad27df69b90c1",
+      "stored_sha256": "f3667436c801127e776290defd700ba188d97a3fd726056f8e7aaec97db76ed0",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/exceptions.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/exceptions.rpt",
+      "downloaded_sha256": "5f6a30badc9708f11278eb72ca196dfe73fac0b65a1539475ab8c66d6a334214",
+      "stored_sha256": "7cc24fb172599310a9a1e699435a0550913415c6d9a654d785aacd0a27dfc9c8",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/clocks.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/clocks.rpt",
+      "downloaded_sha256": "2c8a6080f01ae83a67b0ef02c3db83415c0ce01ca2e7b4d1e459dd5343257656",
+      "stored_sha256": "d4a0e3327a112076f14ca6fa437424afb56de89f1bf0495aff8ffdd2362ee9fd",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/route.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/route.rpt",
+      "downloaded_sha256": "ddba58e4026ae74409bc8f4b40c6104bae5c2ebd4695f639f0489cb6368618b0",
+      "stored_sha256": "663bdcb1513781ae8b5e5dab5d31b5f90e2ffbdc09cfc4164b0935d0b6fbdca8",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/drc.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/drc.rpt",
+      "downloaded_sha256": "d0067297cc41fc1bf99fe530637d311e73b2da8ecd186d3cc9639bc9d6d20771",
+      "stored_sha256": "0d01ecb63ad67841d59ed0d30852bd5a2080c463ebcdd293f8b135c8aedce5be",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/setup_paths.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/setup_paths.rpt",
+      "downloaded_sha256": "5a23fb11b30cf068dd98fb1cd778e93741d24603351088644e7c44ab132b9793",
+      "stored_sha256": "23f1f13ab93842430c07ea2f13e7dcd64c1e0ee02c9d0af94e3205acf82f0d88",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/hold_paths.rpt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/hold_paths.rpt",
+      "downloaded_sha256": "076aa811dc23c96bf385cbea0ae12692be97636de8900031dac3854828b8be66",
+      "stored_sha256": "5d4a83f640ab502df591818aadad220a12f0e3137fd8ae59ca11a76de8e7537f",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/reset_topology.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/reset_topology.txt",
+      "downloaded_sha256": "2be1231896973e74f211fe612890eb95ff3bd03688ad4892cc79b11753a7c804",
+      "stored_sha256": "2be1231896973e74f211fe612890eb95ff3bd03688ad4892cc79b11753a7c804",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_physical_2026-12-02/console.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-physical-20261202-r1/ooc/../console.txt",
+      "downloaded_sha256": "b66adb4ba008b43b6d89fa0f93941581c261a072c02c5007a5f84c56822be966",
+      "stored_sha256": "2a3077214f4f627067150ea0fad7c30f058c0c970426e23704680cee5b810a67",
+      "normalization": "trailing whitespace and final blank lines only"
+    }
+  ],
+  "local_checks": {
+    "optical_script_unittests": "3 PASS",
+    "generated_ABI": "PASS",
+    "contracts": "PASS",
+    "functional_RTL_modified": false
+  }
+}

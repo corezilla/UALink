@@ -62,10 +62,17 @@ def check():
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
         if u['id'] != 'C11':
-            assert u['physical_acceptance'] == 'NOT_RUN'
             if u['id'] == 'C12':
                 assert u['boundary'] == 'standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding'
                 assert (ROOT / u['contract']).exists()
+                assert u['physical_acceptance'] in ('NOT_RUN', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD', 'OOC_INTERNAL_TIMING_FAIL_NOT_BOARD')
+                if u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD':
+                    assert u['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                    physical = read(u['physical_evidence'])['physical']['duplex']
+                    assert physical['setup_slack_ns'] >= 0 and physical['hold_slack_ns'] >= 0
+                    assert physical['scope'] == 'registered_fixture_internal_only'
+            else:
+                assert u['physical_acceptance'] == 'NOT_RUN'
         else:
             assert u['boundary'] == 'standalone_debug_frame_leaf_no_Core_bearer_or_board_binding'
             assert (ROOT / u['contract']).exists()

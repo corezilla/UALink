@@ -1,0 +1,8 @@
+test_configuration_readback_guard (verification.tests.test_optical_ip_probe.OpticalProbeTests.test_configuration_readback_guard) ... ok
+test_loopback_oracle_requires_complete_success (verification.tests.test_optical_ip_probe.OpticalProbeTests.test_loopback_oracle_requires_complete_success) ... ok
+test_scripts_are_complete_tcl (verification.tests.test_optical_ip_probe.OpticalProbeTests.test_scripts_are_complete_tcl) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.074s
+
+OK

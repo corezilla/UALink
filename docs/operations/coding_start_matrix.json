@@ -173,10 +173,14 @@
       "implementation": "RTL_DUPLEX_C11_BUFFERS_WITH_REGISTERED_RX_AND_KEEP_CODEC",
       "runtime_acceptance": "REAL_XPM_SIM_PASS",
       "scope": "engineering_leaf_only",
-      "physical_acceptance": "NOT_RUN",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
       "contract": "docs/interfaces/MRMAC_DEBUG_DATAPATH.md",
       "evidence": "reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md",
-      "boundary": "standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding"
+      "boundary": "standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding",
+      "physical_evidence": "reports/implementation/mrmac_datapath_physical_2026-12-02/confirmation.json",
+      "additional_evidence": [
+        "reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md"
+      ]
     }
   ]
 }

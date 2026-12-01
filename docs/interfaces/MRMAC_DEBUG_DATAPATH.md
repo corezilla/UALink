@@ -13,4 +13,4 @@ SLOT_COUNT默认16（每方向24 KiB），2/4/8仅作参数功能压力测试。
 
 状态/计数不跨域直接合并：tx_app_active/fault及tx_published/dropped/bad归app_clk；tx_mac_active/fault及tx_delivered归mac_tx_clk；rx_mac_active/fault及rx_published/dropped/bad/no_slot/resync归mac_rx_clk；rx_app_active/fault及rx_delivered归app_clk。均为原始诊断，不能直接作为管理域一致快照、link_ready或完整排空证明。tx_dropped含不合法输入帧，不表示MAC线侧丢包。
 
-FCS插入/剥除、MAC最大帧长、实际MRMAC用户口接线、GT/refclk/模块控制与管理绑定仍OPEN。C12测试使用真实XPM和用户口激励，不提供MAC行为替身、不宣称真实MRMAC/GT联仿。C11已有物理结果不能外推本组合模块，C12综合/STA/CDC/RDC均NOT_RUN。
+FCS插入/剥除、MAC最大帧长、实际MRMAC用户口接线、GT/refclk/模块控制与管理绑定仍OPEN。C12测试使用真实XPM和用户口激励，不提供MAC行为替身、不宣称真实MRMAC/GT联仿。C11已有物理结果不能外推本组合模块，C15已补C12组合的内部夹具布局布线，setup/hold通过；实际范围与CDC警告检查见[C15报告](../../reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md)，整系统STA/CDC/RDC仍未签核。

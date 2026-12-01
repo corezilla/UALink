@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.7 |
+| Document Version | 0.1.0-draft.8 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -111,3 +111,5 @@ wr_published/wr_dropped与分类计数仅在写域，rd_delivered在读域；管
 ## C12用户口组合增量（2026-12-02）
 
 新增`ualink_mrmac_debug_datapath`组合两个C11和keep codec，RX入口一拍寄存且没有ready，TX使用C11已寄存的弹性输出；三时钟域共用隔离reset，按各本地域导出状态/诊断。端口与域归属完整引用[C12合同](../../interfaces/MRMAC_DEBUG_DATAPATH.md)，不在此重复HIFM或C11内部设计。该组合仍未实例化真实MRMAC/GT或连接Core；功能、物理范围见[实施报告](../../../reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md)。
+
+C15对C12默认16槽的三时钟注册边界组合完成VP1502布局布线，内部WNS/WHS为+0.342/+0.030ns；资源、复位拓扑和CDC警告解释见[C15报告](../../../reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md)。不外推真实MAC/GT、外部IO/reset或板级签核。

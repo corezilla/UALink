@@ -1,0 +1,769 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 07:50:32 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 10 -file setup_paths.rpt
+| Design            : mrmac_datapath_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.342ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.069ns  (logic 0.708ns (34.219%)  route 1.361ns (65.781%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.664ns = ( 6.224 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.433ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.544ns (routing 2.172ns, distribution 1.372ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.282     6.118    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X343Y591       LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.088     6.206 r  dut/rx_frames/wr_busy_slots[3]_i_1__0/O
+                         net (fo=1, routed)           0.074     6.280    dut/rx_frames/wr_busy_slots[3]_i_1__0_n_0
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.544     6.224    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[3]/C
+                         clock pessimism              0.433     6.657
+                         clock uncertainty           -0.041     6.616
+    SLICE_X343Y591       FDCE (Setup_EFF2_SLICEM_C_D)
+                                                      0.006     6.622    dut/rx_frames/wr_busy_slots_reg[3]
+  -------------------------------------------------------------------
+                         required time                          6.622
+                         arrival time                          -6.280
+  -------------------------------------------------------------------
+                         slack                                  0.342
+
+Slack (MET) :             0.394ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[7]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.018ns  (logic 0.670ns (33.199%)  route 1.348ns (66.801%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.664ns = ( 6.224 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.433ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.544ns (routing 2.172ns, distribution 1.372ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.289     6.125    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X343Y591       LUT6 (Prop_D6LUT_SLICEM_I2_O)
+                                                      0.050     6.175 r  dut/rx_frames/wr_busy_slots[7]_i_1__0/O
+                         net (fo=1, routed)           0.054     6.229    dut/rx_frames/wr_busy_slots[7]_i_1__0_n_0
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.544     6.224    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X343Y591       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[7]/C
+                         clock pessimism              0.433     6.657
+                         clock uncertainty           -0.041     6.616
+    SLICE_X343Y591       FDCE (Setup_DFF2_SLICEM_C_D)
+                                                      0.007     6.623    dut/rx_frames/wr_busy_slots_reg[7]
+  -------------------------------------------------------------------
+                         required time                          6.623
+                         arrival time                          -6.229
+  -------------------------------------------------------------------
+                         slack                                  0.394
+
+Slack (MET) :             0.403ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[8]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.072ns  (logic 0.668ns (32.246%)  route 1.404ns (67.755%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.682ns = ( 6.242 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.477ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.562ns (routing 2.172ns, distribution 1.390ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.340     6.177    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X346Y590       LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.048     6.225 r  dut/rx_frames/wr_busy_slots[8]_i_1__0/O
+                         net (fo=1, routed)           0.058     6.283    dut/rx_frames/wr_busy_slots[8]_i_1__0_n_0
+    SLICE_X346Y590       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.562     6.242    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y590       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[8]/C
+                         clock pessimism              0.477     6.719
+                         clock uncertainty           -0.041     6.678
+    SLICE_X346Y590       FDCE (Setup_BFF2_SLICEL_C_D)
+                                                      0.008     6.686    dut/rx_frames/wr_busy_slots_reg[8]
+  -------------------------------------------------------------------
+                         required time                          6.686
+                         arrival time                          -6.283
+  -------------------------------------------------------------------
+                         slack                                  0.403
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_dropped_reg[30]/CE
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.959ns  (logic 0.620ns (31.646%)  route 1.339ns (68.354%))
+  Logic Levels:           6  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 r  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 f  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 r  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 r  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.334     6.170    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[30]/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y593       FDCE (Setup_GFF_SLICEM_C_CE)
+                                                     -0.090     6.575    dut/rx_frames/wr_dropped_reg[30]
+  -------------------------------------------------------------------
+                         required time                          6.575
+                         arrival time                          -6.170
+  -------------------------------------------------------------------
+                         slack                                  0.405
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_dropped_reg[31]/CE
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.959ns  (logic 0.620ns (31.646%)  route 1.339ns (68.354%))
+  Logic Levels:           6  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 r  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 f  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 r  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 r  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.334     6.170    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[31]/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y593       FDCE (Setup_HFF_SLICEM_C_CE)
+                                                     -0.090     6.575    dut/rx_frames/wr_dropped_reg[31]
+  -------------------------------------------------------------------
+                         required time                          6.575
+                         arrival time                          -6.170
+  -------------------------------------------------------------------
+                         slack                                  0.405
+
+Slack (MET) :             0.406ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[9]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.069ns  (logic 0.648ns (31.322%)  route 1.421ns (68.678%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.682ns = ( 6.242 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.477ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.562ns (routing 2.172ns, distribution 1.390ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.351     6.188    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X346Y590       LUT6 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.028     6.216 r  dut/rx_frames/wr_busy_slots[9]_i_1__0/O
+                         net (fo=1, routed)           0.064     6.280    dut/rx_frames/wr_busy_slots[9]_i_1__0_n_0
+    SLICE_X346Y590       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.562     6.242    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y590       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[9]/C
+                         clock pessimism              0.477     6.719
+                         clock uncertainty           -0.041     6.678
+    SLICE_X346Y590       FDCE (Setup_CFF2_SLICEL_C_D)
+                                                      0.008     6.686    dut/rx_frames/wr_busy_slots_reg[9]
+  -------------------------------------------------------------------
+                         required time                          6.686
+                         arrival time                          -6.280
+  -------------------------------------------------------------------
+                         slack                                  0.406
+
+Slack (MET) :             0.406ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_busy_slots_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        2.053ns  (logic 0.649ns (31.617%)  route 1.404ns (68.383%))
+  Logic Levels:           7  (LOOKAHEAD8=1 LUT5=2 LUT6=2 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.067ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.668ns = ( 6.228 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.477ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.548ns (routing 2.172ns, distribution 1.375ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 f  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 r  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 f  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 f  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.339     6.176    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X347Y589       LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.029     6.205 r  dut/rx_frames/wr_busy_slots[1]_i_1__0/O
+                         net (fo=1, routed)           0.059     6.264    dut/rx_frames/wr_busy_slots[1]_i_1__0_n_0
+    SLICE_X347Y589       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.548     6.228    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X347Y589       FDCE                                         r  dut/rx_frames/wr_busy_slots_reg[1]/C
+                         clock pessimism              0.477     6.704
+                         clock uncertainty           -0.041     6.663
+    SLICE_X347Y589       FDCE (Setup_BFF2_SLICEM_C_D)
+                                                      0.007     6.670    dut/rx_frames/wr_busy_slots_reg[1]
+  -------------------------------------------------------------------
+                         required time                          6.670
+                         arrival time                          -6.264
+  -------------------------------------------------------------------
+                         slack                                  0.406
+
+Slack (MET) :             0.409ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_dropped_reg[28]/CE
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.955ns  (logic 0.620ns (31.715%)  route 1.335ns (68.285%))
+  Logic Levels:           6  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 r  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 f  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 r  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 r  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.329     6.166    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[28]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[28]/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y593       FDCE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.090     6.575    dut/rx_frames/wr_dropped_reg[28]
+  -------------------------------------------------------------------
+                         required time                          6.575
+                         arrival time                          -6.166
+  -------------------------------------------------------------------
+                         slack                                  0.409
+
+Slack (MET) :             0.409ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_dropped_reg[29]/CE
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.955ns  (logic 0.620ns (31.715%)  route 1.335ns (68.285%))
+  Logic Levels:           6  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 r  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 f  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 r  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 r  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.329     6.166    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[29]/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y593       FDCE (Setup_FFF_SLICEM_C_CE)
+                                                     -0.090     6.575    dut/rx_frames/wr_dropped_reg[29]
+  -------------------------------------------------------------------
+                         required time                          6.575
+                         arrival time                          -6.166
+  -------------------------------------------------------------------
+                         slack                                  0.409
+
+Slack (MET) :             0.411ns  (required time - arrival time)
+  Source:                 dut/rx_frames/v_first_reg_replica/C
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/rx_frames/wr_dropped_reg[26]/CE
+                            (rising edge-triggered cell FDCE clocked by mac_rx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             mac_rx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.560ns  (mac_rx rise@2.560ns - mac_rx rise@0.000ns)
+  Data Path Delay:        1.954ns  (logic 0.620ns (31.727%)  route 1.334ns (68.273%))
+  Logic Levels:           6  (LOOKAHEAD8=1 LUT5=2 LUT6=1 LUTCY1=1 LUTCY2=1)
+  Clock Path Skew:        -0.065ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.670ns = ( 6.230 - 2.560 )
+    Source Clock Delay      (SCD):    4.211ns
+    Clock Pessimism Removal (CPR):    0.476ns
+  Clock Uncertainty:      0.041ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.082ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      4.065ns (routing 2.498ns, distribution 1.567ns)
+  Clock Net Delay (Destination): 3.550ns (routing 2.172ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_rx rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.068     0.068    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        4.065     4.211    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X346Y591       FDCE                                         r  dut/rx_frames/v_first_reg_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X346Y591       FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.092     4.303 f  dut/rx_frames/v_first_reg_replica/Q
+                         net (fo=22, routed)          0.312     4.615    dut/rx_frames/commit_data_reg[1]_i_1__0/I1
+    SLICE_X346Y591       LUTCY2 (Prop_B6LUT_SLICEL_I1_GE)
+                                                      0.118     4.733 r  dut/rx_frames/commit_data_reg[1]_i_1__0/LUTCY2_INST/GE
+                         net (fo=1, routed)           0.015     4.748    dut/rx_frames/commit_data_reg[1]_i_1__0_n_0
+    SLICE_X346Y591       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEL_GEB_COUTD)
+                                                      0.113     4.861 r  dut/rx_frames/commit_data_reg[8]_i_2__0/COUTD
+                         net (fo=2, routed)           0.011     4.872    dut/rx_frames/commit_data_reg[4]_i_1__0/I4
+    SLICE_X346Y591       LUTCY1 (Prop_E5LUT_SLICEL_I4_O)
+                                                      0.063     4.935 r  dut/rx_frames/commit_data_reg[4]_i_1__0/LUTCY1_INST/O
+                         net (fo=4, routed)           0.237     5.173    dut/rx_frames/commit_data_reg[4]_i_1__0_n_1
+    SLICE_X344Y591       LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.117     5.290 f  dut/rx_frames/frame_bytes[8]_i_4__0/O
+                         net (fo=10, routed)          0.194     5.483    dut/rx_frames/frame_bytes[8]_i_4__0_n_0
+    SLICE_X344Y592       LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.088     5.571 r  dut/rx_frames/frame_bad_i_3__0/O
+                         net (fo=6, routed)           0.236     5.808    dut/rx_frames/v_first_reg_0
+    SLICE_X344Y592       LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.029     5.837 r  dut/rx_frames/wr_dropped[0]_i_1__0/O
+                         net (fo=48, routed)          0.329     6.165    dut/rx_frames/wr_dropped[0]_i_1__0_n_0
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[26]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_rx rise edge)     2.560     2.560 r
+                                                      0.000     2.560 r  mac_rx_clk (IN)
+                         net (fo=0)                   0.057     2.617    mac_rx_clk_BUFG_LOPT_OOC
+    BUFGCE_X2Y19         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     2.680 r  mac_rx_clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y7 (CLOCK_ROOT)    net (fo=1922, routed)        3.550     6.230    dut/rx_frames/mac_rx_clk
+    SLR Crossing[0->1]
+    SLICE_X345Y593       FDCE                                         r  dut/rx_frames/wr_dropped_reg[26]/C
+                         clock pessimism              0.476     6.706
+                         clock uncertainty           -0.041     6.665
+    SLICE_X345Y593       FDCE (Setup_CFF_SLICEM_C_CE)
+                                                     -0.089     6.576    dut/rx_frames/wr_dropped_reg[26]
+  -------------------------------------------------------------------
+                         required time                          6.576
+                         arrival time                          -6.165
+  -------------------------------------------------------------------
+                         slack                                  0.411

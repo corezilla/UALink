@@ -15,3 +15,5 @@
 `ma_x3_frame_cdc_audit.tcl <routed-dcp> <fresh-report-directory>`：只读布局后检查点，核对四条XPM复位链的3级ASYNC_REG、时钟及FIFO reset第3级来源；不替代整系统CDC/RDC签核。
 
 `ma_x3_mrmac_datapath_sim.sh`：新目录中验证C12双向用户口，使用真实XPM、2/4/8/16槽，需Vivado2025.2；仅用户口激励，不是MAC/GT行为仿真。可选unittest入口为`verification.tests.test_mrmac_datapath_rtl`。
+
+`ma_x3_mrmac_datapath_ooc.tcl <fresh-output-directory>`：C15双向16槽三时钟注册边界小样；输出资源、setup/hold、CDC/DRC和复位拓扑报告。不是MAC/GT或板级签核。

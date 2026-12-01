@@ -29,7 +29,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 需要用户/平台交付提供：
 
 1. 正式UALink规范正文或已选控制器/VIP的接口/向量位置，以及目标版本/profile。
-2. 已选光口IP配置及光口增量连接（模块、通道、pin/refclk/用户时钟/接口）；MA-X3顶层/构建/基础约束直接复用HIFM。
+2. 光口增量连接（模块、通道、pin/refclk、Si5341、FEC/对端约束）；100G MRMAC配置/许可/用户口已有本地证据，MA-X3顶层/构建/基础约束直接复用HIFM。
 3. 本项目在既有HIFM版本上落实UALink管理分组/DDR子区/端口与ID分配、消费可见性/同步API合同；不要求重复交付或验证HIFM基础工程。
 
 未得到这些输入时，以上对象保留OPEN/BLOCKED；没有占位实现、fake done、假定时钟或伪造互通/全部编码完成。纯工程子模块仍可独立演进，但不能因此关闭这些完整系统缺口。
@@ -39,3 +39,5 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 C13已补纯主机有限job参数校验及离线validate-job入口（原C02范围），见[C13报告](../../reports/implementation/C13_JOB_VALIDATION_2026-12-02.md)。不访问设备；不是完整run_ctrl、设备报告schema、真实CLI或HIFM资源授权。
 
 C14已补归档结果的离线语义检查，见[C14报告](../../reports/implementation/C14_RESULT_VALIDATION_2026-12-02.md)；UNKNOWN/首错窗口/验证范围保留真实含义。结果文件检查不代替设备一致读取或工作流完整性结论。
+
+C15已补C12双向组合的三时钟内部夹具物理结果（setup/hold通过、CDC警告及复位审计留证），见[C15报告](../../reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md)。不关闭真实MAC/GT/板卡或整系统签核门禁。

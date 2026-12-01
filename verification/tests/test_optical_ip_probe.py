@@ -29,7 +29,7 @@ puts "PASS readback guard"
         self.assertIn('PASS readback guard',run.stdout)
 
     def test_scripts_are_complete_tcl(self):
-        for name in ('ma_x3_optical_ip_probe.tcl','ma_x3_optical_config_probe.tcl','ma_x3_mrmac_example.tcl','ma_x3_mrmac_example_sim.tcl','ma_x3_frame_cdc_ooc.tcl','ma_x3_frame_cdc_audit.tcl'):
+        for name in ('ma_x3_optical_ip_probe.tcl','ma_x3_optical_config_probe.tcl','ma_x3_mrmac_example.tcl','ma_x3_mrmac_example_sim.tcl','ma_x3_frame_cdc_ooc.tcl','ma_x3_frame_cdc_audit.tcl','ma_x3_mrmac_datapath_ooc.tcl'):
             script='set f [open {'+str(ROOT/'scripts'/name)+'} r]\nputs [info complete [read $f]]\nclose $f\n'
             run=subprocess.run(['tclsh'],input=script,capture_output=True,text=True)
             self.assertEqual(run.returncode,0,run.stderr)
