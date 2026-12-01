@@ -31,3 +31,11 @@ bitmap512B外加局部保持/计数；word_q同步读后才用，payload无需re
 ctx握手捕获→范围检查→相邻64B块摘要准备→字节生成→输出保持。ID2对两个相邻对齐块预先XOR，只以7bit偏移选块与6bit局部字节位置；不复制64条64bit地址加法。ID1只做低字节模加减。每beat后地址加64，最后短尾数据/BE置0。数据寄存不reset清零，以valid约束可见；不会输出旧payload。
 
 单上下文/tag由父级保留；长度1..256、地址>=logical_base、逻辑范围无64bit溢出、pattern0..2且tag在配置范围内。非法捕获上下文sticky fault，不发布数据。输出stall期间字段稳定，输入ready不组合依赖输出ready。不是线速承诺，生产II/映射/STA尚待实际验证；生成的同一模式可供WRITE或READ独立期望，禁止从收到的数据反推seed/期望。
+
+## C10预计算与watchdog
+
+`ualink_prepare_arithmetic`捕获timeout_us32/timer_hz32/span64/transfer16，准备阶段用64bit乘积及同一迭代divider依次计算ceil(us×Hz/1e6)、floor(span/transfer)。非法Hz/us拒绝9、长度拒绝4、span不足拒绝5（ABI候选reject码）；结果稳定至消费。它不验证整个descriptor/能力/资源或绑定真实时钟，不能当完整job VALIDATE。
+
+`ualink_watchdog`消费本时钟域now_tick64/timer_valid，arm握手锁存阈值1..2^63-1与起点；expired/fault持有到非active时ack。重复arm不能延长期限；忙时arm_valid可等待，但父级只能为新episode提交一次，旧arm在fire后必须撤下。active时ack无权取消计时，置fault4且仍保留原起点。模减法处理tick回绕；半周期歧义fault2、timer失效fault3、非法阈值fault1。正常到期仅expired，不自动停止外部valid、不释放tag/DDR或报告ABORTED。
+
+若本模块clk停止，模块本身不能自报超时；管理/主机有界等待必须报告UNKNOWN。这里不增加跨域时钟/复位，也不定义DL标准timer。逻辑/诊断输出需要父级局部寄存分发，不直接组合接全片CE。所有真实频率/CDC/STA仍待绑定。

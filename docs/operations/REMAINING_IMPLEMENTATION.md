@@ -1,0 +1,35 @@
+# 完整编码交付的剩余项
+
+2026-12-01；这是当前实现状态，不将独立叶子单元当作完整IP。用户要求所有编码完成，本目标尚未实现。逐批仍须fullreview/修正/验证/commit/push后才进入下一批。
+
+## 本轮已实现
+
+C07本地多tag拥有权/UNKNOWN隔离；C08 ADD64旧值集合；C09模式RTL；C10硬件准备算术/divider/watchdog。之前C01—06的编解码、资源计账、单槽组装/响应保持、READ校验和字节规划保持已有范围。每个实际文件/测试证据见对应reports/implementation与docs/reviews/code-batch-*，不是完整admission/scoreboard/DDR/协议/CLI。
+
+## 必须继续实现，不能标完成的部分
+
+| 对象 | 尚缺实现 | 现在需要的输入/冻结出口 |
+|---|---|---|
+| 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：目标版本/profile、合法取得正文/勘误、逐字段条款表与独立向量；不把对象序列化做成私有“UALink” |
+| 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
+| 光口 | 已选控制器IP/生成参数、TX/RX用户口、PCS/FEC/SerDes连接、专用初始化/复位、CDC/整单元缓冲/诊断与单板/双板闭环 | OI-03：具体IP/版本/许可/模式、用户宽度/时钟/暂停/MTU、模块/通道/pin/refclk；顶层直接复用HIFM现有工程；本地只有硬件手册/资源候选，不能常量ready或自选隧道 |
+| HIFM寄存器/DDR绑定 | 新字段接真实管理分发、buffer分区/保护、payload硬件拆分/重组、prefetch/target仲裁、返回路由/真正可见性 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
+| 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
+| 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |
+| 全量验证与物理交付 | CLI→真实RTL→真实光口/DDR链路、生产参数映射/综合/STA/CDC/RDC/板卡/独立标准对端 | 同版本RTL/IP/XDC/工具/器件及交付证据；当前单元仿真不是这一层完成 |
+
+## 本轮核对所得的实际依赖
+
+官网规范目录仍列Common2.0及200G DL/PL2.0：[官方入口](https://ualinkconsortium.org/specification/)。仓库references/specs当前只有说明，未取得正文/黄金码字；本轮未提交身份表单或接受下载协议，不把白皮书替代条款。
+
+已有HIFM源码可确认真实管理请求为group/instance/offset/count/data，fc4_axi_noc_port提供512bit AXI边界，已有fc4_replay.Mmio读写和DMA工具可复用。这是当前工作树的接口证据；MA-X3可构建顶层按用户确认直接复用HIFM，不再要求重新提供。新增地址/全局同步/可见性仍按实际使用处绑定；HIFM工具README本身仍标物理BAR/驱动/DDR地址待绑定。来源指纹见 [implementation_dependencies.json](implementation_dependencies.json)。未修改HIFM。
+
+需要用户/平台交付提供：
+
+1. 正式UALink规范正文或已选控制器/VIP的接口/向量位置，以及目标版本/profile。
+2. 已选光口IP配置及光口增量连接（模块、通道、pin/refclk/用户时钟/接口）；MA-X3顶层/构建/基础约束直接复用HIFM。
+3. 本项目在既有HIFM版本上落实UALink管理分组/DDR子区/端口与ID分配、消费可见性/同步API合同；不要求重复交付或验证HIFM基础工程。
+
+未得到这些输入时，以上对象保留OPEN/BLOCKED；没有占位实现、fake done、假定时钟或伪造互通/全部编码完成。纯工程子模块仍可独立演进，但不能因此关闭这些完整系统缺口。
+
+用户确认修订：不得将“未收到厂家原始完整工程”当作“缺HIFM可构建基座”。本项目直接使用HIFM现有工程；仅新增光口连接/IP及UALink资源/接口适配属于增量。

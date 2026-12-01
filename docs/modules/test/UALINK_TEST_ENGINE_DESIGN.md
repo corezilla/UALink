@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TEST_ENGINE_DESIGN |
-| Document Version | 0.1.0-draft.6 |
+| Document Version | 0.1.0-draft.7 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -104,3 +104,5 @@ C05已实现 [单事务READ校验叶子](../../../reports/implementation/C05_REA
 C08已实现 [ADD64旧值集合校验](../../../reports/implementation/C08_ADD64_CHECKER_2026-12-01.md)，不是标准原子实现或最终内存值验证；多tag payload关联/完整job控制仍未实现。
 
 C09已实现 [三种模式硬件源](../../../reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md)；尚未实现完整traffic_gen调度、staged预取、job管理或正式协议。
+
+C10已实现 [准备算术/watchdog事实](../../../reports/implementation/C10_PREPARE_WATCHDOG_2026-12-01.md)，未绑定真实计时域，不代替完整run_ctrl/CDC/命令owner或停止收束。

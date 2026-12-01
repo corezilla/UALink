@@ -3,7 +3,7 @@
   "authority": "ualink",
   "document_id": "UALINK_TEST_ENGINE_DESIGN",
   "document_type": "design.fpga.module",
-  "document_version": "0.1.0-draft.6",
+  "document_version": "0.1.0-draft.7",
   "title": "UALink 测试发生、校验与运行控制设计",
   "document_owner": "UALink 项目设计维护者",
   "authors": [

@@ -1,0 +1,4 @@
+`verilator_config
+// The generated shared ABI intentionally exports constants unused by a given consumer.
+// Keep UNUSEDPARAM and every functional warning active for all consumer RTL files.
+lint_off -rule UNUSEDPARAM -file "*rtl/interfaces/generated/ualink_shell_abi_pkg.sv"

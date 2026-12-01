@@ -18,13 +18,14 @@
       "id": "C02",
       "name": "Pattern/address/validation arithmetic",
       "coding": "STARTABLE",
-      "implementation": "HOST_ARITHMETIC_AND_RTL_PATTERN_SOURCE_PREPARE_ARITHMETIC_PENDING",
+      "implementation": "HOST_ARITHMETIC_RTL_PATTERN_AND_PREPARE_HELPERS_FULL_JOB_VALIDATION_PENDING",
       "runtime_acceptance": "RTL_UNIT_PASS",
       "scope": "engineering_leaf_only",
       "evidence": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
       "physical_acceptance": "NOT_RUN",
       "additional_evidence": [
-        "reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md"
+        "reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md",
+        "reports/implementation/C10_PREPARE_WATCHDOG_2026-12-01.md"
       ]
     },
     {
