@@ -1,0 +1,14 @@
+{
+  "base_commit": "1df21359501e9f51a384380fb03838ea4a4d816f",
+  "scope": "isolated optical IP probes; HIFM untouched",
+  "files": [
+    {
+      "path": "scripts/ma_x3_optical_ip_probe.tcl",
+      "sha256": "269d7f20bdb9583ed72f5a54939a99f0282b509005e05fb78d209c0617ae4ca2"
+    },
+    {
+      "path": "scripts/ma_x3_optical_config_probe.tcl",
+      "sha256": "0adc1e0216c26487bcacdcc0a86948696af4c7978372bd11e5fd0a99ac4407c6"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-01",
+  "host": "a7048",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "scope": "isolated logical IP probes, no board or HIFM integration",
+  "status": {
+    "catalog_and_create": "PASS",
+    "r1_empty_link_site_query": "FAILED_INVALID_EMPTY_NETLIST_QUERY_removed_in_r3",
+    "r2_config_generate_IP_OOC_synthesis": "PASS",
+    "r3_pre_post_generate_config_readback": "PASS",
+    "r3_OOC_synthesis": "NOT_REQUESTED",
+    "hardware_IP_license": "NOT_READY_Design_Linking",
+    "physical_GT_pin_binding": "OPEN",
+    "place_route_CDC_STA": "NOT_RUN",
+    "PDI_generation": "NOT_RUN",
+    "board_link_test": "NOT_RUN",
+    "native_UALink_PHY_compatibility": "OPEN"
+  },
+  "remote_DCPs": [
+    {
+      "path": "/home/a7048/ualink-optical-probe-20261201-r2/project/optical_modes.gen/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.dcp",
+      "sha256": "a318829f8b1d7b36af8641ca829f30b542bdbc86620a938e02a977138c60a5b2"
+    },
+    {
+      "path": "/home/a7048/ualink-optical-probe-20261201-r2/project/optical_modes.gen/sources_1/ip/dcmac_400g_gtm/dcmac_400g_gtm.dcp",
+      "sha256": "64ac363dd4c6aeb7700d120e8ca0fdedaeef79cc22bb9665942264e7aff80e3c"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/catalog.txt",
+      "sha256": "6c0381d36f280364921984dd9675bad35b0eb91fb11e8b2d927a3fce0b649250",
+      "downloaded_sha256_before_whitespace_normalization": "c2e6cdb0b56c9b165196f0d908324374303852cd69e65c10b2a93d8111c01e97"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/catalog_r3.txt",
+      "sha256": "1cca8a8bb09fafd01371b30058593e7a8d9964c43bc2034e877923611c2eda9d",
+      "downloaded_sha256_before_whitespace_normalization": "1cca8a8bb09fafd01371b30058593e7a8d9964c43bc2034e877923611c2eda9d"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/dcmac_properties.txt",
+      "sha256": "be4ecca28b95b59cfc27bd30b405b31d3c659214abffe981fd4f6568da3b84f0",
+      "downloaded_sha256_before_whitespace_normalization": "170aeba636c090654c2988d89540799bd602179dabdff7ce78d45802689afd6b"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/ip_status.rpt",
+      "sha256": "459cad3bad2f59ed769dbedbd032fade616684aff4790a7c90c9cab07759a000",
+      "downloaded_sha256_before_whitespace_normalization": "98195a2feb9b80f248d3f54a1d868105a002048eeeb6e05d4b5f6bc4994519a6"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/mrmac_properties.txt",
+      "sha256": "297612334594cd2601649dbb1cd0c8bbe27951669d258a68e7f51713a85ac196",
+      "downloaded_sha256_before_whitespace_normalization": "7e743353bc946bc5ceae659b12b471a01107396f3919ac145f2105a906c73120"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r2/dcmac_400g_gtm_properties.txt",
+      "sha256": "3b596e11501944874465d27d82184fdb8a156f5125d548f3bcaa9e21a61150bb",
+      "downloaded_sha256_before_whitespace_normalization": "914d24e448bb4807d078199586675444a2a76dcd26f3811d600f89b2b2277e91"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r2/dcp_and_license_evidence.txt",
+      "sha256": "10493ff699114365b9c0c9fdd86e01021412ee747bbff3f95f701a531a907c89",
+      "downloaded_sha256_before_whitespace_normalization": "10493ff699114365b9c0c9fdd86e01021412ee747bbff3f95f701a531a907c89"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r2/ip_status.rpt",
+      "sha256": "7f76c5736d7ec0f42d74599e01bae4005cda49f81cdb45f780712897c0f96441",
+      "downloaded_sha256_before_whitespace_normalization": "50933ce18a1090ab79d80bc16a1da23ace1654283f6545928b268f85211d7da0"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r2/mrmac_100g_gtm_properties.txt",
+      "sha256": "8a24d0e645bc8534dc6077ce059ee9f3faea33f5fa0f9832d8e45c6963dff137",
+      "downloaded_sha256_before_whitespace_normalization": "b674b184bccc986d86aa3d8460f4a4b529c4ad4fac966a4fe26d617f6d6b9c06"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r2/result.txt",
+      "sha256": "8eea7ea9a6dbbf2a827e6dea9d110d30dc4a52cb8cc71decf3894573a820cdb6",
+      "downloaded_sha256_before_whitespace_normalization": "8eea7ea9a6dbbf2a827e6dea9d110d30dc4a52cb8cc71decf3894573a820cdb6"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r3/dcmac_400g_gtm_properties.txt",
+      "sha256": "3b596e11501944874465d27d82184fdb8a156f5125d548f3bcaa9e21a61150bb",
+      "downloaded_sha256_before_whitespace_normalization": "914d24e448bb4807d078199586675444a2a76dcd26f3811d600f89b2b2277e91"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r3/ip_status.rpt",
+      "sha256": "c4816bb5fcdd3ad76e59465855eeb63f7c931e1e3a4ae0d8fff90c1ae35e5c65",
+      "downloaded_sha256_before_whitespace_normalization": "9615e4790cd50fa0aefd0eb25609b715ff29796ac17c98fba348968e580a5707"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r3/mrmac_100g_gtm_properties.txt",
+      "sha256": "8a24d0e645bc8534dc6077ce059ee9f3faea33f5fa0f9832d8e45c6963dff137",
+      "downloaded_sha256_before_whitespace_normalization": "b674b184bccc986d86aa3d8460f4a4b529c4ad4fac966a4fe26d617f6d6b9c06"
+    },
+    {
+      "path": "reports/ma_x3/optical_2026-12-01/r3/result.txt",
+      "sha256": "da9cb6de2c8bdf5504f484663c35d9808441441a5211d8d33f697eadb79a8f5c",
+      "downloaded_sha256_before_whitespace_normalization": "da9cb6de2c8bdf5504f484663c35d9808441441a5211d8d33f697eadb79a8f5c"
+    },
+    {
+      "path": "scripts/ma_x3_optical_config_probe.tcl",
+      "sha256": "76fffbaec5c1b7883c68044cb490ec3f069a2097d0a2ef153f51cac362de9bc3"
+    },
+    {
+      "path": "scripts/ma_x3_optical_ip_probe.tcl",
+      "sha256": "8e02f47076307c4e22cdd403d18fa88819e154325efb2142fbc05c5baf7ddde0"
+    }
+  ],
+  "text_normalization": "Repository evidence trims trailing whitespace and terminal blank lines only; original downloaded byte hashes retained per evidence entry."
+}

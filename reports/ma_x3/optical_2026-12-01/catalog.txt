@@ -1,0 +1,10 @@
+TOOL=2025.2
+PART=xcvp1502-vsva2785-2MHP-e-S
+CATALOG *mrmac*: xilinx.com:ip:mrmac_10g_mux:1.0 xilinx.com:ip:mrmac:3.2
+CATALOG *dcmac*: xilinx.com:ip:dcmac:3.1
+CATALOG *gt_quad_base*: xilinx.com:ip:gt_quad_base:1.1
+CATALOG *gtm*: xilinx.com:ip:gtm_cntrl:1.0 xilinx.com:ip:gtm_wizard_ultrascale:1.0 xilinx.com:ip:ibert_ultrascale_gtm:1.0
+CATALOG *gt_bridge*: xilinx.com:ip:gt_bridge_ip:1.1 xilinx.com:ip:v_vid_gt_bridge:2.0 xilinx.com:ip:v_vid_gt_bridge:3.0 xilinx.com:ip:v_vid_gt_bridge:4.0
+CREATE mrmac: OK xilinx.com:ip:mrmac:3.2
+CREATE dcmac: OK xilinx.com:ip:dcmac:3.1
+SITES: NOT_AVAILABLE ERROR: [Project 1-9] Cannot open structural netlist because no structural source files were specified. Edif, ngc ngo and verilog structural netlists are supported.

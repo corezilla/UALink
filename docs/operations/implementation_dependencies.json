@@ -33,5 +33,33 @@
     ]
   },
   "UALINK_CSR_group_and_DDR_resource_assignment": null,
-  "original_HIFM_files_modified_by_this_task": false
+  "original_HIFM_files_modified_by_this_task": false,
+  "optical_IP_probe": {
+    "status": "logical_candidates_generated_and_OOC_synthesized_not_board_bound",
+    "tool": "Vivado 2025.2",
+    "part": "xcvp1502-vsva2785-2MHP-e-S",
+    "candidates": [
+      {
+        "vlnv": "xilinx.com:ip:mrmac:3.2",
+        "mode": "1x100GE CAUI-4 Wide",
+        "GT": "GTM",
+        "refclk_MHz": 156.25
+      },
+      {
+        "vlnv": "xilinx.com:ip:dcmac:3.1",
+        "mode": "400GAUI-8",
+        "GT": "GTM",
+        "refclk_MHz": 156.25,
+        "extra_port4": "Disabled"
+      }
+    ],
+    "license_status": "Design_Linking; obtain no-charge hardware-capable keys and regenerate",
+    "report": "reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md",
+    "open": [
+      "exact optical lane/refclk pin and GT site binding",
+      "module and Si5341 control mapping",
+      "selected bearer and normative UALink PHY compatibility",
+      "hardware license and board tests"
+    ]
+  }
 }

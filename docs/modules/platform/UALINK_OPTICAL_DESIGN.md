@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -35,6 +35,8 @@
 
 分为控制器/IP wrapper、TX 单元适配、RX 单元接收、跨域暂存和初始化/故障控制。Core 外只有一个被选定承载配置；本轮未选择 Ethernet 隧道协议。原生目标 PHY 与开发承载的验收边界分开，不同时引入多套默认回退路径。图册 02/03/10 为当前结构；控制器/IP与MAC/PCS/PMA边界未定，物理设计仍为 OPEN。
 
+
+候选IP已实测：100G使用MRMAC3.2、400G使用DCMAC3.1，均在精确VP1502器件上以GTM/156.25 MHz完成生成与IP独立综合。该结果未冻结实际板级GT位置、用户总线时钟或原生UALink承载；当前Design_Linking许可也未满足硬件镜像要求。配置、证据及待确认项见[光口确认报告](../../../reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md)。缓存仍按真实IP的不可停顿区间、完整单元与跨域速率确定，不能由400G端口名直接套用既定宽度/容量。
 
 ## 3. 全部端口定义
 
