@@ -37,3 +37,5 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 用户确认修订：不得将“未收到厂家原始完整工程”当作“缺HIFM可构建基座”。本项目直接使用HIFM现有工程；仅新增光口连接/IP及UALink资源/接口适配属于增量。
 
 C13已补纯主机有限job参数校验及离线validate-job入口（原C02范围），见[C13报告](../../reports/implementation/C13_JOB_VALIDATION_2026-12-02.md)。不访问设备；不是完整run_ctrl、设备报告schema、真实CLI或HIFM资源授权。
+
+C14已补归档结果的离线语义检查，见[C14报告](../../reports/implementation/C14_RESULT_VALIDATION_2026-12-02.md)；UNKNOWN/首错窗口/验证范围保留真实含义。结果文件检查不代替设备一致读取或工作流完整性结论。

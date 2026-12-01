@@ -17,3 +17,5 @@ PYTHONPATH=sw/lib python3 -c 'from ualtest import decode_descriptor'
 `ualtest/byte_plan.py`：C06规划/scatter/gather oracle，支持显式native粒度；不进行设备访问或检查未输入的内存响应状态。
 
 `ualtest/job_validation.py`：有限READ/WRITE/ADD64参数组合校验；`python -m ualtest validate-job`为离线文件入口，使用与库相同逻辑。输入与使用见[离线合同](../../docs/interfaces/OFFLINE_JOB_VALIDATION.md)，没有设备访问或测试PASS。
+
+`ualtest/result_validation.py`与`python -m ualtest inspect-result`校核归档结果的计数/首错/计时语义；见[合同](../../docs/interfaces/OFFLINE_RESULT_VALIDATION.md)。文件检查成功不会将FAIL/UNKNOWN转成PASS，工作流完整性始终未建立。

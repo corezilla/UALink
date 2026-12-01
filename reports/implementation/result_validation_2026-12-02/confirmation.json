@@ -1,0 +1,19 @@
+{
+  "base_commit": "fc63780d9e93d5328daf0b7ed23aa06a62051830",
+  "scope": "offline_result_record_check_no_device_or_workflow_proof",
+  "sources": {
+    "sw/lib/ualtest/result_validation.py": "0ebd8f5f87c57fb69b3308fb5d3e5c37b9672af5fc9eccebb1e2ebb52c84e822",
+    "sw/lib/ualtest/__main__.py": "952c7b8c0474b81646b381ff453ec51e898146ff31d1ffb82429d3078b42472c",
+    "verification/tests/test_result_validation.py": "84028bb659d5600aa2a61241372fbe25716772f12c6745b302e909d0bf5364b8"
+  },
+  "tests": {
+    "run": 81,
+    "passed": 79,
+    "skipped": 2
+  },
+  "new_result_tests": 9,
+  "unissued_address_regression": "FAIL_BEFORE_FIX_PASS_AFTER",
+  "abi": "PASS",
+  "contracts": "PASS",
+  "device_access": false
+}

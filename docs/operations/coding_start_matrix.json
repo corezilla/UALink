@@ -56,13 +56,14 @@
       "id": "C05",
       "name": "Response scoreboard leaf",
       "coding": "STARTABLE",
-      "implementation": "RTL_READ_AND_ADD64_CHECKERS_TAG_ASSOCIATION_PENDING",
+      "implementation": "RTL_READ_ADD64_CHECKERS_HOST_RESULT_VALIDATION_TAG_ASSOCIATION_PENDING",
       "runtime_acceptance": "RTL_UNIT_PASS",
       "scope": "engineering_leaf_only",
       "physical_acceptance": "NOT_RUN",
       "evidence": "reports/implementation/C05_READ_CHECKER_2026-12-01.md",
       "additional_evidence": [
-        "reports/implementation/C08_ADD64_CHECKER_2026-12-01.md"
+        "reports/implementation/C08_ADD64_CHECKER_2026-12-01.md",
+        "reports/implementation/C14_RESULT_VALIDATION_2026-12-02.md"
       ]
     },
     {

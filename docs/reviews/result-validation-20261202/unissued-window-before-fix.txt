@@ -1,0 +1,23 @@
+test_atomic_collection_does_not_prove_final_value (verification.tests.test_result_validation.ResultValidationTests.test_atomic_collection_does_not_prove_final_value) ... ok
+test_cli_consistent_fail_is_file_check_success (verification.tests.test_result_validation.ResultValidationTests.test_cli_consistent_fail_is_file_check_success) ... ok
+test_counts_and_false_pass (verification.tests.test_result_validation.ResultValidationTests.test_counts_and_false_pass) ... ok
+test_error_window_must_have_been_issued (verification.tests.test_result_validation.ResultValidationTests.test_error_window_must_have_been_issued) ... FAIL
+test_invalid_timing_and_zero_request (verification.tests.test_result_validation.ResultValidationTests.test_invalid_timing_and_zero_request) ... ok
+test_literal_pass_stays_limited_to_read_returns (verification.tests.test_result_validation.ResultValidationTests.test_literal_pass_stays_limited_to_read_returns) ... ok
+test_literal_short_error_window_and_padding (verification.tests.test_result_validation.ResultValidationTests.test_literal_short_error_window_and_padding) ... ok
+test_unknown_and_aborted_do_not_become_pass (verification.tests.test_result_validation.ResultValidationTests.test_unknown_and_aborted_do_not_become_pass) ... ok
+test_write_and_verify_off_cannot_claim_byte_comparison (verification.tests.test_result_validation.ResultValidationTests.test_write_and_verify_off_cannot_claim_byte_comparison) ... ok
+
+======================================================================
+FAIL: test_error_window_must_have_been_issued (verification.tests.test_result_validation.ResultValidationTests.test_error_window_must_have_been_issued)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_result_validation.py", line 84, in test_error_window_must_have_been_issued
+    with self.assertRaises(AbiError):inspect_result(r,DESC,CTX)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: AbiError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.066s
+
+FAILED (failures=1)
