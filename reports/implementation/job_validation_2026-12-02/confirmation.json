@@ -1,0 +1,22 @@
+{
+  "base_commit": "2f870acde9a819b8a8f3d802eb74cb1c48725d1e",
+  "scope": "offline_parameters_only_no_device_or_job_result",
+  "sources": {
+    "sw/lib/ualtest/job_validation.py": "b010eb51bf0d3c8a5c896a4e6acf178dca9d1f46726c95781de3513bf2cea964",
+    "sw/lib/ualtest/__main__.py": "2ba2e85092fbc581c03964a761c32ccc5f6d510d41c4f3ab3f4e037ebbf0a59f",
+    "verification/tests/test_job_validation.py": "3dba61aabbba3557fca008483e0da7bdf65fb276eaa84676f0e2d7c1a1b68ac2",
+    "verification/vectors/job_validation/descriptor.json": "ab4078cd9ce4274219929301a15c4f8193ee9d98667143bc859bd10d5185be2b",
+    "verification/vectors/job_validation/context.json": "80d9bc27c87b81c9e2979ff862733443d07e2630847a79a46cc9e42d40196c2d"
+  },
+  "tests": {
+    "run": 72,
+    "passed": 70,
+    "skipped": 2,
+    "skip_reason": "actual XPM runs require Vivado on a7048; unchanged C11/C12 have remote evidence"
+  },
+  "new_parameter_and_cli_tests": 10,
+  "alignment_regression": "FAILED_BEFORE_FIX_PASS_AFTER",
+  "abi": "PASS",
+  "contracts": "PASS",
+  "device_access": false
+}

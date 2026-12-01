@@ -1,0 +1,12 @@
+{
+  "capabilities": 1542,
+  "max_outstanding": 8,
+  "max_transfer_bytes": 256,
+  "timer_hz": 390625000,
+  "remote_span": 200,
+  "drain_timeout_us": 5,
+  "staged_offset": 32,
+  "staged_bytes": 256,
+  "address_alignment": 1,
+  "length_alignment": 1
+}

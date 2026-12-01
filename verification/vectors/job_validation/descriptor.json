@@ -1,0 +1,14 @@
+{
+  "operation": 1,
+  "flags": 1,
+  "run_id": 305419896,
+  "remote_address": 4096,
+  "local_offset": 32,
+  "transaction_count": 7,
+  "transfer_bytes": 65,
+  "seed": 7,
+  "max_outstanding": 2,
+  "pattern_id": 2,
+  "timeout_us": 3,
+  "atomic_operand": 0
+}

@@ -1,0 +1,24 @@
+test_add64_fixed_address_and_no_wrap (verification.tests.test_job_validation.JobValidationTests.test_add64_fixed_address_and_no_wrap) ... ok
+test_context_types_limits_capabilities (verification.tests.test_job_validation.JobValidationTests.test_context_types_limits_capabilities) ... ok
+test_lengths_counts_concurrency_and_reserved_fields (verification.tests.test_job_validation.JobValidationTests.test_lengths_counts_concurrency_and_reserved_fields) ... ok
+test_literal_plan_and_input_snapshot (verification.tests.test_job_validation.JobValidationTests.test_literal_plan_and_input_snapshot) ... ok
+test_range_edges_and_staged_subregion (verification.tests.test_job_validation.JobValidationTests.test_range_edges_and_staged_subregion) ... ok
+test_rotating_address_alignment (verification.tests.test_job_validation.JobValidationTests.test_rotating_address_alignment) ... FAIL
+test_atomic_initial_is_explicit (verification.tests.test_job_validation.OfflineCliTests.test_atomic_initial_is_explicit) ... ok
+test_machine_output_is_offline_only (verification.tests.test_job_validation.OfflineCliTests.test_machine_output_is_offline_only) ... ok
+test_parameter_vs_unsupported_exit_codes (verification.tests.test_job_validation.OfflineCliTests.test_parameter_vs_unsupported_exit_codes) ... ok
+test_strict_json_and_unavailable_files (verification.tests.test_job_validation.OfflineCliTests.test_strict_json_and_unavailable_files) ... ok
+
+======================================================================
+FAIL: test_rotating_address_alignment (verification.tests.test_job_validation.JobValidationTests.test_rotating_address_alignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_job_validation.py", line 84, in test_rotating_address_alignment
+    with self.assertRaises(UnsupportedJob):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: UnsupportedJob not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.501s
+
+FAILED (failures=1)

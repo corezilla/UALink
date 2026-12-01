@@ -1,6 +1,6 @@
 # UALink 主机控制库、CLI 与测试编排设计
 
-Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.3；Status：Draft；日期：2026-12-01。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。本项目软件尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
+Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.4；Status：Draft；日期：2026-12-02。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。ABI/算术/参数校验与离线命令叶子已实现，真实设备控制库/CLI/runner尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
 
 ## 1. 单元摘要：为什么存在
 
@@ -71,3 +71,7 @@ OI-03光口控制语义、OI-04真实HIFM API/同步与完成、OI-05资源范�
 
 
 编码补充：库按ABI§10解释首错窗口、mismatch_count事务单位、错误码和状态优先级；软件超时缺硬件结果时记录UNKNOWN及诊断，不能合成硬件结果。ACK后仍隔离/旧引用时新SUBMIT会RESOURCE拒绝，不自动reset重试。ABI/模式/算术叶子可先实现，真实设备CLI及报告schema待实际HIFM绑定冻结。
+
+## C13参数校验与离线命令增量（2026-12-02）
+
+新增`sw/lib/ualtest/job_validation.py`，调用现有codec与算术叶子，校验有限READ/WRITE/ADD64参数和调用者显式提供的构建/静态资源范围。`python -m ualtest validate-job`仅校验JSON文件，输出scope=offline_parameter_validation、device_access=false及status=VALID；不生成设备job结果，不做HIFM调用。输入/退出码与示例见[离线合同](../../interfaces/OFFLINE_JOB_VALIDATION.md)。该输出不是§9的设备测试报告schema，也不关闭B05/B06。
