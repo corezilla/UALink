@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S04",
+    "url": "https://ualinkconsortium.org/wp-content/uploads/2026/08/UALink-Deep-Dive-Webinar-Slides_FINAL.pdf",
+    "final_url": "https://ualinkconsortium.org/wp-content/uploads/2026/08/UALink-Deep-Dive-Webinar-Slides_FINAL.pdf",
+    "path": "references/papers/UALink_Deep_Dive_2026.pdf",
+    "bytes": 2760171,
+    "sha256": "02d3cdbf040036091fcc92b8cc9a547682b8a23a9cd17ea99e2c036d4272b75e",
+    "retrieved_on": "2026-12-01"
+  },
+  {
+    "id": "S05",
+    "url": "https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-Specification-Webinar_FINAL.pdf",
+    "final_url": "https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-Specification-Webinar_FINAL.pdf",
+    "path": "references/papers/UALink_Overview_Webinar_2025.pdf",
+    "bytes": 2261361,
+    "sha256": "e86acbe3869ba6b48457f19cd7c0016726eb2eb6b6e7f4530e7778c304e231e5",
+    "retrieved_on": "2026-12-01"
+  },
+  {
+    "id": "S06",
+    "url": "https://ualinkconsortium.org/wp-content/uploads/2025/12/UnifabriX_UALink-Webminar_20251210_PDF.pdf",
+    "final_url": "https://ualinkconsortium.org/wp-content/uploads/2025/12/UnifabriX_UALink-Webminar_20251210_PDF.pdf",
+    "path": "references/papers/UALink_UnifabriX_Webinar_2025.pdf",
+    "bytes": 4546227,
+    "sha256": "2da3f5530c548046799c2461b2849bb849e2ab3dd61e4e9828647315d1fb33cd",
+    "retrieved_on": "2026-12-01"
+  },
+  {
+    "id": "S07",
+    "url": "https://ualinkconsortium.org/wp-content/uploads/2025/08/UALink-1.0-White_Paper_CH.pdf",
+    "final_url": "https://ualinkconsortium.org/wp-content/uploads/2025/08/UALink-1.0-White_Paper_CH.pdf",
+    "path": "references/papers/UALink_White_Paper_CH_2025.pdf",
+    "bytes": 826308,
+    "sha256": "32bf4d708ede200ed6c5b6c43a29bb0b0d7fb11238ecf1c2a4e75a8dcc64bff5",
+    "retrieved_on": "2026-12-01"
+  },
+  {
+    "id": "S08",
+    "url": "https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-White_Paper_FINAL_UPDATED.pdf",
+    "final_url": "https://ualinkconsortium.org/wp-content/uploads/2025/04/UALink-1.0-White_Paper_FINAL_UPDATED.pdf",
+    "path": "references/papers/UALink_White_Paper_EN_2025.pdf",
+    "bytes": 688912,
+    "sha256": "6fe9731f81d44281c14474f43c23ca855ee96f1adb7e54d1c558d496d8d1559b",
+    "retrieved_on": "2026-12-01"
+  }
+]

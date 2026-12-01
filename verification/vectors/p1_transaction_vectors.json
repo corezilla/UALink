@@ -1,0 +1,17 @@
+{
+  "scope": "Hand-written project transaction vectors; not UALink wire vectors",
+  "memory_bytes": 32,
+  "operations": [
+    {"op": "write", "address": 0, "length": 4, "data": "00010203", "status": "OK", "response": ""},
+    {"op": "write", "address": 0, "length": 4, "data": "aabbccdd", "byte_enable": 5, "status": "OK", "response": ""},
+    {"op": "read", "address": 0, "length": 4, "data": "", "status": "OK", "response": "aa01cc03"},
+    {"op": "write", "address": 8, "length": 8, "data": "ffffffffffffffff", "status": "OK", "response": ""},
+    {"op": "add64", "address": 8, "length": 8, "data": "0100000000000000", "status": "OK", "response": "ffffffffffffffff"},
+    {"op": "read", "address": 8, "length": 8, "data": "", "status": "OK", "response": "0000000000000000"},
+    {"op": "add64", "address": 8, "length": 8, "data": "0200000000000000", "status": "OK", "response": "0000000000000000"},
+    {"op": "read", "address": 8, "length": 8, "data": "", "status": "OK", "response": "0200000000000000"},
+    {"op": "read", "address": 31, "length": 2, "data": "", "status": "ADDRESS_ERROR", "response": ""},
+    {"op": "add64", "address": 1, "length": 8, "data": "0100000000000000", "status": "ALIGNMENT_ERROR", "response": ""}
+  ],
+  "final_memory": "aa01cc0300000000020000000000000000000000000000000000000000000000"
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "status": "draft_not_implemented",
+  "module_template_reference": "/Users/ben/work/STD/templates/design/fpga-module-design.md",
+  "template_sha256": "fe65382aba79ff3daa1620ee0a6834752d45c2137bc7acbecfa22919ac8ce5dc",
+  "required_sections": [
+    "模块功能和边界",
+    "内部结构与选定实现",
+    "全部端口定义",
+    "数据格式与存储结构",
+    "内部状态与寄存器",
+    "控制状态机与逐拍动作",
+    "数据通路、算术与流水级",
+    "并发、反压与冲突裁决",
+    "enable、初始化、停止及错误",
+    "代表事务的周期展开",
+    "局部资源与吞吐推导",
+    "可编码性复核与交付"
+  ],
+  "documents": [
+    "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+    "docs/modules/endpoint/UALINK_TL_DESIGN.md",
+    "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.md",
+    "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md",
+    "docs/modules/platform/UALINK_OPTICAL_DESIGN.md",
+    "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+    "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md"
+  ],
+  "software_documents": [
+    "docs/modules/host/UALINK_HOST_TEST_DESIGN.md"
+  ],
+  "review": "docs/reviews/fullreview-20261201/03-post-review.md",
+  "abi_candidate": "sw/abi/shell_abi_v0_4.json"
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "scope": "Increment-only document bundle; historical evidence untouched",
+  "sha256": {
+    "README.md": "acfb9494535fd7063095cad1c33f987e38c9eca10a45ec98c888c1fc959f8a43",
+    "docs/modules/README.md": "e91e1f38bb5ea55d4f3adf7ed08b1dea1cef72888c87d277d8416633426ea2d5",
+    "docs/modules/host/UALINK_HOST_TEST_DESIGN.md": "cc3ffb1eb0b3077dfe28b70c2841861841f399a240133554988022280ff89a9a",
+    "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md": "11824178be78b53e7bc404a2f42bbc05693e888600fbb4ff162ab33e90635522",
+    "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md": "b08500f791b845cd215bfeae1613d5ce1f705bda5c7f621256b75fe25be9b2e2",
+    "docs/modules/platform/UALINK_OPTICAL_DESIGN.md": "5228ebda1c9995182ae0c1a465a8bf622b44d46d299acc0fd0f01065bb684a3c",
+    "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md": "dd0d1f39ad35bde5a503f8a8cf1169f11cc02605ca601dc33d77cd6a5ea6f06e",
+    "docs/modules/endpoint/UALINK_TL_DESIGN.md": "324641e4fd987d862710e3b4b4ec409da93bd23ed0ac0f6ff45cfacfe5cf6363",
+    "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md": "f9523c8953658fca9233c6f3c0e59dab95070ddc2a5a3aca61cc40d6475e056a",
+    "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.md": "6f056c7d2e573784cafd8a238f04012518b66d05e294b43959c10a8b82a3c5f5",
+    "docs/README.md": "5af9fc720b397c4e23981d487f43d4b60fbee8b89a87fa21249338578dc6f193",
+    "docs/architecture/UALINK_SYSTEM_DESIGN.md": "6a49d85a272b20779bc525117e8c035cba3f8d679c7ef5ee196d065be7a7cab8",
+    "docs/interfaces/UALINK_INTERFACE_CATALOG.json": "f04ce42ac71915dbffbe23caa6e45da2cbb8c53a0d33473c1256ade3e6420ea1",
+    "docs/interfaces/hifm/HIFM_REFERENCE_INDEX.md": "b53a6cc1d030480e6152b92557ea56f8e2cf3274e2f5b2a2d369d2d54d11a15d",
+    "docs/assets/atlas_manifest.json": "1aac070bd3b5aad2b0933bd35bffb72bd93a16961a5697ab240729e24ea7392f"
+  }
+}

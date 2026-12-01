@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-01",
+  "structure_reference": "HIFM/firmware/acu-fpga/docs",
+  "files": [
+    {
+      "old": "docs/07_decisions/ADR_0001_PLATFORM_VALIDATION_OWNERSHIP.md",
+      "new": "docs/architecture/decisions/ADR_0001_PLATFORM_VALIDATION_OWNERSHIP.md",
+      "before_sha256": "9a32dac009a0478bd47d4bf7582e8b3d53e3b49f40894e8c08a8072efcf9f062",
+      "after_sha256": "72ef739b225fd85b387780ec03ce720086703bb96dd83dce859e3c5ebecbe531"
+    },
+    {
+      "old": "docs/07_decisions/ADR_0003_OPTICAL_SUBSYSTEM_OWNERSHIP.md",
+      "new": "docs/architecture/decisions/ADR_0003_OPTICAL_SUBSYSTEM_OWNERSHIP.md",
+      "before_sha256": "ac724ae33ba7c3798ab0f1522308ffc28cb63d4f02fc6ae62783e95bd23ad813",
+      "after_sha256": "ac724ae33ba7c3798ab0f1522308ffc28cb63d4f02fc6ae62783e95bd23ad813"
+    },
+    {
+      "old": "docs/07_decisions/ADR_0002_HIFM_BASE_BUSINESS_REPLACEMENT.md",
+      "new": "docs/architecture/decisions/ADR_0002_HIFM_BASE_BUSINESS_REPLACEMENT.md",
+      "before_sha256": "205238fad1dbd6e16299713cb91c6bba9f2ddb015bf1f700118eb33e8290bd0c",
+      "after_sha256": "628a9c656a859c2fdaaa41b81cdcbb21a3c714f465fe3593960af7e49ef5ea09"
+    },
+    {
+      "old": "docs/07_decisions/README.md",
+      "new": "docs/architecture/decisions/README.md",
+      "before_sha256": "dc12e2abcb45343311c45444cc26a78973b13d4cca5c9bb16da697e19fb0c8f7",
+      "after_sha256": "dc12e2abcb45343311c45444cc26a78973b13d4cca5c9bb16da697e19fb0c8f7"
+    },
+    {
+      "old": "docs/06_hifm_integration/README.md",
+      "new": "docs/interfaces/hifm/README.md",
+      "before_sha256": "81e4852d462745c69c348d478d3875fd5409a01f1a305cf580fc7fee60363d61",
+      "after_sha256": "21390a772ec807e7963447885409366727728d5adbdbaffbc67314a324860861"
+    },
+    {
+      "old": "docs/06_hifm_integration/RESOURCE_BINDING.md",
+      "new": "docs/interfaces/hifm/RESOURCE_BINDING.md",
+      "before_sha256": "6477d4c7d9190c2265b32e554b3454c7216b7af5bf17d680f33a1b161373b2af",
+      "after_sha256": "e8c695cecc3b8b8c8cf0d2789190e694955b214d574358166c89f6d202f3cb69"
+    },
+    {
+      "old": "docs/02_spec/SPEC_STATUS_2026-12-01.md",
+      "new": "docs/requirements/spec/SPEC_STATUS_2026-12-01.md",
+      "before_sha256": "03215932d57fc8bc922dd76b1e6665fccc43b384293a2080cb06032a133b0f25",
+      "after_sha256": "7f51ea7701413685289fb2a3a8720b766c23183e39a2584b1d185edc065d298b"
+    },
+    {
+      "old": "docs/02_spec/README.md",
+      "new": "docs/requirements/spec/README.md",
+      "before_sha256": "dc1180e0dba95ebf7076200ba0f847a19ffcb2493ae1f3d2e4db8a1abfd03de2",
+      "after_sha256": "dc1180e0dba95ebf7076200ba0f847a19ffcb2493ae1f3d2e4db8a1abfd03de2"
+    },
+    {
+      "old": "docs/02_spec/P0_REQUIREMENTS_TRACE.md",
+      "new": "docs/requirements/spec/P0_REQUIREMENTS_TRACE.md",
+      "before_sha256": "ac5a0202392b4b7caf214511c3713af2d9bf9d55d2854f98b13b096a37ba8bf6",
+      "after_sha256": "962421bfebed1ba67d72f504f3173837066f41c13c1e68e479858678052f5b0c"
+    },
+    {
+      "old": "docs/01_scope/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md",
+      "new": "docs/operations/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md",
+      "before_sha256": "f87462923e139f955365ea671e54b9da1bc4b41abe8e644a18244928b6725006",
+      "after_sha256": "a5b1d51471c2d11d2088d32e80f6e724cf8ded78a36c165d8da903c5341e72a0"
+    },
+    {
+      "old": "docs/01_scope/MA_X3_P0_REMAINING_INPUTS.md",
+      "new": "docs/requirements/MA_X3_P0_REMAINING_INPUTS.md",
+      "before_sha256": "cfeaa3923696cf73d127e52ba9e38708234965413f3ada75c3a19a72362f15aa",
+      "after_sha256": "cbb76fc45e91fd8dec8ca6f3d612c95eae09eaa06bb1264249ad63813122b35e"
+    },
+    {
+      "old": "docs/01_scope/README.md",
+      "new": "docs/requirements/README.md",
+      "before_sha256": "4c92b59f341758e89e43b81ea9d563ff5ac663d8c154fb9f06b5b1bf0d34956f",
+      "after_sha256": "275f6cf6027e3ca8555af9802dfb612b852cfc56b62f885e6da1e02dbf256b29"
+    },
+    {
+      "old": "docs/01_scope/PLATFORM_ROUTE.md",
+      "new": "docs/requirements/PLATFORM_ROUTE.md",
+      "before_sha256": "2222f755550b232050cae2179215a291b2af268f4c54f736b4cae3906fe20550",
+      "after_sha256": "ab78d19b3d2a7263563b3cd4210a092c967d84cbf66188c4c58858880a506739"
+    },
+    {
+      "old": "docs/03_feasibility/VENDOR_INTERCONNECTS_2026-12-01.md",
+      "new": "docs/reviews/feasibility/VENDOR_INTERCONNECTS_2026-12-01.md",
+      "before_sha256": "90c52e31bc9ca6928a9ced6ed15d33253fb4d25b9897421b40e1a5aef98b02a9",
+      "after_sha256": "d5715c9e079ac20333dc6468beb0185aea674c1732097ed1824789c2737e088a"
+    },
+    {
+      "old": "docs/03_feasibility/OPEN_QUESTIONS.md",
+      "new": "docs/reviews/feasibility/OPEN_QUESTIONS.md",
+      "before_sha256": "4779dd6e3817b2e2eba94b9ada783c075facf04df56c5238df5c52400b0e4d39",
+      "after_sha256": "9ac00fc0883158584c7d141e20eecfea3211b698beb60f77a8a22b3c8d6f4d13"
+    },
+    {
+      "old": "docs/03_feasibility/README.md",
+      "new": "docs/reviews/feasibility/README.md",
+      "before_sha256": "a015a92e5e7573750e2c824ac43fe32c160709d1ee87d390ff1f8c81fe01777a",
+      "after_sha256": "a015a92e5e7573750e2c824ac43fe32c160709d1ee87d390ff1f8c81fe01777a"
+    },
+    {
+      "old": "docs/03_feasibility/FPGA_FEASIBILITY_2026-12-01.md",
+      "new": "docs/reviews/feasibility/FPGA_FEASIBILITY_2026-12-01.md",
+      "before_sha256": "09fd654ab10277b0d4325e2afd887ffaaf1a229ab4737f73164ee9c7452f8e98",
+      "after_sha256": "8c19e45836c9703fd5d6bed5a18731f883bf0fa9cc39f76d3608491dcb57cd61"
+    },
+    {
+      "old": "docs/04_architecture/.DS_Store",
+      "new": "docs/architecture/.DS_Store",
+      "before_sha256": "4a39213f8db439413f0ad06e9b67687b75beed024bc4bfe350d10f3282a91ddd",
+      "after_sha256": "4a39213f8db439413f0ad06e9b67687b75beed024bc4bfe350d10f3282a91ddd"
+    },
+    {
+      "old": "docs/04_architecture/MA_X3_ENDPOINT_DESIGN_P1.md",
+      "new": "docs/architecture/MA_X3_ENDPOINT_DESIGN_P1.md",
+      "before_sha256": "180bd9fc3ee86f32ea6ea4cc149ed09139686f45f581312a3d7aba7b867dd8b3",
+      "after_sha256": "aa966b26def50f32317a46f1cd809a1ee56ed2563564d60ad0ff3e290060a5c1"
+    },
+    {
+      "old": "docs/04_architecture/P1_INTERNAL_INTERFACES.md",
+      "new": "docs/interfaces/P1_INTERNAL_INTERFACES.md",
+      "before_sha256": "a24ca1ae20e40b1150965fd0346a2e4181c204dcccf40c40d46aa48a4f271b72",
+      "after_sha256": "a24ca1ae20e40b1150965fd0346a2e4181c204dcccf40c40d46aa48a4f271b72"
+    },
+    {
+      "old": "docs/04_architecture/README.md",
+      "new": "docs/architecture/README.md",
+      "before_sha256": "dbc55aedffc0ab709656556a6d7c483c717b958651f9efa13a878edf412a824d",
+      "after_sha256": "80825b0c2a6602ecdbce5bcbda25d79f43f2014f62941195ab27114b88e76879"
+    },
+    {
+      "old": "docs/04_architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md",
+      "new": "docs/architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md",
+      "before_sha256": "7d07de122bbeda7aed62a57896be8aa2842bed6b27c8519934f690d239bcdbb6",
+      "after_sha256": "35c077a1e8a7fa3444b90ac2701a3e1d6172c266554d56d4cb42fb3794fd8b13"
+    },
+    {
+      "old": "docs/04_architecture/BUFFER_AND_OPTICAL_CONTRACT.md",
+      "new": "docs/interfaces/BUFFER_AND_OPTICAL_CONTRACT.md",
+      "before_sha256": "78bb848bdb29ed8f1b673dd10a8bd94a33f2a37ac8efdaa4342e83fecdf0ef23",
+      "after_sha256": "04f18485e45c43ef6b2e50a23bbb823c62a22234e33ebd4298eddc7f52aa7f3d"
+    },
+    {
+      "old": "docs/04_architecture/P1_DEBUG_REGISTERS.md",
+      "new": "docs/interfaces/P1_DEBUG_REGISTERS.md",
+      "before_sha256": "0ac2c13876418eb1093b0936c826216dca70b79ae95c97bda83b5662ca3483f4",
+      "after_sha256": "0ac2c13876418eb1093b0936c826216dca70b79ae95c97bda83b5662ca3483f4"
+    },
+    {
+      "old": "docs/04_architecture/SHELL_HW_SW_ABI.md",
+      "new": "docs/interfaces/SHELL_HW_SW_ABI.md",
+      "before_sha256": "86212de885406cb409427418e8112957cc1cb9d030591ade34776189192b7126",
+      "after_sha256": "66d309894f76184cb774313e0f62309318667e3e480228432b176ee2cefcc500"
+    },
+    {
+      "old": "docs/04_architecture/INTERFACE_TIMING_CONTRACT.md",
+      "new": "docs/interfaces/INTERFACE_TIMING_CONTRACT.md",
+      "before_sha256": "d4839803397701da53ffa42be7008d2ecd8532ca2effa73e6624ab1f1286180b",
+      "after_sha256": "d4839803397701da53ffa42be7008d2ecd8532ca2effa73e6624ab1f1286180b"
+    },
+    {
+      "old": "docs/05_verification/BRINGUP_GATES.md",
+      "new": "docs/verification/BRINGUP_GATES.md",
+      "before_sha256": "bb68f67991540136aeef0d4e0cdac5615fd6f4bbdeca8b99001b62d42466a021",
+      "after_sha256": "1f2cbe1d1c76effc8bc20f71e10090cd0ce1f9bfbe8b8dfedfb672364dd91e84"
+    },
+    {
+      "old": "docs/05_verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "new": "docs/verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "before_sha256": "1b40cfb243cf493c70d1f42122a90b0f50acabc8defb8c350ff0a919a14fbe4f",
+      "after_sha256": "e824fec1142d839b0ac09fe1ed10a2ec745d6075acd42130d51b14413d2d7fa9"
+    },
+    {
+      "old": "docs/05_verification/README.md",
+      "new": "docs/verification/README.md",
+      "before_sha256": "3ef941f143f113e51d02255fdfa8bf1cfe24325d123fb3865f6cb8616c661e6a",
+      "after_sha256": "3ef941f143f113e51d02255fdfa8bf1cfe24325d123fb3865f6cb8616c661e6a"
+    },
+    {
+      "old": "docs/05_verification/P1_MODEL_VERIFICATION.md",
+      "new": "docs/verification/P1_MODEL_VERIFICATION.md",
+      "before_sha256": "e3b1aebe8ed5ed18272f33873916c5dec7364c673f9ef07c02ef2379adaadf9e",
+      "after_sha256": "e3b1aebe8ed5ed18272f33873916c5dec7364c673f9ef07c02ef2379adaadf9e"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/08_Test_Run_State_Machine.png",
+      "new": "docs/assets/08_Test_Run_State_Machine.png",
+      "before_sha256": "b618d5e76ad7c6dd6855b2cff98848ac3926e856dfcc40d057df3dfbaf8b92b2",
+      "after_sha256": "b618d5e76ad7c6dd6855b2cff98848ac3926e856dfcc40d057df3dfbaf8b92b2"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/06_End_to_End_Flow.png",
+      "new": "docs/assets/06_End_to_End_Flow.png",
+      "before_sha256": "299c63a095bedb0c7c63af9cdbffb84ebb9ccacc98b064d8915130a908949847",
+      "after_sha256": "299c63a095bedb0c7c63af9cdbffb84ebb9ccacc98b064d8915130a908949847"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/UALink_Physical_Interface.png",
+      "new": "docs/assets/UALink_Physical_Interface.png",
+      "before_sha256": "73f4083a93c78e318d3bacc189ad04d389af85ce26e0753c2478c7310e95b2f1",
+      "after_sha256": "73f4083a93c78e318d3bacc189ad04d389af85ce26e0753c2478c7310e95b2f1"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/atlas_manifest.json",
+      "new": "docs/assets/atlas_manifest.json",
+      "before_sha256": "0b38afa962bad3839920f1e10c6ae0a363bc9f7215a11038ec7d703c73bf5b84",
+      "after_sha256": "0b38afa962bad3839920f1e10c6ae0a363bc9f7215a11038ec7d703c73bf5b84"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/09_Implementation_and_Verification.png",
+      "new": "docs/assets/09_Implementation_and_Verification.png",
+      "before_sha256": "04bfacb3f5afbd2e666dad9c8c3b015690aa497828cf084c7e44693b7d11a1e5",
+      "after_sha256": "04bfacb3f5afbd2e666dad9c8c3b015690aa497828cf084c7e44693b7d11a1e5"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/01_Core_Architecture.png",
+      "new": "docs/assets/01_Core_Architecture.png",
+      "before_sha256": "2a9747455f80996bc61a3c806433a32355fa788050e6417ae070f0d6e6e759b7",
+      "after_sha256": "2a9747455f80996bc61a3c806433a32355fa788050e6417ae070f0d6e6e759b7"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/03_System_Architecture.png",
+      "new": "docs/assets/03_System_Architecture.png",
+      "before_sha256": "50dce56ead22e625a8d8c36cdf6a470d5330bee9e1f9e61afd9e82220952b135",
+      "after_sha256": "50dce56ead22e625a8d8c36cdf6a470d5330bee9e1f9e61afd9e82220952b135"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/05_Host_Software.png",
+      "new": "docs/assets/05_Host_Software.png",
+      "before_sha256": "bed2039fbf6932d75383fc667f85a675455f6c7e6beadd91e2a4b2fa8c98c4b2",
+      "after_sha256": "bed2039fbf6932d75383fc667f85a675455f6c7e6beadd91e2a4b2fa8c98c4b2"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/README.md",
+      "new": "docs/assets/README.md",
+      "before_sha256": "59ba0438db35ba9b8c19a589a993eec2c7acf78b7e1ea2fd8e82988773da50de",
+      "after_sha256": "292db38834de5d127f7dbd33f7d92afd66bc6fc06a9ab5cdf472adb08ef1688c"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/07_Fault_Recovery_Flow.png",
+      "new": "docs/assets/07_Fault_Recovery_Flow.png",
+      "before_sha256": "db3024e4bd631f1249c3e463b966afbac3cd3e32d89292af5c25398d31257ece",
+      "after_sha256": "db3024e4bd631f1249c3e463b966afbac3cd3e32d89292af5c25398d31257ece"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/04_FPGA_Test_Shell.png",
+      "new": "docs/assets/04_FPGA_Test_Shell.png",
+      "before_sha256": "c75d2cf7d60894c3650fadf4800da46e42bfacee073aa5df2141359bcb0375a5",
+      "after_sha256": "c75d2cf7d60894c3650fadf4800da46e42bfacee073aa5df2141359bcb0375a5"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/10_Buffer_and_Optical.png",
+      "new": "docs/assets/10_Buffer_and_Optical.png",
+      "before_sha256": "c693bc11223ffb133401c6f733aedb1dbb50998c29a97bc42932c163e10580e5",
+      "after_sha256": "c693bc11223ffb133401c6f733aedb1dbb50998c29a97bc42932c163e10580e5"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/UALink_System_Architecture_and_Flows.graffle",
+      "new": "docs/architecture/UALink_System_Architecture_and_Flows.graffle",
+      "before_sha256": "27c83fa8bc2f764b977df55d5c81509a1f05f2862a07a1382d5e118511ab324a",
+      "after_sha256": "27c83fa8bc2f764b977df55d5c81509a1f05f2862a07a1382d5e118511ab324a"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/UALink_Logical_Architecture.png",
+      "new": "docs/assets/UALink_Logical_Architecture.png",
+      "before_sha256": "3d378a09a2c07607e6dc252d8cf07ca7431a857abf8b1f8b7585cf504cb9545e",
+      "after_sha256": "3d378a09a2c07607e6dc252d8cf07ca7431a857abf8b1f8b7585cf504cb9545e"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/02_Physical_Interface.png",
+      "new": "docs/assets/02_Physical_Interface.png",
+      "before_sha256": "f7dca02d71baa7cfdf230031aae0bc38ff31b8020630f6e39e7a0afb68110c46",
+      "after_sha256": "f7dca02d71baa7cfdf230031aae0bc38ff31b8020630f6e39e7a0afb68110c46"
+    },
+    {
+      "old": "docs/04_architecture/diagrams/UALink_Logical_Architecture.graffle",
+      "new": "docs/architecture/UALink_Logical_Architecture.graffle",
+      "before_sha256": "b7eba75ff5517e61ffff2ad5f917792a815493a08f42de1770733ca9bba98905",
+      "after_sha256": "b7eba75ff5517e61ffff2ad5f917792a815493a08f42de1770733ca9bba98905"
+    }
+  ],
+  "historical_evidence": "Report JSON hashes and old literal paths retain their historical meaning; this map locates relocated inputs",
+  "native_diagrams": "Editable .graffle in architecture; exported PNG and atlas manifest in assets"
+}

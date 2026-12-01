@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-01",
+  "scope": "Static documents and independent engineering-contract examples only",
+  "initial_findings": {
+    "P1": 7,
+    "P2": 2
+  },
+  "document_contract_fixes": 9,
+  "abi_candidate": "0x00010004",
+  "abi_v0_3_frozen_bytes": true,
+  "descriptor_result_layouts_unchanged": true,
+  "new_target_registers": 3,
+  "abi_regions_nonoverlap": true,
+  "byte_mapping_cases": 16384,
+  "byte_case_scope": "64B-native-service scenario only, not actual DDR/RTL execution",
+  "credit_old_state_bounded_cases": 8007,
+  "credit_case_scope": "algebra/contract only, not protocol or RTL proof",
+  "sample_write_completion_vs_data": {
+    "job_status": "PASS",
+    "verified_bytes": 0,
+    "workflow_data_status": "FAIL"
+  },
+  "metadata_schema_records": 9,
+  "module_chapters": "7x12 FPGA + 1x15 software",
+  "markdown_files": 60,
+  "local_links": 350,
+  "native_canvases": 17,
+  "text_overflows": 0,
+  "runtime": "RTL/CDC/STA/board not run; HIFM original design/RTL unchanged",
+  "unclosed_gates": [
+    "OI-01",
+    "OI-02",
+    "OI-03",
+    "OI-04",
+    "OI-05",
+    "OI-06"
+  ],
+  "spec_examples": [
+    {
+      "address": 63,
+      "length": 256,
+      "native_words": 5,
+      "segments": [
+        {
+          "base": 0,
+          "byte_enable_hex": "0x0"
+        },
+        {
+          "base": 64,
+          "byte_enable_hex": "0xb6db6db6db6db6db"
+        },
+        {
+          "base": 128,
+          "byte_enable_hex": "0xdb6db6db6db6db6d"
+        },
+        {
+          "base": 192,
+          "byte_enable_hex": "0x6db6db6db6db6db6"
+        },
+        {
+          "base": 256,
+          "byte_enable_hex": "0x36db6db6db6db6db"
+        }
+      ],
+      "note": "sparse BE holes kept unchanged"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "scope": "Static v0.3 definitions only; no RTL, driver, CLI or board execution",
+  "successful": true,
+  "register_definitions": 49,
+  "descriptor_bytes": 64,
+  "result_bytes": 128,
+  "checks": [
+    "register alignment and uniqueness",
+    "nonoverlapping registers, mailboxes, snapshot, reserved and core regions",
+    "exact mailbox field coverage and 64-byte alignment",
+    "withdrawn PIO absent from active interface",
+    "test-scoped transfer completion",
+    "unassigned relocatable platform resource bases"
+  ],
+  "abi_sha256": "547b87d0bacddc72f8c7e1ae50eee3e7383d42e2481ad00ca72ee875ff0fd283"
+}

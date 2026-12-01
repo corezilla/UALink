@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "status": "design_draft_not_implemented",
+  "name": "ualink_test_business_on_hifm",
+  "date": "2026-12-01",
+  "byte_order": "little",
+  "register_word_bytes": 4,
+  "shell_id": 1430344497,
+  "shell_id_hex": "0x55415331",
+  "abi_version": 65540,
+  "abi_version_hex": "0x00010004",
+  "minimum_management_bytes": 8192,
+  "core_view": {
+    "base": 4096,
+    "bytes": 4096,
+    "implementation": "shell adapter, not inside core",
+    "contract": "docs/interfaces/P1_DEBUG_REGISTERS.md"
+  },
+  "registers": [
+    {
+      "name": "SHELL_ID",
+      "offset": 0,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "ABI_VERSION",
+      "offset": 4,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CAPABILITIES",
+      "offset": 8,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "CORE_ID",
+      "offset": 16,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CORE_API_VERSION",
+      "offset": 20,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "BUILD_MODE",
+      "offset": 24,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "SHELL_STATE",
+      "offset": 28,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CORE_STATE",
+      "offset": 32,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "LINK_STATUS",
+      "offset": 36,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "TIMER_HZ",
+      "offset": 40,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "STICKY_STATUS",
+      "offset": 44,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CONTROL",
+      "offset": 48,
+      "bits": 32,
+      "access": "RW_W1P"
+    },
+    {
+      "name": "LAST_COMMAND_STATUS",
+      "offset": 52,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "BUILD_ID",
+      "offset": 56,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "SNAPSHOT_REQUEST",
+      "offset": 64,
+      "bits": 32,
+      "access": "W1P"
+    },
+    {
+      "name": "SNAPSHOT_ID",
+      "offset": 68,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "SNAPSHOT_TICK",
+      "offset": 72,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "DIAG_COMMAND",
+      "offset": 80,
+      "bits": 32,
+      "access": "W1P"
+    },
+    {
+      "name": "DIAG_STATUS",
+      "offset": 84,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "IRQ_STATUS",
+      "offset": 88,
+      "bits": 32,
+      "access": "RO_W1C"
+    },
+    {
+      "name": "IRQ_ENABLE",
+      "offset": 92,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "CORE_OUTSTANDING",
+      "offset": 96,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CORE_REPLAY_PENDING",
+      "offset": 100,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "TEST_REGION_TRANSFER_PENDING",
+      "offset": 104,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "COMMAND_SEQUENCE",
+      "offset": 108,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "CSR_BYTES",
+      "offset": 112,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "DESCRIPTOR_BYTES",
+      "offset": 116,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "RESULT_BYTES",
+      "offset": 120,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "MAX_TRANSFER_BYTES",
+      "offset": 124,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "MAX_OUTSTANDING",
+      "offset": 128,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "SNAPSHOT_VALID_MASK",
+      "offset": 136,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "FAULT_SUPPORTED_PAIRS",
+      "offset": 144,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "JOB_COMMAND",
+      "offset": 256,
+      "bits": 32,
+      "access": "W1P"
+    },
+    {
+      "name": "JOB_STATE",
+      "offset": 260,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "RESULT_SEQUENCE",
+      "offset": 264,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "JOB_REJECT_CODE",
+      "offset": 268,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "REMOTE_SPAN",
+      "offset": 272,
+      "bits": 64,
+      "access": "RW"
+    },
+    {
+      "name": "LOCAL_WINDOW_BYTES",
+      "offset": 280,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "PEER_HANDLE",
+      "offset": 288,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "DRAIN_TIMEOUT_US",
+      "offset": 292,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "TARGET_COMMAND",
+      "offset": 296,
+      "bits": 32,
+      "access": "W1P"
+    },
+    {
+      "name": "TARGET_STATUS",
+      "offset": 300,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "TARGET_PENDING",
+      "offset": 304,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "FAULT_DOMAIN",
+      "offset": 768,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "FAULT_KIND",
+      "offset": 772,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "FAULT_AFTER_UNITS",
+      "offset": 776,
+      "bits": 64,
+      "access": "RW"
+    },
+    {
+      "name": "FAULT_COUNT",
+      "offset": 784,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "FAULT_BIT_INDEX",
+      "offset": 788,
+      "bits": 32,
+      "access": "RW"
+    },
+    {
+      "name": "FAULT_COMMAND",
+      "offset": 792,
+      "bits": 32,
+      "access": "W1P"
+    },
+    {
+      "name": "FAULT_STATE",
+      "offset": 796,
+      "bits": 32,
+      "access": "RO"
+    },
+    {
+      "name": "FAULT_ACTUAL_COUNT",
+      "offset": 800,
+      "bits": 64,
+      "access": "RO"
+    },
+    {
+      "name": "FAULT_LAST_UNIT",
+      "offset": 808,
+      "bits": 64,
+      "access": "RO"
+    }
+  ],
+  "capability_bits": {
+    "SNAPSHOT": 0,
+    "TEST_MAILBOX": 1,
+    "IRQ": 4,
+    "FAULT_INJECT": 5,
+    "LOCAL_PAIR": 6,
+    "BOARD_PAIR": 7,
+    "NATIVE_PEER": 8,
+    "READ_WRITE_TEST": 9,
+    "ADD64_TEST": 10,
+    "LOCAL_RAM_BIST": 11,
+    "HW_TIMESTAMP": 12,
+    "HIFM_DDR_REGION": 2,
+    "HIFM_TRANSFER_SERVICE": 3,
+    "TARGET_LEASE_CONTROL": 13
+  },
+  "command_bits": {
+    "CONTROL": {
+      "ENABLE": 0,
+      "DRAIN": 1,
+      "RESET": 2
+    },
+    "JOB_COMMAND": {
+      "SUBMIT": 0,
+      "ABORT": 1,
+      "ACK_RESULT": 2
+    },
+    "FAULT_COMMAND": {
+      "ARM": 0,
+      "DISARM": 1
+    },
+    "TARGET_COMMAND": {
+      "OPEN": 0,
+      "CLOSE": 1
+    }
+  },
+  "shell_states": {
+    "IDLE": 0,
+    "VALIDATE": 1,
+    "PREPARED": 2,
+    "RUNNING": 3,
+    "DRAINING": 4,
+    "RESULT_HELD": 5,
+    "FAULT": 6
+  },
+  "build_modes": {
+    "LOCAL_PAIR": 0,
+    "BOARD_PAIR_DEVELOPMENT": 1,
+    "NATIVE_PEER": 2
+  },
+  "operations": {
+    "READ": 1,
+    "WRITE": 2,
+    "ADD64": 3,
+    "LOCAL_RAM_BIST": 256
+  },
+  "command_statuses": {
+    "NONE": 0,
+    "ACCEPTED": 1,
+    "REJECTED": 2
+  },
+  "rejection_codes": {
+    "FORMAT": 1,
+    "FLAGS": 2,
+    "NOT_SUPPORTED": 3,
+    "LENGTH": 4,
+    "RANGE": 5,
+    "BUSY": 6,
+    "CORE_NOT_READY": 7,
+    "RESOURCE": 8,
+    "TIMEOUT_CONFIG": 9
+  },
+  "command_status_encoding": "low16=status, high16=reason; COMMAND_SEQUENCE advances after handling",
+  "snapshot_counters": [
+    "issued",
+    "completed",
+    "tx_payload_bytes",
+    "rx_payload_bytes",
+    "verified_bytes",
+    "mismatch_count",
+    "replay_units",
+    "integrity_errors",
+    "admission_stall_cycles",
+    "response_stall_cycles",
+    "unresolved_on_reset",
+    "injected_units",
+    "tx_total_units",
+    "rx_total_units",
+    "fec_corrected",
+    "fec_uncorrectable",
+    "active_ticks",
+    "link_faults",
+    "outstanding_high_water"
+  ],
+  "pattern_ids": {
+    "CONSTANT_LOW_SEED_BYTE": 0,
+    "INCREMENT_FROM_LOGICAL_BASE": 1,
+    "XOR_ADDRESS_BYTES_AND_SEED_BYTES": 2
+  },
+  "pattern_golden_example": {
+    "logical_base": 4096,
+    "seed": 7,
+    "bytes": 8,
+    "expected_hex": {
+      "0": "0707070707070707",
+      "1": "0708090a0b0c0d0e",
+      "2": "1716151413121110"
+    }
+  },
+  "add64_test_envelope": {
+    "operand": 1,
+    "max_count": 4096,
+    "wrap_supported": false,
+    "initial_value_source": "first 8 bytes at local_offset, staged by host",
+    "response_check": "old-value bitmap; independent final READ required"
+  },
+  "result_statuses": {
+    "PASS": 1,
+    "FAIL": 2,
+    "TIMEOUT_UNKNOWN": 3,
+    "ABORTED": 4,
+    "FAULT": 5,
+    "NOT_SUPPORTED": 6
+  },
+  "fault_domains": {
+    "APP": 0,
+    "DL_BOUNDARY": 1,
+    "DEV_TRANSPORT": 2,
+    "PLATFORM_PHY": 3
+  },
+  "fault_kinds": {
+    "FLIP_BIT": 0,
+    "DROP_UNIT": 1,
+    "SUPPRESS_ACK": 2,
+    "BACKPRESSURE": 3
+  },
+  "fault_direction_encoding": "FAULT_DOMAIN low8=domain, bit8=RX; 0 means TX",
+  "fault_support_bit": "direction*16 + domain*4 + kind",
+  "descriptor": {
+    "offset": 1024,
+    "bytes": 64,
+    "format_version": 1,
+    "require_all_bytes_written": true,
+    "clear_written_mask_after_handled_submit": true,
+    "fields": [
+      {
+        "name": "format_version",
+        "offset": 0,
+        "bytes": 2
+      },
+      {
+        "name": "descriptor_bytes",
+        "offset": 2,
+        "bytes": 2
+      },
+      {
+        "name": "operation",
+        "offset": 4,
+        "bytes": 2
+      },
+      {
+        "name": "flags",
+        "offset": 6,
+        "bytes": 2
+      },
+      {
+        "name": "run_id",
+        "offset": 8,
+        "bytes": 8
+      },
+      {
+        "name": "remote_address",
+        "offset": 16,
+        "bytes": 8
+      },
+      {
+        "name": "local_offset",
+        "offset": 24,
+        "bytes": 8
+      },
+      {
+        "name": "transaction_count",
+        "offset": 32,
+        "bytes": 8
+      },
+      {
+        "name": "transfer_bytes",
+        "offset": 40,
+        "bytes": 4
+      },
+      {
+        "name": "seed",
+        "offset": 44,
+        "bytes": 4
+      },
+      {
+        "name": "max_outstanding",
+        "offset": 48,
+        "bytes": 2
+      },
+      {
+        "name": "pattern_id",
+        "offset": 50,
+        "bytes": 2
+      },
+      {
+        "name": "timeout_us",
+        "offset": 52,
+        "bytes": 4
+      },
+      {
+        "name": "atomic_operand",
+        "offset": 56,
+        "bytes": 8
+      }
+    ]
+  },
+  "result": {
+    "offset": 1152,
+    "bytes": 128,
+    "format_version": 1,
+    "fields": [
+      {
+        "name": "format_version",
+        "offset": 0,
+        "bytes": 2
+      },
+      {
+        "name": "result_bytes",
+        "offset": 2,
+        "bytes": 2
+      },
+      {
+        "name": "status",
+        "offset": 4,
+        "bytes": 4
+      },
+      {
+        "name": "run_id",
+        "offset": 8,
+        "bytes": 8
+      },
+      {
+        "name": "issued",
+        "offset": 16,
+        "bytes": 8
+      },
+      {
+        "name": "completed",
+        "offset": 24,
+        "bytes": 8
+      },
+      {
+        "name": "verified_bytes",
+        "offset": 32,
+        "bytes": 8
+      },
+      {
+        "name": "mismatch_count",
+        "offset": 40,
+        "bytes": 8
+      },
+      {
+        "name": "start_tick",
+        "offset": 48,
+        "bytes": 8
+      },
+      {
+        "name": "end_tick",
+        "offset": 56,
+        "bytes": 8
+      },
+      {
+        "name": "first_error_address",
+        "offset": 64,
+        "bytes": 8
+      },
+      {
+        "name": "first_error_local_tag",
+        "offset": 72,
+        "bytes": 4
+      },
+      {
+        "name": "error_code",
+        "offset": 76,
+        "bytes": 4
+      },
+      {
+        "name": "expected_low64",
+        "offset": 80,
+        "bytes": 8
+      },
+      {
+        "name": "actual_low64",
+        "offset": 88,
+        "bytes": 8
+      },
+      {
+        "name": "unresolved_count",
+        "offset": 96,
+        "bytes": 8
+      },
+      {
+        "name": "tx_payload_bytes",
+        "offset": 104,
+        "bytes": 8
+      },
+      {
+        "name": "rx_payload_bytes",
+        "offset": 112,
+        "bytes": 8
+      },
+      {
+        "name": "flags",
+        "offset": 120,
+        "bytes": 4
+      },
+      {
+        "name": "reserved",
+        "offset": 124,
+        "bytes": 4
+      }
+    ]
+  },
+  "regions": [
+    {
+      "name": "snapshot_counters",
+      "offset": 1280,
+      "bytes": 256,
+      "access": "RO"
+    }
+  ],
+  "exit_codes": {
+    "OK": 0,
+    "BAD_ARGUMENT": 2,
+    "DEVICE_IO": 3,
+    "INCOMPATIBLE_ABI": 4,
+    "BUSY_OR_WRONG_RUN": 5,
+    "NOT_SUPPORTED": 6,
+    "TEST_FAILED": 7,
+    "TIMEOUT_UNKNOWN": 8,
+    "ABORTED": 9,
+    "FAULT": 10
+  },
+  "supersedes": "shell_abi_v0_3.json; explicit target lease controls and clarified command/verification semantics; descriptor/result layouts retained",
+  "platform_binding": {
+    "base": "existing HIFM platform, replace business instances in validation build",
+    "register_access": "reuse existing HIFM register access and decode",
+    "pcie_dma_driver": "reuse HIFM, no new device or transport",
+    "memory_access": "reuse HIFM DDR/controller/NoC and host transfer APIs",
+    "csr_base_symbol": "UALINK_CSR_BASE",
+    "csr_base": null,
+    "csr_bytes": 8192,
+    "ddr_base_symbol": "UALINK_DDR_BASE",
+    "ddr_base": null,
+    "ddr_bytes": null,
+    "allocation": "separate non-overlapping HIFM resource ranges, assigned at integration",
+    "pending_scope": "only requests owned by this UALink test region/session"
+  },
+  "reserved_regions": [
+    {
+      "name": "withdrawn_pio_registers",
+      "offset": 320,
+      "bytes": 24
+    },
+    {
+      "name": "withdrawn_pio_portal",
+      "offset": 2048,
+      "bytes": 2048
+    }
+  ],
+  "target_status_bits": {
+    "OPEN": 0,
+    "CLOSING": 1,
+    "LOCAL_IDLE": 2,
+    "QUARANTINED": 3
+  },
+  "target_contract": {
+    "scope": "local static peer-target aperture, independent of local JOB state",
+    "open_preconditions": [
+      "protocol ready",
+      "static target resource valid",
+      "no previous references or quarantine",
+      "trusted controller established peer drain or profile isolation before regrant"
+    ],
+    "close_effect": "deny new memory effects, retain protocol receive/control and complete or definitively reject requests; never silently stall credited requests",
+    "pending_scope": "accepted target transactions until complete response consumed, including error responses",
+    "local_idle": "pending=0 and no target memory operation/return/response reference; not proof of peer or link quiescence",
+    "resource_reuse": "closed and local_idle and all region refs drained; regrant additionally requires bilateral drain or profile isolation",
+    "unsupported": "missing capability must reject commands; software must not guess enable is target grant"
+  },
+  "effective_job_configuration": {
+    "snapshot": [
+      "descriptor[64]",
+      "REMOTE_SPAN",
+      "PEER_HANDLE",
+      "DRAIN_TIMEOUT_US",
+      "validated static resource binding"
+    ],
+    "freeze": "from pending submit until rejection completion or ACK_RESULT, not just RUNNING/DRAINING",
+    "cdc": "source held through owner ack; command sequence/result published only after owner processing; no automatic retry after timeout"
+  },
+  "verification_contract": {
+    "PASS": "only per-job declared scope; WRITE success is completion-only, not payload proof",
+    "WRITE_verified_bytes": 0,
+    "READ_verify": "compare returned valid bytes with independently frozen expected data",
+    "ADD64_verify": "returned old-value set only; final target value requires separate readback",
+    "workflow_data_pass": "independent full requested-byte readback/check after completion; any mismatch fails overall workflow",
+    "verify_false": "completion or measurement scope only, no data-integrity claim",
+    "cross_domain_snapshot": "core-domain coherent sample; other domains not simultaneous; unsupported FEC interval samples mask=0"
+  }
+}

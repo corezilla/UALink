@@ -1,0 +1,95 @@
+<!-- STD_DOCUMENT_COVER_BEGIN -->
+# UALink 光口子系统与承载适配设计
+
+日期：2026-12-01。状态：Draft / 设计补齐，未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+
+| 文档字段 | 值 |
+|---|---|
+| Document ID | UALINK_OPTICAL_DESIGN |
+| Document Version | 0.1.0-draft.2 |
+| Status | Draft |
+| Project / Authority | ualink / ualink |
+| Document Owner | UALink 项目设计维护者 |
+| Authors | corezilla, OpenAI Codex |
+| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Template ID / Version | design.fpga.module / 0.1.0 |
+| Template Conformance | tailored |
+| Tailoring Reference | UALINK_DOCUMENT_TAILORING |
+| Design Level / Parent | module / UALINK_SYSTEM_DESIGN |
+| Canonical Path | docs/modules/platform/UALINK_OPTICAL_DESIGN.md |
+| STD / Template checks | 未作完整合规批准；本轮结构与一致性检查见评审记录 |
+<!-- STD_DOCUMENT_COVER_END -->
+
+父设计：[总体设计](../../architecture/UALINK_SYSTEM_DESIGN.md)。公共约束：[工程接口](../../interfaces/P1_INTERNAL_INTERFACES.md)、[buffer/光口](../../interfaces/BUFFER_AND_OPTICAL_CONTRACT.md)、[时序合同](../../interfaces/INTERFACE_TIMING_CONTRACT.md)。架构/流程只使用 [OmniGraffle 原图](../../architecture/UALink_System_Architecture_and_Flows.graffle)，不以本文表格替代标准报文位图。
+
+## 1. 模块功能和边界
+
+承接 UR-09/10/11；HIFM 当前没有使用光口。本项目新增控制器/IP 集成、SerDes/PCS/FEC 对接、光口专用时钟复位、CDC/整单元收发暂存、状态/错误和独立调试，后续与 Core 一起合入 HIFM。利用现板端口硬件，不假定已有光口 RTL。
+
+
+## 2. 内部结构与选定实现
+
+![新增模块内部结构](../../assets/15_Optical.png)
+
+图 M-15：[OmniGraffle 可编辑源](../../architecture/UALink_System_Architecture_and_Flows.graffle)，画布 15；琥珀框仅表示引用依赖，不重写其内部设计。
+
+分为控制器/IP wrapper、TX 单元适配、RX 单元接收、跨域暂存和初始化/故障控制。Core 外只有一个被选定承载配置；本轮未选择 Ethernet 隧道协议。原生目标 PHY 与开发承载的验收边界分开，不同时引入多套默认回退路径。图册 02/03/10 为当前结构；控制器/IP与MAC/PCS/PMA边界未定，物理设计仍为 OPEN。
+
+
+## 3. 全部端口定义
+
+| 端口组 | 方向 / 域 / 位宽 | 合同 |
+|---|---|---|
+| core_tx / core_rx | I/O / core / IF-LINK：W_LINK bit、keep W_LINK/8、sof/eof/error | 工程完整单元分拍，不代表 PCS 原生端口；metadata 随数据 |
+| ctrl_ip_tx / ctrl_ip_rx | O/I / optical_tx/rx / W_PHY参数 | 选定 IP 后登记真实信号名、帧/码字边界和可停顿点 |
+| serial_tx/rx、refclk、module IO | O/I / GT参考和串行域 / 取板卡约束 | 仅平台层持有管脚，不进入协议核 |
+| cfg_apply / status_snapshot | I/O / management↔optical | 完整配置握手、只读状态可达；不传持续 payload |
+| link_ready / fault / corrected/uncorrected | O / 源域捕获后同步 | link_ready来自真实复位/锁定/训练，不能常量1 |
+
+
+## 4. 数据格式与存储结构
+
+分别登记 TX CDC FIFO、TX整单元暂存、RX整单元暂存、RX CDC FIFO及控制事件队列。N_TX/N_RX、W_PHY、M_UNIT、允许停顿点未定，容量不能写死为2×640 B。TX/RX可共用物理RAM仅在双口与同时性已证明时允许；不把板上 DDR 当即时 RX FIFO。FIFO存储实际BRAM/URAM/FF映射先小样验证。
+
+
+## 5. 内部状态与寄存器
+
+每域维护本地 reset_done、IP locked/ready、初始化状态、收发写/读/提交指针、水位与首错。data_path_active由真实状态组合/本地寄存产生，管理 ENABLE只是请求。各FIFO唯一写域/读域更新各自指针，完整单元commit与释放独立；不能逐位同步二进制指针或多bit状态。
+
+
+## 6. 控制状态机与逐拍动作
+
+DISABLED→RESET_WAIT→IP_INIT→LINK_WAIT→ACTIVE→DRAIN/FAULT 是工程状态，正式 training 状态由 IP/profile确定。TX 先预留不能中途暂停的完整单元，完整可发后提交给控制器。RX 持续吸收已承诺单元/尾流，检查控制器错误后发布完整单元；截断、坏帧不伪造成功ACK。
+
+
+## 7. 数据通路、算术与流水级
+
+Core边界使用确实切断 ready 的弹性级；光口 TX/RX 用户域分别通过所需CDC与core域连接。内部 W_LINK/时钟与控制器宽度/时钟的变换明确 keep/sof/eof 与末拍有效字节。高水位/控制请求不组合穿过CDC。选定IP后记录IP原生延迟、生成时钟和所有附带XDC，不用理想时钟替代。
+
+
+## 8. 并发、反压与冲突裁决
+
+串行RX不可直接ready暂停。B_rx覆盖已授信在途、反应尾流、不可暂停单元余量和CDC；各项不重复计。控制/ACK/响应须有界进展，数据满不能阻塞恢复。若承载会丢/截断单元，必须对DL可见并由已冻结协议恢复；MTU与分段方案未冻结前禁止上线业务流。
+
+
+## 9. enable、初始化、停止及错误
+
+各域复位分别释放；模块/时钟失效进入FAULT并通知Core UNKNOWN，保留计数与错误。业务停用要等在途与CDC/控制器实际排空。重连前隔离旧单元并重新完成必要初始化；不能用外部环回通过推导标准互通。带故障时管理状态仍应可读。
+
+
+## 10. 代表事务的周期展开
+
+TX例：沿n接受单元首beat时已预留M_UNIT；连续/可停顿接到eof，末写真实可见后发布到读侧；若控制器一旦起发不可停顿，则起发前确保完整单元或证明连续供给。RX例：串行数据到达期间core停顿k拍，RX FIFO容量必须覆盖k期间被承诺的到达量；只有可授信上界满足才允许发流。
+
+
+## 11. 局部资源与吞吐推导
+
+每方向可持续速率<=min(Core实际速率、适配有效速率、控制器有效速率)。512×250 MHz=128 Gbit/s仅候选理想总线容量，不能接满400G名义端口。新增CDC/流水延迟进入ACK RTT及replay预算。未选IP/模式前不发布线速、精确FIFO深度或LUT/BRAM估计。
+
+
+## 12. 可编码性复核与交付
+
+拟编码 ualink_optical_subsystem、ualink_bearer_adapter、ualink_optical_cdc、ualink_optical_control；厂商IP配置归fpga/ip。U2先独立模式/环回/双板与真实生产宽度物理验证，U5再接Core。OI-03：端口、模块、IP/许可、MAC/PCS/PMA模式、MTU、W_PHY/频率和错误合同待本项目冻结，不等待HIFM实现光口。
+
+
+停止顺序由ABI v0.4和buffer合同约束：正常先停源并继续RX/ACK/响应，双方在途完成后才关target与排空承载；CLOSE不能仅让已授信请求卡在ready=0。故障下无法确定拒绝/隔离时保持UNKNOWN，禁止新授权。光口FEC跨域计数在没有样本区间合同前不支持用core快照tick测误码率。

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "scope": "Design artifacts, not executable shell/driver/CLI",
+  "files": [
+    {
+      "path": "docs/04_architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md",
+      "bytes": 14353,
+      "sha256": "3db5fa77e64ddbcc5a3a593ef2693b46c20da65e9d7af34bccfcf77f10fb4a48"
+    },
+    {
+      "path": "docs/04_architecture/SHELL_HW_SW_ABI.md",
+      "bytes": 17291,
+      "sha256": "a891647b864e57fbdc3d97020432ddb3f47c2b2bbb104320169a149bce3a0f2d"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_2.json",
+      "bytes": 8729,
+      "sha256": "efb22075c42c48058180444efd6d0980b36b3630f59dfd262d5badde0db135ca"
+    },
+    {
+      "path": "docs/05_verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "bytes": 6357,
+      "sha256": "fe642235423a4a83554e9c54214c95fc013e9ca37f19f5408716b391132c96bf"
+    },
+    {
+      "path": "docs/01_scope/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md",
+      "bytes": 17464,
+      "sha256": "6c6cfad25ec3f54962bc5f67a7c27aff4c851d629e830565fba3f5ba5be8d8ab"
+    }
+  ]
+}

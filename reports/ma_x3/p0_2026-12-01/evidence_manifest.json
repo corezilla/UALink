@@ -1,0 +1,61 @@
+{
+  "local_evidence": [
+    {
+      "path": "build/ma_x3/p0/results/drc.rpt",
+      "bytes": 1571,
+      "sha256": "070cf43c55550ad0f0388f28490abdf9e21cfbe2832d6357cd16fc2fa571ac41"
+    },
+    {
+      "path": "build/ma_x3/p0/results/ooc.complete",
+      "bytes": 79,
+      "sha256": "79d0fd5c03467564e24c000ecf60ea45e67141db94725200d149b18905a31238"
+    },
+    {
+      "path": "build/ma_x3/p0/results/ooc.log",
+      "bytes": 74457,
+      "sha256": "783bf65722adc7d55402601207b98729e2c30670241e2c90740ea26cb7edc75a"
+    },
+    {
+      "path": "build/ma_x3/p0/results/route.rpt",
+      "bytes": 714,
+      "sha256": "8cc63c6ddd27d8d2d245c4d7a1c622ae2b7ca4493b86c7d2cecb9be3a8fa4bd8"
+    },
+    {
+      "path": "build/ma_x3/p0/results/sim-r1.log",
+      "bytes": 779,
+      "sha256": "3c13a2381e0122d75d189a7b93e5a87e387877bbc347e678a0da3cf6ebf8a3bd"
+    },
+    {
+      "path": "build/ma_x3/p0/results/sim-r2.log",
+      "bytes": 1573,
+      "sha256": "09c327420aff77fffeeb61144a74b87381e6cc46e41c22f5b04e64d0e5ade1eb"
+    },
+    {
+      "path": "build/ma_x3/p0/results/sim-r3.log",
+      "bytes": 2375,
+      "sha256": "a58c04aee050a847ca5b68b5f1a0a04580da4f4dcb84aeca0ca6c901f4edc795"
+    },
+    {
+      "path": "build/ma_x3/p0/results/timing.rpt",
+      "bytes": 28083,
+      "sha256": "a089945104f632eb78294236e7f439a8ddb224ce078a5ec0aee4a73c1f991250"
+    },
+    {
+      "path": "build/ma_x3/p0/results/utilization.rpt",
+      "bytes": 15667,
+      "sha256": "95710fa3ac30b693440286db18645ef3917ebba43cdb2aa923645a022873b056"
+    }
+  ],
+  "remote_checkpoint": {
+    "host": "a7048",
+    "path": "/home/a7048/ualink-ma-x3-p0-20261201/ooc/smoke_ooc.dcp",
+    "sha256": "8dab5caa224ba962a4d3898c5f06f80b1c1181577623f864d28475cd909ad436"
+  },
+  "run_exit_code": 0,
+  "xsim": "PASS sim-r3",
+  "ooc": "PASS",
+  "setup_wns_ns": 8.449,
+  "hold_whs_ns": 0.04,
+  "board_image": "not_generated",
+  "board_programming": "not_run"
+}

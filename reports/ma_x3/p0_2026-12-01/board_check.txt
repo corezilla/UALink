@@ -1,0 +1,10 @@
+Captured: 2026-12-01 Asia/Hong_Kong
+Command: ['tclsh', '/Users/ben/work/HIFM/firmware/acu-fpga/tools/vivado/fc4_board_check.tcl']
+Exit: 2
+MISSING part
+MISSING active_pcie_controller
+MISSING pcie_gt_selection
+MISSING external_clock_pins
+MISSING board_top
+MISSING board_bd_tcl
+MISSING board_xdc

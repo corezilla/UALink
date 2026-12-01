@@ -1,0 +1,27 @@
+[
+  {
+    "path": "fpga/targets/ma_x3/p0/ma_x3_smoke.sv",
+    "bytes": 2168,
+    "sha256": "527dc65fe7083e7f308ffe278461fa0d30bdd813f48fc40c7e3d8049b442fe37"
+  },
+  {
+    "path": "verification/tb/ma_x3_p0_smoke_tb.sv",
+    "bytes": 1794,
+    "sha256": "fe6098fcaf10aba7f8e88a3a1a128075a21fbed3153e6b1b8db128b5b13b3dc0"
+  },
+  {
+    "path": "scripts/ma_x3_p0_ooc.tcl",
+    "bytes": 1301,
+    "sha256": "cf75206ef85505ccf916d1ace1c1963a89aa889dd09eb85b9f1a60ed15b75989"
+  },
+  {
+    "path": "scripts/ma_x3_p0_sim.sh",
+    "bytes": 355,
+    "sha256": "e2e2f2de0f073b2e17c02bc97d1729b6973aea5ab2f4c5616c8dcee7397fe297"
+  },
+  {
+    "path": "scripts/ma_x3_inventory.py",
+    "bytes": 3668,
+    "sha256": "cb8edfde802d30da9ea14441bdd7dfc4a0fcac712cbb5b00de3f50049b251c0a"
+  }
+]

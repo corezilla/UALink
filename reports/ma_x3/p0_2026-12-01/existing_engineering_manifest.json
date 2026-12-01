@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/constraints/fc4/ma_x3_provisional.tcl",
+    "sha256": "0db8f4058108085a99be680538ef41bf879a746fff224496b0116282de816909"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/constraints/fc4/ma_x3_ddr_pins.xdc",
+    "sha256": "b866ba391b93a719e18c02f6f23558e2a429bfd4fdb20000538bc1bf1cb6ec1a"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/tools/vivado/fc4_board_check.tcl",
+    "sha256": "c850d5eee88fd57e586b3110fec2bb6114525ecbfc19e93a555f3c005ba408fd"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/tools/vivado/create_fc4_board.tcl",
+    "sha256": "2161653b621c4b41705b3d792d9c3d9fe5e095b36aa9f5ee8676527a823d2e5a"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/tools/vivado/fc4_cips_noc.tcl",
+    "sha256": "bd5917bf0b23c31b631bf760456b62fd457b9059ecabf169ffba6d30cea627b6"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/tools/vivado/fc4_ddr_noc.tcl",
+    "sha256": "b2c78f90bf57bc32416e55d7ed57b57437d4d9f6ab9ccda437b25c98ceff4ae4"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/FC4_BOARD_PROJECT_PLAN_20261109.md",
+    "sha256": "d97b81fe087c491a5bf7d108056ba0814baa7e4ff1ddc9224eb041eebea63471"
+  },
+  {
+    "path": "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/FC4_VIVADO_2025_2_TRIAL_REPORT_20261110.md",
+    "sha256": "6afaf66d7e1e7c8aff4e1e523d0345a97ea0992425ff885e8d64a7b2baa03a2c"
+  }
+]

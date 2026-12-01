@@ -1,0 +1,33 @@
+{
+  "project": "ualink",
+  "authority": "ualink",
+  "document_id": "UALINK_SYSTEM_DESIGN",
+  "document_type": "design.fpga",
+  "document_version": "0.1.0-draft.2",
+  "title": "HIFM基座上的UALink新增子系统总体设计",
+  "document_owner": "UALink 项目设计维护者",
+  "authors": [
+    "corezilla",
+    "OpenAI Codex"
+  ],
+  "source_repository": "local/UALink",
+  "source_path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+  "template_id": "design.fpga",
+  "template_version": "0.1.0",
+  "template_sha256": "4d3e5b5ca498878f8fb2c89f2bae0c802f224f235904c93ab91591751395e458",
+  "template_conformance": "tailored",
+  "tailoring_ref": "UALINK_DOCUMENT_TAILORING",
+  "migration_map_ref": "docs/operations/document-structure-migration-20261201.json",
+  "design_level": "system",
+  "parent_document_id": null,
+  "domain": [
+    "fpga",
+    "firmware",
+    "software"
+  ],
+  "status": "draft",
+  "visibility": "project",
+  "reviewed_commit": null,
+  "created_at": "2026-12-01",
+  "last_modified_at": "2026-12-01"
+}

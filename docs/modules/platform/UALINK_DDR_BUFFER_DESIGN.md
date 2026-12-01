@@ -1,0 +1,107 @@
+<!-- STD_DOCUMENT_COVER_BEGIN -->
+# UALink DDR buffer 与 HIFM 存储适配设计
+
+日期：2026-12-01。状态：Draft / 设计补齐，未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+
+| 文档字段 | 值 |
+|---|---|
+| Document ID | UALINK_DDR_BUFFER_DESIGN |
+| Document Version | 0.1.0-draft.2 |
+| Status | Draft |
+| Project / Authority | ualink / ualink |
+| Document Owner | UALink 项目设计维护者 |
+| Authors | corezilla, OpenAI Codex |
+| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Template ID / Version | design.fpga.module / 0.1.0 |
+| Template Conformance | tailored |
+| Tailoring Reference | UALINK_DOCUMENT_TAILORING |
+| Design Level / Parent | module / UALINK_SYSTEM_DESIGN |
+| Canonical Path | docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md |
+| STD / Template checks | 未作完整合规批准；本轮结构与一致性检查见评审记录 |
+<!-- STD_DOCUMENT_COVER_END -->
+
+父设计：[总体设计](../../architecture/UALINK_SYSTEM_DESIGN.md)。公共约束：[工程接口](../../interfaces/P1_INTERNAL_INTERFACES.md)、[buffer/光口](../../interfaces/BUFFER_AND_OPTICAL_CONTRACT.md)、[时序合同](../../interfaces/INTERFACE_TIMING_CONTRACT.md)。架构/流程只使用 [OmniGraffle 原图](../../architecture/UALink_System_Architecture_and_Flows.graffle)，不以本文表格替代标准报文位图。
+
+## 1. 模块功能和边界
+
+承接 UR-02/04/06/07。只做 UALink 业务请求、HIFM DDR 服务、管理准备/读回之间的范围、权限、路由与完成适配；不实现 DDR 控制器、NoC、PCIe/DMA 或主机 PIO portal。Completer target、staged 预取和管理访问是三个不同访问者。
+
+
+## 2. 内部结构与选定实现
+
+![新增模块内部结构](../../assets/14_DDR_Buffer.png)
+
+图 M-14：[OmniGraffle 可编辑源](../../architecture/UALink_System_Architecture_and_Flows.graffle)，画布 14；琥珀框仅表示引用依赖，不重写其内部设计。
+
+选定静态分区、一个 staged 预取客户端、一个 target 客户端和 HIFM 已有仲裁/完成服务。首版 U4 target 串行一笔请求，先确定完整接纳/返回空间；扩至多 outstanding 时增加返回关联表并单独验收。图册 10 展示这两条数据通路；所有权授予独立于本地发生器状态。
+
+
+## 3. 全部端口定义
+
+| 端口组 | 方向 / 域 / 字段 | 合同 |
+|---|---|---|
+| target_req/wdata | I / core / IF-APP-* | 完整请求/数据及响应容量预留后才执行 |
+| target_rdata/wrsp | O / core / tag8/status8/data512等 | 读或确定写完成后返回；保持到消费 |
+| prefetch_req | I / core / local_offset64、bytes16 | 一笔≤256 B，源必须落 staged/expected 区 |
+| prefetch_data/done/error | O / core / 512-bit beat、末拍/状态 | 完整冻结前不可发业务 |
+| hifm_mem_req/rsp | O/I / mem 域 / 原 HIFM 服务字段 | 实际宽度/ID/时钟待绑定；按既有接口适配，不能发明完成信号 |
+| target_command / status / pending | I/O / core | ABI v0.4 OPEN/CLOSE交给本地owner；状态/接受至响应消费计数独立于JOB，跨域完整握手 |
+| resource_config | I / core / CSR/DDR及子区基址长度64 | 来自验证构建/既有资源表，不是新增动态 ABI |
+
+
+## 4. 数据格式与存储结构
+
+UALINK_DDR_BASE/DDR_BYTES 均待 HIFM 分配。区内 staged/expected、peer-target、可选 capture 预留互不重叠；首版结果在 CSR，完整 READ capture 不实现。local_offset 相对 UALink DDR 总窗口，实际范围必须落允许子区；remote 地址仅解码本地冻结 target aperture。RAM payload 不是寄存器表，不在释放时清零。
+
+
+## 5. 内部状态与寄存器
+
+target_seq 唯一更新请求保持、操作/长度/tag、写进度、读返回进度与响应占用；prefetch_seq 独立维护冻结块固定最大256 B及有效长度。reserved/occupied/visible/return_held 是不同事实。单 outstanding 仍要保存来源客户端和 last/error；多在途按实际 HIFM ID 建表，不用当前头请求猜返回归属。
+
+
+## 6. 控制状态机与逐拍动作
+
+所有权 PREPARE→ARM→RUN→DRAIN→READBACK。target 执行 EMPTY→VALIDATE→COLLECT(write)→ISSUE→WAIT_MEM→RESP_HELD；prefetch READ 完整成功才 READY。范围检查先 offset<=bytes，再 length<=bytes-offset，检查加法不溢出及权限/对齐。READ无COLLECT，WRITE/ADD64收齐各自必要数据才发；总线接受不能转memory_commit。
+
+
+## 7. 数据通路、算术与流水级
+
+捕获→范围/权限与地址准备→本地 grant→HIFM 发射分段。512-bit 返回先进入有容量的本地捕获/弹性边界，再做 ID/last/错误归属和 RAM EN。物理跨时钟按实际接口用 CDC；不把宽返回解码扇出到全片 buffer。实际服务延迟可变；新的本地寄存不会改变可见性事实。
+
+
+## 8. 并发、反压与冲突裁决
+
+管理准备必须先停止远端准入并收束旧引用；RUN 禁止管理改写已租用区域，对端不能写 staged/expected。既有 HIFM 保护若不足，集成侧必须补业务入口门控或证明独占，否则拒绝 ARM。prefetch 与 target 共用原仲裁但各自保持请求，不能互相覆盖。ADD64 仅在所有相关 master 被纳入串行互斥且可见性成立时支持，否则拒绝。
+
+
+## 9. enable、初始化、停止及错误
+
+JOB停止仅停止本地发起，不隐式关闭target。TARGET CLOSE关新内存副作用，但继续处理已接受请求及安全错误响应；已被HIFM接受的访问继续收束。abort/link-down 不取消既有 DDR 写或迟到读；在收到确定完成/取消且无迟到返回事实前保留路由和区占用。不能复位 HIFM 基座。软件不得因超时把同一区重新初始化用于下一测试。
+
+
+## 10. 代表事务的周期展开
+
+例：管理初始化写返回可见后授予 target。沿 n 接受远端64 B READ；n+1 捕获校验；后续发射级在 m 与 HIFM 握手；返回在 r 可变延迟到达并写已预留响应槽；r 后发布响应，若应用停顿则保持。管理读回要等 target 关闭且所有返回/响应消费结束，不以本地 Originator 空闲代替。
+
+
+## 11. 局部资源与吞吐推导
+
+staged 冻结块最大256 B=4×64 B，不按每笔重复预取计持续 DDR 读。单 target 最大 write组装256 B、read响应256 B是否复用取决于同时性，首版串行可由互斥状态共用但不能和 prefetch 冻结块共享。持续目标 WRITE 需约 R 字节/s DDR写；READ约R读；双向源/目标及原子开销分别计。无分配容量与最坏暂停上界，不给固定 DDR 大小。
+
+
+## 12. 可编码性复核与交付
+
+拟编码 ualink_hifm_memory_adapter、ualink_staged_prefetch、ualink_target_aperture；不新增 hifm_ddr_controller。U4/BO01—BO06/09/10 验收范围边界、管理冲突、乱序/迟到、写可见性和原子互斥。阻塞 OI-04/05：真实 HIFM 服务端口、保护与资源表；接口未取得前可用独立服务模型验证业务，不能声称 DDR 已接通。
+
+
+### app字节与原存储口的归一化
+
+app数据按逻辑地址紧凑排列，见工程接口§7。新增适配负责将address低6位偏移、跨字的data/BE映射到现有HIFM服务，不能直接把最多4个app beat等同4个原生字。若服务按64B对齐字访问，原生字数为ceil(((address mod64)+length)/64)，最大可达5；逐字请求不跨4KiB，实际可用宽度/BE/读副作用和完成语义由OI-04绑定。
+
+首版串行化原生子访问，保留最多256B紧凑组装数据及每个原生字的BE/范围；返回按原偏移提取拼回紧凑app数据。只有所有合法子写取得规定可见性后才成功；中途错误整笔失败且既有副作用不回滚。禁止用未受互斥保护的read-modify-write替代缺少的byte-enable。
+
+对原生对齐读的整个物理足迹也要授权，不能只检查逻辑length。首版peer-target基址/长度按实际原生粒度对齐；staged区同样保证物理读取不触碰未授权邻区。若服务不能安全表示请求（缺BE、窄读/可见性或对齐粒度未知），返回NOT_SUPPORTED或保留OI-04/05，不修改HIFM原模块。
+
+ADD64的operand从低64bit提取；target内串行读改写仍需所有相关master互斥与可见性，不能因为只有一个app请求就宣称跨master原子。target控制和两阶段停止见ABI v0.4；LOCAL_IDLE仅本地事实，不是对端/链路排空证明。
+
+READ/ADD64返回先完整收集并确认所有子状态，再向app发布；不先发布部分成功数据后再发现尾部错误。任一子读错则一次终止错误、零有效payload字节。前述串行子访问只限制请求执行，不免除返回/错误关联。

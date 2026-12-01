@@ -1,0 +1,27 @@
+{
+  "scope": "Engineering scenario, one endpoint; no metadata/ECC/VC/padding implementation guarantee",
+  "nominal_gbit_s": 100.0,
+  "ack_rtt_us": 2.0,
+  "margin": 2.0,
+  "raw_flight_bytes": 25000.0,
+  "required_replay_flits_with_margin": 79,
+  "selected_replay_flits": 128,
+  "replay_bytes": 81920,
+  "transaction_slots_lower_bound": 98,
+  "transaction_slots_note": "Uses same RTT only for scenario comparison; actual transaction RTT is separate",
+  "nominal_gib_s_before_protocol_overhead": 11.641532182693481,
+  "app_capacity_gbit_s": 128.0,
+  "storage_bytes": {
+    "request_command_rx": 4096,
+    "request_data_rx": 32768,
+    "response_command_rx": 4096,
+    "response_data_rx": 32768,
+    "byte_enable_side_storage": 4096,
+    "originator_metadata": 4096,
+    "tx_replay": 81920,
+    "rx_dl_staging": 1280,
+    "tx_tl_staging": 128
+  },
+  "total_storage_bytes": 165248,
+  "total_storage_kib": 161.375
+}

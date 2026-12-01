@@ -1,0 +1,66 @@
+[
+  {
+    "id": "B01",
+    "source_url": "https://www.opencompute.org/projects/semi-private-workstreams/open-adapter-card/",
+    "retrieved_on": "2026-12-01",
+    "http_status": "403",
+    "status": "not_archived",
+    "reason": "HTTP or expected-content validation failed"
+  },
+  {
+    "id": "B03",
+    "source_url": "https://www.amd.com/en/blogs/2025/how-amd-and-ocp-are-shaping-the-next-era-of-ai.html",
+    "retrieved_on": "2026-12-01",
+    "http_status": "200",
+    "status": "saved",
+    "path": "references/vendors/web/amd_helios_interconnect.html",
+    "bytes": 189693,
+    "sha256": "720da2097289209b8f4fc558bb6a075e7574798572521bde9fa1ce32beb5481d"
+  },
+  {
+    "id": "B06",
+    "source_url": "https://www.unifabrix.com/connectivity",
+    "retrieved_on": "2026-12-01",
+    "http_status": "200",
+    "status": "saved",
+    "path": "references/vendors/web/unifabrix_connectivity.html",
+    "bytes": 756484,
+    "sha256": "ed31469e49fe3ba878e56fa1589e6b94e604b72eee4f9812632f51f42fe3cec2"
+  },
+  {
+    "id": "B09",
+    "source_url": "https://www.synopsys.com/articles/224g-serdes-interoperability-ai-hpc.html",
+    "retrieved_on": "2026-12-01",
+    "http_status": "200",
+    "status": "saved",
+    "path": "references/vendors/web/synopsys_224g_interconnect.html",
+    "bytes": 199314,
+    "sha256": "4409a032b56c762f84032bf9f9212bce4c21d1a6698efeaaa59340699e30118e"
+  },
+  {
+    "id": "B10",
+    "source_url": "https://credosemi.com/products/retimers-macsec/blue-heron/",
+    "retrieved_on": "2026-12-01",
+    "http_status": "403",
+    "status": "not_archived",
+    "reason": "HTTP or expected-content validation failed"
+  },
+  {
+    "id": "S22",
+    "source_url": "https://www.netforward-tech.com/xinwenzhongxin/23.html",
+    "retrieved_on": "2026-12-01",
+    "http_status": "200",
+    "status": "saved",
+    "path": "references/vendors/web/netforward_ualink_prototype.html",
+    "bytes": 49876,
+    "sha256": "b69a4312d1c28b67e71d0818cab832abf31ddcdee37d203433013e8740297121"
+  },
+  {
+    "id": "B14",
+    "source_url": "https://www.amphenol-cs.com/connect/zettamax-support-ocp-open-adapter-card-architectures.html",
+    "retrieved_on": "2026-12-01",
+    "http_status": "403",
+    "status": "not_archived",
+    "reason": "HTTP or expected-content validation failed"
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-01",
+  "revision": "working directory; no .git in UALink",
+  "scope": "New system/modules/interfaces and dependent verification contracts; HIFM source read-only",
+  "files": [
+    {
+      "path": "docs/modules/README.md",
+      "sha256": "e91e1f38bb5ea55d4f3adf7ed08b1dea1cef72888c87d277d8416633426ea2d5"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.md",
+      "sha256": "cc3ffb1eb0b3077dfe28b70c2841861841f399a240133554988022280ff89a9a"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md",
+      "sha256": "11824178be78b53e7bc404a2f42bbc05693e888600fbb4ff162ab33e90635522"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md",
+      "sha256": "b08500f791b845cd215bfeae1613d5ce1f705bda5c7f621256b75fe25be9b2e2"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.md",
+      "sha256": "5228ebda1c9995182ae0c1a465a8bf622b44d46d299acc0fd0f01065bb684a3c"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+      "sha256": "dd0d1f39ad35bde5a503f8a8cf1169f11cc02605ca601dc33d77cd6a5ea6f06e"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.md",
+      "sha256": "324641e4fd987d862710e3b4b4ec409da93bd23ed0ac0f6ff45cfacfe5cf6363"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+      "sha256": "f9523c8953658fca9233c6f3c0e59dab95070ddc2a5a3aca61cc40d6475e056a"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.md",
+      "sha256": "6f056c7d2e573784cafd8a238f04012518b66d05e294b43959c10a8b82a3c5f5"
+    },
+    {
+      "path": "docs/modules/host/UALINK_HOST_TEST_DESIGN.metadata.json",
+      "sha256": "4ecf379cd1c692bdbec962e653c98f37ccda94eed5c71a0b60f70eeee9d5c6ac"
+    },
+    {
+      "path": "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.metadata.json",
+      "sha256": "757561b9610ee7516f72206cf9649bed3fedcda5d87b3dd2c008d20e52e4b1ff"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.metadata.json",
+      "sha256": "8c55300f0de6a67bf971583ab872731e5d51a3ba89ca1811886b416591f9e52b"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.metadata.json",
+      "sha256": "5ead9f4c72bb786731117192640e1168555088203a358ca7631afc520ebf7388"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.metadata.json",
+      "sha256": "29cfd3e6dce42773d5496f3e4def5968a8fd564a836216b954008eba7f93cd36"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.metadata.json",
+      "sha256": "cd90ed0134f6b61fab58cee5c07727bbc599140b983d8f90989e2a31ae52b4d8"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.metadata.json",
+      "sha256": "e1fc4226f7f167e5910b811394f960d0136ea66627824a4c106914345aa4db38"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.metadata.json",
+      "sha256": "a042628d6a69f2f070e27f9974b56c4614078b6c88a2b7f73f6c4fdfe41eb4fd"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+      "sha256": "6a49d85a272b20779bc525117e8c035cba3f8d679c7ef5ee196d065be7a7cab8"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.metadata.json",
+      "sha256": "6affc19a12b5b204e48c6f2b26e98ca4e5e343f669535479ff1ee3192a16813e"
+    },
+    {
+      "path": "docs/interfaces/P1_INTERNAL_INTERFACES.md",
+      "sha256": "9e4556a7267d55f3b5458c727827f246ca20fa4a15b158bfab96ef81385a37d6"
+    },
+    {
+      "path": "docs/interfaces/README.md",
+      "sha256": "a0629165cb49ce9756dc1c7aac90ba5260b35898fc5086239d51451b4a79c18f"
+    },
+    {
+      "path": "docs/interfaces/BUFFER_AND_OPTICAL_CONTRACT.md",
+      "sha256": "04f18485e45c43ef6b2e50a23bbb823c62a22234e33ebd4298eddc7f52aa7f3d"
+    },
+    {
+      "path": "docs/interfaces/P1_DEBUG_REGISTERS.md",
+      "sha256": "0ac2c13876418eb1093b0936c826216dca70b79ae95c97bda83b5662ca3483f4"
+    },
+    {
+      "path": "docs/interfaces/SHELL_HW_SW_ABI.md",
+      "sha256": "8df3ff64bb2803540d47f7659b774d0b6c5eee3fe4bfe7421c3720a9c2d50a6e"
+    },
+    {
+      "path": "docs/interfaces/INTERFACE_TIMING_CONTRACT.md",
+      "sha256": "d4839803397701da53ffa42be7008d2ecd8532ca2effa73e6624ab1f1286180b"
+    },
+    {
+      "path": "docs/interfaces/UALINK_INTERFACE_CATALOG.json",
+      "sha256": "f04ce42ac71915dbffbe23caa6e45da2cbb8c53a0d33473c1256ade3e6420ea1"
+    },
+    {
+      "path": "docs/interfaces/hifm/RESOURCE_BINDING.md",
+      "sha256": "e8c695cecc3b8b8c8cf0d2789190e694955b214d574358166c89f6d202f3cb69"
+    },
+    {
+      "path": "docs/interfaces/hifm/HIFM_REFERENCE_INDEX.md",
+      "sha256": "b53a6cc1d030480e6152b92557ea56f8e2cf3274e2f5b2a2d369d2d54d11a15d"
+    },
+    {
+      "path": "docs/requirements/UALINK_REQUIREMENTS.md",
+      "sha256": "89635707f69e97019838db5c71f24e8a70d7270166475c10787ad3ac142f2281"
+    },
+    {
+      "path": "docs/verification/UALINK_DESIGN_VERIFICATION_MATRIX.md",
+      "sha256": "1e555199a52e3ab06530e186b18e2a1454a70479e4cba2b2153a27335f20b847"
+    },
+    {
+      "path": "docs/verification/SHELL_END_TO_END_TEST_PLAN.md",
+      "sha256": "e824fec1142d839b0ac09fe1ed10a2ec745d6075acd42130d51b14413d2d7fa9"
+    },
+    {
+      "path": "sw/abi/shell_abi_v0_3.json",
+      "sha256": "d235663b1e2333219e69071e78f95d668175ed1fc3b1dc4766fccee4c9ad3ce7"
+    },
+    {
+      "path": "scripts/diagrams/build_ualink_atlas.py",
+      "sha256": "b65f36002af447792d8722b1613913d9db95815da047d15e706cdd2f8d29a6f1"
+    },
+    {
+      "path": "docs/assets/atlas_manifest.json",
+      "sha256": "1aac070bd3b5aad2b0933bd35bffb72bd93a16961a5697ab240729e24ea7392f"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Generated build outputs
+/build/*
+!/build/README.md
+
+# Local operating system and Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/

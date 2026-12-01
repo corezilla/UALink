@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-01",
+  "scope": "Design review; no protocol RTL implemented, HIFM base verification excluded",
+  "version_control": "No .git directory in workspace",
+  "before_sha256": {
+    "docs/04_architecture/P1_INTERNAL_INTERFACES.md": "2be4527d97dd67c4cac2b65204555a144e7dc7e96f7ea1057e9e47d29795eaf4",
+    "docs/04_architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md": "487a8d9edadb720811447fb744cec76964456afdeba06a4eec4e864d44481efb",
+    "docs/04_architecture/MA_X3_ENDPOINT_DESIGN_P1.md": "bb70b4308797732c212523d58f501297f19d8133f83bbdb6a3e0ed1c36ed6bb5",
+    "docs/04_architecture/SHELL_HW_SW_ABI.md": "e63152062eb98a8708780ab3a22ea5ad3acc7760728fa1df5ac3ba808c67395b",
+    "docs/06_hifm_integration/RESOURCE_BINDING.md": "3cbd71ea9d2f2574ed031b507721843da3435f99a5fcfb3622ccdaadf856b629",
+    "sw/abi/shell_abi_v0_3.json": "547b87d0bacddc72f8c7e1ae50eee3e7383d42e2481ad00ca72ee875ff0fd283",
+    "models/buffer_budget.py": "fcfb357a56db42f3ccda88729af1b7440ff6e08dd03c09451db706203accd12d",
+    "scripts/diagrams/build_ualink_atlas.py": "b0fe862d988299b36b438179c21b5724d3b2e1d9ea6a61f4ac431316eba1c886"
+  },
+  "after_sha256": {
+    "docs/04_architecture/P1_INTERNAL_INTERFACES.md": "88d071ced3ddbab5aead532688871a2d78c8133f49a8d4f7ea6f0db472d50c7f",
+    "docs/04_architecture/DEBUG_TEST_SHELL_ARCHITECTURE.md": "ae4e7ad133a7bb84a755a46d3efc5cc47ea01a5c92d0d33f5d82bda1dc155ebc",
+    "docs/04_architecture/MA_X3_ENDPOINT_DESIGN_P1.md": "180bd9fc3ee86f32ea6ea4cc149ed09139686f45f581312a3d7aba7b867dd8b3",
+    "docs/04_architecture/SHELL_HW_SW_ABI.md": "86212de885406cb409427418e8112957cc1cb9d030591ade34776189192b7126",
+    "docs/06_hifm_integration/RESOURCE_BINDING.md": "13105d8595bc5425e09475a203f0b20b04ed3aa41e96948573ca6dc4f528fdb3",
+    "sw/abi/shell_abi_v0_3.json": "547b87d0bacddc72f8c7e1ae50eee3e7383d42e2481ad00ca72ee875ff0fd283",
+    "models/buffer_budget.py": "fcfb357a56db42f3ccda88729af1b7440ff6e08dd03c09451db706203accd12d",
+    "scripts/diagrams/build_ualink_atlas.py": "db756235afdefb01367e96b6b2322d48cc50ce47955716944cd5c5b8357e6574",
+    "docs/04_architecture/BUFFER_AND_OPTICAL_CONTRACT.md": "785508f761806e37b1927cf12adc3920f8505b461ab0683161cd4fc088362db3",
+    "docs/05_verification/SHELL_END_TO_END_TEST_PLAN.md": "bf9a99a3a355d25bef95f5a6d03000991d8ac3efefb0adb0f0a9756e51c91190",
+    "docs/01_scope/MA_X3_DESIGN_IMPLEMENTATION_DEBUG_PLAN.md": "9d1df9c46731643129d851c2490c1d9521cebb67bec67184a2d5a9adfa242846"
+  },
+  "checks": {
+    "local_links": true,
+    "code_fences": true,
+    "native_canvases": 10,
+    "new_canvas_line_endpoints": true,
+    "new_canvas_text_overflow": false,
+    "abi_json_unchanged": true,
+    "runtime_tests": "not run: design-only; old model does not cover DDR/optical"
+  }
+}

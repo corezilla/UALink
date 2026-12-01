@@ -1,0 +1,182 @@
+{
+  "schema": 2,
+  "date": "2026-12-01",
+  "status": "engineering_draft_not_standard_wire",
+  "authority": "ualink",
+  "handshake": "fire=valid&&ready; producer holds valid and all fields until fire; no unsafely combinational ready loop",
+  "clock_domains": {
+    "core": {
+      "hz": null,
+      "source": "integration binding OI-03/04"
+    },
+    "management": {
+      "hz": null,
+      "source": "existing HIFM; do not redefine"
+    },
+    "memory": {
+      "hz": null,
+      "source": "existing HIFM; do not redefine"
+    },
+    "optical_tx": {
+      "hz": null,
+      "source": "new IP profile OI-03"
+    },
+    "optical_rx": {
+      "hz": null,
+      "source": "new IP profile OI-03"
+    }
+  },
+  "interfaces": {
+    "IF-APP-REQ": {
+      "clock": "core",
+      "fields_bits": {
+        "local_tag": 8,
+        "operation": 16,
+        "address": 64,
+        "length": 16,
+        "attributes": null,
+        "destination_context": null
+      },
+      "max_payload_bytes_candidate": 256,
+      "note": "project fields; direct-index caller tag and operation-specific payload in application_contract; formal attrs/routing remain OI-01/02"
+    },
+    "IF-APP-WDATA": {
+      "clock": "core",
+      "fields_bits": {
+        "local_tag": 8,
+        "beat_index": 16,
+        "data": 512,
+        "byte_enable": 64,
+        "last": 1,
+        "error": 1
+      }
+    },
+    "IF-APP-RDATA": {
+      "clock": "core",
+      "fields_bits": {
+        "local_tag": 8,
+        "status": 8,
+        "beat_index": 16,
+        "data": 512,
+        "last": 1,
+        "error": 1
+      },
+      "note": "project status encoding and valid-byte rules in application_contract; formal wire mapping remains OI-01/02"
+    },
+    "IF-APP-WRSP": {
+      "clock": "core",
+      "fields_bits": {
+        "local_tag": 8,
+        "status": 8
+      }
+    },
+    "IF-LINK": {
+      "clock": "core",
+      "fields_bits": {
+        "data": "W_LINK",
+        "keep": "W_LINK/8",
+        "sof": 1,
+        "eof": 1,
+        "error": 1
+      },
+      "parameters": {
+        "W_LINK": null,
+        "max_unit_bytes": null
+      },
+      "note": "encoded-unit engineering transport; not raw PMA/PCS, no private opcode or ACK invented"
+    },
+    "IF-HIFM-MEM": {
+      "clock": "memory",
+      "fields_bits": null,
+      "authority": "HF-03/04",
+      "note": "consume exact HIFM delivered req/response/ID/visibility contract, no replacement bus invented"
+    },
+    "IF-HIFM-REG": {
+      "clock": "management",
+      "authority": "HF-02",
+      "fields_bits": {
+        "word_data": 32,
+        "byte_strobe": 4,
+        "address": null
+      },
+      "note": "existing service response semantics; only new fields/selection"
+    },
+    "IF-JOB-ABI": {
+      "clock": "management/core binding",
+      "descriptor_bytes": 64,
+      "result_bytes": 128,
+      "authority": "sw/abi/shell_abi_v0_4.json"
+    },
+    "IF-OPT-IP": {
+      "clock": "optical_tx/optical_rx",
+      "fields_bits": null,
+      "parameters": {
+        "W_PHY": null,
+        "tx_hz": null,
+        "rx_hz": null,
+        "max_unit_bytes": null
+      },
+      "note": "new optical IP selected by this project; OI-03 blocks physical mapping"
+    }
+  },
+  "open_items": [
+    "OI-01",
+    "OI-02",
+    "OI-03",
+    "OI-04",
+    "OI-05",
+    "OI-06"
+  ],
+  "application_contract": {
+    "authority": "docs/interfaces/P1_INTERNAL_INTERFACES.md#7-工程操作拍与tag合同",
+    "tag_owner": "caller chooses tag in [0,N); receiver validates and reserves direct-index slot until complete response consumption",
+    "N_candidate": 128,
+    "operations_source": "sw/abi/shell_abi_v0_4.json:operations; LOCAL_RAM_BIST never crosses Core",
+    "operations": {
+      "READ": {
+        "request_data_bytes": 0,
+        "success_response": "app_rdata:length bytes"
+      },
+      "WRITE": {
+        "request_data_bytes": "length",
+        "success_response": "one app_wrsp; no payload verification"
+      },
+      "ADD64": {
+        "length_bytes": 8,
+        "alignment_bytes": 8,
+        "request_data_bytes": 8,
+        "operand_source": "app_wdata low64 little endian",
+        "success_response": "app_rdata low64 old value"
+      }
+    },
+    "packing": "compact logical bytes: data[8*k+:8] is address+64*beat_index+k; low byte enables; no address-offset shift at app boundary",
+    "response_valid_bytes": "min(64,length-64*beat_index); ignored tail bytes never checked/counted",
+    "wdata_order": "accepted data-bearing headers in order; no interleaving until last; READ bypasses COLLECT",
+    "faulted_request": "malformed accepted request emits deterministic local error with no new effect if not issued; uncertain already-issued effect -> UNKNOWN",
+    "statuses": {
+      "OK": 0,
+      "BAD_REQUEST": 1,
+      "NOT_SUPPORTED": 2,
+      "ACCESS": 3,
+      "MEMORY": 4,
+      "UNKNOWN": 5
+    },
+    "status_note": "project application code, not UALink wire status nor 32-bit test-result status",
+    "error_response": "READ/ADD64 exactly one terminal app_rdata with error=1,last=1,beat_index=0 and zero valid payload bytes; WRITE one non-OK app_wrsp; whole request fails"
+  },
+  "credit_accounting": {
+    "receive_pool_invariant": "capacity = free_unpromised + granted_unspent + local_reserved + occupied",
+    "grant": "move free_unpromised to granted_unspent before publishing grant",
+    "arrival": "move granted_unspent to occupied; do not allocate the same capacity again",
+    "release": "move occupied to free_unpromised only on actual release/reliable accounted copy",
+    "local_use": "may consume only free_unpromised into local_reserved; never steal granted capacity",
+    "sender_credit": "distinct remote capacity ledger; not included in this local receive-pool equation",
+    "same_cycle": "all event deltas applied once; conservative old-value admission, newly released capacity next cycle; any bypass requires separate proof",
+    "admission_constraints": [
+      "grant_new + reserve_local <= old_free_unpromised",
+      "arrival <= old_granted_unspent",
+      "commit_local + cancel_local <= old_local_reserved",
+      "release <= old_occupied"
+    ]
+  }
+}

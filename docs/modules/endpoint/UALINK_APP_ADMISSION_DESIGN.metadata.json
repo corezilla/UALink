@@ -1,0 +1,32 @@
+{
+  "project": "ualink",
+  "authority": "ualink",
+  "document_id": "UALINK_APP_ADMISSION_DESIGN",
+  "document_type": "design.fpga.module",
+  "document_version": "0.1.0-draft.2",
+  "title": "UALink 应用准入与 UPLI 适配设计",
+  "document_owner": "UALink 项目设计维护者",
+  "authors": [
+    "corezilla",
+    "OpenAI Codex"
+  ],
+  "source_repository": "local/UALink",
+  "source_path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+  "template_id": "design.fpga.module",
+  "template_version": "0.1.0",
+  "template_sha256": "fe65382aba79ff3daa1620ee0a6834752d45c2137bc7acbecfa22919ac8ce5dc",
+  "template_conformance": "tailored",
+  "tailoring_ref": "UALINK_DOCUMENT_TAILORING",
+  "migration_map_ref": "docs/operations/document-structure-migration-20261201.json",
+  "design_level": "module",
+  "parent_document_id": "UALINK_SYSTEM_DESIGN",
+  "domain": [
+    "fpga",
+    "firmware"
+  ],
+  "status": "draft",
+  "visibility": "project",
+  "reviewed_commit": null,
+  "created_at": "2026-12-01",
+  "last_modified_at": "2026-12-01"
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "scope": "Static architecture/ABI definition consistency only; no RTL, driver or CLI execution",
+  "successful": true,
+  "register_definitions": 54,
+  "descriptor_bytes": 64,
+  "result_bytes": 128,
+  "management_bytes": 8192,
+  "checks": [
+    "magic and ABI numeric/hex agreement",
+    "register alignment and unique names",
+    "no address region overlap",
+    "exact descriptor and result field coverage",
+    "mailbox 64-byte alignment",
+    "snapshot capacity and capability bits",
+    "hand-written pattern examples",
+    "local document links and code fences"
+  ],
+  "abi_sha256": "efb22075c42c48058180444efd6d0980b36b3630f59dfd262d5badde0db135ca"
+}

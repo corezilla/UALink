@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "record_date": "2026-12-01",
+  "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3",
+  "scope": "Vendor-file snapshot and static DDR pin audit; no board test",
+  "files": [
+    {
+      "name": "MA-X3-1.HEIC",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/MA-X3-1.HEIC",
+      "bytes": 2698550,
+      "sha256": "6d5c19d50733a8b0876d019f99f998f4f38adef9a18adeee726e308952866cda"
+    },
+    {
+      "name": "MA-X3-2.HEIC",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/MA-X3-2.HEIC",
+      "bytes": 1678406,
+      "sha256": "5d6c777c443dec5792a7fdca4196adf06fd767297e53b325db8c547ed50055a1"
+    },
+    {
+      "name": "MA-X3-3.HEIC",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/MA-X3-3.HEIC",
+      "bytes": 2030299,
+      "sha256": "f0e1f205321a3b23436fb5018d3a5491d6cf145dbd99ee8603482f6b26cf42f8"
+    },
+    {
+      "name": "MA-X3-4.HEIC",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/MA-X3-4.HEIC",
+      "bytes": 1812672,
+      "sha256": "caadbdc096db63746e6fe1e78bb2509ce8d28752952c796f82793c0d11e2d0b8"
+    },
+    {
+      "name": "MA-X3产品用户手册-v1.4.pdf",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/MA-X3产品用户手册-v1.4.pdf",
+      "bytes": 2668068,
+      "sha256": "0546545a3ab873d4f27d49c39dd39df6bf62ca394dd2d0971d8c8041ea2fd662"
+    },
+    {
+      "name": "ddr4.xdc",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/ddr4.xdc",
+      "bytes": 53624,
+      "sha256": "07e5598ab23ccf0980b782433dc208c5d606eee62c54f7aab78e91c903a15db4"
+    },
+    {
+      "name": "x3s_readme.zip",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/x3s_readme.zip",
+      "bytes": 7734,
+      "sha256": "141164a68d045ca8f94afdd340b87eba3ee5ae1d81a8eb4e6d386f99b71a914b",
+      "members": [
+        {
+          "name": "x3s_readme/ddr4.xdc",
+          "bytes": 53624,
+          "sha256": "07e5598ab23ccf0980b782433dc208c5d606eee62c54f7aab78e91c903a15db4"
+        },
+        {
+          "name": "x3s_readme/x3s卡.doc",
+          "bytes": 10752,
+          "sha256": "b5108b9106aac33974fad9f60aa97ea1442226bf9898d1e51e799430b2e8c4e1"
+        }
+      ]
+    },
+    {
+      "name": "x3s_readme20261109.zip",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/x3s_readme20261109.zip",
+      "bytes": 414520,
+      "sha256": "f1bdc9b18c0d3905315a906f56ebc2b1fc4ec818a0d2d8f648124dedcba58266",
+      "members": [
+        {
+          "name": "x3s_readme20261109/ddr4.xdc",
+          "bytes": 53624,
+          "sha256": "07e5598ab23ccf0980b782433dc208c5d606eee62c54f7aab78e91c903a15db4"
+        },
+        {
+          "name": "x3s_readme20261109/x3s卡.doc",
+          "bytes": 484864,
+          "sha256": "05867ba9f1d21617566c9dab4eab675be15f7d4a94be9cdc2e0437fd33362f4d"
+        }
+      ]
+    },
+    {
+      "name": "x3s卡.doc",
+      "source": "/Users/ben/work/HIFM/firmware/acu-fpga/reference/MA-X3/x3s卡.doc",
+      "bytes": 484864,
+      "sha256": "05867ba9f1d21617566c9dab4eab675be15f7d4a94be9cdc2e0437fd33362f4d"
+    }
+  ],
+  "active_package_pin_counts": {
+    "c0": 131,
+    "c1": 131,
+    "c2": 130,
+    "c3": 130
+  },
+  "duplicate_port_declarations": {},
+  "shared_package_pins": {}
+}

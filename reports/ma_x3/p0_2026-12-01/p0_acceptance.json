@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "P0_overall": "incomplete_board_binding_and_hardware_access_pending",
+  "vendor_snapshot": "pass",
+  "static_pin_comparison": "pass_260_bindings",
+  "existing_engineering_audit": "completed_preflight_failed_7_missing_fields",
+  "smoke_simulation": "pass",
+  "exact_part_ooc": "pass",
+  "physical_board_identity": "not_verified",
+  "jtag_idcode": "not_run",
+  "board_image_build": "not_run_missing_top_bd_xdc",
+  "jtag_programming": "not_run",
+  "board_build_id_heartbeat_ram": "not_run",
+  "normative_profile": "not_frozen"
+}

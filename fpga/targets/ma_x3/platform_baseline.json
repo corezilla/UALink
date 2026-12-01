@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "board": "Semptian MA-X3",
+  "status": "documents_verified_board_binding_incomplete",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "part_evidence": "vendor supplement; current Vivado catalog and OOC checked separately",
+  "pcb_revision": null,
+  "board_serial": null,
+  "jtag_adapter": null,
+  "hardware_host": null,
+  "build_host": "a7048",
+  "vivado": "2025.2",
+  "vendor_snapshot": "references/vendors/MA-X3/snapshot_2026-12-01/inventory.json",
+  "ddr": {
+    "selected_vendor_ports": ["c2", "c3"],
+    "data_bits_per_channel": 64,
+    "ecc_bits_per_channel": 8,
+    "data_rate_mt_s": 3200,
+    "vendor_capacity_label_per_channel": "8 GB",
+    "geometry_derived_bytes_per_channel": 8589934592,
+    "capacity_status": "8 GiB derived from vendor geometry, not board measured",
+    "ranks": 1,
+    "component_density_gbit": 16,
+    "component_width_bits": 16,
+    "reference_clock_hz": 300000000,
+    "reference_clock_pins": {"c2": {"p": "K26", "n": "K25"}, "c3": {"p": "BL9", "n": "BK8"}},
+    "component_ordering_codes": null,
+    "calibration_test": "not_run"
+  },
+  "pcie": {
+    "vendor_cpm_controllers": [{"index": 0, "mode": "DMA", "lanes": 8}, {"index": 1, "mode": "DMA", "lanes": 8}],
+    "reset_mio_from_vendor_screenshot": ["PMC_MIO24", "PMC_MIO25"],
+    "edge_reference_clock_hz": 100000000,
+    "active_controller": null,
+    "gt_selection": null,
+    "current_bdf": null,
+    "current_link_speed_width": null
+  },
+  "clocks": {
+    "pmc_ref_clk_mhz_from_vendor_screenshot": 33.333,
+    "optical_gt_ref_hz_from_manual": 156250000,
+    "pl_system_clock_hz_from_manual": 100000000,
+    "external_pl_clock_pin": null,
+    "external_pl_reset_pin_and_polarity": null,
+    "si5341_configuration": null,
+    "initialization_historical_statement": "Existing board mechanism per HIFM 2026-11-09 vendor discussion; not remeasured"
+  },
+  "front_panel": [
+    {"connector": "QSFP-DD", "nominal_gbit_s_each_direction": 400, "host_lanes": 8, "host_lane_class": "56G PAM4", "module_model": null, "mgt_pin_map": null},
+    {"connector": "QSFP56", "nominal_gbit_s_each_direction": 100, "host_lanes": 4, "host_lane_class": "25G NRZ", "module_model": null, "mgt_pin_map": null}
+  ],
+  "native_ualink_100g_lane": "unverified",
+  "board_top": null,
+  "board_bd_tcl": null,
+  "board_xdc": null,
+  "generated_pdi": null,
+  "board_programming_test": "not_run"
+}

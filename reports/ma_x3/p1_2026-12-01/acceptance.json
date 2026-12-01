@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "platform_validation_owner": "HIFM",
+  "platform_validation_dependency_for_P1": "removed_by_user",
+  "engineering_design": "draft_v0.1_delivered",
+  "transaction_model": "pass_21_tests",
+  "random_transactions": 1600,
+  "normative_profile": "not_frozen",
+  "UPLI_TL_DL_wire_encoding": "pending_normative_fields_and_known_answers",
+  "CRC_FEC": "not_implemented",
+  "RTL_and_board": "not_executed_this_stage",
+  "M1_full_acceptance": false
+}

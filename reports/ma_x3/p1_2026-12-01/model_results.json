@@ -1,0 +1,42 @@
+{
+  "scope": "P1 abstract engineering model; no wire codec, CRC/FEC, RTL or hardware",
+  "tests_run": 21,
+  "passed": [
+    "test_p1_budget.BudgetTests.test_100g_two_microsecond_scenario",
+    "test_p1_budget.BudgetTests.test_invalid_inputs_rejected",
+    "test_p1_budget.BudgetTests.test_latency_and_rate_increase_storage_demand",
+    "test_p1_model.P1ModelTests.test_completion_backpressure_holds_tag_and_response_storage",
+    "test_p1_model.P1ModelTests.test_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic",
+    "test_p1_model.P1ModelTests.test_credit_units_64_byte_boundaries",
+    "test_p1_model.P1ModelTests.test_double_credit_return_is_detected",
+    "test_p1_model.P1ModelTests.test_errors_do_not_modify_memory_or_leak_credit",
+    "test_p1_model.P1ModelTests.test_gap_preserves_same_address_order",
+    "test_p1_model.P1ModelTests.test_hand_written_vectors",
+    "test_p1_model.P1ModelTests.test_invalid_config_and_mutable_payload_rejected",
+    "test_p1_model.P1ModelTests.test_outstanding_and_replay_window_are_independent_limits",
+    "test_p1_model.P1ModelTests.test_randomized_transactions_with_independent_byte_scoreboard",
+    "test_p1_model.P1ModelTests.test_request_and_data_admission_is_atomic",
+    "test_p1_model.P1ModelTests.test_reset_after_commit_does_not_claim_rollback",
+    "test_p1_model.P1ModelTests.test_reset_before_remote_commit",
+    "test_p1_model.P1ModelTests.test_response_budget_rollback",
+    "test_p1_model.P1ModelTests.test_response_replay_delivers_one_completion",
+    "test_p1_model.P1ModelTests.test_retry_exhaustion_requires_explicit_reset",
+    "test_p1_model.P1ModelTests.test_tag_reuse_after_completion_while_old_link_ack_is_pending",
+    "test_p1_model.P1ModelTests.test_two_directions_progress_with_independent_stalls"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "successful": true,
+  "random_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "random_transactions_per_seed": 200
+}

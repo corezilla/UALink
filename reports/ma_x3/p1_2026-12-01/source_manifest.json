@@ -1,0 +1,65 @@
+{
+  "python_version": "3.14.3 (v3.14.3:323c59a5e34, Feb  3 2026, 11:41:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "files": [
+    {
+      "path": "models/__init__.py",
+      "bytes": 82,
+      "sha256": "ec9b34c9cdc7fb6209b46cf61d8830c43a228266e734e6edd5fcb44fa2bd51c9"
+    },
+    {
+      "path": "models/endpoint_model.py",
+      "bytes": 14130,
+      "sha256": "e361c82b0014a4b6faf4892282c45e4b90295d2ca858b2c8114694e2a94ea457"
+    },
+    {
+      "path": "models/buffer_budget.py",
+      "bytes": 2170,
+      "sha256": "fcfb357a56db42f3ccda88729af1b7440ff6e08dd03c09451db706203accd12d"
+    },
+    {
+      "path": "verification/tests/test_p1_model.py",
+      "bytes": 13547,
+      "sha256": "23459de999b89bc2495a490d6a458340d57d0c579b44140ce9577732fcfaafda"
+    },
+    {
+      "path": "verification/tests/test_p1_budget.py",
+      "bytes": 1198,
+      "sha256": "00e16bb36b0d6d9e799845cdb233aad70819c873c8f176f1ae0fbc9f3135d552"
+    },
+    {
+      "path": "verification/vectors/p1_transaction_vectors.json",
+      "bytes": 1324,
+      "sha256": "45145a810d0753c67872f22a2a3c3ca25492a2db1d554e8975836eab044a321f"
+    },
+    {
+      "path": "scripts/run_p1_model.py",
+      "bytes": 1701,
+      "sha256": "756be681ee613d05f77829c2ae129fa3ee28c18cecba40af716c4c07d76807b2"
+    },
+    {
+      "path": "docs/04_architecture/MA_X3_ENDPOINT_DESIGN_P1.md",
+      "bytes": 9663,
+      "sha256": "d7135e0dd3a0974ff535608eca904e7e4698321042de47772899c07bf29feaaf"
+    },
+    {
+      "path": "docs/04_architecture/P1_INTERNAL_INTERFACES.md",
+      "bytes": 6681,
+      "sha256": "d3c1ec829aa88c9d17d5a9306255a0e85696a2e4dd94494eb9826b5d180c7cdc"
+    },
+    {
+      "path": "docs/04_architecture/P1_DEBUG_REGISTERS.md",
+      "bytes": 5029,
+      "sha256": "2768de0188ce2ec5efe3e2cea2b8c12459f2f197446252823c8aaeb917999647"
+    },
+    {
+      "path": "docs/05_verification/P1_MODEL_VERIFICATION.md",
+      "bytes": 5254,
+      "sha256": "e3b1aebe8ed5ed18272f33873916c5dec7364c673f9ef07c02ef2379adaadf9e"
+    },
+    {
+      "path": "docs/07_decisions/ADR_0001_PLATFORM_VALIDATION_OWNERSHIP.md",
+      "bytes": 1163,
+      "sha256": "2217e637154081c7e5cc792a53667f50423fdd25253e5a1d16c03ae3a03263ae"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "references/vendors/OCP_OAC_Base_Specification_v0.9.0_2026-10.pdf",
+    "source_url": "https://drive.google.com/file/d/1chi06JUAnNSKKA3IrpxXTLbJ5VNeYN9Y/view",
+    "discovery_page": "https://www.opencompute.org/projects/semi-private-workstreams/open-adapter-card/",
+    "retrieved_on": "2026-12-01",
+    "bytes": 7936281,
+    "sha256": "6d7c3d8c6e5ec454c8fdae117bac1f5fb769dfd1cac4c57d9332951cb1409419",
+    "pages": 152
+  },
+  {
+    "path": "references/vendors/OCP_APAC_2026_Open_Adapter_Card.pdf",
+    "source_url": "https://drive.google.com/file/d/1G61FpPuS0oiSQe2RK6AhN68GMqQtt3eu/view",
+    "discovery_page": "https://www.opencompute.org/projects/semi-private-workstreams/open-adapter-card/",
+    "retrieved_on": "2026-12-01",
+    "bytes": 1132906,
+    "sha256": "e9102c6ba119f6d0c8e42b118eba09dbc5c92745e60f0abee7f54057f685617e",
+    "pages": 10
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-01",
+  "format": "Native OmniGraffle 7 document; editable vector shapes, text and connected lines",
+  "native_app": "OmniGraffle 7.11.5",
+  "native_file": "../architecture/UALink_System_Architecture_and_Flows.graffle",
+  "native_sha256": "6bb7094034235cdc5f18f457457146dbc92e3bc67df7f9aff4d69e3c462fb47f",
+  "native_open_save_verified": true,
+  "exporter": "OmniGraffle native PNG export, each canvas",
+  "visual_review": "Updated native canvases 06-08,10-17 visually reviewed; text fit and endpoint identity checked",
+  "new_canvas_text_overflows": 0,
+  "canvases": [
+    {
+      "canvas": 1,
+      "title": "01 · UALink 端点逻辑架构",
+      "preview": "01_Core_Architecture.png",
+      "preview_pixels": [
+        1560,
+        1310
+      ],
+      "editable_shapes": 28,
+      "lines": 14,
+      "sha256": "a57a2f465042e4a93c8f22730ded84925f93a26771369366dac56cb011d41f46"
+    },
+    {
+      "canvas": 2,
+      "title": "02 · UALink 物理接口",
+      "preview": "02_Physical_Interface.png",
+      "preview_pixels": [
+        1300,
+        850
+      ],
+      "editable_shapes": 28,
+      "lines": 8,
+      "sha256": "f7dca02d71baa7cfdf230031aae0bc38ff31b8020630f6e39e7a0afb68110c46"
+    },
+    {
+      "canvas": 3,
+      "title": "03 · 总体架构：HIFM 基座 + UALink 验证业务",
+      "preview": "03_System_Architecture.png",
+      "preview_pixels": [
+        1760,
+        1270
+      ],
+      "editable_shapes": 30,
+      "lines": 16,
+      "sha256": "4466cd60e970e17e2457345ce918cc4f505a49407ec2ee78ac81db813eba4a17"
+    },
+    {
+      "canvas": 4,
+      "title": "04 · FPGA 硬件架构：HIFM 基座上的业务替换",
+      "preview": "04_FPGA_Test_Shell.png",
+      "preview_pixels": [
+        1760,
+        1290
+      ],
+      "editable_shapes": 25,
+      "lines": 15,
+      "sha256": "83dd3e723fc10cac66bdbc0ad4b725934e7e69f649172b14ee19a2d281d10899"
+    },
+    {
+      "canvas": 5,
+      "title": "05 · 主机软件架构：复用 HIFM 访问库与驱动",
+      "preview": "05_Host_Software.png",
+      "preview_pixels": [
+        1760,
+        1200
+      ],
+      "editable_shapes": 22,
+      "lines": 8,
+      "sha256": "b3e4d7cf23a99ab34ae4f88ffd5ab4a7246d6aa92124ff6b8c20c92ca80625a3"
+    },
+    {
+      "canvas": 6,
+      "title": "06 · 端到端正常流程：准备 → 发流 → 校验 → 结果",
+      "preview": "06_End_to_End_Flow.png",
+      "preview_pixels": [
+        1760,
+        1510
+      ],
+      "editable_shapes": 26,
+      "lines": 12,
+      "sha256": "d8209f9368b725b09268cfbc005fd74d932fdf8c758f0441b5521bea8dc6d8d1"
+    },
+    {
+      "canvas": 7,
+      "title": "07 · 异常与停止流程：先保留事实，再收束资源",
+      "preview": "07_Fault_Recovery_Flow.png",
+      "preview_pixels": [
+        1760,
+        1270
+      ],
+      "editable_shapes": 15,
+      "lines": 9,
+      "sha256": "24d1a55cc678db32fc506c2087c9b66f9ac6fa5bf0c4e59b9e9e6abf8801f9d9"
+    },
+    {
+      "canvas": 8,
+      "title": "08 · 测试壳状态机：任务与结果的所有权",
+      "preview": "08_Test_Run_State_Machine.png",
+      "preview_pixels": [
+        1760,
+        1130
+      ],
+      "editable_shapes": 21,
+      "lines": 9,
+      "sha256": "f8146e2b75577df9a015c541502ce8e492619d431ac760f1d166956d4e8ae990"
+    },
+    {
+      "canvas": 9,
+      "title": "09 · 逐级开放：每次一个增量，保留时序基线",
+      "preview": "09_Implementation_and_Verification.png",
+      "preview_pixels": [
+        1760,
+        1400
+      ],
+      "editable_shapes": 32,
+      "lines": 32,
+      "sha256": "7615e12fbc7cb9f945c0f8dcb569e97a5fe70a331ba5af27ae7bcf93452c4597"
+    },
+    {
+      "canvas": 10,
+      "title": "10 · Buffer 与光口：所有权、暂存和背压",
+      "preview": "10_Buffer_and_Optical.png",
+      "preview_pixels": [
+        1760,
+        1510
+      ],
+      "editable_shapes": 16,
+      "lines": 9,
+      "sha256": "cb191cf4511fd3fa99553d1da908e6c52f9a0a61eff5d1f07a20825a01f3294a"
+    },
+    {
+      "canvas": 11,
+      "title": "11 · 应用准入：请求 / 数据与响应分路",
+      "preview": "11_App_Admission.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 11,
+      "lines": 7,
+      "sha256": "ceed4901814e2c3f5511e341068670b59bced9da3d900ecf23dd14f6fc2183ea"
+    },
+    {
+      "canvas": 12,
+      "title": "12 · TL：发送与接收资源分路",
+      "preview": "12_TL.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 11,
+      "lines": 6,
+      "sha256": "2bf3819f87510617e2e74e482fd5612662dd7f3073f176c4b78bd2893af7ef25"
+    },
+    {
+      "canvas": 13,
+      "title": "13 · DL：TX replay 与 RX 校验分路",
+      "preview": "13_DL_Replay.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 11,
+      "lines": 7,
+      "sha256": "51c89c7a9eec6e104c673215d79eefab6d69491edbe2518e9b4a30c53737ffa7"
+    },
+    {
+      "canvas": 14,
+      "title": "14 · DDR 业务适配：两个客户端与返回路由",
+      "preview": "14_DDR_Buffer.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 11,
+      "lines": 7,
+      "sha256": "be8c3e53fc3b281b4a11eabbc95444aba6008769332f73a7cd44e3109c3e016b"
+    },
+    {
+      "canvas": 15,
+      "title": "15 · 光口：TX / RX 独立数据通路",
+      "preview": "15_Optical.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 12,
+      "lines": 6,
+      "sha256": "7c1a298765d2b074fa1cf650116f3353b0a103695893f1cdba566c3fc62776fe"
+    },
+    {
+      "canvas": 16,
+      "title": "16 · 管理：命令、结果与快照分别交接",
+      "preview": "16_Management.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 11,
+      "lines": 7,
+      "sha256": "5fe03b87b5d922cf1a3c78844c0e0bbe51193b478407890aa5026927fb522728"
+    },
+    {
+      "canvas": 17,
+      "title": "17 · 测试：发生 / 返回校验与工作流分层",
+      "preview": "17_Test_Engine.png",
+      "preview_pixels": [
+        1760,
+        1250
+      ],
+      "editable_shapes": 13,
+      "lines": 7,
+      "sha256": "82f24596f2c8ca45844bad5eba0ab6d1c054cfb29f559e0f780228f0c9bb93e6"
+    }
+  ],
+  "revision": "Fullreview FR-01..09: separate request/response and TX/RX, explicit target lifecycle, job/workflow PASS scopes"
+}
