@@ -1,0 +1,15 @@
+# C06字节访问规划叶子
+
+`ualink_byte_plan`只输出单事务的对齐访问片段，不包含HIFM端口、内存执行、数据RAM或新的总线。参数WORD_BYTES为1/2/4/8/16/32/64，TAG_COUNT=1..128；实际HIFM粒度和BE能力仍待交付，超出本叶子包络不得静默当64B。
+
+req_valid/ready接管tag8/address64/length16（1..256）；clk同域、rst同步高有效。输入先捕获，再验证逻辑范围/加法溢出，非法请求进入sticky fault且不发布任何访问片段。接管并不表示内存接受或完成。fault仅协调隔离reset后解除。
+
+footprint_valid/base64/bytes16给出覆盖全部对齐物理字的区间，含逻辑范围之外的首尾字节；父级必须先验证整个物理读足迹/静态子区/原服务能力及所有权，再允许fragment被执行。planner没有权限表，不得以此valid绕过HIFM资源保护。offset/len减法范围检查和地址转换在实际绑定处仍必需。
+
+fragment_valid/ready逐个交付：tag8、word_address64、logical_offset16、word_offset8、chunk_bytes8、byte_mask[WORD_BYTES]、last。byte_mask是本片段逻辑有效字节，不是最终WRITE BE；真实BE须与调用者独立保存的逻辑BE相交。零BE不构成写成功或可见性事实。输出在stall时稳定，最后片段消费才释放本规划槽；应用tag、payload和返回路由仍由父级保留到真实完成，不可据片段消费退休。
+
+输入捕获、校验/足迹、片段构建、交付分开；片段交接的地址递增不组合回req_ready。每个对齐单字不跨4KiB。没有宽payload移位或新数据复制；字节搬运由真实存储适配实现，不能用无互斥RMW弥补BE缺失。
+
+主机 `sw/lib/ualtest/byte_plan.py` 为独立oracle/测试辅助：规划、稀疏BE scatter、完整read gather，均不访问设备。gather要求整套字响应完备/粒度一致后才返回；不将部分读数据伪装成成功。本批不是HIFM DDR已接通或真实可见性验证。
+
+WORD_BYTES=64时RTL声明的状态/地址/足迹/片段寄存合计约348bit，不含组合逻辑；没有payload RAM。该数不是综合后FF/LUT或时序结果，实际优化/映射另取证。

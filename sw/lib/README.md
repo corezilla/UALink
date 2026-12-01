@@ -13,3 +13,5 @@ PYTHONPATH=sw/lib python3 -c 'from ualtest import decode_descriptor'
 ```
 
 命令在仓库根执行。库采用Python标准库；C头和SV package只是相同常量/offset声明，不是另一套序列化实现。HIFM服务函数和设备访问实现继续由原项目提供。
+
+`ualtest/byte_plan.py`：C06规划/scatter/gather oracle，支持显式native粒度；不进行设备访问或检查未输入的内存响应状态。

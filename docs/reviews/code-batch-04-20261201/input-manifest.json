@@ -1,0 +1,26 @@
+{
+  "base_commit": "6f1ed96172dd55c1d5d3baeae9a1f5923801c104",
+  "scope": "C06 native fragment planner RTL and host scatter/gather oracle",
+  "files": [
+    {
+      "path": "rtl/platform/README.md",
+      "sha256": "2491c4643d3afc9d8a015ea8139f57c5ade8e671809fb9685d6d5eb9320b58f2"
+    },
+    {
+      "path": "rtl/platform/ualink_byte_plan.sv",
+      "sha256": "fe0dddad97611934c8f480dd457bd31ce267ad34f5b0f2ac5677035e52791645"
+    },
+    {
+      "path": "sw/lib/ualtest/byte_plan.py",
+      "sha256": "046aeb1e8cae55014fa62b4b1b1f847388386b3c5d1b869fff27a85eb295d92b"
+    },
+    {
+      "path": "verification/tb/ualink_byte_plan_tb.sv",
+      "sha256": "b67f207813b1aae0d471c81f3ee8921e103dd9bd9662bc24afb86f61db0566e7"
+    },
+    {
+      "path": "verification/tests/test_byte_plan.py",
+      "sha256": "c67215428e5877cc12daa98f01695236b3b93181b1d8a3e8f4c650da191d3582"
+    }
+  ]
+}

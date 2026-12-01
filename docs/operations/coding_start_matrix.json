@@ -58,9 +58,11 @@
       "id": "C06",
       "name": "Compact byte split/gather planner",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "RTL_FRAGMENT_PLANNER_AND_HOST_SCATTER_GATHER_ORACLE",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "NOT_RUN",
+      "evidence": "reports/implementation/C06_BYTE_PLAN_2026-12-01.md"
     },
     {
       "id": "B01",

@@ -1,12 +1,12 @@
 <!-- STD_DOCUMENT_COVER_BEGIN -->
 # UALink DDR buffer 与 HIFM 存储适配设计
 
-日期：2026-12-01。状态：Draft / 设计补齐，未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+日期：2026-12-01。状态：Draft / 规划叶子已实现，完整适配未实现或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
 
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_DDR_BUFFER_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -108,3 +108,5 @@ READ/ADD64返回先完整收集并确认所有子状态，再向app发布；不�
 
 
 编码准入：允许先实现紧凑字节拆分/返回重组叶子，参数显式；不据64B算例生成虚构HIFM端口。target完整控制与真实DDR服务绑定仍受OI-04/05门禁。
+
+C06已实现 [对齐字节访问规划RTL与scatter/gather oracle](../../../reports/implementation/C06_BYTE_PLAN_2026-12-01.md)。不包含实际HIFM端口、payload硬件归一化、真实读写/状态/可见性；不能将fragment消费当作完成。完整物理足迹必须先授权，真实BE须与片段有效mask相交。
