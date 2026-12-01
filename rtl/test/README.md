@@ -23,3 +23,11 @@ finish表示父级结束本次有限返回审计，缺失值仍可形成失败�
 结果保持到消费：bitmap_pass、unknown、responses/unique/missing、expected_final及首错code/tag/status/old。code0无错、1重复、2越界、3响应非OK、4额外响应、5缺失、6配置非法；缺失/配置没有真实首错tag。已经公布结果之后的新异常只置fault，不改历史结果。bitmap_pass只证明旧值集合，最终远端值仍须独立READ，expected_final只是期望，不能冒充观测值。
 
 bitmap512B外加局部保持/计数；word_q同步读后才用，payload无需reset清零。模块没有run_id/线上epoch/自动重试，不提供标准原子实现。实际RAM映射、吞吐/时序及与多tag/job集成仍待验证。
+
+## C09模式发生源
+
+`ualink_pattern_source`按上下文tag/address/logical_base/length/pattern/seed生成512bit data、BE64、beat16、last。只实现ABI中ID0 seed低字节、ID1 seed+逻辑地址偏移低字节、ID2地址8字节与seed4字节XOR。它不是PHY PRBS/CRC，也不实现staged DDR预取或标准协议。
+
+ctx握手捕获→范围检查→相邻64B块摘要准备→字节生成→输出保持。ID2对两个相邻对齐块预先XOR，只以7bit偏移选块与6bit局部字节位置；不复制64条64bit地址加法。ID1只做低字节模加减。每beat后地址加64，最后短尾数据/BE置0。数据寄存不reset清零，以valid约束可见；不会输出旧payload。
+
+单上下文/tag由父级保留；长度1..256、地址>=logical_base、逻辑范围无64bit溢出、pattern0..2且tag在配置范围内。非法捕获上下文sticky fault，不发布数据。输出stall期间字段稳定，输入ready不组合依赖输出ready。不是线速承诺，生产II/映射/STA尚待实际验证；生成的同一模式可供WRITE或READ独立期望，禁止从收到的数据反推seed/期望。

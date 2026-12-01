@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TEST_ENGINE_DESIGN |
-| Document Version | 0.1.0-draft.5 |
+| Document Version | 0.1.0-draft.6 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -99,6 +99,8 @@ job PASS与完整工作流数据PASS分开：WRITE只确认完成，runner必须
 
 编码补充：计时/状态优先级、mismatch_count事务单位、首错字节窗口及error_code见ABI§10。原子集合校验失败使用ATOMIC_VERIFY，不增加普通字节mismatch_count；缺失集合在全部实际完成/收束时判定，不能用超时伪造缺失响应。未握手offer禁止静默撤销。返回整响应tag锁定、结构错误隔离遵循工程接口§9；完整run_ctrl受真实计时域/owner绑定门禁，叶子可先做。
 
-C05已实现 [单事务READ校验叶子](../../../reports/implementation/C05_READ_CHECKER_2026-12-01.md)。完整ualink_scoreboard的多tag关联、模式/预取硬件源、运行控制仍未实现（ADD64 bitmap后来由C08补齐）；数据比较与首错结果不是完整job结果。
+C05已实现 [单事务READ校验叶子](../../../reports/implementation/C05_READ_CHECKER_2026-12-01.md)。完整ualink_scoreboard的多tag关联、staged预取和运行控制仍未实现；独立模式源/ADD64集合叶子分别由C09/C08实现；数据比较与首错结果不是完整job结果。
 
 C08已实现 [ADD64旧值集合校验](../../../reports/implementation/C08_ADD64_CHECKER_2026-12-01.md)，不是标准原子实现或最终内存值验证；多tag payload关联/完整job控制仍未实现。
+
+C09已实现 [三种模式硬件源](../../../reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md)；尚未实现完整traffic_gen调度、staged预取、job管理或正式协议。

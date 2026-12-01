@@ -18,11 +18,14 @@
       "id": "C02",
       "name": "Pattern/address/validation arithmetic",
       "coding": "STARTABLE",
-      "implementation": "HOST_ARITHMETIC_ONLY",
-      "runtime_acceptance": "HOST_UNIT_PASS",
+      "implementation": "HOST_ARITHMETIC_AND_RTL_PATTERN_SOURCE_PREPARE_ARITHMETIC_PENDING",
+      "runtime_acceptance": "RTL_UNIT_PASS",
       "scope": "engineering_leaf_only",
       "evidence": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
-      "physical_acceptance": "NOT_RUN"
+      "physical_acceptance": "NOT_RUN",
+      "additional_evidence": [
+        "reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md"
+      ]
     },
     {
       "id": "C03",
@@ -42,17 +45,23 @@
       "runtime_acceptance": "RTL_UNIT_PASS",
       "scope": "engineering_leaf_only",
       "physical_acceptance": "NOT_RUN",
-      "evidence": "reports/implementation/C04_STAGING_2026-12-01.md"
+      "evidence": "reports/implementation/C04_STAGING_2026-12-01.md",
+      "additional_evidence": [
+        "reports/implementation/C07_TAG_TABLE_2026-12-01.md"
+      ]
     },
     {
       "id": "C05",
       "name": "Response scoreboard leaf",
       "coding": "STARTABLE",
-      "implementation": "RTL_SINGLE_READ_CHECKER_ONLY",
+      "implementation": "RTL_READ_AND_ADD64_CHECKERS_TAG_ASSOCIATION_PENDING",
       "runtime_acceptance": "RTL_UNIT_PASS",
       "scope": "engineering_leaf_only",
       "physical_acceptance": "NOT_RUN",
-      "evidence": "reports/implementation/C05_READ_CHECKER_2026-12-01.md"
+      "evidence": "reports/implementation/C05_READ_CHECKER_2026-12-01.md",
+      "additional_evidence": [
+        "reports/implementation/C08_ADD64_CHECKER_2026-12-01.md"
+      ]
     },
     {
       "id": "C06",
