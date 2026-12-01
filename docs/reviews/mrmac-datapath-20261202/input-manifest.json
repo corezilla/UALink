@@ -1,0 +1,9 @@
+{
+  "base_commit": "85c2315acfbdcc4d0b9ab6c4f58b6551e4c84c76",
+  "files": {
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md": "01446d444d58d165a2ad92a38a1c0e53a277716eb8062717b7ba743f279ced6f",
+    "docs/interfaces/MRMAC_100G_BRINGUP_CONTRACT.md": "0d528f951385a95705125a9760474b543ac530d74f515d6206c8f0a888984677"
+  }
+}

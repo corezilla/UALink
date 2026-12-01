@@ -13,3 +13,5 @@ fragment_valid/ready逐个交付：tag8、word_address64、logical_offset16、wo
 主机 `sw/lib/ualtest/byte_plan.py` 为独立oracle/测试辅助：规划、稀疏BE scatter、完整read gather，均不访问设备。gather要求整套字响应完备/粒度一致后才返回；不将部分读数据伪装成成功。本批不是HIFM DDR已接通或真实可见性验证。
 
 WORD_BYTES=64时RTL声明的状态/地址/足迹/片段寄存合计约348bit，不含组合逻辑；没有payload RAM。该数不是综合后FF/LUT或时序结果，实际优化/映射另取证。
+
+C11整帧buffer/真实XPM与C12双向MRMAC调试用户口组合见[帧合同](../../docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md)及[数据通路合同](../../docs/interfaces/MRMAC_DEBUG_DATAPATH.md)。不包含MAC/GT或Core封装，诊断端口分域且不是管理快照。

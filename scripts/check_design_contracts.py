@@ -51,18 +51,21 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] == 'C11' else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
         if u['id'] != 'C11':
             assert u['physical_acceptance'] == 'NOT_RUN'
+            if u['id'] == 'C12':
+                assert u['boundary'] == 'standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding'
+                assert (ROOT / u['contract']).exists()
         else:
             assert u['boundary'] == 'standalone_debug_frame_leaf_no_Core_bearer_or_board_binding'
             assert (ROOT / u['contract']).exists()

@@ -108,7 +108,7 @@
         "independent_AMD_example": "GENERATED",
         "vendor_loopback": "FAST_SIM_PASS_NOT_FULL_RATE_OR_BOARD",
         "evidence": "reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md",
-        "product_wrapper_transport": "NOT_IMPLEMENTED_BLOCKED_INPUTS_REMAIN"
+        "product_wrapper_transport": "C11_C12_DEBUG_FRAME_DATAPATH_ONLY; MAC_GT_CORE_HIFM_BINDING_OPEN"
       }
     },
     {
@@ -163,6 +163,18 @@
       "evidence": "reports/implementation/C11_FRAME_CDC_2026-12-02.md",
       "boundary": "standalone_debug_frame_leaf_no_Core_bearer_or_board_binding",
       "physical_evidence": "reports/implementation/frame_cdc_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C12",
+      "name": "MRMAC duplex debug user-interface datapath",
+      "coding": "STARTABLE",
+      "implementation": "RTL_DUPLEX_C11_BUFFERS_WITH_REGISTERED_RX_AND_KEEP_CODEC",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "NOT_RUN",
+      "contract": "docs/interfaces/MRMAC_DEBUG_DATAPATH.md",
+      "evidence": "reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md",
+      "boundary": "standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding"
     }
   ]
 }

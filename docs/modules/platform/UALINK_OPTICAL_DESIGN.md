@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.6 |
+| Document Version | 0.1.0-draft.7 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -107,3 +107,7 @@ TX例：沿n接受单元首beat时已预留M_UNIT；连续/可停顿接到eof，
 wr_published/wr_dropped与分类计数仅在写域，rd_delivered在读域；管理快照尚未绑定。RX公共复位后先排至首个帧尾；TX源同步放弃旧半帧。两时钟须满足公共reset/busy合同，单域flush与未知时钟恢复不在已验证范围。
 
 真实XPM功能测试覆盖2/4/8/16槽、双方向、48种短尾、最大长度、100G wire节奏、满压/坏帧/超长、复位残留和停钟恢复。物理小样使用390.625/300MHz两个方向，结果见[实施报告](../../../reports/implementation/C11_FRAME_CDC_2026-12-02.md)。这不是完整光口wrapper、Core承载、DDR或板级通过；原§4/12的生产Core参数和集成门禁仍OPEN。
+
+## C12用户口组合增量（2026-12-02）
+
+新增`ualink_mrmac_debug_datapath`组合两个C11和keep codec，RX入口一拍寄存且没有ready，TX使用C11已寄存的弹性输出；三时钟域共用隔离reset，按各本地域导出状态/诊断。端口与域归属完整引用[C12合同](../../interfaces/MRMAC_DEBUG_DATAPATH.md)，不在此重复HIFM或C11内部设计。该组合仍未实例化真实MRMAC/GT或连接Core；功能、物理范围见[实施报告](../../../reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md)。

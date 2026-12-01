@@ -1,0 +1,43 @@
+{
+  "base_commit": "85c2315acfbdcc4d0b9ab6c4f58b6551e4c84c76",
+  "scope": "standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding",
+  "sources": {
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "verification/tb/ualink_mrmac_debug_datapath_tb.sv": "7e06d3eb287416fa6a9f287785362c4090b221cc6173fa1517f94cda89ec83bb",
+    "scripts/ma_x3_mrmac_datapath_sim.sh": "4eaf26ecfa1ebbc299ecb4aaf1bd2c6bb8e4423ee53ae3fea8453edcc2ae9942",
+    "verification/tests/test_mrmac_datapath_rtl.py": "b83f38f8055e9add8b73511a45fab40fe56118cf90ae5a2aeb662c351606add6"
+  },
+  "remote_source_hash_match": true,
+  "tool": "Vivado 2025.2 actual XPM",
+  "final_runtime": "PASS; unittest checks all 2/4/8/16-slot configurations and aggregate marker",
+  "local_suite": {
+    "run": 62,
+    "passed": 60,
+    "skipped": 2
+  },
+  "MAC_GT_simulation": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "board": "NOT_RUN",
+  "artifacts": [
+    {
+      "path": "reports/implementation/mrmac_datapath_2026-12-02/initial_four_slots.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-20261202-r1/sim-r1/console.txt",
+      "downloaded_sha256": "06b77f7ec502f569f981e7b143e4a9975dba91137bf48e152ea1c3c5d0fe84fd",
+      "stored_sha256": "004b8573e2770dee3b5ca5bf082e61d55f76276f33ce118105cc0ffb17c09359"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_2026-12-02/four_configurations_before_resume_extension.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-20261202-r1/sim-r2/console.txt",
+      "downloaded_sha256": "7f775f67ae4d02ff2730336df256686e2a88a5ce283bc01518ff47663a5b1ba8",
+      "stored_sha256": "d6ce73549d82565736bf2e354f49751f0102ac054c487c6bbb0f4d5e7bc61412"
+    },
+    {
+      "path": "reports/implementation/mrmac_datapath_2026-12-02/final_unittest.txt",
+      "remote_path": "/home/a7048/ualink-mrmac-datapath-20261202-r1/unittest-r3.txt",
+      "downloaded_sha256": "aaeebea5e093d4e0246930b2a7a8fe8278e79f008060f1a2eec7a754bb8a169c",
+      "stored_sha256": "aaeebea5e093d4e0246930b2a7a8fe8278e79f008060f1a2eec7a754bb8a169c"
+    }
+  ]
+}

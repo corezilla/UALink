@@ -1,0 +1,6 @@
+test_real_xpm_duplex_user_interface (verification.tests.test_mrmac_datapath_rtl.MrmacDatapathTests.test_real_xpm_duplex_user_interface) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 15.205s
+
+OK

@@ -1,0 +1,150 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-mrmac-datapath-20261202-r1/rtl/platform/ualink_frame_cdc.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_frame_cdc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-mrmac-datapath-20261202-r1/rtl/platform/ualink_mrmac_keep_codec.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_keep_codec
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-mrmac-datapath-20261202-r1/rtl/platform/ualink_mrmac_debug_datapath.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_debug_datapath
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-mrmac-datapath-20261202-r1/verification/tb/ualink_mrmac_debug_datapath_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_debug_datapath_case
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_debug_datapath_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/tools/amd/2025.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab -L xpm -L unisims_ver ualink_mrmac_debug_datapath_tb glbl -s mrmac_datapath_tb -mt 8
+Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-8967] first argument of $fatal is invalid; expected 0, 1 or 2 [/wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1626]
+WARNING: [VRFC 10-8967] first argument of $fatal is invalid; expected 0, 1 or 2 [/wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1627]
+Completed static elaboration
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xpm.xpm_cdc_async_rst(DEST_SYNC_FF=3...
+Compiling module work.ualink_mrmac_keep_codec
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_fifo_rst(COMMON_CLOCK=0,CDC_...
+Compiling module xpm.xpm_fifo_reg_bit
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=6...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=5...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=5)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=5,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=6)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=2...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc(SLOT_COUNT=2)
+Compiling module work.ualink_mrmac_debug_datapath(SLOT...
+Compiling module work.ualink_mrmac_debug_datapath_case...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc(SLOT_COUNT=4)
+Compiling module work.ualink_mrmac_debug_datapath(SLOT...
+Compiling module work.ualink_mrmac_debug_datapath_case...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc(SLOT_COUNT=8)
+Compiling module work.ualink_mrmac_debug_datapath(SLOT...
+Compiling module work.ualink_mrmac_debug_datapath_case...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module work.ualink_frame_cdc_default
+Compiling module work.ualink_mrmac_debug_datapath
+Compiling module work.ualink_mrmac_debug_datapath_case...
+Compiling module work.ualink_mrmac_debug_datapath_tb
+Compiling module work.glbl
+Built simulation snapshot mrmac_datapath_tb
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 07:29:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/mrmac_datapath_tb/xsim_script.tcl
+# xsim {mrmac_datapath_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c2/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_117  Scope: ualink_mrmac_debug_datapath_tb.c2.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c2/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_210  Scope: ualink_mrmac_debug_datapath_tb.c2.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c2/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_117  Scope: ualink_mrmac_debug_datapath_tb.c2.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c2/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_210  Scope: ualink_mrmac_debug_datapath_tb.c2.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c4/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_559  Scope: ualink_mrmac_debug_datapath_tb.c4.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c4/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_652  Scope: ualink_mrmac_debug_datapath_tb.c4.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c4/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_559  Scope: ualink_mrmac_debug_datapath_tb.c4.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c4/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_652  Scope: ualink_mrmac_debug_datapath_tb.c4.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c8/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1001  Scope: ualink_mrmac_debug_datapath_tb.c8.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c8/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1094  Scope: ualink_mrmac_debug_datapath_tb.c8.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c8/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1001  Scope: ualink_mrmac_debug_datapath_tb.c8.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c8/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1094  Scope: ualink_mrmac_debug_datapath_tb.c8.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c16/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1443  Scope: ualink_mrmac_debug_datapath_tb.c16.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c16/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1536  Scope: ualink_mrmac_debug_datapath_tb.c16.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c16/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1443  Scope: ualink_mrmac_debug_datapath_tb.c16.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_debug_datapath_tb/c16/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_1536  Scope: ualink_mrmac_debug_datapath_tb.c16.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+PASS MRMAC debug datapath SLOTS=2
+PASS MRMAC debug datapath SLOTS=4
+PASS MRMAC debug datapath SLOTS=8
+PASS MRMAC debug datapath SLOTS=16
+PASS MRMAC debug datapath real XPM; interface stimulus, not MAC/GT simulation
+$finish called at time : 8184970 ps : File "/home/a7048/ualink-mrmac-datapath-20261202-r1/verification/tb/ualink_mrmac_debug_datapath_tb.sv" Line 155
+exit
+INFO: xsimkernel Simulation Memory Usage: 277156 KB (Peak: 338332 KB), Simulation CPU Usage: 1970 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 07:29:07 2026...
+MRMAC_DATAPATH_INTERFACE_SIM_VERIFIED

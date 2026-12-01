@@ -50,3 +50,5 @@ CRV-01—06是下一步RTL/软件实现验收要求；本轮状态全部NOT_RUN�
 100G光口增量：用户已选择先用MRMAC，正式免费许可及独立OOC已通过，完整AMD MRMAC+GTM示例已生成；实际接口见[100G调试增量](../interfaces/MRMAC_100G_BRINGUP_CONTRACT.md)。这不解除完整B03的板级GT/时钟映射、生产buffer和Core承载门禁，也不要求DCMAC许可作为当前100G阶段输入。
 
 2026-12-02新增C11开工范围：[独立100G帧buffer合同](../interfaces/FRAME_CDC_DEBUG_PROFILE.md)冻结384bit、60～1514B、16槽及共享复位协议。允许实现/验证此工程叶子；不据此解除完整B03、Core承载、512bit应用封装或HIFM/真实GT绑定门禁。
+
+C12只开放[C12合同](../interfaces/MRMAC_DEBUG_DATAPATH.md)规定的双向MRMAC用户口组合：复用C11，RX入口寄存，无MAC/GT/Core/HIFM绑定，不解除B03。

@@ -6,7 +6,7 @@
 
 C07本地多tag拥有权/UNKNOWN隔离；C08 ADD64旧值集合；C09模式RTL；C10硬件准备算术/divider/watchdog。之前C01—06的编解码、资源计账、单槽组装/响应保持、READ校验和字节规划保持已有范围。每个实际文件/测试证据见对应reports/implementation与docs/reviews/code-batch-*，不是完整admission/scoreboard/DDR/协议/CLI。
 
-C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep映射；真实XPM八配置通过，VP1502双方向内部夹具setup/hold通过。见[实施报告](../../reports/implementation/C11_FRAME_CDC_2026-12-02.md)。这只完成独立工程叶子，完整光口/正式Core/HIFM薄绑定仍OPEN。
+C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep映射；真实XPM八配置通过，VP1502双方向内部夹具setup/hold通过。见[实施报告](../../reports/implementation/C11_FRAME_CDC_2026-12-02.md)。这只完成独立工程叶子，完整光口/正式Core/HIFM薄绑定仍OPEN。C12进一步组合双向MRMAC用户口数据通路，覆盖注册RX入口、TX反压和本地域诊断；仍无真实MAC/GT联接，见[C12报告](../../reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md)。
 
 ## 必须继续实现，不能标完成的部分
 

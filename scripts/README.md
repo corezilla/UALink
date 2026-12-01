@@ -13,3 +13,5 @@
 `ma_x3_frame_cdc_ooc.tcl <fresh-output-directory> rx|tx`：通过Vivado batch执行16槽、384bit测量夹具的综合/布局布线与内部setup/hold、CDC报告，两个方向交换390.625/300MHz请求时钟；外部IO和实际板卡不在签核范围。
 
 `ma_x3_frame_cdc_audit.tcl <routed-dcp> <fresh-report-directory>`：只读布局后检查点，核对四条XPM复位链的3级ASYNC_REG、时钟及FIFO reset第3级来源；不替代整系统CDC/RDC签核。
+
+`ma_x3_mrmac_datapath_sim.sh`：新目录中验证C12双向用户口，使用真实XPM、2/4/8/16槽，需Vivado2025.2；仅用户口激励，不是MAC/GT行为仿真。可选unittest入口为`verification.tests.test_mrmac_datapath_rtl`。
