@@ -54,7 +54,12 @@ def check():
     assert len(ready) == 6 and len(blocked) == 7
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
-    assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in matrix['units'])
+    assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
+    for u in ready:
+        assert u['runtime_acceptance'] in ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        if u['runtime_acceptance'] != 'NOT_RUN':
+            assert (ROOT / u['evidence']).exists()
+            assert u['physical_acceptance'] == 'NOT_RUN'
 
     vectors = read('verification/vectors/coding_contract_vectors.json')
     examples = 0
@@ -147,7 +152,7 @@ def check():
         'external_reference_targets_not_validated': sorted(external),
         'native_canvases_and_export_hashes': 17,
         'coding_units': {'STARTABLE_leaf_only': len(ready), 'BLOCKED': len(blocked)},
-        'RTL_CDC_STA_board': 'NOT_RUN', 'font_fit_and_native_app_export': 'NOT_RUN_BY_THIS_SCRIPT'
+        'RTL_CDC_STA_board': 'NOT_RUN_BY_THIS_STATIC_SCRIPT', 'font_fit_and_native_app_export': 'NOT_RUN_BY_THIS_SCRIPT'
     }
 
 

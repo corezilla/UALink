@@ -8,25 +8,31 @@
       "id": "C01",
       "name": "ABI constants and explicit LE codecs",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "HOST_CODEC_AND_GENERATED_CONSTANTS",
+      "runtime_acceptance": "HOST_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "evidence": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
+      "physical_acceptance": "NOT_RUN"
     },
     {
       "id": "C02",
       "name": "Pattern/address/validation arithmetic",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "HOST_ARITHMETIC_ONLY",
+      "runtime_acceptance": "HOST_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "evidence": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
+      "physical_acceptance": "NOT_RUN"
     },
     {
       "id": "C03",
       "name": "Local resource ledger",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "RTL_LEDGER_LEAF",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "evidence": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
+      "physical_acceptance": "NOT_RUN"
     },
     {
       "id": "C04",

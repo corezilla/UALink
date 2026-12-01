@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TL_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -96,3 +96,5 @@ RX 示意：n DL 完整上交可靠内容；n+1 局部捕获头/关联信息；�
 例：capacity=4，授出4个后free=0/granted=4，禁止本地再分配；接收2个后granted=2/occupied=2；释放1个后free=1/granted=2/occupied=1，是否重新授出该1个由标准规则决定。链路未完成恢复时不能把未归还授信凭空清回free。FRV-07验证同拍发授信/到达/释放及无重复归还。
 
 同拍准入采用保守旧值边界：grant_new+reserve_local<=old_free；arrival<=old_granted；commit_local+cancel_local<=old_local_reserved；release<=old_occupied。所有事件统一计算新账本，不由多个always块分别覆盖计数。新返容量默认下一拍可用；以后若做同拍旁路，须另证唯一授权，不能让授信和本地预留各自看到同一份空闲。
+
+C03资源账本叶子已编码，冻结端口/原子事件/同步reset与故障语义见 [RTL说明](../../../rtl/endpoint/README.md)，局部验证见 [首批报告](../../../reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md)。这不是完整ualink_tl_credit标准信用模块；其余TL对象仍未实现。

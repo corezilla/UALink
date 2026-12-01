@@ -1,0 +1,110 @@
+{
+  "base_commit": "3224cff0eac3beeab92465a8de57cb4dca8242d0",
+  "scope": "C01 host ABI/constants, C02 host arithmetic, C03 RTL ledger and supporting tests/docs; no HIFM changes",
+  "files": [
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+      "sha256": "8b33d765ba6bf477cc63437ba627cf6f558e1ee83267a4322e25536d159096f5"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.md",
+      "sha256": "aba56b6589035f9ab5a56d97ac330d16612cf95c507bf333cbe6ccd9174c63d7"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.metadata.json",
+      "sha256": "e6621805fe0a9eea6078680bee2b72d62527d7a466b6bcd16a5990f70ae78ec3"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+      "sha256": "c4dbca44d040fa23addb8dbc969b65af9a16c22d8ee0b8c705d21c436d0c50d3"
+    },
+    {
+      "path": "docs/operations/CODING_READINESS.md",
+      "sha256": "b184f1f62e09563ac33e3ab1e315eeafd7c56a07c229bd7c8a7ef06cdccb7517"
+    },
+    {
+      "path": "docs/operations/coding_start_matrix.json",
+      "sha256": "44d9a0394f8bcc6a12f91afb06ad34d8f1845a49f06a550ddb88a3feaddd776f"
+    },
+    {
+      "path": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.json",
+      "sha256": "fc0c970525039e2ce5dde705f0edf22a47c95a4c9f57e6b46b2b386585b04b82"
+    },
+    {
+      "path": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
+      "sha256": "462cdfa7232989df5db03d310eda23acb7c7cac67bad382d875bd96c828b6518"
+    },
+    {
+      "path": "rtl/endpoint/README.md",
+      "sha256": "5890ac5ef4b34c6132a7974f7ebbc5fff43dfb263ba39d4e11b1bc32aeb0b846"
+    },
+    {
+      "path": "rtl/endpoint/ualink_resource_ledger.sv",
+      "sha256": "bddf99db46bba93937ed99bd2529d0f86cabd5728bf9516411046ef01014426f"
+    },
+    {
+      "path": "rtl/interfaces/generated/ualink_shell_abi_pkg.sv",
+      "sha256": "8c24c2bdcbd878a28ad8a95b13210f697ab131d106bc6d41b234e0ed32fea7f0"
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "037423a424bb3728c12deb75b21773f8053100cd6b27b6a027c62426f3a2dcc4"
+    },
+    {
+      "path": "scripts/check_design_contracts.py",
+      "sha256": "d3fa39b76657c1a0688e2db2e280ce6b325fea8da029ef84a68759f203656a9c"
+    },
+    {
+      "path": "scripts/generate_shell_abi.py",
+      "sha256": "7de2d18b755f8dc44fbcca69bbcd30e8e14343cca5f0f1ecc1a90311aa22bf34"
+    },
+    {
+      "path": "sw/README.md",
+      "sha256": "0516247c39b6cffde86f4d7cb35a4551dc33133a8782dfc7715ac7910309ae2b"
+    },
+    {
+      "path": "sw/include/ualink_shell_abi.h",
+      "sha256": "b1654a34674cb24a4d43e28b4a22cd410d4977c905178a5998eb1d8eff3b2729"
+    },
+    {
+      "path": "sw/lib/README.md",
+      "sha256": "11a3f9eff68627473bd324f6aaabef877ab788ff69aa6199fa0a45a6392f021d"
+    },
+    {
+      "path": "sw/lib/ualtest/__init__.py",
+      "sha256": "23315c7c1d54ddbbd33b7e2bd67d8e8810afcc2c56e9f8e964060d74d803f9a2"
+    },
+    {
+      "path": "sw/lib/ualtest/_abi_generated.py",
+      "sha256": "805291bfaa82b62c2f9d1e0b5f52eea3b7a5b765e47edb187657b8faab4691a8"
+    },
+    {
+      "path": "sw/lib/ualtest/abi.py",
+      "sha256": "9b9823290ccbc788ccbc99af582a22817b55fc76863eb6100fcaea03008c9aaf"
+    },
+    {
+      "path": "sw/lib/ualtest/arithmetic.py",
+      "sha256": "f0fc4cef78586afc388117d8eaf6c3721a872842558ccc43fe02297a1a1a46c3"
+    },
+    {
+      "path": "verification/tb/ualink_resource_ledger_tb.sv",
+      "sha256": "3ccbf5ec7345359b90700c381a0b7b8a5042aeb712b314ebbe8981afa12e3df0"
+    },
+    {
+      "path": "verification/tests/README.md",
+      "sha256": "3b42bb51508bd333557753ad0bf438a1eccfd1c1a1ef43a59b91d207b0afa5a8"
+    },
+    {
+      "path": "verification/tests/test_resource_ledger.py",
+      "sha256": "b323b7d646383dceabf94ff2e0783a955211542c787e9c5d82c72b75086ac739"
+    },
+    {
+      "path": "verification/tests/test_shell_abi.py",
+      "sha256": "8a18267715974c71ae0721368019e8b06465fe7fdb1782830e2fb2d31662f9c4"
+    },
+    {
+      "path": "verification/tests/test_shell_arithmetic.py",
+      "sha256": "7b9b0f62e2e62e06f96541795e3437e38ac8889204ba4c3b3c9b95c33276cc52"
+    }
+  ]
+}

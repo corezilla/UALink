@@ -1,0 +1,164 @@
+{
+  "tests": 43,
+  "skipped": 0,
+  "lint": "PASS no warnings",
+  "generator_check": "PASS",
+  "static_contract": {
+    "scope": "portable static/spec examples, no DUT execution",
+    "abi_layout": "PASS",
+    "module_structure": "7x12 FPGA + 1x15 host",
+    "metadata_basic_consistency": 9,
+    "metadata_external_STD_schema": "NOT_CHECKED_BY_THIS_SCRIPT",
+    "literal_arithmetic_examples": 17,
+    "repository_links": 355,
+    "external_reference_targets_not_validated": [
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/architecture/ACU_FPGA_DESIGN_FC4.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/ACU_FPGA_REGISTER_INTERFACE.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_BOARD_CONNECTION_PLAN_20261109.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_PLATFORM_BINDING_V0_1.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_IO_CP_DESIGN.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_REGBANK_DESIGN.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/FC4_TIMING_LESSONS_2026-12-01.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/INCREMENTAL_TIMING_BRINGUP.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/README.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/tools/board_debug/README.md"
+    ],
+    "native_canvases_and_export_hashes": 17,
+    "coding_units": {
+      "STARTABLE_leaf_only": 6,
+      "BLOCKED": 7
+    },
+    "RTL_CDC_STA_board": "NOT_RUN_BY_THIS_STATIC_SCRIPT",
+    "font_fit_and_native_app_export": "NOT_RUN_BY_THIS_SCRIPT"
+  },
+  "not_run": [
+    "Vivado synthesis",
+    "STA setup/hold",
+    "integrated CDC/RDC",
+    "board",
+    "native interoperability"
+  ],
+  "after_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "dd3fdf459ed834cc2c50fe629e6bea0766cc68a0b050c2053155aa97a0b5ffba"
+    },
+    {
+      "path": "docs/architecture/UALINK_SYSTEM_DESIGN.md",
+      "sha256": "8b33d765ba6bf477cc63437ba627cf6f558e1ee83267a4322e25536d159096f5"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.md",
+      "sha256": "aba56b6589035f9ab5a56d97ac330d16612cf95c507bf333cbe6ccd9174c63d7"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_TL_DESIGN.metadata.json",
+      "sha256": "e6621805fe0a9eea6078680bee2b72d62527d7a466b6bcd16a5990f70ae78ec3"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md",
+      "sha256": "c4dbca44d040fa23addb8dbc969b65af9a16c22d8ee0b8c705d21c436d0c50d3"
+    },
+    {
+      "path": "docs/operations/CODING_READINESS.md",
+      "sha256": "b184f1f62e09563ac33e3ab1e315eeafd7c56a07c229bd7c8a7ef06cdccb7517"
+    },
+    {
+      "path": "docs/operations/coding_start_matrix.json",
+      "sha256": "44d9a0394f8bcc6a12f91afb06ad34d8f1845a49f06a550ddb88a3feaddd776f"
+    },
+    {
+      "path": "docs/reviews/code-batch-01-20261201/REVIEW.md",
+      "sha256": "5f6194d42950e6b0c22d0024132171ff8a729f54f748cad0c7a0055d7fb0cff2"
+    },
+    {
+      "path": "docs/reviews/code-batch-01-20261201/input-manifest.json",
+      "sha256": "df0bd97637201af4d946035601247fe3a72cd90b0beaa3f2210f31e624b503da"
+    },
+    {
+      "path": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.json",
+      "sha256": "fc0c970525039e2ce5dde705f0edf22a47c95a4c9f57e6b46b2b386585b04b82"
+    },
+    {
+      "path": "reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md",
+      "sha256": "462cdfa7232989df5db03d310eda23acb7c7cac67bad382d875bd96c828b6518"
+    },
+    {
+      "path": "rtl/endpoint/README.md",
+      "sha256": "5890ac5ef4b34c6132a7974f7ebbc5fff43dfb263ba39d4e11b1bc32aeb0b846"
+    },
+    {
+      "path": "rtl/endpoint/ualink_resource_ledger.sv",
+      "sha256": "bddf99db46bba93937ed99bd2529d0f86cabd5728bf9516411046ef01014426f"
+    },
+    {
+      "path": "rtl/interfaces/generated/ualink_shell_abi_pkg.sv",
+      "sha256": "284acced38ff97aa55b5ddef7eb02dc6db2971a921d990f5cc28bc2d197082d4"
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "037423a424bb3728c12deb75b21773f8053100cd6b27b6a027c62426f3a2dcc4"
+    },
+    {
+      "path": "scripts/check_design_contracts.py",
+      "sha256": "d3fa39b76657c1a0688e2db2e280ce6b325fea8da029ef84a68759f203656a9c"
+    },
+    {
+      "path": "scripts/generate_shell_abi.py",
+      "sha256": "85f2f3763cb6f76caabf4a5ef9dab91c850b43cc99c1e18ee017c09920ae5b23"
+    },
+    {
+      "path": "sw/README.md",
+      "sha256": "0516247c39b6cffde86f4d7cb35a4551dc33133a8782dfc7715ac7910309ae2b"
+    },
+    {
+      "path": "sw/include/ualink_shell_abi.h",
+      "sha256": "373cd860560369a0f26f37d48130936dc45e6173bcf555e34b50ae48eb2806fd"
+    },
+    {
+      "path": "sw/lib/README.md",
+      "sha256": "11a3f9eff68627473bd324f6aaabef877ab788ff69aa6199fa0a45a6392f021d"
+    },
+    {
+      "path": "sw/lib/ualtest/__init__.py",
+      "sha256": "23315c7c1d54ddbbd33b7e2bd67d8e8810afcc2c56e9f8e964060d74d803f9a2"
+    },
+    {
+      "path": "sw/lib/ualtest/_abi_generated.py",
+      "sha256": "805291bfaa82b62c2f9d1e0b5f52eea3b7a5b765e47edb187657b8faab4691a8"
+    },
+    {
+      "path": "sw/lib/ualtest/abi.py",
+      "sha256": "9b9823290ccbc788ccbc99af582a22817b55fc76863eb6100fcaea03008c9aaf"
+    },
+    {
+      "path": "sw/lib/ualtest/arithmetic.py",
+      "sha256": "f0fc4cef78586afc388117d8eaf6c3721a872842558ccc43fe02297a1a1a46c3"
+    },
+    {
+      "path": "verification/tb/ualink_resource_ledger_tb.sv",
+      "sha256": "3ccbf5ec7345359b90700c381a0b7b8a5042aeb712b314ebbe8981afa12e3df0"
+    },
+    {
+      "path": "verification/tests/README.md",
+      "sha256": "3b42bb51508bd333557753ad0bf438a1eccfd1c1a1ef43a59b91d207b0afa5a8"
+    },
+    {
+      "path": "verification/tests/test_abi_generator.py",
+      "sha256": "50b7467104d0ccc812e26126f7286fb05f3b77cd96d483ed0fac62df64cea350"
+    },
+    {
+      "path": "verification/tests/test_resource_ledger.py",
+      "sha256": "b323b7d646383dceabf94ff2e0783a955211542c787e9c5d82c72b75086ac739"
+    },
+    {
+      "path": "verification/tests/test_shell_abi.py",
+      "sha256": "8a18267715974c71ae0721368019e8b06465fe7fdb1782830e2fb2d31662f9c4"
+    },
+    {
+      "path": "verification/tests/test_shell_arithmetic.py",
+      "sha256": "7b9b0f62e2e62e06f96541795e3437e38ac8889204ba4c3b3c9b95c33276cc52"
+    }
+  ],
+  "test_output": "test_high_capability_c (test_abi_generator.GeneratorTests.test_high_capability_c) ... ok\ntest_high_capability_sv (test_abi_generator.GeneratorTests.test_high_capability_sv) ... ok\ntest_invalid_source_rejected (test_abi_generator.GeneratorTests.test_invalid_source_rejected) ... ok\ntest_100g_two_microsecond_scenario (test_p1_budget.BudgetTests.test_100g_two_microsecond_scenario) ... ok\ntest_invalid_inputs_rejected (test_p1_budget.BudgetTests.test_invalid_inputs_rejected) ... ok\ntest_latency_and_rate_increase_storage_demand (test_p1_budget.BudgetTests.test_latency_and_rate_increase_storage_demand) ... ok\ntest_completion_backpressure_holds_tag_and_response_storage (test_p1_model.P1ModelTests.test_completion_backpressure_holds_tag_and_response_storage) ... ok\ntest_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic (test_p1_model.P1ModelTests.test_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic) ... ok\ntest_credit_units_64_byte_boundaries (test_p1_model.P1ModelTests.test_credit_units_64_byte_boundaries) ... ok\ntest_double_credit_return_is_detected (test_p1_model.P1ModelTests.test_double_credit_return_is_detected) ... ok\ntest_errors_do_not_modify_memory_or_leak_credit (test_p1_model.P1ModelTests.test_errors_do_not_modify_memory_or_leak_credit) ... ok\ntest_gap_preserves_same_address_order (test_p1_model.P1ModelTests.test_gap_preserves_same_address_order) ... ok\ntest_hand_written_vectors (test_p1_model.P1ModelTests.test_hand_written_vectors) ... ok\ntest_invalid_config_and_mutable_payload_rejected (test_p1_model.P1ModelTests.test_invalid_config_and_mutable_payload_rejected) ... ok\ntest_outstanding_and_replay_window_are_independent_limits (test_p1_model.P1ModelTests.test_outstanding_and_replay_window_are_independent_limits) ... ok\ntest_randomized_transactions_with_independent_byte_scoreboard (test_p1_model.P1ModelTests.test_randomized_transactions_with_independent_byte_scoreboard) ... ok\ntest_request_and_data_admission_is_atomic (test_p1_model.P1ModelTests.test_request_and_data_admission_is_atomic) ... ok\ntest_reset_after_commit_does_not_claim_rollback (test_p1_model.P1ModelTests.test_reset_after_commit_does_not_claim_rollback) ... ok\ntest_reset_before_remote_commit (test_p1_model.P1ModelTests.test_reset_before_remote_commit) ... ok\ntest_response_budget_rollback (test_p1_model.P1ModelTests.test_response_budget_rollback) ... ok\ntest_response_replay_delivers_one_completion (test_p1_model.P1ModelTests.test_response_replay_delivers_one_completion) ... ok\ntest_retry_exhaustion_requires_explicit_reset (test_p1_model.P1ModelTests.test_retry_exhaustion_requires_explicit_reset) ... ok\ntest_tag_reuse_after_completion_while_old_link_ack_is_pending (test_p1_model.P1ModelTests.test_tag_reuse_after_completion_while_old_link_ack_is_pending) ... ok\ntest_two_directions_progress_with_independent_stalls (test_p1_model.P1ModelTests.test_two_directions_progress_with_independent_stalls) ... ok\ntest_generated_sv_package (test_resource_ledger.LedgerRtlTests.test_generated_sv_package) ... ok\ntest_parameterized_event_conservation (test_resource_ledger.LedgerRtlTests.test_parameterized_event_conservation) ... ok\ntest_byte_buffers_and_exact_lengths (test_shell_abi.AbiTests.test_byte_buffers_and_exact_lengths) ... ok\ntest_c_header_compiles (test_shell_abi.AbiTests.test_c_header_compiles) ... ok\ntest_complete_fresh_descriptor_required (test_shell_abi.AbiTests.test_complete_fresh_descriptor_required) ... ok\ntest_exact_identity (test_shell_abi.AbiTests.test_exact_identity) ... ok\ntest_generated_products_match_source (test_shell_abi.AbiTests.test_generated_products_match_source) ... ok\ntest_headers_flags_enums_and_reserved (test_shell_abi.AbiTests.test_headers_flags_enums_and_reserved) ... ok\ntest_literal_descriptor_decode (test_shell_abi.AbiTests.test_literal_descriptor_decode) ... ok\ntest_literal_descriptor_encode (test_shell_abi.AbiTests.test_literal_descriptor_encode) ... ok\ntest_literal_result_decode (test_shell_abi.AbiTests.test_literal_result_decode) ... ok\ntest_literal_result_encode (test_shell_abi.AbiTests.test_literal_result_encode) ... ok\ntest_hand_specified_patterns (test_shell_arithmetic.ArithmeticTests.test_hand_specified_patterns) ... ok\ntest_invalid_addresses_counts_and_indices (test_shell_arithmetic.ArithmeticTests.test_invalid_addresses_counts_and_indices) ... ok\ntest_invalid_pattern_envelopes (test_shell_arithmetic.ArithmeticTests.test_invalid_pattern_envelopes) ... ok\ntest_patterns_across_beat_and_byte_carry (test_shell_arithmetic.ArithmeticTests.test_patterns_across_beat_and_byte_carry) ... ok\ntest_range_subtraction_and_limits (test_shell_arithmetic.ArithmeticTests.test_range_subtraction_and_limits) ... ok\ntest_rotating_address_discards_partial_last_slot (test_shell_arithmetic.ArithmeticTests.test_rotating_address_discards_partial_last_slot) ... ok\ntest_round_up_and_timer_wrap (test_shell_arithmetic.ArithmeticTests.test_round_up_and_timer_wrap) ... ok\n\n----------------------------------------------------------------------\nRan 43 tests in 0.501s\n\nOK\n"
+}

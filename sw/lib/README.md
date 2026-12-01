@@ -1,0 +1,15 @@
+# UALink 主机工程叶子
+
+`ualtest/abi.py`：v0.4显式LE编解码/严格身份检查。输入必须完整；格式头自动填写，未知字段/保留位/宽度非法拒绝。这里只验证序列化包络，**不替代设备能力、目标权限、任务状态或结果语义检查**。结果需由未来控制库先按sequence/run_id一致读取，再解码。
+
+`ualtest/arithmetic.py`：三种测试模式、轮转地址计划、范围检查、watchdog换算和模计时差。纯函数不访问设备；不支持实际计时域控制、HIFM绑定、完整job/run_ctrl或CLI。
+
+`_abi_generated.py`、`../include/ualink_shell_abi.h`与RTL package由同一个ABI JSON生成：
+
+```sh
+python3 scripts/generate_shell_abi.py
+python3 scripts/generate_shell_abi.py --check
+PYTHONPATH=sw/lib python3 -c 'from ualtest import decode_descriptor'
+```
+
+命令在仓库根执行。库采用Python标准库；C头和SV package只是相同常量/offset声明，不是另一套序列化实现。HIFM服务函数和设备访问实现继续由原项目提供。

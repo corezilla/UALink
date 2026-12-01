@@ -79,7 +79,7 @@ DDR是静态业务区：staged/expected、peer-target和可选预留区互不重
 
 ## 9. 验证与交付
 
-[设计验证矩阵](../verification/UALINK_DESIGN_VERIFICATION_MATRIX.md)映射UR/OI/模块/U阶段。既有21项仅为事务/预算模型；当前没有新增Core、壳或光口RTL/CLI/实际时序证据。静态文档检查单独记录，不冒充硬件通过。
+[设计验证矩阵](../verification/UALINK_DESIGN_VERIFICATION_MATRIX.md)映射UR/OI/模块/U阶段。既有21项仅为事务/预算模型；目前仅有 [首批工程叶子及C03局部RTL](../../reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md)，尚无完整Core、壳或光口RTL/CLI/实际时序证据。静态文档检查单独记录，不冒充硬件通过。
 
 合入HIFM交付Core、光口子系统、业务/管理/测试适配、资源定义、IP生成配置/约束、软件命令/测试和同版本证据。原模块内部设计不随此文档改写。
 
