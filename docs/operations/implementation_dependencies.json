@@ -53,13 +53,21 @@
         "extra_port4": "Disabled"
       }
     ],
-    "license_status": "Design_Linking; obtain no-charge hardware-capable keys and regenerate",
+    "license_status": "MRMAC Purchased after no-charge key and regeneration; DCMAC historical Design_Linking deferred",
     "report": "reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md",
     "open": [
       "exact optical lane/refclk pin and GT site binding",
       "module and Si5341 control mapping",
       "selected bearer and normative UALink PHY compatibility",
-      "hardware license and board tests"
-    ]
+      "hardware image generation and board tests"
+    ],
+    "first_stage": {
+      "selection": "100G MRMAC standalone optical bringup, user confirmed",
+      "IP_license": "Purchased",
+      "regenerate_and_OOC": "PASS",
+      "report": "reports/ma_x3/MRMAC_LICENSE_ACTIVATION_2026-12-01.md",
+      "bearer_protocol": "NOT_SELECTED",
+      "400G": "DEFERRED"
+    }
   }
 }

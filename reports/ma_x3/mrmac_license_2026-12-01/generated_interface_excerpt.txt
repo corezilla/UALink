@@ -1,0 +1,13 @@
+.rx_axis_tdata0(rx_axis_tdata0),                                                    // output wire [63 : 0] rx_axis_tdata0
+.rx_axis_tdata5(rx_axis_tdata5),                                                    // output wire [63 : 0] rx_axis_tdata5
+.rx_axis_tkeep_user0(rx_axis_tkeep_user0),                                          // output wire [10 : 0] rx_axis_tkeep_user0
+.rx_axis_tlast_0(rx_axis_tlast_0),                                                  // output wire rx_axis_tlast_0
+.rx_axis_tvalid_0(rx_axis_tvalid_0),                                                // output wire rx_axis_tvalid_0
+.tx_axis_tready_0(tx_axis_tready_0),                                                // output wire tx_axis_tready_0
+.rx_core_clk(rx_core_clk),                                                          // input wire [3 : 0] rx_core_clk
+.tx_axis_tdata0(tx_axis_tdata0),                                                    // input wire [63 : 0] tx_axis_tdata0
+.tx_axis_tdata5(tx_axis_tdata5),                                                    // input wire [63 : 0] tx_axis_tdata5
+.tx_axis_tkeep_user0(tx_axis_tkeep_user0),                                          // input wire [10 : 0] tx_axis_tkeep_user0
+.tx_axis_tlast_0(tx_axis_tlast_0),                                                  // input wire tx_axis_tlast_0
+.tx_axis_tvalid_0(tx_axis_tvalid_0),                                                // input wire tx_axis_tvalid_0
+.tx_core_clk(tx_core_clk),                                                          // input wire [3 : 0] tx_core_clk

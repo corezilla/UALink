@@ -1,0 +1,5 @@
+TOOL=2025.2 PART=xcvp1502-vsva2785-2MHP-e-S MODE=synth
+PROFILE mrmac_100g_gtm
+CONFIG_OK
+GENERATE_OK
+OOC_SYNTH_DCP_OK /home/a7048/ualink-mrmac-full-license-20261201-r1/project/optical_modes.gen/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.dcp

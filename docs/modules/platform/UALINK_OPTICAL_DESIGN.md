@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -36,14 +36,14 @@
 分为控制器/IP wrapper、TX 单元适配、RX 单元接收、跨域暂存和初始化/故障控制。Core 外只有一个被选定承载配置；本轮未选择 Ethernet 隧道协议。原生目标 PHY 与开发承载的验收边界分开，不同时引入多套默认回退路径。图册 02/03/10 为当前结构；控制器/IP与MAC/PCS/PMA边界未定，物理设计仍为 OPEN。
 
 
-候选IP已实测：100G使用MRMAC3.2、400G使用DCMAC3.1，均在精确VP1502器件上以GTM/156.25 MHz完成生成与IP独立综合。该结果未冻结实际板级GT位置、用户总线时钟或原生UALink承载；当前Design_Linking许可也未满足硬件镜像要求。配置、证据及待确认项见[光口确认报告](../../../reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md)。缓存仍按真实IP的不可停顿区间、完整单元与跨域速率确定，不能由400G端口名直接套用既定宽度/容量。
+候选IP已实测：100G使用MRMAC3.2、400G使用DCMAC3.1，均在精确VP1502器件上以GTM/156.25 MHz完成生成与IP独立综合。该结果未冻结实际板级GT位置、用户总线时钟或原生UALink承载；100G MRMAC免费许可已生效，重新生成后状态为Purchased，独立综合通过；400G DCMAC仍保留历史Design_Linking状态。本阶段按用户选择只做100G独立光口bring-up，DCMAC许可不是当前门禁；具体证据见[MRMAC许可生效报告](../../../reports/ma_x3/MRMAC_LICENSE_ACTIVATION_2026-12-01.md)。配置、证据及待确认项见[光口确认报告](../../../reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md)。缓存仍按真实IP的不可停顿区间、完整单元与跨域速率确定，不能由400G端口名直接套用既定宽度/容量。
 
 ## 3. 全部端口定义
 
 | 端口组 | 方向 / 域 / 位宽 | 合同 |
 |---|---|---|
 | core_tx / core_rx | I/O / core / IF-LINK：W_LINK bit、keep W_LINK/8、sof/eof/error | 工程完整单元分拍，不代表 PCS 原生端口；metadata 随数据 |
-| ctrl_ip_tx / ctrl_ip_rx | O/I / optical_tx/rx / W_PHY参数 | 选定 IP 后登记真实信号名、帧/码字边界和可停顿点 |
+| ctrl_ip_tx / ctrl_ip_rx | O/I / optical_tx/rx / W_PHY参数 | 100G候选生成口为6×64bit和专用11bit tkeep_user；TX有ready，RX无ready；编码/时钟/帧界限仍须冻结，不能直接按普通keep接线 |
 | serial_tx/rx、refclk、module IO | O/I / GT参考和串行域 / 取板卡约束 | 仅平台层持有管脚，不进入协议核 |
 | cfg_apply / status_snapshot | I/O / management↔optical | 完整配置握手、只读状态可达；不传持续 payload |
 | link_ready / fault / corrected/uncorrected | O / 源域捕获后同步 | link_ready来自真实复位/锁定/训练，不能常量1 |

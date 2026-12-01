@@ -1,0 +1,22 @@
+{
+  "base_commit": "cf199d1e8a5e5b06b5313c9c1b497ff81b99117c",
+  "scope": "MRMAC no-charge license activation and 100G-only bringup selection; no secret or HIFM changes",
+  "files": [
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.md",
+      "sha256": "c8032ca343f09104f67b98fd7190baaf1889b063dce289ef48759f6f80e26f52"
+    },
+    {
+      "path": "docs/modules/platform/UALINK_OPTICAL_DESIGN.metadata.json",
+      "sha256": "66e8096291c62e89fb429edab309a7c82e846acdd4f46dc9d296ac95d933950b"
+    },
+    {
+      "path": "docs/operations/implementation_dependencies.json",
+      "sha256": "ed37e123eafd8d7af24f2c4cba9509ed9f52b6764c6fe90f0c8c81d71f0e3128"
+    },
+    {
+      "path": "docs/requirements/OPTICAL_IP_CANDIDATES_2026-12-01.md",
+      "sha256": "2c514a00be356baecbcb5016b470302e85a6e7ef579977e37584847d8062b9cb"
+    }
+  ]
+}

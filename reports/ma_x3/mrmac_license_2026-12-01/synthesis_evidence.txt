@@ -1,0 +1,4 @@
+c147e3654986740aef6487bd03a6167da60770a230a2fbe0ab261f4cbf403c34  /home/a7048/ualink-mrmac-full-license-20261201-r1/project/optical_modes.gen/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.dcp
+10b410c4f79c8f6c2143b3e92e90d7b516aa3324b5f0dd345e1b86fed408f1d7  /home/a7048/ualink-ma-x3-p0-20261201/scripts/mrmac_only_license_probe.tcl
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvp1502'
+synth_design completed successfully

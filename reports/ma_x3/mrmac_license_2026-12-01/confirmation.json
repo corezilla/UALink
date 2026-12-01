@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "IP": "xilinx.com:ip:mrmac:3.2",
+  "license_status": "Purchased",
+  "license_cost": "no_charge_user_obtained",
+  "config_readback": "PASS",
+  "regenerate": "PASS",
+  "IP_OOC_synthesis": "PASS_DCP_VERIFIED",
+  "hardware_image": "NOT_RUN",
+  "physical_and_board": "NOT_RUN",
+  "DCMAC": "DEFERRED_NOT_REQUIRED_FOR_FIRST_100G_STAGE",
+  "evidence": [
+    {
+      "path": "reports/ma_x3/mrmac_license_2026-12-01/generated_interface_excerpt.txt",
+      "downloaded_sha256": "a97ae29989578ecd55d6c5d39aaaec1707903e4f8a9f347c0db70ed928463c1f",
+      "sha256": "a97ae29989578ecd55d6c5d39aaaec1707903e4f8a9f347c0db70ed928463c1f"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_license_2026-12-01/ip_status.rpt",
+      "downloaded_sha256": "585479278916435a3a5d58e28467d431f89a2167217d24e01f76ceaf6ab3fed2",
+      "sha256": "b6f8880597a3c3e04fdad62ae594a5d13784f02a8a5884de7debab8a57ea8947"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_license_2026-12-01/result.txt",
+      "downloaded_sha256": "6ce263c3ed5ad8d02d44b4e80017fff6bdea0ddef14cbdc4015252920e5dc049",
+      "sha256": "6ce263c3ed5ad8d02d44b4e80017fff6bdea0ddef14cbdc4015252920e5dc049"
+    },
+    {
+      "path": "reports/ma_x3/mrmac_license_2026-12-01/synthesis_evidence.txt",
+      "downloaded_sha256": "51a0ba63ea08d00bbf69077f7c0a659d13a025992efdfba1d5f92f6d9d72b36b",
+      "sha256": "51a0ba63ea08d00bbf69077f7c0a659d13a025992efdfba1d5f92f6d9d72b36b"
+    }
+  ],
+  "normalization": "trailing whitespace and terminal blank lines only"
+}
