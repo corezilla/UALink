@@ -36,7 +36,7 @@ Buffer 与光口细化以 [协作合同](BUFFER_AND_OPTICAL_CONTRACT.md) 为准�
 
 初版可限制同一数据通道在一笔事务 last 之前不交织其他事务 beat；这是应用侧简化合同。标准侧若允许/要求其他关联方式，由 adapter 正确组装，不将简化限制反向假定为标准要求。
 
-缺失 last、重复/越界 beat、tag 错配和错误标记必须被定位到具体事务。模型当前以完整 Request 对象提交，**未实现 beat 组装器**；这些测试进入 P2。
+缺失 last、重复/越界 beat、tag 错配和错误标记必须被定位到具体事务。Python模型仍以完整Request对象提交，不包含beat组装；新增C04单槽RTL及其局部测试见 [实现报告](../../reports/implementation/C04_STAGING_2026-12-01.md)，不代表多槽admission完成。
 
 ## 3. 资源与完成事件
 
@@ -127,4 +127,4 @@ target授权独立于本地job，入口由ABI v0.4的TARGET_COMMAND驱动；正�
 
 返回tag未知/未在WAIT_RESPONSE、错误操作通道、重复响应、跨tag插入或结构不符时，锁存本地响应接口FAULT，停止新准入并隔离相关未完成事务；不能将其计入正常completed、拿当前头猜身份或释放其他tag。任何已经输出的合法前缀都不构成整笔成功；已交付完整响应聚合规则仍适用。两类接口FAULT只表示工程通道违约，不自行生成正式线上恢复消息。
 
-冻结范围与编码门禁见 [编码准入](../operations/CODING_READINESS.md)。CRV-01/02为未来RTL必测项；本轮没有实现这些状态机。
+冻结范围与编码门禁见 [编码准入](../operations/CODING_READINESS.md)。CRV-01/02仍为完整Core必测项；C04已实现并局部验证单槽收集/保持状态机，多槽/正式UPLI及系统级验收尚未执行。

@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -92,7 +92,7 @@ N=128时两个tag顺序FIFO共256 B逻辑存储。仅128槽×最大256B payload�
 
 ## 12. 可编码性复核与交付
 
-拟编码单元：ualink_app_admission、ualink_request_assembler、ualink_response_hold、ualink_upli_adapter；当前均未实现。U3 验收重复 tag、满/空、缺 last、乱序完成、背压和同时分配/释放。阻塞：正式 UPLI/attrs/路由与规范强制特性，见 OI-01/02；不能越过该门槛实现“标准 UPLI”。
+已实现C04单槽ualink_request_collector和ualink_response_hold叶子，见 [实现/局部验证](../../../reports/implementation/C04_STAGING_2026-12-01.md)。完整ualink_app_admission/tag管理、多header组装与ualink_upli_adapter尚未实现。U3 验收重复 tag、满/空、缺 last、乱序完成、背压和同时分配/释放。阻塞：正式 UPLI/attrs/路由与规范强制特性，见 OI-01/02；不能越过该门槛实现“标准 UPLI”。
 
 
 工程操作/字节/终止错误的唯一规则见 [工程接口§7](../../interfaces/P1_INTERNAL_INTERFACES.md#7-工程操作拍与tag合同)。ADD64的8B operand由app_wdata传入，READ绝不能等待last。调用者在req_fire前保留对应期望元数据，直到完整成功/错误响应消费才释放；receiver不再私下替换caller的tag。新增验收FRV-01覆盖READ无数据、ADD64和不合法tag。

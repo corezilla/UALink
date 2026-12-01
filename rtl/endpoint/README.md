@@ -19,3 +19,15 @@ event_ready只依赖本地旧账本、fault/reset和本组计数合法性，不�
 例：free=4，沿n提交grant4，沿后free0/granted4。沿n+1最多arrival4，不能同时本地reserve1；同拍释放的空间最早下一拍可用。唯一always块更新账本，小加法比较不串联至光口/内存ready。增加流水或改事件聚合需重新核对守恒和边界延迟。
 
 仿真由 `verification/tests/test_resource_ledger.py` 调用Icarus/vvp。候选参数128已功能仿真/lint；生产规模、实际物理映射、目标时钟、setup/hold与集成CDC仍未验证。
+
+## C04 单槽组装与响应保持（编码合同）
+
+`ualink_request_collector`仅持有一个正在组装/交付的请求；`ualink_response_hold`仅持有一个预先安装的期望及其完整响应。两者都不是N=128 admission/tag分配器；tag全生命周期归父级，collector的输出消费仅交接暂存所有权，不释放应用tag。响应context必须在真正发请求前安装。初版单槽会反压后续header，不能把它当已实现的多header队列/READ旁路性能。
+
+req字段为tag8/op16/address64/length16；req_meta是参数META_W位不解释的旁带（默认1），只保存/转发，不定义标准attrs/路由。数据512bit/BE64/beat16/last/error。tag合法范围由TAG_COUNT参数1..128确定。READ无数据；WRITE按length；ADD64必须8B对齐、length8并低8BE全1。未知header不接受并置fault。已知头的帧错误精确丢弃预定拍数，输出BAD_REQUEST元信息且不输出数据；父级必须将非OK头转成本地错误，禁止送TL/内存执行。
+
+collector先收全，再输出稳定out_req_valid；头消费后才能输出wdata，数据最后一拍消费后才复用暂存。输出为512bit分拍，不导出2048bit全事务组合总线。4拍data与BE各自保存，payload不复位清零，只以状态/拍数约束有效读取。缺beat持续等待外部watchdog/协调隔离，不擅自合成成功。关联错误置fault、保留引用；不能扫描后续tag自动同步。
+
+response_hold的expect字段tag8/op16/length16，加META_W旁带；WRITE只收wrsp，READ/ADD64收rdata。输入整笔成功数据收齐才公布输出；非OK读取响应只能一拍且零有效数据，其他结构错误置fault不正常完成。单槽下不同时容纳不同tag的wrsp/rdata，多槽父级需分配独立保持资源；此限制不改变全局接口的双通道独立要求。
+
+两模块clk/rst为同域同步高有效；复位仅在协调隔离后。fault锁存后停止新输入；**已公布的输出valid仍保持并按握手消费，不能撤销或反复重复输出**。输出status=0/1/2..5沿用工程app状态，不是job或线上状态。状态边界切断下游ready回输入（输入ready只依赖本地槽/字段合法性），所有输出元数据随payload保持。现阶段浅4拍存储为局部寄存/选择结构，生产映射/目标时钟和setup/hold仍待实际物理检查，不能从本批仿真外推。

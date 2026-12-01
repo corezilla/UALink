@@ -1,0 +1,116 @@
+{
+  "tests": 45,
+  "skipped": 0,
+  "C04_parameters": {
+    "TAG_COUNT": [
+      1,
+      128
+    ],
+    "META_W": 17,
+    "lengths": "1..256 bytes per module/parameter"
+  },
+  "lint": "PASS both modules, no warnings",
+  "static_contract": {
+    "scope": "portable static/spec examples, no DUT execution",
+    "abi_layout": "PASS",
+    "module_structure": "7x12 FPGA + 1x15 host",
+    "metadata_basic_consistency": 9,
+    "metadata_external_STD_schema": "NOT_CHECKED_BY_THIS_SCRIPT",
+    "literal_arithmetic_examples": 17,
+    "repository_links": 360,
+    "external_reference_targets_not_validated": [
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/architecture/ACU_FPGA_DESIGN_FC4.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/ACU_FPGA_REGISTER_INTERFACE.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_BOARD_CONNECTION_PLAN_20261109.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_PLATFORM_BINDING_V0_1.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_IO_CP_DESIGN.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_REGBANK_DESIGN.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/FC4_TIMING_LESSONS_2026-12-01.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/INCREMENTAL_TIMING_BRINGUP.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/README.md",
+      "/Users/ben/work/HIFM/firmware/acu-fpga/tools/board_debug/README.md"
+    ],
+    "native_canvases_and_export_hashes": 17,
+    "coding_units": {
+      "STARTABLE_leaf_only": 6,
+      "BLOCKED": 7
+    },
+    "RTL_CDC_STA_board": "NOT_RUN_BY_THIS_STATIC_SCRIPT",
+    "font_fit_and_native_app_export": "NOT_RUN_BY_THIS_SCRIPT"
+  },
+  "local_STD_metadata_schema": "PASS 9 records",
+  "not_run": [
+    "Vivado synthesis/mapping",
+    "STA setup/hold",
+    "integrated CDC/RDC",
+    "board",
+    "native interoperability"
+  ],
+  "after_files": [
+    {
+      "path": "docs/interfaces/P1_INTERNAL_INTERFACES.md",
+      "sha256": "c5de05873d48acf9c521ee4cff27bd048a05308dc2a046eaca81ba83b2607bba"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md",
+      "sha256": "049df5407e58c76e0c5bd51770ea6a4f0f0731825aac54451dee47d885280c49"
+    },
+    {
+      "path": "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.metadata.json",
+      "sha256": "f3b4cc5dc98a6e9cc6d1bb2e892cbc28699db595bf33692f0a956ca555f0a31e"
+    },
+    {
+      "path": "docs/modules/module_design_index.json",
+      "sha256": "016081170abc24357f872608be8474aa35ace6da8e4b62fc4d390d2dfc24e07d"
+    },
+    {
+      "path": "docs/operations/CODING_READINESS.md",
+      "sha256": "35be19b58b7682a51d9e2286a588417963d72926e1dcdfec50472900f0915289"
+    },
+    {
+      "path": "docs/operations/coding_start_matrix.json",
+      "sha256": "b8121f14543dea86a5e25f259850e0e946a018f0f24140719083effe5390a662"
+    },
+    {
+      "path": "docs/reviews/code-batch-02-20261201/REVIEW.md",
+      "sha256": "8de70a1774ac4a18e6aead118e126569448f935d93b23e7a0e85b76362bbcdc1"
+    },
+    {
+      "path": "docs/reviews/code-batch-02-20261201/input-manifest.json",
+      "sha256": "a47a7bcb321dae4229ad4f1fd111615d56e43fa7c0e01f32262ec39ab78dc77c"
+    },
+    {
+      "path": "reports/implementation/C04_STAGING_2026-12-01.md",
+      "sha256": "494468b8dae2acd05d267673168add469a61715fa07d0deba3b53c8825a6594a"
+    },
+    {
+      "path": "rtl/endpoint/README.md",
+      "sha256": "c5ea9d8d9a0bf58ba85f56024354057acb178114b0e4c937d9bb8148b87608a3"
+    },
+    {
+      "path": "rtl/endpoint/ualink_request_collector.sv",
+      "sha256": "adfc3bb50fe597a68376e9291bb145914522abf8031c6bccf8effa3719a09ec4"
+    },
+    {
+      "path": "rtl/endpoint/ualink_response_hold.sv",
+      "sha256": "669e11e988312e1da11a3fce18ad71a3caceb0cc7759addd619ec78dc57791f2"
+    },
+    {
+      "path": "verification/tb/ualink_request_collector_tb.sv",
+      "sha256": "26d724f02eb68efba86851045a6a92fed160d48be8ebd018fb471a6ef4a1cb2e"
+    },
+    {
+      "path": "verification/tb/ualink_response_hold_tb.sv",
+      "sha256": "8ceaa6197c4dbdf4c1501a29166b186938ad3ba8128fe94dc7e6b23c71d4696c"
+    },
+    {
+      "path": "verification/tests/README.md",
+      "sha256": "7b6388f225e020bd8e8e33546e5daf12445711e7ab96841e602ef18dc60ed870"
+    },
+    {
+      "path": "verification/tests/test_app_staging.py",
+      "sha256": "935f36e00536b6d4ce7ac995ede269c2f99855ab0781a77e89408f43e0d3539f"
+    }
+  ],
+  "test_output": "test_high_capability_c (test_abi_generator.GeneratorTests.test_high_capability_c) ... ok\ntest_high_capability_sv (test_abi_generator.GeneratorTests.test_high_capability_sv) ... ok\ntest_invalid_source_rejected (test_abi_generator.GeneratorTests.test_invalid_source_rejected) ... ok\ntest_request_collector (test_app_staging.AppStagingTests.test_request_collector) ... ok\ntest_response_hold (test_app_staging.AppStagingTests.test_response_hold) ... ok\ntest_100g_two_microsecond_scenario (test_p1_budget.BudgetTests.test_100g_two_microsecond_scenario) ... ok\ntest_invalid_inputs_rejected (test_p1_budget.BudgetTests.test_invalid_inputs_rejected) ... ok\ntest_latency_and_rate_increase_storage_demand (test_p1_budget.BudgetTests.test_latency_and_rate_increase_storage_demand) ... ok\ntest_completion_backpressure_holds_tag_and_response_storage (test_p1_model.P1ModelTests.test_completion_backpressure_holds_tag_and_response_storage) ... ok\ntest_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic (test_p1_model.P1ModelTests.test_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic) ... ok\ntest_credit_units_64_byte_boundaries (test_p1_model.P1ModelTests.test_credit_units_64_byte_boundaries) ... ok\ntest_double_credit_return_is_detected (test_p1_model.P1ModelTests.test_double_credit_return_is_detected) ... ok\ntest_errors_do_not_modify_memory_or_leak_credit (test_p1_model.P1ModelTests.test_errors_do_not_modify_memory_or_leak_credit) ... ok\ntest_gap_preserves_same_address_order (test_p1_model.P1ModelTests.test_gap_preserves_same_address_order) ... ok\ntest_hand_written_vectors (test_p1_model.P1ModelTests.test_hand_written_vectors) ... ok\ntest_invalid_config_and_mutable_payload_rejected (test_p1_model.P1ModelTests.test_invalid_config_and_mutable_payload_rejected) ... ok\ntest_outstanding_and_replay_window_are_independent_limits (test_p1_model.P1ModelTests.test_outstanding_and_replay_window_are_independent_limits) ... ok\ntest_randomized_transactions_with_independent_byte_scoreboard (test_p1_model.P1ModelTests.test_randomized_transactions_with_independent_byte_scoreboard) ... ok\ntest_request_and_data_admission_is_atomic (test_p1_model.P1ModelTests.test_request_and_data_admission_is_atomic) ... ok\ntest_reset_after_commit_does_not_claim_rollback (test_p1_model.P1ModelTests.test_reset_after_commit_does_not_claim_rollback) ... ok\ntest_reset_before_remote_commit (test_p1_model.P1ModelTests.test_reset_before_remote_commit) ... ok\ntest_response_budget_rollback (test_p1_model.P1ModelTests.test_response_budget_rollback) ... ok\ntest_response_replay_delivers_one_completion (test_p1_model.P1ModelTests.test_response_replay_delivers_one_completion) ... ok\ntest_retry_exhaustion_requires_explicit_reset (test_p1_model.P1ModelTests.test_retry_exhaustion_requires_explicit_reset) ... ok\ntest_tag_reuse_after_completion_while_old_link_ack_is_pending (test_p1_model.P1ModelTests.test_tag_reuse_after_completion_while_old_link_ack_is_pending) ... ok\ntest_two_directions_progress_with_independent_stalls (test_p1_model.P1ModelTests.test_two_directions_progress_with_independent_stalls) ... ok\ntest_generated_sv_package (test_resource_ledger.LedgerRtlTests.test_generated_sv_package) ... ok\ntest_parameterized_event_conservation (test_resource_ledger.LedgerRtlTests.test_parameterized_event_conservation) ... ok\ntest_byte_buffers_and_exact_lengths (test_shell_abi.AbiTests.test_byte_buffers_and_exact_lengths) ... ok\ntest_c_header_compiles (test_shell_abi.AbiTests.test_c_header_compiles) ... ok\ntest_complete_fresh_descriptor_required (test_shell_abi.AbiTests.test_complete_fresh_descriptor_required) ... ok\ntest_exact_identity (test_shell_abi.AbiTests.test_exact_identity) ... ok\ntest_generated_products_match_source (test_shell_abi.AbiTests.test_generated_products_match_source) ... ok\ntest_headers_flags_enums_and_reserved (test_shell_abi.AbiTests.test_headers_flags_enums_and_reserved) ... ok\ntest_literal_descriptor_decode (test_shell_abi.AbiTests.test_literal_descriptor_decode) ... ok\ntest_literal_descriptor_encode (test_shell_abi.AbiTests.test_literal_descriptor_encode) ... ok\ntest_literal_result_decode (test_shell_abi.AbiTests.test_literal_result_decode) ... ok\ntest_literal_result_encode (test_shell_abi.AbiTests.test_literal_result_encode) ... ok\ntest_hand_specified_patterns (test_shell_arithmetic.ArithmeticTests.test_hand_specified_patterns) ... ok\ntest_invalid_addresses_counts_and_indices (test_shell_arithmetic.ArithmeticTests.test_invalid_addresses_counts_and_indices) ... ok\ntest_invalid_pattern_envelopes (test_shell_arithmetic.ArithmeticTests.test_invalid_pattern_envelopes) ... ok\ntest_patterns_across_beat_and_byte_carry (test_shell_arithmetic.ArithmeticTests.test_patterns_across_beat_and_byte_carry) ... ok\ntest_range_subtraction_and_limits (test_shell_arithmetic.ArithmeticTests.test_range_subtraction_and_limits) ... ok\ntest_rotating_address_discards_partial_last_slot (test_shell_arithmetic.ArithmeticTests.test_rotating_address_discards_partial_last_slot) ... ok\ntest_round_up_and_timer_wrap (test_shell_arithmetic.ArithmeticTests.test_round_up_and_timer_wrap) ... ok\n\n----------------------------------------------------------------------\nRan 45 tests in 0.950s\n\nOK\n"
+}

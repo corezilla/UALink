@@ -38,9 +38,11 @@
       "id": "C04",
       "name": "Request collector and response-hold leaves",
       "coding": "STARTABLE",
-      "implementation": "NOT_IMPLEMENTED",
-      "runtime_acceptance": "NOT_RUN",
-      "scope": "engineering_leaf_only"
+      "implementation": "RTL_SINGLE_SLOT_COLLECTOR_AND_RESPONSE_HOLD",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "NOT_RUN",
+      "evidence": "reports/implementation/C04_STAGING_2026-12-01.md"
     },
     {
       "id": "C05",

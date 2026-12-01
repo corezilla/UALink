@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "draft_not_implemented",
+  "status": "draft_partial_leaf_implemented",
   "module_template_reference": "/Users/ben/work/STD/templates/design/fpga-module-design.md",
   "template_sha256": "fe65382aba79ff3daa1620ee0a6834752d45c2137bc7acbecfa22919ac8ce5dc",
   "required_sections": [
