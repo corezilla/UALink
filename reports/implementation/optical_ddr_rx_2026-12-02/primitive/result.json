@@ -1,0 +1,8 @@
+{
+  "scope": "C32_actual_mapped_cell_FUNCTIONAL_AMD_unisims_no_SDF_not_whole_system",
+  "simulation_log": "simulation.log",
+  "tb_sha256": "09c5a614366312e3d6b4ed50304593f9b3d12feeefd4222b3bfa55a08350992e",
+  "positive_frames": 87,
+  "internal_alias_callback_and_fence_retirement_checks": "RTL_ONLY_NOT_IN_MAPPED_MODE",
+  "boundary_cut_sha256": "ad38fdde4cad821cfb71c91a2e0707c324af17425a6cae3699534d28b0a68857"
+}

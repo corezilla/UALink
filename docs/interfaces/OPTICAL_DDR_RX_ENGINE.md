@@ -1,0 +1,19 @@
+# C32 工程帧捕获与HIFM写回
+
+输入4c41561ba28b9eaf1e45e0bf4b667a87e56efb6c（已push/核远端）。新增单帧384b app捕获适配，复用原HIFM fc4_fcp_writer、fc4_ram_stream、fc4_read_queue和fc4_axi_fence；不新增DDR控制器/PCIe/驱动，不修改原HIFM模块。尚不代表实际NoC/原生光口/完整壳绑定或标准Core。
+
+caller提供真实已授权目标lease及64B对齐offset、60—1514B完整pre-FCS帧长度和8bit诊断tag。先核验整个向上取整64B的物理写足迹（base/size/offset均64B对齐、64bit无溢出、范围内），非法请求在消费任何app字/发出DDR访问前返回已知错误1。实际源帧必须逐字连续prefix keep、只在匹配预期长度时last；帧头由调用者/对端提供，不解析或伪造UALink语义。
+
+capture scratch为32×384bit=1536B，CAPTURE独占写，完整帧冻结后才允许原HIFM写者读取，直到已知完成/结果consume或未知隔离。请求block RAM映射，实际BRAM数/位宽及映射以报告为准，不将逻辑容量当原语容量。末字无效字节置零；32bit RAM回调对逻辑帧末尾之外返回零，保证64B padding不泄漏旧数据。padding只允许写入本次已授权物理足迹，禁止read-modify-write或扩大租用。
+
+原HIFM写者使用32bit、固定两周期回调，完整准备每个最多512B burst后才发AW/W。回调采用12-lane/32-row顺序游标，不用非二次幂除法来选bank，逐笔核对HIFM绝对word地址；已接受的读请求即使故障仍按两周期返回，不取消队列保留。HIFM写者holding/队列容量按原设计引用，不在scratch之外隐去此存储。
+
+AW/W独立握手与held-offer规则由原HIFM写者保持，BID=0的响应才送原写者，非0响应只消费并隔离通道，不能冒充该写者退休。fence复用原HIFM顺序：所有写响应退休后，对最后实际AW burst的最后64B字地址发单beat读；只将RID=0交给原fence，并检查真实读状态/last和本地未完成引用。不能以W最后握手、单个B或frame last充当VISIBLE。fence不检查payload，源/目的字节正确性仍由独立host读回验证；不因此声称跨master的额外一致性保证。
+
+result_error=0仅表示HIFM写者及既有fence合同完成（VISIBLE到host交接），不是标准协议/对端确认。result保持到consume，新capture在consume前禁止。上层owner仍持有目标DDR，必须独立回读验证后才consume/复用；raw host DMA不受本地状态强制保护。w_accepted_bytes只计真实W握手，不代表B退休或可见字节。
+
+错误2为app帧metadata，3为尚未完整捕获时的会话丢失，4为活动lease变化，5为写者/AXI/fence错误，6为RAM回调/控制错误，均UNKNOWN且sticky quarantine，不释放scratch/目标引用、不自动重放。consume只消费诊断，不能恢复。已提出AW/W/fence AR仍保持正常握手；只有全局协调reset恢复epoch。已知结果等待consume时后续通道故障不改写结果、不重新占用已交接buffer；空闲通道故障不伪造job结果。
+
+完整合法帧在scratch冻结后（OFFER/WRITE），它已脱离源PHY拥有权：后续app资格丢失不取消本地DDR写回/fence，已捕获数据仍可向host发布局部VISIBLE用于诊断。CHECK/CAPTURE期间的源失效仍UNKNOWN；目标lease或AXI错误在整个活动阶段继续隔离。C30/runner必须独立报告链路故障，不能因本地写回成功宣称链路成功。
+
+容量/验证补充：新scratch外另有384bit读字和32bit回调数据，共52B；优化前控制/metadata 415bit，实际器件占用见报告，不能据逻辑字节数推断BRAM分配。mapped原语验证使用同DCP导出的真实cell及父层组合逻辑，仅旁路显式测量边界FF；不是生产wrapper，也不用于SDF，内部别名相关检查保留在RTL模式。w_accepted_bytes/bursts_retired为实时诊断，UNKNOWN仍排空时可继续变化，不是稳定成功结果或可见字节快照。

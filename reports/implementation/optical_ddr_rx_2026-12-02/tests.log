@@ -1,0 +1,21 @@
+test_detect_padding_early_visibility_ID_and_offer_lifetime_errors (test_optical_ddr_rx.OpticalDdrRxTests.test_detect_padding_early_visibility_ID_and_offer_lifetime_errors) ... ok
+test_real_writer_fence_capture_and_unknown_ownership (test_optical_ddr_rx.OpticalDdrRxTests.test_real_writer_fence_capture_and_unknown_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.387s
+
+OK
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX premature or invalid VISIBLE result
+MUTATION DETECTED OPTICAL_DDR_RX wrong BID retired writer
+MUTATION DETECTED OPTICAL_DDR_RX wrong RID retired fence
+MUTATION DETECTED OPTICAL_DDR_RX late channel error rewrote VISIBLE
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held AW
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held fence AR
+MUTATION DETECTED OPTICAL_DDR_RX result timeout
+MUTATION DETECTED OPTICAL_DDR_RX fault canceled promised RAM callback
+MUTATION DETECTED OPTICAL_DDR_RX orphan B accepted new capture request
+MUTATION DETECTED OPTICAL_DDR_RX frozen captured frame incorrectly depends on PHY
+PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87 lengths14 offsets6 padding_sentinels IDs held_AW_W_AR visibility quarantine
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_rx_tb.sv:209: $finish called at 170476000 (1ps)

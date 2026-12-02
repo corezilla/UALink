@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/a7048/ualink-c32-20261202-r1/scripts/run_rx_primitive.py", line 39, in <module>
+    args=parser.parse_args();run(args.export_dir,args.fresh_output_dir,args.vivado_bin)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a7048/ualink-c32-20261202-r1/scripts/run_rx_primitive.py", line 15, in run
+    wrapper=build(export_dir,output_dir)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a7048/ualink-c32-20261202-r1/scripts/prepare_rx_primitive_wrapper.py", line 58, in build
+    raise ValueError('unexpected public boundary connection: '+name+' '+endpoint)
+ValueError: unexpected public boundary connection: awlen_q_reg[0] \^awlen [0]

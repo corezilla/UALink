@@ -326,6 +326,19 @@
       "contract": "docs/interfaces/OPTICAL_DDR_TX_ENGINE.md",
       "evidence": "reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_ddr_tx_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C32",
+      "name": "Complete optical APP frame capture using actual HIFM writer and fence",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "STANDALONE_DDR_RX_CAPTURE_NOT_SYSTEM_BOUND",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "boundary": "actual_HIFM_capture_writer_fence_no_NoC_MAC_host_system_binding",
+      "contract": "docs/interfaces/OPTICAL_DDR_RX_ENGINE.md",
+      "evidence": "reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_ddr_rx_2026-12-02/confirmation.json"
     }
   ]
 }

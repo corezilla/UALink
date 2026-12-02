@@ -1,0 +1,86 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 04:07:17 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_optical_ddr_rx_primitive.tcl
+# if {$argc!=2} {error "usage: <routed-C32.dcp> <fresh-output>"}
+# lassign $argv dcp out
+# set dcp [file normalize $dcp]
+# set out [file normalize $out]
+# if {[file exists $out]} {error "fresh output required"}
+# if {[lindex [exec sha256sum $dcp] 0] ne "d3b3e44dbcb20615445871f732b2c7f086f96320a393ef4c8fdb483630a41e48"} {error "unreviewed C32 routed checkpoint"}
+# file mkdir $out
+# open_checkpoint $dcp
+Command: open_checkpoint /home/a7048/ualink-c32-20261202-r1/physical-r1/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 1534.566 ; gain = 0.000 ; free physical = 64529 ; free virtual = 126041
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3091.703 ; gain = 0.000 ; free physical = 62670 ; free virtual = 124183
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3149.703 ; gain = 0.000 ; free physical = 62668 ; free virtual = 124181
+Reading NOC Solution File '/home/a7048/ualink-c32-20261202-r1/physical-r1/routed/ualink_optical_ddr_rx_probe.ncr'
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4275.277 ; gain = 0.000 ; free physical = 61679 ; free virtual = 123193
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.25 ; elapsed = 00:00:00.29 . Memory (MB): peak = 4347.191 ; gain = 71.914 ; free physical = 61586 ; free virtual = 123100
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4347.191 ; gain = 0.000 ; free physical = 61586 ; free virtual = 123100
+Read placeStorage: Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.27 . Memory (MB): peak = 4354.191 ; gain = 7.000 ; free physical = 61586 ; free virtual = 123100
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4354.191 ; gain = 0.000 ; free physical = 61586 ; free virtual = 123100
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 5248.309 ; gain = 894.117 ; free physical = 60723 ; free virtual = 122238
+Read Physdb Files: Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 5248.309 ; gain = 973.031 ; free physical = 60723 ; free virtual = 122238
+Restored from archive | CPU: 23.050000 secs | Memory: 666.590034 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 5248.309 ; gain = 973.031 ; free physical = 60723 ; free virtual = 122238
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 0 insts (0 INI), 0 paths (0 INI). After Merge: 0 insts (0 INI), 0 paths (0 INI). 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 4 insts (0 INI), 2 paths (0 INI). 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5248.309 ; gain = 0.000 ; free physical = 60708 ; free virtual = 122222
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:01:11 ; elapsed = 00:01:13 . Memory (MB): peak = 5248.344 ; gain = 3713.777 ; free physical = 60700 ; free virtual = 122215
+# if {![report_route_status -boolean_check ROUTED_FULLY]} {error "fully routed input required"}
+# set f [open $out/bram-attributes.txt w]
+# set n36 0
+# set n18 0
+# foreach c [get_cells -hier -filter {NAME =~ dut/scratch_reg_bram*}] {
+#  set kind [get_property REF_NAME $c]
+#  if {[string match RAMB36E5* $kind]} {incr n36} elseif {[string match RAMB18E5* $kind]} {incr n18} else {error "unexpected scratch cell $c $kind"}
+#  puts $f "CELL=$c REF=$kind LOC=[get_property LOC $c]"
+#  foreach p {READ_WIDTH_A READ_WIDTH_B WRITE_WIDTH_A WRITE_WIDTH_B BWE_MODE_B WRITE_MODE_A WRITE_MODE_B DOA_REG DOB_REG} {
+#   if {$p in [list_property $c]} {puts $f "$p=[get_property $p $c]"}
+#  }
+# }
+unexpected scratch cell dut/scratch_reg_bram_0_i_1 LUT2
+    while executing
+"error "unexpected scratch cell $c $kind""
+    invoked from within
+"if {[string match RAMB36E5* $kind]} {incr n36} elseif {[string match RAMB18E5* $kind]} {incr n18} else {error "unexpected scratch cell $c $kind"}"
+    ("foreach" body line 3)
+    invoked from within
+"foreach c [get_cells -hier -filter {NAME =~ dut/scratch_reg_bram*}] {
+ set kind [get_property REF_NAME $c]
+ if {[string match RAMB36E5* $kind]} {incr ..."
+    (file "scripts/ma_x3_optical_ddr_rx_primitive.tcl" line 12)
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 04:08:34 2026...

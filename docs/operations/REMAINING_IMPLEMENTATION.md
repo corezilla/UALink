@@ -69,3 +69,5 @@ C29完成[光口管理前置接口](../../reports/implementation/C29_OPTICAL_CON
 C30完成[真实光口平台控制与静态整机物理](../../reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md)：真实MAC/GTM/C27组合快仿、NoC管理窗口、板脚和硬IP位置、控制APP空闲构建setup/hold通过。DDR活动通路、完整CDC/RDC、后仿和真板未因此完成。
 
 C31新增[DDR工程帧发送器](../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)：真实HIFM读取、512b到384b固定整理、whole-range检查与held app/AR故障保持；独立叶子尚未接入C30控制BD，仍需RX捕获写者、主机初始化和整机活动数据闭环。
+
+C32实现[完整帧捕获/原HIFM写回与fence](../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)，RX scratch与padding、局部身份路由/结果保持和有限物理/实际映射原语功能通过。TX/RX仍为独立工程组件，下一批需管理控制/host初始化及实际顶层连通，未解除完整系统门禁。

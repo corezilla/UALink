@@ -1,0 +1,90 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Dec  3 04:33:15 2026
+# Process ID         : 2523802
+# Current directory  : /home/a7048/ualink-c32-20261202-r1/primitive-sim-r2
+# Command line       : xsim -log simulation.log -mode tcl -source {xsim.dir/c32_primitive/xsim_script.tcl}
+# Log file           : /home/a7048/ualink-c32-20261202-r1/primitive-sim-r2/simulation.log
+# Journal file       : /home/a7048/ualink-c32-20261202-r1/primitive-sim-r2/xsim.jou
+# Running On         : a7048-Super-Server
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz
+# CPU Frequency      : 1200.336 MHz
+# CPU Physical cores : 40
+# CPU Logical cores  : 80
+# Host memory        : 270294 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 278884 MB
+# Available Virtual  : 131949 MB
+#-----------------------------------------------------------
+source xsim.dir/c32_primitive/xsim_script.tcl
+# xsim {c32_primitive} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_4
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_ddr_rx_tb.dut.dut.scratch_reg_bram_5
+SCOPE MAPPED_PRIMITIVE_FUNCTIONAL no_SDF internal_callback_retirement_checks_RTL_ONLY
+PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87 lengths14 offsets6 padding_sentinels IDs held_AW_W_AR visibility quarantine
+$finish called at time : 168946 ns : File "/home/a7048/ualink-c32-20261202-r1/verification/tb/ualink_optical_ddr_rx_tb.sv" Line 209
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:20 . Memory (MB): peak = 1362.195 ; gain = 0.000 ; free physical = 64243 ; free virtual = 125844
+exit
+INFO: xsimkernel Simulation Memory Usage: 325792 KB (Peak: 388392 KB), Simulation CPU Usage: 21720 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 04:33:39 2026...

@@ -1,0 +1,9 @@
+{
+  "base_commit": "4c41561ba28b9eaf1e45e0bf4b667a87e56efb6c",
+  "freeze": "C32 initial candidate before first test fixes; target absent at base",
+  "source_sha256": {
+    "rtl/platform/ualink_optical_ddr_rx.sv": "42790bffde2c747b059a4deb212b4045ef6eb552e1d1d25eb8384410abebddd4",
+    "verification/tb/ualink_optical_ddr_rx_tb.sv": "4ac5c0f667c3756ed72f220fbaa6a6951f770f54b361733ce58dd56b3d72df11",
+    "verification/tests/test_optical_ddr_rx.py": "cc35632251cc139fb3e60010fd5685e0fff8b8a45b24cd8cdf956dc02c8fa0c6"
+  }
+}

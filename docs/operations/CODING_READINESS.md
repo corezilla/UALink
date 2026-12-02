@@ -76,3 +76,5 @@ C29开放[光口管理前置合同](../interfaces/OPTICAL_CONTROL_BINDING.md)：
 C30按[实际光口平台合同](../interfaces/OPTICAL_PLATFORM_BINDING.md)开放原生MAC/GTM管理、局部资格/一次性POR及C27会话组合、实际HIFM新增窗口/板级引脚绑定。只冻结100G四lane NRZ/FEC off控制增量；控制BD应用流显式空闲，DDR frame engine/捕获/host初始化runner和标准2.0 Core不因此完成。实际工具结果与失败过程见[C30报告](../../reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md)，不得用NoC内部编译替代FPGA布线。
 
 C31按[DDR工程帧发送器合同](../interfaces/OPTICAL_DDR_TX_ENGINE.md)开放真实C25/HIFM读取到384b app口的单帧整理、源租用/held-offer保持及QUEUED结果。该模块尚未接入C30静态控制BD，不开放capture写者、host runner、正式Core或整机活动数据时序验收；局部RTL/物理结果见[C31报告](../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)。
+
+C32按[RX捕获合同](../interfaces/OPTICAL_DDR_RX_ENGINE.md)开放完整帧scratch/64B物理足迹、原HIFM写者和fence、响应ID路由及UNKNOWN引用保持。局部RTL/注册边界物理/映射原语功能通过不开放实际NoC/光口/host/完整Core及整机后仿；见[C32报告](../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)。

@@ -1,0 +1,38 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec  3 04:03:16 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : ualink_optical_ddr_rx_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|             Instance            |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++---------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| ualink_optical_ddr_rx_probe     |                 (top) |       2773 |       2773 |       0 |    0 | 6688 |      5 |      1 |    0 |          0 |
+|   (ualink_optical_ddr_rx_probe) |                 (top) |          1 |          1 |       0 |    0 | 1390 |      0 |      0 |    0 |          0 |
+|   dut                           | ualink_optical_ddr_rx |       2772 |       2772 |       0 |    0 | 5298 |      5 |      1 |    0 |          0 |
+|     (dut)                       | ualink_optical_ddr_rx |        783 |        783 |       0 |    0 |  440 |      5 |      1 |    0 |          0 |
+|     fence                       |         fc4_axi_fence |         12 |         12 |       0 |    0 |   69 |      0 |      0 |    0 |          0 |
+|     writer                      |        fc4_fcp_writer |       1977 |       1977 |       0 |    0 | 4789 |      0 |      0 |    0 |          0 |
+|       (writer)                  |        fc4_fcp_writer |       1734 |       1734 |       0 |    0 | 4499 |      0 |      0 |    0 |          0 |
+|       reader                    |        fc4_ram_stream |        245 |        245 |       0 |    0 |  290 |      0 |      0 |    0 |          0 |
+|         (reader)                |        fc4_ram_stream |         47 |         47 |       0 |    0 |   67 |      0 |      0 |    0 |          0 |
+|         queue                   |        fc4_read_queue |        198 |        198 |       0 |    0 |  223 |      0 |      0 |    0 |          0 |
++---------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

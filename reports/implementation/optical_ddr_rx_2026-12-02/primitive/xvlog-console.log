@@ -1,0 +1,12 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c32-20261202-r1/primitive-r3/ualink_optical_ddr_rx_mapped.v" into library work
+INFO: [VRFC 10-311] analyzing module fc4_axi_fence
+INFO: [VRFC 10-311] analyzing module fc4_fcp_writer
+INFO: [VRFC 10-311] analyzing module fc4_ram_stream
+INFO: [VRFC 10-311] analyzing module fc4_read_queue
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx_mapped_core
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c32-20261202-r1/primitive-sim-r2/ualink_optical_ddr_rx_boundary.v" into library work
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c32-20261202-r1/verification/tb/ualink_optical_ddr_rx_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/tools/amd/2025.2/data/verilog/src/glbl.v" into library work

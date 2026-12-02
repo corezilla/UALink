@@ -2,7 +2,7 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.8 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.9 |
 | Status / Date | Draft / 2026-12-02 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
@@ -106,3 +106,5 @@ C28实际管理/DDR构建采用[资源表](../../fpga/targets/ma_x3/hifm_control
 C30在同一HIFM基座新增[实际光口平台控制绑定](../interfaces/OPTICAL_PLATFORM_BINDING.md)：UOPT +0x5000、原生MRMAC +0x10000、GTM +0x40000，复用C29管理桥与C27整帧引用/会话。真实PHY由C26供体派生，模块默认LPMODE=0/Fiber_RST=1；新增本地资格/故障监测与实际GT/ref/GPIO约束，不修改HIFM原业务或服务。当前控制构建显式TX valid=0/RX ready=0，后续DDR frame engine/捕获写者和主机初始化runner仍须完成，不能将光口控制接线作为DDR数据闭环或正式2.0 Core完成。实际验证状态见[C30记录](../../reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md)。
 
 C31新增[DDR工程帧发送器](../interfaces/OPTICAL_DDR_TX_ENGINE.md)，复用C25真实HIFM读DMA，用96B固定整理缓冲将512b读取转换为384b app帧。仅将C27接管帧尾报告为QUEUED；中途故障不撤回已提出的app word、不清partial帧/源引用。该独立模块尚未替换C30控制BD的静态流，捕获写者与host闭环继续分批实现。
+
+C32新增[工程RX捕获/写回](../interfaces/OPTICAL_DDR_RX_ENGINE.md)，完整合法帧在1.5KiB逻辑scratch冻结后复用原HIFM写者/fence，只有实际写响应退休及顺序readback完成才向host交接局部VISIBLE。源PHY随后失链不取消已捕获数据的本地写回；总体链路结果另由C30/runner判断。当前TX/RX helper均未接入C30静态BD，控制与实际NoC/host闭环继续逐批集成。

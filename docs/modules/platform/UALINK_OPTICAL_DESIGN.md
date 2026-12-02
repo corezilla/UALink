@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.11 |
+| Document Version | 0.1.0-draft.12 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -123,3 +123,5 @@ C15对C12默认16槽的三时钟注册边界组合完成VP1502布局布线，内
 MA-X3 100G 4×25G NRZ与400G 8×56G级PAM4是板级接口模式，不能据总带宽称为规范x1/x2/x4的106.25/212.5G串行native PHY。C16证实真实MRMAC/GTM开发帧路径，不等于标准DL CRC、TL packing或UALink PCS/FEC码字对齐。模块控制/FEC归此底层，对Core屏蔽；原生目标仍须取得适用DL/PL、核对实际暴露边界与独立向量。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
 
 C30完成[实际光口控制平台](../../interfaces/OPTICAL_PLATFORM_BINDING.md)，复用C27会话/C29管理桥，新增真实PHY一次性POR与HIFM管理窗口，100G NRZ/FEC off、GTM9/ref18/MRMAC3板脚物理候选及真实快仿已有证据。控制BD应用流仍显式空闲，全CDC/RDC、full AM和真板不因此通过。C31 [DDR工程帧发送器](../../interfaces/OPTICAL_DDR_TX_ENGINE.md)已实现512b到384b单帧整理，尚未替换静态流；RX捕获与host初始化继续实现，工程Ethernet帧不是标准UALink DL/PL码流。
+
+C32实现[工程帧捕获与HIFM写回合同](../../interfaces/OPTICAL_DDR_RX_ENGINE.md)：新建完整帧scratch及32bit固定回调，原HIFM写者/fence仅引用复用，物理padding授权与零填充、实际响应/引用保持详见合同。完整帧冻结后与源PHY解耦，本地VISIBLE不是链路成功；[有限验证](../../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)不代表实际NoC/光口/host绑定或标准Core。

@@ -1,0 +1,8 @@
+585e1dabe9509a73214fd553f6bf670d0cb65257bdb5835bd31c67e93b309d4e  /home/a7048/ualink-c32-20261202-r1/rtl/platform/ualink_optical_ddr_rx.sv
+09c5a614366312e3d6b4ed50304593f9b3d12feeefd4222b3bfa55a08350992e  /home/a7048/ualink-c32-20261202-r1/verification/tb/ualink_optical_ddr_rx_tb.sv
+0096eaa7f81b592e533ab8a94e079702e726c8bb77dbdc924b40b7be4f40c7e2  /home/a7048/ualink-c32-20261202-r1/verification/tests/test_optical_ddr_rx.py
+109e810b9155791c2d1619870564cc0031a1682e08ba614433799e3efea4e6bf  /home/a7048/ualink-c32-20261202-r1/verification/physical/optical_ddr_rx_probe.sv
+36d82f87bc6c7034354d46fab467a3f76543980435804b5ee1cedd192b6969b1  /home/a7048/ualink-c32-20261202-r1/scripts/ma_x3_optical_ddr_rx_ooc.tcl
+af03d5067717645e92b1981d3de10feacc63f6da517bd8ca4c6b2dedaf1e9fcc  /home/a7048/ualink-c32-20261202-r1/scripts/ma_x3_optical_ddr_rx_primitive.tcl
+b92f60f399b9254df44b708e9a0111db3de751ba3eff21a7a426a8390c3ef709  /home/a7048/ualink-c32-20261202-r1/scripts/prepare_rx_primitive_wrapper.py
+8eed990b49e88a7659dc32a603b552666629ea1a0f7c04d3905e9cdf3b0dfa2e  /home/a7048/ualink-c32-20261202-r1/scripts/run_rx_primitive.py

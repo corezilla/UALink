@@ -51,7 +51,7 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
@@ -183,6 +183,45 @@ def check():
                         assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
                         timing = (ROOT / confirmation['physical_timing']).read_text()
                         assert 'All user specified timing constraints are met.' in timing
+            elif u['id'] == 'C32':
+                assert u['boundary'] == 'actual_HIFM_capture_writer_fence_no_NoC_MAC_host_system_binding'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'RTL_UNIT_PASS'
+                assert confirmation['physical_acceptance'] == u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD'
+                assert confirmation['primitive_acceptance'] == 'MAPPED_CELL_FUNCTIONAL_PASS_NO_SDF'
+                expected = {'rtl/platform/ualink_optical_ddr_rx.sv', 'verification/tb/ualink_optical_ddr_rx_tb.sv',
+                            'verification/tests/test_optical_ddr_rx.py', 'verification/physical/optical_ddr_rx_probe.sv',
+                            'scripts/ma_x3_optical_ddr_rx_ooc.tcl', 'scripts/ma_x3_optical_ddr_rx_primitive.tcl',
+                            'scripts/prepare_rx_primitive_wrapper.py', 'scripts/run_rx_primitive.py'}
+                assert set(confirmation['source_sha256']) == expected
+                assert confirmation['source_sha256'] == confirmation['remote_source_sha256']
+                assert confirmation['hifm_source_sha256'] == {
+                    'fc4_fcp_writer.sv': 'e7b0f1030f82cd1ee6e95087adadfeaa1f5c335430428f6b2ed94a15cb4e51df',
+                    'fc4_ram_stream.sv': 'c39d539a58606d2048bf6a79b91e44049a7e1654107fd00d74b5a648dbf0514f',
+                    'fc4_read_queue.sv': '7695c0431fbf0c79168ff66d8f967acf244c015407de01f1d4a0a34a02fa96f8',
+                    'fc4_axi_fence.sv': '56e7b2027cceb5ab908383cf271f2258614bc1462448c49aa25bcb32357237a8'}
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                log = (ROOT / confirmation['test_log']).read_text()
+                assert 'PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87' in log
+                assert log.count('MUTATION DETECTED OPTICAL_DDR_RX') == 12 and '\nOK\n' in log
+                result = (ROOT / confirmation['physical_result']).read_text()
+                assert 'CLOCK_NS=10.000 SETUP_HOLD_UNCERTAINTY_NS=0.100' in result and 'FULLY_ROUTED=1' in result
+                for kind, key in [('max', 'setup_slack_ns'), ('min', 'hold_slack_ns')]:
+                    assert confirmation[key] >= 0
+                    assert float(re.search(r'^'+kind+r' SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation[key]
+                primitive = (ROOT / confirmation['primitive_log']).read_text()
+                assert 'PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87' in primitive
+                assert 'SCOPE MAPPED_PRIMITIVE_FUNCTIONAL no_SDF' in primitive
+                assert not re.search(r'Fatal:|FATAL:|ERROR:|Error:', primitive)
+                assert confirmation['primitive_source_tb_sha256'] == confirmation['source_sha256']['verification/tb/ualink_optical_ddr_rx_tb.sv']
+                boundary = read(confirmation['primitive_boundary'])
+                assert len(boundary['cuts']) == 1390 and boundary['wrapper_sha256'] == confirmation['derived_functional_boundary_sha256']
+                assert boundary['raw_core_sha256'] == confirmation['raw_core_netlist_sha256']
+                assert boundary['raw_parent_sha256'] == confirmation['raw_parent_netlist_sha256']
             elif u['id'] == 'C31':
                 assert u['boundary'] == 'actual_HIFM_DDR_to_C27_APP_framer_no_capture_host_or_system_binding'
                 assert (ROOT / u['contract']).exists()
