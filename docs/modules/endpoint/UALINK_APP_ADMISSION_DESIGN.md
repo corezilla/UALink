@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.6 |
+| Document Version | 0.1.0-draft.7 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -105,3 +105,5 @@ C07已实现 [本地多tag拥有权表](../../../reports/implementation/C07_TAG_
 ## C19规范正文复核修订（2026-12-02）
 
 私有IF-APP的紧凑字节、tag8和valid/ready只作为本地合同；真实UPLI须另适配57bit地址/11bit tag、DW长度与自然字节位置、256B区域约束。写/原子Req与首beat同周期、数据连续及全部必要信用预留；Single-Beat读响应须按tag/offset接收去交织，不能直接施加本地whole-response锁。UPLI连接与同步reset不替代本地HIFM迟到返回隔离。C04/C07仍保留工程叶子范围，不改私有ABI冒充标准。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
+
+C21实现的同域[UPLI连接控制](../../interfaces/UPLI_CONNECTION_CONTRACT.md)区分方向信用资格与双向beat资格。只控制Req/Ack及本地许可，不提供接收buffer、不完成整个adapter或生产RAS。

@@ -1,0 +1,23 @@
+{
+  "classification": "INVESTIGATIVE_NOT_FINAL_CLOCK_SKEW_SIGNOFF",
+  "reason": "Timing38-242 HD.CLK_SRC absent; explicit BUFG required in registered fixture",
+  "remote": "/home/a7048/ualink-upli-connect-20261202-r2",
+  "normalization": "trailing whitespace and final blank lines only",
+  "artifacts": [
+    {
+      "file": "console.txt",
+      "raw_sha256": "bba0790bc2c0ebbc0ec23d41378f373b3e0cc5ccbfe60b86b0b78e5dd93330a5",
+      "stored_sha256": "cb0157fffd1f712993c1cefe7de77d11eb3d348f8c71ee4eeddfb0b288b2a991"
+    },
+    {
+      "file": "timing.rpt",
+      "raw_sha256": "668f8a793f2a914d390a8ed07b3adc3ecdc635da3222c10ad1cfa7f304c67a05",
+      "stored_sha256": "955785ab23d8b417aa781b8eb46c3ed1e902cb33ebe44ff53d798630054245b7"
+    },
+    {
+      "file": "result.txt",
+      "raw_sha256": "4ed4b25c91d304412757abdb996b565dabab0c990151682dd3c8ce5d3f3726c8",
+      "stored_sha256": "4ed4b25c91d304412757abdb996b565dabab0c990151682dd3c8ce5d3f3726c8"
+    }
+  ]
+}

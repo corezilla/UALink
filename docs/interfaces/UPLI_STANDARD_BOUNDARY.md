@@ -12,7 +12,7 @@
 
 | 对象 | 设计约束 | 正文依据 |
 |---|---|---|
-| 握手 | IF-APP等私有接口仍valid/ready；真实UPLI按已持有信用发beat，没有工程ready停顿合同；所有UPLI传输含返信用都须在连接握手完成后 | Common2.0 §2.6/2.7.8/4.3，pp43—45/71/103—104 |
+| 握手 | IF-APP等私有接口仍valid/ready；真实UPLI按已持有信用发beat，没有工程ready停顿合同；数据beat须四控制信号握手完成；信用按其发送方向握手完成后即可传递，不能等待双向beat资格 | Common2.0 §2.6/2.7.8/4.3，pp43—45/71/103—104 |
 | 时钟/复位 | UPLI信号同域；UPLIReset_N两沿同步，复位终止该UPLI会话及信用。已接受HIFM DDR副作用/迟到返回仍由本地owner排空/隔离，不用UPLI reset假装取消 | §4.1/4.2，pp101—102；HIFM完成合同 |
 | 标识与地址 | 项目tag8/addr64不是ReqTag11/ReqAddr57；端口、源/目的10bit身份、其他字段和tag命名空间须完整翻译，越界不得截断 | §2.7.4，pp49—50 |
 | 长度/字节位置 | 标准Read的DW长度、4B对齐、不跨256B与64B自然字节lane不同于紧凑工程流；如私有addr60/len8，工程一拍8B，UPLI须两个自然位置数据beat。不能直接用ceil(length/64)作为标准beat数 | §2.8，pp74—83 |
@@ -31,3 +31,5 @@
 现有C01—18均保留原验证范围，不改私有ABI冒充标准。标准codec、完整UPLI连接/写突发准入/响应去交织、TL packing/信用与独立向量、payload/control保护、完整DL/训练和PHY仍须实现与验证。UPLI发送信用计数可按[单元合同](UPLI_TX_CREDIT_CONTRACT.md)单独实现/综合，不能代替上述整体功能。
 
 Manageability1.0 §2.5（PDFp19）允许NMA内部与加速器的接口由实现定义；既有HIFM+私有CSR可作为这种内部访问基础，不要求重写驱动，但不自动满足NMA/Pod的外部标准接口/数据模型。Pod/Node管理由上层软件/固件集成；FPGA导出真实link、错误、资源/能力。Chiplet1.01 §4.11.2（PDFp43）明确协议RAS与芯粒附加RAS不是同一层，本板不声明Chiplet符合。Common2.0 §6.7（PDFp182）的INC支持组合、§8安全模式及§3 RAS均须按具体角色形成feature矩阵；不能以私有READ/WRITE/ADD64测试覆盖代替强制功能审查。
+
+C21方向连接许可、准备保持、reset间隔及故障合同见[连接控制](UPLI_CONNECTION_CONTRACT.md)。§4.3细化§2.7.8的连接前提，信用方向不能与beat资格混为一谈。

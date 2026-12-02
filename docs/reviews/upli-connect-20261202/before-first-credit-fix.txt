@@ -1,0 +1,17 @@
+test_first_peer_credit_immediately_after_ack_is_not_lost (verification.tests.test_upli_connect.ConnectTests.test_first_peer_credit_immediately_after_ack_is_not_lost) ... FAIL
+
+======================================================================
+FAIL: test_first_peer_credit_immediately_after_ack_is_not_lost (verification.tests.test_upli_connect.ConnectTests.test_first_peer_credit_immediately_after_ack_is_not_lost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 145, in test_first_peer_credit_immediately_after_ack_is_not_lost
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS FIRST_CREDIT',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmpmulg13s9/first.sv:13: first peer credit lost after local Ack count=0
+       Time: 80000  Scope: first_credit_tb
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (failures=1)

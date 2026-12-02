@@ -1,0 +1,30 @@
+{
+  "base_commit": "9c428075edf263d0fab661d6d6a10ce1a8dd1627",
+  "contract": "docs/interfaces/UPLI_CONNECTION_CONTRACT.md",
+  "contract_sha256": "38088f3ca2af34d48cbbff7c425194766030b8d56b3b6ca3c76a01da458f444b",
+  "normative_source": "Common2.0 §§4.1..4.3/2.7.8",
+  "normative_sha256": "d1431f080621c46b2df9b34bbeb2b7fe7bdc95b14785e717e17687fe37fcc8e6",
+  "initial_worktree": "clean",
+  "HIFM_changes": "none",
+  "failure_logs": [
+    {
+      "path": "docs/reviews/upli-connect-20261202/before-boolean-vector-fix.txt",
+      "original_sha256": "01dadac807e694327564a48754c7fa20c0c1fc488b0056f05b557f8e35f1c59d",
+      "stored_sha256": "b8c80912880b3adb45742e06e57749e4f4c504585b0f9c8ce5f5b58e3cba4b31",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "docs/reviews/upli-connect-20261202/before-fixture-fix.txt",
+      "original_sha256": "de97883e045ddb04053ffa0b36dede03e971ee06876493acca0bd8d70b1f0999",
+      "stored_sha256": "de97883e045ddb04053ffa0b36dede03e971ee06876493acca0bd8d70b1f0999",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "docs/reviews/upli-connect-20261202/before-first-credit-fix.txt",
+      "original_sha256": "e0ca235e23eb44bf352ce9d6f7dccdc33ad7c92e5a733ea35fe985082308cc86",
+      "stored_sha256": "e0ca235e23eb44bf352ce9d6f7dccdc33ad7c92e5a733ea35fe985082308cc86",
+      "normalization": "trailing whitespace and final blank lines only"
+    }
+  ],
+  "accepted_revised_contract_sha256": "4383d2dd08c16775c391045dbad6a58291a2d44750cad299b9b7b72c7c3d1893"
+}

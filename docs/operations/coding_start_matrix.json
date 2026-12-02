@@ -202,6 +202,19 @@
       "evidence": "reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md",
       "boundary": "single_port_channel_UPLI_tx_credit_only_no_connection_codec_or_TL_credit",
       "physical_evidence": "reports/implementation/upli_credit_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C21",
+      "name": "UPLI synchronous connection control",
+      "coding": "STARTABLE",
+      "implementation": "RTL_ROLE_CONNECTION_AND_DIRECTIONAL_CREDIT_PERMISSION",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/UPLI_CONNECTION_CONTRACT.md",
+      "evidence": "reports/implementation/C21_UPLI_CONNECTION_2026-12-02.md",
+      "boundary": "local_synchronous_connection_only_no_PHY_clock_gating_or_RAS",
+      "physical_evidence": "reports/implementation/upli_connect_2026-12-02/confirmation.json"
     }
   ]
 }

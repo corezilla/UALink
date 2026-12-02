@@ -1,0 +1,111 @@
+{
+  "base_commit": "9c428075edf263d0fab661d6d6a10ce1a8dd1627",
+  "remote_directory": "/home/a7048/ualink-upli-connect-20261202-r3",
+  "sources": [
+    {
+      "path": "rtl/endpoint/ualink_upli_connect.sv",
+      "sha256": "8676481a4efb98381eb8f1017931219630d704885cf9b80b5deed747dc38255f",
+      "remote_sha256": "8676481a4efb98381eb8f1017931219630d704885cf9b80b5deed747dc38255f"
+    },
+    {
+      "path": "verification/physical/upli_connect_probe.sv",
+      "sha256": "dc72eb2e0c4d016bdfb811c1b809268bb3bf0eb437a7ad015f87f9b769b7105c",
+      "remote_sha256": "dc72eb2e0c4d016bdfb811c1b809268bb3bf0eb437a7ad015f87f9b769b7105c"
+    },
+    {
+      "path": "scripts/ma_x3_upli_connect_ooc.tcl",
+      "sha256": "734f583b34b7c5834559d9571750a93339accb8ff17d98e7d51a40ad04fbfff0",
+      "remote_sha256": "734f583b34b7c5834559d9571750a93339accb8ff17d98e7d51a40ad04fbfff0"
+    }
+  ],
+  "verification_sources": [
+    {
+      "path": "verification/tests/test_upli_connect.py",
+      "sha256": "e4de700ef835082b9fe4300ab1850dc0e5e449dc82c675265c3bdeac042d2223"
+    }
+  ],
+  "physical": {
+    "tool": "Vivado2025.2",
+    "part": "xcvp1502-vsva2785-2MHP-e-S",
+    "clock_period_ns": 4.0,
+    "setup_slack_ns": 2.982,
+    "hold_slack_ns": 0.075,
+    "scope": "registered_fixture_internal_only",
+    "explicit_global_clock_buffer": true,
+    "dut_lut": 6,
+    "dut_ff": 8,
+    "fixture_total_ff": 19,
+    "RAM_blocks": 0,
+    "unconstrained_internal_endpoints": 0,
+    "warnings": "External OOC inputs and clock driverless, no IO delays; incomplete connectivity DRC; NOT board signoff"
+  },
+  "artifacts": [
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/clockInfo.txt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/clockInfo.txt",
+      "downloaded_sha256": "07a3e504d5b92050377671bd225dd1c63322766800f54f831d63c3c654e7222f",
+      "stored_sha256": "5d8734a887496ff647208b3642cf494b64c8ee5930fa134d25c2d535e51d968e",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/console.txt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/console.log",
+      "downloaded_sha256": "f5ac0b34cb65e8951195d26c9571122d4caf996761052936317d335a9af868ed",
+      "stored_sha256": "23b9df6ecb6c8fc24e6032f7e55e8004a2408e7c5c1d3bcff40975991693a28c",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/drc.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/drc.rpt",
+      "downloaded_sha256": "56abc9e11941e029bfdbe2c7daf0f20c9b1ba1f4c394c9e1d728bb24400bac10",
+      "stored_sha256": "fe2a0c0b68455c93e297c6941e7e4335e59596b425766b38158667205b0f92e5",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/hold_paths.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/hold_paths.rpt",
+      "downloaded_sha256": "064cc25b01bc8f44cc2edab6dd7f3f0fc35c3bf09ad56d3886d00e27aeef5809",
+      "stored_sha256": "1cb7bb8facaf9b673f179df13f381c0d4faa01faf9caf4d96eaab22487acc856",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/result.txt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/result.txt",
+      "downloaded_sha256": "fe43731ec585b52c6b3ab0266db9771a3dab3727d805dc36d562386438cfff44",
+      "stored_sha256": "fe43731ec585b52c6b3ab0266db9771a3dab3727d805dc36d562386438cfff44",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/route.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/route.rpt",
+      "downloaded_sha256": "71fadaf3d3fadaf75b47e63f4cc9dbcc9612755de12aede507d7ead501dea9de",
+      "stored_sha256": "ca13971bfadc9c93a80ab80ccd44750f2b1492c605fdf4bb6c4918b1d4441874",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/setup_paths.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/setup_paths.rpt",
+      "downloaded_sha256": "043a9d57bb6fed79767cca1d16edb53cda7e81bd24e89be35cd0068443d05e1c",
+      "stored_sha256": "38fdbca5640337c00370aa43d7cb15f38e62583c5cdd912b008f02f45218cd61",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/timing.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/timing.rpt",
+      "downloaded_sha256": "b1199426a5b9c1f78cdb1452bfddd0217beae38859ef07dc7f2b653acc9a26b5",
+      "stored_sha256": "8ffdd2f6d74177632d079209f8525b472153be8a38cc005d9cc16ef0783b677f",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "reports/implementation/upli_connect_2026-12-02/utilization.rpt",
+      "remote_path": "/home/a7048/ualink-upli-connect-20261202-r3/build/utilization.rpt",
+      "downloaded_sha256": "239eaa55587a475d6739a16c9fe4ca7a7324c9d9c466959f32d66ec3d33591cd",
+      "stored_sha256": "17ab3b70fb314603d09f7b8cec628f3f55449c863fa01613e03d606df06029e7",
+      "normalization": "trailing whitespace and final blank lines only"
+    }
+  ],
+  "result": "reports/implementation/upli_connect_2026-12-02/result.txt",
+  "console": "reports/implementation/upli_connect_2026-12-02/console.txt",
+  "timing": "reports/implementation/upli_connect_2026-12-02/timing.rpt",
+  "routed_checkpoint_remote_only": "/home/a7048/ualink-upli-connect-20261202-r3/build/upli_connect_routed.dcp"
+}

@@ -1,0 +1,22 @@
+test_both_roles_independent_and_completer_wait (verification.tests.test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait) ... FAIL
+test_detect_mutations (verification.tests.test_upli_connect.ConnectTests.test_detect_mutations) ... ok
+
+======================================================================
+FAIL: test_both_roles_independent_and_completer_wait (verification.tests.test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 80, in test_both_roles_independent_and_completer_wait
+    r=self.simulate(Path(temp),role,wait,RTL);self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS CONNECT',r.stdout)
+                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmpl47lx7ct/tb.sv:13:
+       Time: 240000  Scope: tb
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.109s
+
+FAILED (failures=1)
+MUTATION DETECTED early_reset_release
+MUTATION DETECTED originator_waits
+MUTATION DETECTED all_four_for_credit
+MUTATION DETECTED withdraw_request

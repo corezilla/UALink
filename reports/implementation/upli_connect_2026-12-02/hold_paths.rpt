@@ -1,0 +1,522 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 12:31:01 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type min -max_paths 10 -file hold_paths.rpt
+| Design            : upli_connect_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.075ns  (arrival time - required time)
+  Source:                 dut/local_clk_req_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            local_req_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.162ns  (logic 0.049ns (30.219%)  route 0.113ns (69.781%))
+  Logic Levels:           0
+  Clock Path Skew:        0.052ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.371ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.399ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.254ns (routing 1.291ns, distribution 0.962ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/local_clk_req_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/local_clk_req_reg/Q
+                         net (fo=4, routed)           0.113     2.082    d_5
+    SLICE_X330Y289       FDRE                                         r  local_req_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.254     2.371    clk_i
+    SLICE_X330Y289       FDRE                                         r  local_req_reg/C
+                         clock pessimism             -0.399     1.972
+    SLICE_X330Y289       FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.035     2.007    local_req_reg
+  -------------------------------------------------------------------
+                         required time                         -2.007
+                         arrival time                           2.082
+  -------------------------------------------------------------------
+                         slack                                  0.075
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 dut/local_clk_req_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/beat_q_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.194ns  (logic 0.080ns (41.339%)  route 0.114ns (58.661%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.365ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.248ns (routing 1.291ns, distribution 0.956ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/local_clk_req_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/local_clk_req_reg/Q
+                         net (fo=4, routed)           0.097     2.066    dut/d_5
+    SLICE_X331Y289       LUT4 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.031     2.097 r  dut/beat_q0/O
+                         net (fo=1, routed)           0.017     2.114    dut/beat_q0__0
+    SLICE_X331Y289       FDRE                                         r  dut/beat_q_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.248     2.365    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/beat_q_reg/C
+                         clock pessimism             -0.416     1.948
+    SLICE_X331Y289       FDRE (Hold_EFF2_SLICEM_C_D)
+                                                      0.035     1.983    dut/beat_q_reg
+  -------------------------------------------------------------------
+                         required time                         -1.983
+                         arrival time                           2.114
+  -------------------------------------------------------------------
+                         slack                                  0.131
+
+Slack (MET) :             0.136ns  (arrival time - required time)
+  Source:                 q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            beat_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.199ns  (logic 0.082ns (41.162%)  route 0.117ns (58.838%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.371ns
+    Source Clock Delay      (SCD):    1.926ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.838ns (routing 1.011ns, distribution 0.827ns)
+  Clock Net Delay (Destination): 2.254ns (routing 1.291ns, distribution 0.962ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.838     1.926    clk_i
+    SLICE_X330Y289       FDRE                                         r  q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X330Y289       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.050     1.976 f  q_reg[4]/Q
+                         net (fo=11, routed)          0.102     2.079    dut/Q[4]
+    SLICE_X330Y289       LUT3 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.032     2.111 r  dut/beat_i_1/O
+                         net (fo=1, routed)           0.015     2.126    d_1
+    SLICE_X330Y289       FDRE                                         r  beat_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.254     2.371    clk_i
+    SLICE_X330Y289       FDRE                                         r  beat_reg/C
+                         clock pessimism             -0.416     1.954
+    SLICE_X330Y289       FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.035     1.989    beat_reg
+  -------------------------------------------------------------------
+                         required time                         -1.989
+                         arrival time                           2.126
+  -------------------------------------------------------------------
+                         slack                                  0.136
+
+Slack (MET) :             0.147ns  (arrival time - required time)
+  Source:                 dut/local_clk_req_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/credit_tx_q_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.210ns  (logic 0.090ns (42.955%)  route 0.120ns (57.045%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.365ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.248ns (routing 1.291ns, distribution 0.956ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/local_clk_req_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/local_clk_req_reg/Q
+                         net (fo=4, routed)           0.097     2.066    dut/d_5
+    SLICE_X331Y289       LUT2 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.041     2.107 r  dut/credit_tx_q_i_1/O
+                         net (fo=1, routed)           0.023     2.130    dut/credit_tx_q0
+    SLICE_X331Y289       FDRE                                         r  dut/credit_tx_q_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.248     2.365    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/credit_tx_q_reg/C
+                         clock pessimism             -0.416     1.948
+    SLICE_X331Y289       FDRE (Hold_EFF_SLICEM_C_D)
+                                                      0.035     1.983    dut/credit_tx_q_reg
+  -------------------------------------------------------------------
+                         required time                         -1.983
+                         arrival time                           2.130
+  -------------------------------------------------------------------
+                         slack                                  0.147
+
+Slack (MET) :             0.152ns  (arrival time - required time)
+  Source:                 q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            credit_tx_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.215ns  (logic 0.090ns (41.819%)  route 0.125ns (58.181%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.371ns
+    Source Clock Delay      (SCD):    1.926ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.838ns (routing 1.011ns, distribution 0.827ns)
+  Clock Net Delay (Destination): 2.254ns (routing 1.291ns, distribution 0.962ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.838     1.926    clk_i
+    SLICE_X330Y289       FDRE                                         r  q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X330Y289       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.050     1.976 f  q_reg[4]/Q
+                         net (fo=11, routed)          0.102     2.079    dut/Q[4]
+    SLICE_X330Y289       LUT3 (Prop_G5LUT_SLICEL_I1_O)
+                                                      0.040     2.119 r  dut/credit_tx_i_1/O
+                         net (fo=1, routed)           0.023     2.142    d_3
+    SLICE_X330Y289       FDRE                                         r  credit_tx_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.254     2.371    clk_i
+    SLICE_X330Y289       FDRE                                         r  credit_tx_reg/C
+                         clock pessimism             -0.416     1.954
+    SLICE_X330Y289       FDRE (Hold_GFF_SLICEL_C_D)
+                                                      0.035     1.989    credit_tx_reg
+  -------------------------------------------------------------------
+                         required time                         -1.989
+                         arrival time                           2.142
+  -------------------------------------------------------------------
+                         slack                                  0.152
+
+Slack (MET) :             0.154ns  (arrival time - required time)
+  Source:                 dut/seen_req_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/seen_req_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.217ns  (logic 0.086ns (39.604%)  route 0.131ns (60.396%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.365ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.248ns (routing 1.291ns, distribution 0.956ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/seen_req_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/seen_req_reg/Q
+                         net (fo=2, routed)           0.107     2.076    dut/seen_req
+    SLICE_X331Y289       LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.037     2.113 r  dut/seen_req_i_1/O
+                         net (fo=1, routed)           0.024     2.137    dut/seen_req0
+    SLICE_X331Y289       FDRE                                         r  dut/seen_req_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.248     2.365    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/seen_req_reg/C
+                         clock pessimism             -0.416     1.948
+    SLICE_X331Y289       FDRE (Hold_BFF2_SLICEM_C_D)
+                                                      0.035     1.983    dut/seen_req_reg
+  -------------------------------------------------------------------
+                         required time                         -1.983
+                         arrival time                           2.137
+  -------------------------------------------------------------------
+                         slack                                  0.154
+
+Slack (MET) :             0.155ns  (arrival time - required time)
+  Source:                 dut/seen_ack_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/seen_ack_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.218ns  (logic 0.092ns (42.198%)  route 0.126ns (57.802%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.028ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.365ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.416ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.248ns (routing 1.291ns, distribution 0.956ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/seen_ack_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/seen_ack_reg/Q
+                         net (fo=2, routed)           0.104     2.073    dut/seen_ack
+    SLICE_X331Y289       LUT2 (Prop_B5LUT_SLICEM_I0_O)
+                                                      0.043     2.116 r  dut/seen_ack_i_1/O
+                         net (fo=1, routed)           0.022     2.138    dut/seen_ack0
+    SLICE_X331Y289       FDRE                                         r  dut/seen_ack_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.248     2.365    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/seen_ack_reg/C
+                         clock pessimism             -0.416     1.948
+    SLICE_X331Y289       FDRE (Hold_BFF_SLICEM_C_D)
+                                                      0.035     1.983    dut/seen_ack_reg
+  -------------------------------------------------------------------
+                         required time                         -1.983
+                         arrival time                           2.138
+  -------------------------------------------------------------------
+                         slack                                  0.155
+
+Slack (MET) :             0.162ns  (arrival time - required time)
+  Source:                 dut/local_clk_ack_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            local_ack_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.249ns  (logic 0.050ns (20.109%)  route 0.199ns (79.891%))
+  Logic Levels:           0
+  Clock Path Skew:        0.052ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.371ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.399ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.254ns (routing 1.291ns, distribution 0.962ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/local_clk_ack_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.050     1.970 r  dut/local_clk_ack_reg/Q
+                         net (fo=5, routed)           0.199     2.169    d_4
+    SLICE_X330Y289       FDRE                                         r  local_ack_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.254     2.371    clk_i
+    SLICE_X330Y289       FDRE                                         r  local_ack_reg/C
+                         clock pessimism             -0.399     1.972
+    SLICE_X330Y289       FDRE (Hold_AFF2_SLICEL_C_D)
+                                                      0.035     2.007    local_ack_reg
+  -------------------------------------------------------------------
+                         required time                         -2.007
+                         arrival time                           2.169
+  -------------------------------------------------------------------
+                         slack                                  0.162
+
+Slack (MET) :             0.167ns  (arrival time - required time)
+  Source:                 dut/fault_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            fault_reg/D
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.254ns  (logic 0.049ns (19.306%)  route 0.205ns (80.694%))
+  Logic Levels:           0
+  Clock Path Skew:        0.052ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.371ns
+    Source Clock Delay      (SCD):    1.920ns
+    Clock Pessimism Removal (CPR):    0.399ns
+  Clock Net Delay (Source):      1.832ns (routing 1.011ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 2.254ns (routing 1.291ns, distribution 0.962ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.832     1.920    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/fault_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X331Y289       FDRE (Prop_GFF2_SLICEM_C_Q)
+                                                      0.049     1.969 r  dut/fault_reg/Q
+                         net (fo=7, routed)           0.205     2.174    dut_n_1
+    SLICE_X330Y289       FDRE                                         r  fault_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.254     2.371    clk_i
+    SLICE_X330Y289       FDRE                                         r  fault_reg/C
+                         clock pessimism             -0.399     1.972
+    SLICE_X330Y289       FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.035     2.007    fault_reg
+  -------------------------------------------------------------------
+                         required time                         -2.007
+                         arrival time                           2.174
+  -------------------------------------------------------------------
+                         slack                                  0.167
+
+Slack (MET) :             0.202ns  (arrival time - required time)
+  Source:                 q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/armed_reg/R
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (credit rise@0.000ns - credit rise@0.000ns)
+  Data Path Delay:        0.248ns  (logic 0.050ns (20.199%)  route 0.198ns (79.801%))
+  Logic Levels:           0
+  Clock Path Skew:        0.040ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.365ns
+    Source Clock Delay      (SCD):    1.926ns
+    Clock Pessimism Removal (CPR):    0.399ns
+  Clock Net Delay (Source):      1.838ns (routing 1.011ns, distribution 0.827ns)
+  Clock Net Delay (Destination): 2.248ns (routing 1.291ns, distribution 0.956ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          1.838     1.926    clk_i
+    SLICE_X330Y289       FDRE                                         r  q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X330Y289       FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.050     1.976 r  q_reg[4]/Q
+                         net (fo=11, routed)          0.198     2.174    dut/Q[4]
+    SLICE_X331Y289       FDRE                                         r  dut/armed_reg/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X7Y4 (CLOCK_ROOT)    net (fo=19, routed)          2.248     2.365    dut/clk_i
+    SLICE_X331Y289       FDRE                                         r  dut/armed_reg/C
+                         clock pessimism             -0.399     1.966
+    SLICE_X331Y289       FDRE (Hold_AFF_SLICEM_C_R)
+                                                      0.006     1.972    dut/armed_reg
+  -------------------------------------------------------------------
+                         required time                         -1.972
+                         arrival time                           2.174
+  -------------------------------------------------------------------
+                         slack                                  0.202

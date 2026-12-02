@@ -49,3 +49,5 @@ C16已完成真实AMD MRMAC/GTM串行环回与C12的显式fast联仿：52发、5
 C19已按已下载Common2.0/200G1.0等正文完成相关设计维度fullreview，修订版本隔离、UPLI信用/发射/自然字节lane、两种读响应、TL独立信用、Core数据/控制保护及管理角色，并统一staged每job一次预取。见[发现与修订](../reviews/normative-design-20261202/01-findings.md)。下一批先实现有独立条款依据的单port单通道UPLI发送信用叶子，不把全部Core停在“缺正文”。
 
 C20已实现单port单通道UPLI发送信用叶子（四VC+Pool），详见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)。连接FSM、跨通道整事务发射预备、TL信用、数据/控制RAS和正式链路仍OPEN；不改变已有HIFM模块。
+
+C21增加[UPLI连接控制](../../reports/implementation/C21_UPLI_CONNECTION_2026-12-02.md)，区分方向信用与双向beat许可；接收资源准备仍须绑定真实buffer owner，生产RAS/UPLI数据适配、发射调度及整体Core保持OPEN。

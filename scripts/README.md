@@ -21,3 +21,5 @@
 `ma_x3_native_mrmac_sim.tcl <fresh-output-directory> [full|fast]`：复用完整AMD MRMAC+GTM示例，接C12及独立字节oracle，默认full；fast须显式指定。`prepare_native_gt_cosim.py`只变换本次新生成的TB等待/配置回读/结束位置，保存前后hash，不修改已有示例或厂商模型。
 
 `ma_x3_upli_credit_ooc.tcl <fresh-output-directory>`：C20默认五bank、MAX255、Init2的250MHz注册边界VP1502小样，执行综合/布局布线并检查内部setup/hold。外部IO、连接/多通道仲裁、控制RAS及整板未签核，无全局false_path。
+
+`ma_x3_upli_connect_ooc.tcl <fresh-output-directory>`：C21 Originator注册边界、250MHz单域VP1502综合/place/route与内部setup/hold，不是板级/外部IO签核。

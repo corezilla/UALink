@@ -1,0 +1,36 @@
+test_both_roles_independent_and_completer_wait (verification.tests.test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait) ... FAIL
+test_detect_mutations (verification.tests.test_upli_connect.ConnectTests.test_detect_mutations) ... FAIL
+
+======================================================================
+FAIL: test_both_roles_independent_and_completer_wait (verification.tests.test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 80, in test_both_roles_independent_and_completer_wait
+    r=self.simulate(Path(temp),role,wait,RTL);self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS CONNECT',r.stdout)
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 75, in simulate
+    self.assertEqual(c.returncode,0,c.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : /var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp2itc3cf6/tb.sv:5: syntax error
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp2itc3cf6/tb.sv:5: error: Syntax error in parameter value assignment list.
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp2itc3cf6/tb.sv:5: error: Invalid module instantiation
+
+
+======================================================================
+FAIL: test_detect_mutations (verification.tests.test_upli_connect.ConnectTests.test_detect_mutations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 89, in test_detect_mutations
+    s=RTL.read_text();self.assertEqual(s.count(old),1);f=p/'mutated.sv';f.write_text(s.replace(old,new));r=self.simulate(p,1,0,f)
+                                                                                                           ~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ben/work/UALink/verification/tests/test_upli_connect.py", line 75, in simulate
+    self.assertEqual(c.returncode,0,c.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : /var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp_6jw7ove/tb.sv:5: syntax error
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp_6jw7ove/tb.sv:5: error: Syntax error in parameter value assignment list.
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmp_6jw7ove/tb.sv:5: error: Invalid module instantiation
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.063s
+
+FAILED (failures=2)

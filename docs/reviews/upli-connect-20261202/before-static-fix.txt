@@ -1,0 +1,4 @@
+  File "/Users/ben/work/UALink/scripts/check_design_contracts.py", line 80
+    assert '[Timing 38-242]' not (ROOT / confirmation['console']).read_text()
+                                 ^
+SyntaxError: invalid syntax

@@ -56,3 +56,5 @@ C12只开放[C12合同](../interfaces/MRMAC_DEBUG_DATAPATH.md)规定的双向MRM
 ## C19规范复核后的下一批范围（2026-12-02）
 
 不再以Common正文未取得阻塞所有标准相关叶子。Common2.0相关条款已映射，[C20单port单通道UPLI发送信用合同](../interfaces/UPLI_TX_CREDIT_CONTRACT.md)冻结五bank、Num+1、同步reset零、InitDone连续资格、独立返信用与旧值发射规则，允许下一批单独编码、仿真与综合/内部时序验证。C19只修设计；C20已实现并单独验证，当前状态见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)及机器清单。完整B01—B07门禁不因该叶子开放而关闭，尤其不把UPLI计数器当连接FSM、TL credit或标准链路。
+
+C21按[连接控制合同](../interfaces/UPLI_CONNECTION_CONTRACT.md)开放同域控制叶子实现与验证：两个方向信用许可和双向beat许可分别处理，无PHY/时钟门控/生产RAS，不关闭B01—B07。

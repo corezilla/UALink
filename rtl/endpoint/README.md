@@ -45,3 +45,7 @@ response_hold的expect字段tag8/op16/length16，加META_W旁带；WRITE只收wr
 ## C20 UPLI发送信用叶子
 
 `ualink_upli_tx_credit.sv`实现一个port、一个UPLI通道的四VC+Pool发送信用；标准依据、端口、复位/故障/同拍语义及集成限制见[合同](../../docs/interfaces/UPLI_TX_CREDIT_CONTRACT.md)，实际测试/综合见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)。与C03本地资源账本、TL独立信用不同；初始化容量不能预装，can_issue不能单独启动WRITE/Atomic。无ready用于阻挡合法返信用。
+
+## C21 连接控制
+
+`ualink_upli_connect.sv`按[连接合同](../../docs/interfaces/UPLI_CONNECTION_CONTRACT.md)实现Originator/Completer同域Req/Ack保持、reset后间隔及两个信用方向/双向beat的寄存许可。rx_prepared由真实接收资源owner给出并保持；不生成时钟、不清DDR副作用、不提供payload buffer或生产控制RAS。[验证报告](../../reports/implementation/C21_UPLI_CONNECTION_2026-12-02.md)。

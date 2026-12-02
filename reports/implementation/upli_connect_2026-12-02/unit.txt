@@ -1,0 +1,13 @@
+test_both_roles_independent_and_completer_wait (verification.tests.test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait) ... ok
+test_detect_mutations (verification.tests.test_upli_connect.ConnectTests.test_detect_mutations) ... ok
+test_first_peer_credit_immediately_after_ack_is_not_lost (verification.tests.test_upli_connect.ConnectTests.test_first_peer_credit_immediately_after_ack_is_not_lost) ... ok
+test_two_real_roles_connect_without_deadlock (verification.tests.test_upli_connect.ConnectTests.test_two_real_roles_connect_without_deadlock) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.254s
+
+OK
+MUTATION DETECTED early_reset_release
+MUTATION DETECTED originator_waits
+MUTATION DETECTED all_four_for_credit
+MUTATION DETECTED withdraw_request
