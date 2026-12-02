@@ -56,8 +56,8 @@
     "license_status": "MRMAC Purchased after no-charge key and regeneration; DCMAC historical Design_Linking deferred",
     "report": "reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md",
     "open": [
-      "exact optical lane/refclk pin and GT site binding",
-      "module and Si5341 control mapping",
+      "complete reviewed GT/site/refclk/polarity and sideband binding; partial schematic excerpts received",
+      "module LPMODE/RST port assignment, active level and timing; tested FEC/module/cable configuration",
       "selected bearer and normative UALink PHY compatibility",
       "hardware image generation and board tests"
     ],
@@ -81,7 +81,7 @@
         "physical_and_board": "NOT_RUN"
       },
       "vendor_board_mapping": {
-        "status": "LOCAL_FILES_ABSENT_USER_CONFIRMED_VENDOR_REPLY_PENDING",
+        "status": "PARTIAL_SCHEMATICS_AND_FORWARDED_REPLY_RECEIVED_NOT_BOARD_BOUND",
         "earliest_reply_date": "2026-12-02",
         "checklist": "docs/requirements/MA_X3_OPTICAL_VENDOR_QUESTIONS.md",
         "contact": "余工",
@@ -89,7 +89,17 @@
           "100G",
           "400G"
         ],
-        "scope_updated": "2026-12-02"
+        "scope_updated": "2026-12-02",
+        "reply_received": "2026-12-02",
+        "archive": "references/vendors/MA-X3/yu_reply_2026-12-02/README.md",
+        "pending": "references/vendors/MA-X3/yu_reply_2026-12-02/PENDING.md",
+        "confirmed_host_lanes": {
+          "100G": "4x25G NRZ",
+          "400G": "8x56G PAM4 class"
+        },
+        "Si5341_module_register_initialization": "not_required_per_forwarded_vendor_reply",
+        "module_controls": "LPMODE and RST; polarity, port assignment and timing pending",
+        "vendor_example": "not_requested_to_avoid_new_vendor_release; use_existing_AMD_example_and_C16_cosim"
       }
     }
   },

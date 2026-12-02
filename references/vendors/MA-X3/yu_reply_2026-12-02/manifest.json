@@ -1,0 +1,28 @@
+{
+  "received_date": "2026-12-02",
+  "source": "Yu engineer reply forwarded by user in this chat",
+  "images": [
+    {
+      "file": "400g_gtm_schematic.jpg",
+      "original_attachment": "/Users/ben/.codex/attachments/c9e9f44f-5a40-4a40-b8a4-66bc473c8e01/codex-clipboard-d5b6b594-1fc7-4c36-8d84-059280119eef.jpg",
+      "bytes": 40613,
+      "sha256": "f028c750740a6c6f3489af7e424e966fb8f32656dadf6afde0294be949b06c51",
+      "transform": "none"
+    },
+    {
+      "file": "100g_gtm_schematic.png",
+      "original_attachment": "/Users/ben/.codex/attachments/ddee591c-93b6-4992-8e55-3fe896f85b0e/codex-clipboard-66b92910-c67e-43d6-a149-38a62a778b63.png",
+      "bytes": 172080,
+      "sha256": "874cfdd68a78c15b4c30487f482ab346939876d0af87bf7c662f64f8a5d66ab0",
+      "transform": "none"
+    },
+    {
+      "file": "module_control_schematic.jpg",
+      "original_attachment": "/Users/ben/.codex/attachments/977f837c-9df6-4438-abc5-82b3e700a6e8/codex-clipboard-8babe147-39da-4605-ba4c-d826db738322.jpg",
+      "bytes": 17117,
+      "sha256": "b262e7caad6a38e04929859ea1410602c70cebc7a9b77760a5d65e26f9b018a4",
+      "transform": "none"
+    }
+  ],
+  "scope": "schematic excerpts and forwarded text; not a complete schematic, XDC or verified board binding"
+}
