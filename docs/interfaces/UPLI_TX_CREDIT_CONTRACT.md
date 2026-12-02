@@ -1,10 +1,10 @@
 # C20 单port单通道UPLI发送信用叶子合同
 
-2026-12-02设计冻结；实现/运行/综合尚未执行。依据Common2.0 §2.6（PDFpp43—44）及§2.7.8（p71），© 2025-2026 ULTRA ACCELERATOR LINK CONSORTIUM, INC. ALL RIGHTS RESERVED. 来源/hash见[索引](../../references/specs/download_manifest.json)。本叶子不生成标准报文，不是完整UPLI连接或跨通道调度器。
+2026-12-02设计冻结；C20已实现，运行与物理结果见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)。依据Common2.0 §2.6（PDFpp43—44）及§2.7.8（p71），© 2025-2026 ULTRA ACCELERATOR LINK CONSORTIUM, INC. ALL RIGHTS RESERVED. 来源/hash见[索引](../../references/specs/download_manifest.json)。本叶子不生成标准报文，不是完整UPLI连接或跨通道调度器。
 
 ## 范围与端口
 
-计划`rtl/endpoint/ualink_upli_tx_credit.sv`：一个UPLI port的一个通道，四个独立VC计数加一个Pool计数。四类UPLI通道、四port由集成侧分别实例化/路由，不用当前TDM PortID屏蔽返信用。TL线上信用必须另实现。
+实现`rtl/endpoint/ualink_upli_tx_credit.sv`：一个UPLI port的一个通道，四个独立VC计数加一个Pool计数。四类UPLI通道、四port由集成侧分别实例化/路由，不用当前TDM PortID屏蔽返信用。TL线上信用必须另实现。
 
 | 端口组 | 单时钟域含义 |
 |---|---|
@@ -28,6 +28,6 @@ write/Atomic整组信用与数据预备、Req与首个OrigData同时发出、UPL
 
 默认五个8bit计数+五个8bit初始化容量、少量init/fault状态，唯一顺序块写；无payload RAM、无DDR、无HIFM接口、无CDC。综合计数/比较/选择在寄存器边界内测量；250MHz仅OOC夹具候选目标，不是已冻结UPLI实际频率。
 
-单元须覆盖：0初始信用/预完成issue拒绝、1..4解码、四VC和Pool隔离、Pool忽略VC、InitDone单拍毛刺/中断与2/3周期资格、确认沿/确认后忽略done、同拍返回/发出、旧0不旁路、初始及运行溢出、fault保持/同步reset、多个port bank并行返回。独立oracle应以整数事件账本推导，不从RTL输出反推。实际仿真和综合/布局布线、setup/hold报告在下一批交付；无板级签核。
+单元须覆盖：0初始信用/预完成issue拒绝、1..4解码、四VC和Pool隔离、Pool忽略VC、InitDone单拍毛刺/中断与2/3周期资格、确认沿/确认后忽略done、同拍返回/发出、旧0不旁路、初始及运行溢出、fault保持/同步reset、多个port bank并行返回。独立oracle应以整数事件账本推导，不从RTL输出反推。实际仿真和综合/布局布线、setup/hold报告见C20交付；无板级签核。
 
 集成前提：连接owner只在规范连接握手完成后向本叶子呈交credit/issue事件；can_issue仅表示信用可用，最终UPLI Vld还须与真实连接、数据准备及排序条件共同限定。不能用信用初始化完成替代连接握手，也不能因数据反压而停止采样已合法呈交的返信用。

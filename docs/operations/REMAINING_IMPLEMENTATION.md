@@ -47,3 +47,5 @@ C17/C18已增加复用原HIFM Mmio、group-window协议与bounded_dma的主机�
 C16已完成真实AMD MRMAC/GTM串行环回与C12的显式fast联仿：52发、50好帧交付、5629字节独立校验、坏FCS隔离及恢复、真实MAC计数一致，见[C16报告](../../reports/implementation/C16_NATIVE_MRMAC_COSIM_2026-12-02.md)。标准AM间隔full模式、生产MAC控制器、板级光口和正式Core承载仍OPEN。
 
 C19已按已下载Common2.0/200G1.0等正文完成相关设计维度fullreview，修订版本隔离、UPLI信用/发射/自然字节lane、两种读响应、TL独立信用、Core数据/控制保护及管理角色，并统一staged每job一次预取。见[发现与修订](../reviews/normative-design-20261202/01-findings.md)。下一批先实现有独立条款依据的单port单通道UPLI发送信用叶子，不把全部Core停在“缺正文”。
+
+C20已实现单port单通道UPLI发送信用叶子（四VC+Pool），详见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)。连接FSM、跨通道整事务发射预备、TL信用、数据/控制RAS和正式链路仍OPEN；不改变已有HIFM模块。

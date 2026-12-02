@@ -1,0 +1,21 @@
+{
+  "base_commit": "4db038ec792705da98cf89bcd0a8f1ff876900f0",
+  "contract": "docs/interfaces/UPLI_TX_CREDIT_CONTRACT.md",
+  "contract_sha256": "7a97e80f6ab86cfea91cd6d4403f52151b5353f922e5d2c1f47ee1a9610b75c2",
+  "source": "Common2.0 §§2.6/2.7.8; SHA d1431f080621c46b2df9b34bbeb2b7fe7bdc95b14785e717e17687fe37fcc8e6",
+  "production_integrations": "NONE; new independent leaf only",
+  "failure_logs": [
+    {
+      "path": "docs/reviews/upli-credit-20261202/before-fixture-fix.txt",
+      "original_sha256": "14498a4cf1b5c4774ca98d322071440dfdc0cb02cadda169dd381d5664235cbb",
+      "stored_sha256": "b2579998b60108793b24d78b8c9650524516aa59cf104dda08761faa9df17810",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "docs/reviews/upli-credit-20261202/before-capacity-mutation-fix.txt",
+      "original_sha256": "4f6433db86ffadf4771df71c553954584c1fbd362c1ebaed4271dff4fa3bebd7",
+      "stored_sha256": "4f6433db86ffadf4771df71c553954584c1fbd362c1ebaed4271dff4fa3bebd7",
+      "normalization": "trailing whitespace and final blank lines only"
+    }
+  ]
+}

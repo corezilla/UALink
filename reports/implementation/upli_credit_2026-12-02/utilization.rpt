@@ -1,0 +1,29 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 12:08:29 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : upli_credit_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|        Instance       |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| upli_credit_probe     |                 (top) |        107 |        107 |       0 |    0 | 138 |      0 |      0 |    0 |          0 |
+|   (upli_credit_probe) |                 (top) |          0 |          0 |       0 |    0 |  55 |      0 |      0 |    0 |          0 |
+|   dut                 | ualink_upli_tx_credit |        107 |        107 |       0 |    0 |  83 |      0 |      0 |    0 |          0 |
++-----------------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

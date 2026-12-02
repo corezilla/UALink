@@ -189,6 +189,19 @@
       "additional_evidence": [
         "reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md"
       ]
+    },
+    {
+      "id": "C20",
+      "name": "Single port/channel UPLI sender credit bank",
+      "coding": "STARTABLE",
+      "implementation": "RTL_UPLI_TX_FOUR_VC_AND_POOL_INIT_AND_ACCOUNTING",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/UPLI_TX_CREDIT_CONTRACT.md",
+      "evidence": "reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md",
+      "boundary": "single_port_channel_UPLI_tx_credit_only_no_connection_codec_or_TL_credit",
+      "physical_evidence": "reports/implementation/upli_credit_2026-12-02/confirmation.json"
     }
   ]
 }

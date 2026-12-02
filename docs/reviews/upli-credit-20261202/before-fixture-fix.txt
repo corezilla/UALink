@@ -1,0 +1,258 @@
+test_hand_calculated_initialization_and_faults (verification.tests.test_upli_tx_credit.CreditOracleTests.test_hand_calculated_initialization_and_faults) ... ok
+test_fault_injection_mutations_are_detected (verification.tests.test_upli_tx_credit.CreditRTLTests.test_fault_injection_mutations_are_detected) ... FAIL
+test_invalid_parameters_fail (verification.tests.test_upli_tx_credit.CreditRTLTests.test_invalid_parameters_fail) ... ok
+test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) ...
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=2, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=2, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=3, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=3, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=2, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=2, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=3, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=3, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=2, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=2, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=3, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=3, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=2, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=2, ports=4) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=3, ports=1) ... FAIL
+  test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=3, ports=4) ... FAIL
+
+======================================================================
+FAIL: test_fault_injection_mutations_are_detected (verification.tests.test_upli_tx_credit.CreditRTLTests.test_fault_injection_mutations_are_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 134, in test_fault_injection_mutations_are_detected
+    self.assertIn('FATAL',result.stdout,name)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FATAL' not found in 'ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.\nERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.\nERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.\nERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.\nERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.\n' : num_plus_one
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=2, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=2, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=3, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=1, stable=3, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=2, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=2, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=3, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=2, stable=3, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=2, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=2, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=3, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=7, stable=3, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=2, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=2, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=3, ports=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+======================================================================
+FAIL: test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) (maximum=255, stable=3, ports=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_tx_credit.py", line 118, in test_real_rtl_eight_envelopes_and_parallel_ports
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 15 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 16 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 17 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 18 (a vpiConstant) is not assignable.
+ERROR: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:29: $fscanf argument 19 (a vpiConstant) is not assignable.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.495s
+
+FAILED (failures=17)

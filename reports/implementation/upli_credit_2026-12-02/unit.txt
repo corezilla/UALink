@@ -1,0 +1,13 @@
+test_hand_calculated_initialization_and_faults (verification.tests.test_upli_tx_credit.CreditOracleTests.test_hand_calculated_initialization_and_faults) ... ok
+test_fault_injection_mutations_are_detected (verification.tests.test_upli_tx_credit.CreditRTLTests.test_fault_injection_mutations_are_detected) ... ok
+test_invalid_parameters_fail (verification.tests.test_upli_tx_credit.CreditRTLTests.test_invalid_parameters_fail) ... ok
+test_real_rtl_eight_envelopes_and_parallel_ports (verification.tests.test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.924s
+
+OK
+MUTATION DETECTED num_plus_one : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:48: pool mismatch cycle=4 port=0
+MUTATION DETECTED early_init_done : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=6 port=0
+MUTATION DETECTED new_return_bypass : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:43: old-credit admission cycle=13 port=0
+MUTATION DETECTED capacity_not_checked : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=13 port=0

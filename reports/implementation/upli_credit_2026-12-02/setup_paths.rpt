@@ -1,0 +1,824 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 12:08:30 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 10 -file setup_paths.rpt
+| Design            : upli_credit_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.777ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][0]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.992ns  (logic 0.874ns (29.211%)  route 2.118ns (70.789%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.091ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.987ns = ( 6.987 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.867ns (routing 1.495ns, distribution 1.373ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.365     6.425    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.867     6.987    dut/clk
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][0]/C
+                         clock pessimism              0.355     7.343
+                         clock uncertainty           -0.050     7.293
+    SLICE_X358Y306       FDRE (Setup_HFF_SLICEL_C_CE)
+                                                     -0.090     7.203    dut/available_reg[0][0]
+  -------------------------------------------------------------------
+                         required time                          7.203
+                         arrival time                          -6.425
+  -------------------------------------------------------------------
+                         slack                                  0.777
+
+Slack (MET) :             0.777ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][1]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.992ns  (logic 0.874ns (29.211%)  route 2.118ns (70.789%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.091ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.987ns = ( 6.987 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.867ns (routing 1.495ns, distribution 1.373ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.365     6.425    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.867     6.987    dut/clk
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][1]/C
+                         clock pessimism              0.355     7.343
+                         clock uncertainty           -0.050     7.293
+    SLICE_X358Y306       FDRE (Setup_HFF2_SLICEL_C_CE)
+                                                     -0.090     7.203    dut/available_reg[0][1]
+  -------------------------------------------------------------------
+                         required time                          7.203
+                         arrival time                          -6.425
+  -------------------------------------------------------------------
+                         slack                                  0.777
+
+Slack (MET) :             0.777ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][3]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.992ns  (logic 0.874ns (29.211%)  route 2.118ns (70.789%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.091ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.987ns = ( 6.987 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.867ns (routing 1.495ns, distribution 1.373ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.365     6.425    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.867     6.987    dut/clk
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][3]/C
+                         clock pessimism              0.355     7.343
+                         clock uncertainty           -0.050     7.293
+    SLICE_X358Y306       FDRE (Setup_GFF_SLICEL_C_CE)
+                                                     -0.090     7.203    dut/available_reg[0][3]
+  -------------------------------------------------------------------
+                         required time                          7.203
+                         arrival time                          -6.425
+  -------------------------------------------------------------------
+                         slack                                  0.777
+
+Slack (MET) :             0.777ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][4]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.992ns  (logic 0.874ns (29.211%)  route 2.118ns (70.789%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.091ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.987ns = ( 6.987 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.867ns (routing 1.495ns, distribution 1.373ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.365     6.425    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.867     6.987    dut/clk
+    SLICE_X358Y306       FDRE                                         r  dut/available_reg[0][4]/C
+                         clock pessimism              0.355     7.343
+                         clock uncertainty           -0.050     7.293
+    SLICE_X358Y306       FDRE (Setup_GFF2_SLICEL_C_CE)
+                                                     -0.090     7.203    dut/available_reg[0][4]
+  -------------------------------------------------------------------
+                         required time                          7.203
+                         arrival time                          -6.425
+  -------------------------------------------------------------------
+                         slack                                  0.777
+
+Slack (MET) :             0.779ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][5]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.984ns  (logic 0.874ns (29.285%)  route 2.110ns (70.715%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.098ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.980ns = ( 6.980 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.860ns (routing 1.495ns, distribution 1.366ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.358     6.418    dut/available[0][7]_i_1_n_0
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.860     6.980    dut/clk
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][5]/C
+                         clock pessimism              0.355     7.336
+                         clock uncertainty           -0.050     7.286
+    SLICE_X359Y308       FDRE (Setup_CFF_SLICEM_C_CE)
+                                                     -0.089     7.197    dut/available_reg[0][5]
+  -------------------------------------------------------------------
+                         required time                          7.197
+                         arrival time                          -6.418
+  -------------------------------------------------------------------
+                         slack                                  0.779
+
+Slack (MET) :             0.779ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][6]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.984ns  (logic 0.874ns (29.285%)  route 2.110ns (70.715%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.098ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.980ns = ( 6.980 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.860ns (routing 1.495ns, distribution 1.366ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.358     6.418    dut/available[0][7]_i_1_n_0
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.860     6.980    dut/clk
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][6]/C
+                         clock pessimism              0.355     7.336
+                         clock uncertainty           -0.050     7.286
+    SLICE_X359Y308       FDRE (Setup_CFF2_SLICEM_C_CE)
+                                                     -0.089     7.197    dut/available_reg[0][6]
+  -------------------------------------------------------------------
+                         required time                          7.197
+                         arrival time                          -6.418
+  -------------------------------------------------------------------
+                         slack                                  0.779
+
+Slack (MET) :             0.779ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][7]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.984ns  (logic 0.874ns (29.285%)  route 2.110ns (70.715%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.098ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.980ns = ( 6.980 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.860ns (routing 1.495ns, distribution 1.366ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.358     6.418    dut/available[0][7]_i_1_n_0
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.860     6.980    dut/clk
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][7]/C
+                         clock pessimism              0.355     7.336
+                         clock uncertainty           -0.050     7.286
+    SLICE_X359Y308       FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.089     7.197    dut/available_reg[0][7]
+  -------------------------------------------------------------------
+                         required time                          7.197
+                         arrival time                          -6.418
+  -------------------------------------------------------------------
+                         slack                                  0.779
+
+Slack (MET) :             0.783ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[0][2]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.982ns  (logic 0.874ns (29.305%)  route 2.108ns (70.695%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.098ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.980ns = ( 6.980 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.860ns (routing 1.495ns, distribution 1.366ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.356     6.416    dut/available[0][7]_i_1_n_0
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.860     6.980    dut/clk
+    SLICE_X359Y308       FDRE                                         r  dut/available_reg[0][2]/C
+                         clock pessimism              0.355     7.336
+                         clock uncertainty           -0.050     7.286
+    SLICE_X359Y308       FDRE (Setup_BFF_SLICEM_C_CE)
+                                                     -0.087     7.199    dut/available_reg[0][2]
+  -------------------------------------------------------------------
+                         required time                          7.199
+                         arrival time                          -6.416
+  -------------------------------------------------------------------
+                         slack                                  0.783
+
+Slack (MET) :             0.784ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[3][1]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.989ns  (logic 0.874ns (29.245%)  route 2.115ns (70.755%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.088ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.990ns = ( 6.990 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.870ns (routing 1.495ns, distribution 1.376ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.362     6.422    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y308       FDRE                                         r  dut/available_reg[3][1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.870     6.990    dut/clk
+    SLICE_X358Y308       FDRE                                         r  dut/available_reg[3][1]/C
+                         clock pessimism              0.355     7.346
+                         clock uncertainty           -0.050     7.296
+    SLICE_X358Y308       FDRE (Setup_EFF2_SLICEL_C_CE)
+                                                     -0.090     7.206    dut/available_reg[3][1]
+  -------------------------------------------------------------------
+                         required time                          7.206
+                         arrival time                          -6.422
+  -------------------------------------------------------------------
+                         slack                                  0.784
+
+Slack (MET) :             0.784ns  (required time - arrival time)
+  Source:                 iv_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/available_reg[3][6]/CE
+                            (rising edge-triggered cell FDRE clocked by credit  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             credit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (credit rise@4.000ns - credit rise@0.000ns)
+  Data Path Delay:        2.989ns  (logic 0.874ns (29.245%)  route 2.115ns (70.755%))
+  Logic Levels:           9  (LOOKAHEAD8=1 LUT4=2 LUT5=1 LUT6=2 LUTCY1=1 LUTCY2=2)
+  Clock Path Skew:        -0.088ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.990ns = ( 6.990 - 4.000 )
+    Source Clock Delay      (SCD):    3.433ns
+    Clock Pessimism Removal (CPR):    0.355ns
+  Clock Uncertainty:      0.050ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.100ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      3.287ns (routing 1.755ns, distribution 1.532ns)
+  Clock Net Delay (Destination): 2.870ns (routing 1.495ns, distribution 1.376ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock credit rise edge)     0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         3.287     3.433    clk
+    SLICE_X360Y309       FDRE                                         r  iv_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X360Y309       FDRE (Prop_AFF_SLICEL_C_Q)
+                                                      0.091     3.524 r  iv_q_reg/Q
+                         net (fo=12, routed)          0.332     3.856    dut/iv_q
+    SLICE_X360Y308       LUT4 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.135     3.991 r  dut/available[3][0]_i_2/O
+                         net (fo=2, routed)           0.317     4.308    dut/available_reg[3][0]_i_1/I2
+    SLICE_X359Y309       LUTCY2 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.088     4.396 r  dut/available_reg[3][0]_i_1/LUTCY2_INST/O
+                         net (fo=3, routed)           0.021     4.417    dut/available_reg[3][1]_i_1/I4
+    SLICE_X359Y309       LUTCY2 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.062     4.479 r  dut/available_reg[3][1]_i_1/LUTCY2_INST/O
+                         net (fo=1, routed)           0.000     4.479    dut/available_reg[3][1]_i_1_n_2
+    SLICE_X359Y309       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CYB_COUTF)
+                                                      0.136     4.615 r  dut/available_reg[3][6]_i_2/COUTF
+                         net (fo=2, routed)           0.013     4.628    dut/available_reg[3][6]_i_1/I4
+    SLICE_X359Y309       LUTCY1 (Prop_G5LUT_SLICEM_I4_O)
+                                                      0.061     4.689 f  dut/available_reg[3][6]_i_1/LUTCY1_INST/O
+                         net (fo=5, routed)           0.404     5.093    dut/available_reg[3][6]_i_1_n_1
+    SLICE_X358Y309       LUT4 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.053     5.146 r  dut/available[0][7]_i_40/O
+                         net (fo=2, routed)           0.285     5.431    dut/initial_capacity[0][7]_i_7/I4
+    SLICE_X358Y309       LUT5 (Prop_F5LUT_SLICEL_I4_O)
+                                                      0.134     5.565 f  dut/initial_capacity[0][7]_i_7/LUT5/O
+                         net (fo=1, routed)           0.210     5.775    dut/initial_capacity[0][7]_i_7_n_0
+    SLICE_X358Y309       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.087     5.862 f  dut/available[0][7]_i_6/O
+                         net (fo=2, routed)           0.171     6.033    dut/available[0][7]_i_6_n_0
+    SLICE_X358Y311       LUT6 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.027     6.060 r  dut/available[0][7]_i_1/O
+                         net (fo=40, routed)          0.362     6.422    dut/available[0][7]_i_1_n_0
+    SLICE_X358Y308       FDRE                                         r  dut/available_reg[3][6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock credit rise edge)     4.000     4.000 r
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=0)                   0.057     4.057    clk_BUFG_LOPT_OOC
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063     4.120 r  clk_BUFGCE_inst_LOPT_OOC/O
+    X7Y4 (CLOCK_ROOT)    net (fo=138, routed)         2.870     6.990    dut/clk
+    SLICE_X358Y308       FDRE                                         r  dut/available_reg[3][6]/C
+                         clock pessimism              0.355     7.346
+                         clock uncertainty           -0.050     7.296
+    SLICE_X358Y308       FDRE (Setup_EFF_SLICEL_C_CE)
+                                                     -0.090     7.206    dut/available_reg[3][6]
+  -------------------------------------------------------------------
+                         required time                          7.206
+                         arrival time                          -6.422
+  -------------------------------------------------------------------
+                         slack                                  0.784

@@ -41,3 +41,7 @@ response_hold的expect字段tag8/op16/length16，加META_W旁带；WRITE只收wr
 复位只清本地控制/计数，逐项清3bit槽表，initialized前不接命令；不产生128项同拍reset/clear扇出。同步读槽后检查/更新，再持有响应；同一槽没有多个写者。计数in_use/issued_pending/held/unknown_pending与表唯一对应，不包含DL replay或DDR控制器计数。真实无法暂停事件必须由父级有容量的事件保持/队列提供，不能将cmd_ready接物理RX。
 
 存储为TAG_COUNT×3bit，另有局部寄存/计数；本候选单命令多拍，生产吞吐/端口并发/物理映射尚待评估。它是独立tag拥有权单元，不是完整app admission或多tag scoreboard。协调reset不能取消仍实际存在的外部引用。
+
+## C20 UPLI发送信用叶子
+
+`ualink_upli_tx_credit.sv`实现一个port、一个UPLI通道的四VC+Pool发送信用；标准依据、端口、复位/故障/同拍语义及集成限制见[合同](../../docs/interfaces/UPLI_TX_CREDIT_CONTRACT.md)，实际测试/综合见[C20报告](../../reports/implementation/C20_UPLI_TX_CREDIT_2026-12-02.md)。与C03本地资源账本、TL独立信用不同；初始化容量不能预装，can_issue不能单独启动WRITE/Atomic。无ready用于阻挡合法返信用。

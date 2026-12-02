@@ -1,0 +1,117 @@
+{
+  "execution": "unit.txt successful unittest grid; deterministic event generator in verification/tests/test_upli_tx_credit.py",
+  "cases": [
+    {
+      "MAX_CREDITS": 1,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 1,
+      "cycles": 494,
+      "checked_bank_values": 2470
+    },
+    {
+      "MAX_CREDITS": 1,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 4,
+      "cycles": 494,
+      "checked_bank_values": 9880
+    },
+    {
+      "MAX_CREDITS": 1,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 1,
+      "cycles": 506,
+      "checked_bank_values": 2530
+    },
+    {
+      "MAX_CREDITS": 1,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 4,
+      "cycles": 506,
+      "checked_bank_values": 10120
+    },
+    {
+      "MAX_CREDITS": 2,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 1,
+      "cycles": 495,
+      "checked_bank_values": 2475
+    },
+    {
+      "MAX_CREDITS": 2,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 4,
+      "cycles": 495,
+      "checked_bank_values": 9900
+    },
+    {
+      "MAX_CREDITS": 2,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 1,
+      "cycles": 507,
+      "checked_bank_values": 2535
+    },
+    {
+      "MAX_CREDITS": 2,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 4,
+      "cycles": 507,
+      "checked_bank_values": 10140
+    },
+    {
+      "MAX_CREDITS": 7,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 1,
+      "cycles": 553,
+      "checked_bank_values": 2765
+    },
+    {
+      "MAX_CREDITS": 7,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 4,
+      "cycles": 553,
+      "checked_bank_values": 11060
+    },
+    {
+      "MAX_CREDITS": 7,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 1,
+      "cycles": 565,
+      "checked_bank_values": 2825
+    },
+    {
+      "MAX_CREDITS": 7,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 4,
+      "cycles": 565,
+      "checked_bank_values": 11300
+    },
+    {
+      "MAX_CREDITS": 255,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 1,
+      "cycles": 615,
+      "checked_bank_values": 3075
+    },
+    {
+      "MAX_CREDITS": 255,
+      "INIT_STABLE_CYCLES": 2,
+      "PORTS": 4,
+      "cycles": 615,
+      "checked_bank_values": 12300
+    },
+    {
+      "MAX_CREDITS": 255,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 1,
+      "cycles": 627,
+      "checked_bank_values": 3135
+    },
+    {
+      "MAX_CREDITS": 255,
+      "INIT_STABLE_CYCLES": 3,
+      "PORTS": 4,
+      "cycles": 627,
+      "checked_bank_values": 12540
+    }
+  ]
+}
