@@ -1,0 +1,10 @@
+test_Tcl_complete_and_no_legacy_idle_implementation_called (test_optical_build_inputs.BuildInputTests.test_Tcl_complete_and_no_legacy_idle_implementation_called) ... ok
+test_actual_annotated_tag_clean_checkout_and_HEAD_identity (test_optical_build_inputs.BuildInputTests.test_actual_annotated_tag_clean_checkout_and_HEAD_identity) ... ok
+test_historical_one_script_row_is_explicit_not_wildcard (test_optical_build_inputs.BuildInputTests.test_historical_one_script_row_is_explicit_not_wildcard) ... ok
+test_known_namespace_and_exact_bytes (test_optical_build_inputs.BuildInputTests.test_known_namespace_and_exact_bytes) ... ok
+test_unknown_absolute_escape_symlink_and_conflicting_hash_rejected (test_optical_build_inputs.BuildInputTests.test_unknown_absolute_escape_symlink_and_conflicting_hash_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.284s
+
+OK
