@@ -1,0 +1,90 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 21:50:10 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 10 -file setup.rpt
+| Design            : optical_session_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.727ns  (required time - arrival time)
+  Source:                 isolation_reset_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/hold_word_reg[408]/CE
+                            (rising edge-triggered cell FDRE clocked by tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             tx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.160ns  (tx rise@28.160ns - app rise@28.000ns)
+  Data Path Delay:        1.108ns  (logic 0.148ns (13.359%)  route 0.960ns (86.641%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.616ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.520ns = ( 30.680 - 28.160 )
+    Source Clock Delay      (SCD):    3.137ns = ( 31.137 - 28.000 )
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.076ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.152ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      2.991ns (routing 1.528ns, distribution 1.463ns)
+  Clock Net Delay (Destination): 2.400ns (routing 0.906ns, distribution 1.494ns)
+  Clock Domain Crossing:  Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)       28.000    28.000 r
+                                                      0.000    28.000 r  app_clk (IN)
+                         net (fo=0)                   0.068    28.068    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078    28.146 r  buf_ac/O
+    X7Y3 (CLOCK_ROOT)    net (fo=6666, routed)        2.991    31.137    ac
+    SLICE_X342Y306       FDRE                                         r  isolation_reset_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X342Y306       FDRE (Prop_AFF2_SLICEL_C_Q)
+                                                      0.092    31.229 f  isolation_reset_q_reg/Q
+                         net (fo=29, routed)          0.261    31.490    dut/path/tx_frames/src_rst
+    SLICE_X344Y304       LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.027    31.517 r  dut/path/tx_frames/mac_tx_valid_q_i_1/O
+                         net (fo=5, routed)           0.193    31.710    dut/path/tx_frames/hold_valid_reg_0
+    SLICE_X345Y304       LUT5 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.029    31.739 r  dut/path/tx_frames/q_head[1]_i_1__0/O
+                         net (fo=437, routed)         0.506    32.245    dut/native_push
+    SLICE_X349Y298       FDRE                                         r  dut/hold_word_reg[408]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock tx rise edge)        28.160    28.160 r
+                                                      0.000    28.160 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.057    28.217    mac_tx_clk
+    BUFGCE_X10Y20        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    28.280 r  buf_tc/O
+    X7Y4 (CLOCK_ROOT)    net (fo=2628, routed)        2.400    30.680    dut/tc
+    SLICE_X349Y298       FDRE                                         r  dut/hold_word_reg[408]/C
+                         clock pessimism              0.000    30.680
+                         clock uncertainty           -0.076    30.605
+    SLICE_X349Y298       FDRE (Setup_AFF2_SLICEM_C_CE)
+                                                     -0.087    30.518    dut/hold_word_reg[408]
+  -------------------------------------------------------------------
+                         required time                         30.518
+                         arrival time                         -32.245
+  -------------------------------------------------------------------
+                         slack                                 -1.727
+
+Slack (VIOLATED) :        -1.727ns  (required time - arrival time)
+  Source:                 isolation_reset_q_reg/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/hold_word_reg[417]/CE
+                            (rising edge-triggered cell FDRE clocked by tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             tx
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            0.160ns  (tx rise@28.160ns - app rise@28.000ns)
+  Data Path Delay:        1.108ns  (logic 0.148ns (13.359%)  route 0.960ns (86.641%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.616ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.520ns = ( 30.680 - 28.160 )
+    Source Clock Delay      (SCD):    3.137ns = ( 31.137 - 28.000 )
+    Clock Pessimism Removal (CPR):    0.000ns

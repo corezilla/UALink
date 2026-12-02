@@ -8,7 +8,7 @@
     "scripts/prepare_mrmac_phy_cosim.py": "33fcc98489099afc3a2d7e9f368ec3da8454d3c547a552fc5d8da6e4cdca664a",
     "scripts/ma_x3_mrmac_phy_cosim.tcl": "040b0cb5fabecdafffca3e0e986a9384339d76ab03ef1e3dbc3bb30ad88bf10f",
     "scripts/prepare_native_gt_cosim.py": "9264c692d4fba028cc0d8554f3e6e65032569e96f14a72cf58f83b30f206e5fe",
-    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_frame_cdc.sv": "6198d83080c0e5f4799484421d1d368e0580489094b8b64ecf12e78e083a60f2",
     "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
     "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
     "verification/tb/ualink_native_mrmac_client.sv": "80553d4f9705ea27fc59f6805cc35fcbd679785f0baf981bef5d647087396e74",
@@ -16,9 +16,9 @@
   },
   "runtime_acceptance": "REAL_NATIVE_IP_FAST_SIM_PASS",
   "physical_acceptance": "NOT_RUN",
-  "native_run": "/home/a7048/ualink-c26-20261202/native-r5",
-  "project": "/home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.xpr",
-  "flow": "investigative incremental rebuild of current generated source; source donor untouched",
+  "native_run": "/home/a7048/ualink-c27-20261202-r3/native-r4",
+  "project": "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.xpr",
+  "flow": "C27 clone of C26 project; actual native fast regression after C11 reset-to-enable fix; not C27 session integration",
   "tx": 52,
   "tx_good": 51,
   "rx": 52,
@@ -50,10 +50,15 @@
     "reports/implementation/mrmac_phy_2026-12-02/ip_receipt.tsv": "639804c0315b379ec79f295706b9d1add23fce3b4a422273fe238775f1f62598",
     "reports/implementation/mrmac_phy_2026-12-02/phy_source_manifest.json": "d5d78ed6b5d29d244504f37c03c8e9d5a89b3b7e9fcab75afe350600ae0e3af2",
     "reports/implementation/mrmac_phy_2026-12-02/simulate.log": "d68e077328a2af44c4da244f4066076554839afd366a48aa41669c3d4ee46ab4",
-    "reports/implementation/mrmac_phy_2026-12-02/source_tests.txt": "6fe8094d19747667b781b48ffee3a79c9976dd2e107fe8d166692aa25070186f"
+    "reports/implementation/mrmac_phy_2026-12-02/source_tests.txt": "6fe8094d19747667b781b48ffee3a79c9976dd2e107fe8d166692aa25070186f",
+    "reports/implementation/optical_session_2026-12-02/native_simulation.log": "a381defe5bf6a3f56385aea6ad9e7c8be5c72c0a3823bc96b30d78d3a42c9add",
+    "reports/implementation/optical_session_2026-12-02/native_reset_rerun.tcl": "a2760038756749b71acc868f4c921615c5d1d6a96c03e62b98a7cd3e359101cf",
+    "reports/implementation/optical_session_2026-12-02/c26_before_reset_fix_confirmation.json": "917451c6f736bce868df756dfc3809311996ba3ff7fc073d9d1ea1462ee5c4dd"
   },
-  "simulation_log": "reports/implementation/mrmac_phy_2026-12-02/simulate.log",
-  "helper_equivalence": "After docstring-only correction, current helper executed on same original TB and regenerated identical SHA256 55ee9c02305df28d8a866ac812ed03481002cb4239b28d150493e5a933450230; HDL unchanged from r5 simulation.",
-  "simulation_log_remote_sha256": "426336e3c997bf750c5fece7a5e31eb4470dd997eef1c35462684935272ddf64",
-  "report_normalization": "trailing whitespace removed from stored simulation log; remote raw log hash retained"
+  "simulation_log": "reports/implementation/optical_session_2026-12-02/native_simulation.log",
+  "helper_equivalence": "C26 helpers and generated wrapper/TB unchanged. C27 changed C11 reset-to-enable gates; current C11 hash was rerun with real native MAC/GTM in C27 native-r4. Old receipt retained separately.",
+  "simulation_log_remote_sha256": "a69fa438c45b77541c56c747ce92f97d8240b83492fa7f9d9e654036bba3841d",
+  "report_normalization": "trailing whitespace removed from stored simulation log; remote raw log hash retained",
+  "previous_revision_confirmation": "reports/implementation/optical_session_2026-12-02/c26_before_reset_fix_confirmation.json",
+  "current_source_revalidation": "C27 native-r4; preserved C26 old receipt, profile/generator unchanged"
 }

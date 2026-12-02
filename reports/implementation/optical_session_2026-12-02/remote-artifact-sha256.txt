@@ -1,0 +1,11 @@
+a69fa438c45b77541c56c747ce92f97d8240b83492fa7f9d9e654036bba3841d  /home/a7048/ualink-c27-20261202-r3/native-r4/simulate.log
+7d76cb5c4c3b5d6073a38035e538cba607f09a464a18d6e72c7939ed3a75c4c5  /home/a7048/ualink-c27-20261202-r3/sim-r6/xsim.log
+a45a19fe3cd688cb936f52ca37be4d8c92a5f11eb0aae153dad5513ff95f1c4d  /home/a7048/ualink-c27-20261202-r3/physical-r6/cdc.rpt
+5d06542dd15d49b772baf1c91a3c0858be5f932cb7862763b9452aa22d959340  /home/a7048/ualink-c27-20261202-r3/physical-r6/drc.rpt
+fb190bdf362da99c74149fa245cba40d7bb6dd93052d84ff12f4deec02f56dd4  /home/a7048/ualink-c27-20261202-r3/physical-r6/hold.rpt
+d475bed584eb2983f4db0fda3b53af5855c26da6e1a9d1b87ffcaa6ded431eac  /home/a7048/ualink-c27-20261202-r3/physical-r6/route.rpt
+e3a61db790a8e2e81ac84d1014b0e608ae3487f4356bfcf0e72b30aff306ae42  /home/a7048/ualink-c27-20261202-r3/physical-r6/setup.rpt
+ac2128398ef33f3f8fcf33b24bcc5b6640876bc27cc59601d49c03af8e259f0e  /home/a7048/ualink-c27-20261202-r3/physical-r6/timing.rpt
+0a4e31e1a66a47e2877b0e47718eb766358f24f44e44b29bd4367af62ca423ed  /home/a7048/ualink-c27-20261202-r3/physical-r6/utilization.rpt
+1484849a93eea17173bbc5b06d112be4bf52560ea299eebe204268a6e5f36d44  /home/a7048/ualink-c27-20261202-r3/physical-r6/result.txt
+217a7bebcfd1d995d42b6d6b9d8aa49aa38b75705bd037ce8ac933e9deef06b7  /home/a7048/ualink-c27-20261202-r3/physical-r6.log

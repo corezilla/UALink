@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 21:58:46 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : optical_session_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|                    Instance                    |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| optical_session_probe                          |                             (top) |       2658 |       2130 |     528 |    0 | 10151 |     10 |      2 |    0 |          0 |
+|   (optical_session_probe)                      |                             (top) |          0 |          0 |       0 |    0 |  2150 |      0 |      0 |    0 |          0 |
+|   dut                                          |            ualink_optical_session |       2658 |       2130 |     528 |    0 |  8001 |     10 |      2 |    0 |          0 |
+|     (dut)                                      |            ualink_optical_session |         78 |         78 |       0 |    0 |   942 |      0 |      0 |    0 |          0 |
+|     path                                       |       ualink_mrmac_debug_datapath |       2067 |       2035 |      32 |    0 |  5239 |     10 |      2 |    0 |          0 |
+|       (path)                                   |       ualink_mrmac_debug_datapath |          7 |          7 |       0 |    0 |   452 |      0 |      0 |    0 |          0 |
+|       rx_frames                                |  ualink_frame_cdc__parameterized0 |       1076 |       1060 |      16 |    0 |  2435 |      5 |      1 |    0 |          0 |
+|         (rx_frames)                            |  ualink_frame_cdc__parameterized0 |        965 |        965 |       0 |    0 |  2175 |      5 |      1 |    0 |          0 |
+|         descriptors                            |                    xpm_fifo_async |         59 |         47 |      12 |    0 |   140 |      0 |      0 |    0 |          0 |
+|           gnuram_async_fifo.xpm_fifo_base_inst |                     xpm_fifo_base |         59 |         47 |      12 |    0 |   140 |      0 |      0 |    0 |          0 |
+|         releases                               |    xpm_fifo_async__parameterized0 |         52 |         48 |       4 |    0 |   108 |      0 |      0 |    0 |          0 |
+|           gnuram_async_fifo.xpm_fifo_base_inst |     xpm_fifo_base__parameterized0 |         52 |         48 |       4 |    0 |   108 |      0 |      0 |    0 |          0 |
+|       tx_frames                                |                  ualink_frame_cdc |        986 |        970 |      16 |    0 |  2349 |      5 |      1 |    0 |          0 |
+|         (tx_frames)                            |                  ualink_frame_cdc |        865 |        865 |       0 |    0 |  2089 |      5 |      1 |    0 |          0 |
+|         descriptors                            |                 xpm_fifo_async__1 |         63 |         51 |      12 |    0 |   140 |      0 |      0 |    0 |          0 |
+|           gnuram_async_fifo.xpm_fifo_base_inst |                  xpm_fifo_base__1 |         63 |         51 |      12 |    0 |   140 |      0 |      0 |    0 |          0 |
+|         releases                               | xpm_fifo_async__parameterized0__1 |         58 |         54 |       4 |    0 |   108 |      0 |      0 |    0 |          0 |
+|           gnuram_async_fifo.xpm_fifo_base_inst |  xpm_fifo_base__parameterized0__1 |         58 |         54 |       4 |    0 |   108 |      0 |      0 |    0 |          0 |
+|     rx_queue                                   |                         axis_fifo |        257 |          9 |     248 |    0 |   873 |      0 |      0 |    0 |          0 |
+|     tx_queue                                   |                       axis_fifo_0 |        257 |          9 |     248 |    0 |   872 |      0 |      0 |    0 |          0 |
++------------------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

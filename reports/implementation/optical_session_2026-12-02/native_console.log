@@ -1,0 +1,338 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 21:43:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source native_reset_rerun.tcl
+# set base /home/a7048/ualink-c27-20261202-r3
+# set out $base/native-r4
+# if {[file exists $out]} {error "fresh output required"}
+# file mkdir $out
+# open_project /home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.xpr
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1532.574 ; gain = 64.059 ; free physical = 123209 ; free virtual = 166297
+# save_project_as optical_reset_cosim $out/project -force
+# remove_files [get_files -all -quiet *ualink_frame_cdc.sv]
+# add_files -norecurse $base/rtl/platform/ualink_frame_cdc.sv
+# set_property top ualink_mrmac_phy_tb [get_filesets sim_1]
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host a7048-Super-Server (64) - Ubuntu 24.04.4 LTS
+INFO: [Vivado 12-28535] Process started - Wed Dec  2 21:43:20 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'ualink_mrmac_phy_tb'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-13303] Checking logical NoC and simulation wrapper generation status...
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 0 insts (0 INI), 0 paths (0 INI). After Merge: 0 insts (0 INI), 0 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/a7048/tools/amd/2025.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File '/home/a7048/tools/amd/2025.2/data/xsim/xsim.ini' copied to run dir:'/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-50] Design contains embedded sources, generating MEM files for simulation...
+INFO: [SIM-utils-54] Inspecting design source files for 'ualink_mrmac_phy_tb' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0.mem'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/sc_xtlm_mrmac_100g_gtm_cips_smartconnect_0_0.mem'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/bd_8700_pspmc_0_0_pmc_data.cdo'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/bd_8700_pspmc_0_0_lpd_data.cdo'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/bd_8700_pspmc_0_0_fpd_data.cdo'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/bd_8700_pspmc_0_0_pmc_data_slr_1.cdo'
+INFO: [SIM-utils-43] Exported '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/bd_8700_pspmc_0_0_sysmon_satellite.csv'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -L smartconnect_v1_0 -L axi_vip_v1_1_22 -L cpm5_v1_0_20 -L cpm4_v1_0_20 -L versal_cips_ps_vip_v1_0_14 -L xilinx_vip -prj ualink_mrmac_phy_tb_vlog.prj
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_axi_lite_to_apb3_inst.v" into library gt_quad_base_v1_1_20
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_axi_lite_apb3_bridge
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_inst.v" into library gt_quad_base_v1_1_20
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_inst
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_gtm_mst_function
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_gtm_mst_resetdone_function
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/sim/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_powergood_logic.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_powergood_logic
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_reset_ip.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_reset_ip
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_quad_top.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_quad_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_intf_quad_map.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_intf_quad_map
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_pos_edge_detector.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_pos_edge_detector
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_progdivresetdone_delay.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_progdivresetdone_delay
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_inst.v" into library gtwiz_versal_v1_0_5
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal_inst
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/sim/mrmac_100g_gtm_gtwiz_versal.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gtwiz_versal
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm/mrmac_v3_2_0/mrmac_100g_gtm_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_gt_pipeline
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_structure.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_structure
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_MBUFGCE_CE_DLY.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_MBUFGCE_CE_DLY
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_cmt_dpll_fd_cal.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_cmt_dpll_fd_cal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_Synchronizer3.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_Synchronizer3
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clk_wiz_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clk_wiz_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/sim/mrmac_100g_gtm_axis_clk_wiz_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c27-20261202-r3/rtl/platform/ualink_frame_cdc.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_frame_cdc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c26-20261202/rtl/platform/ualink_mrmac_debug_datapath.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_debug_datapath
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c26-20261202/rtl/platform/ualink_mrmac_keep_codec.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_keep_codec
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_phy
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c26-20261202/verification/tb/ualink_native_mrmac_client.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_native_mrmac_client
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_mrmac_phy_tb
+WARNING: [VRFC 10-2938] 'pl_clk' is already implicitly declared on line 63 [/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv:199]
+WARNING: [VRFC 10-2938] 'c0_trig_in' is already implicitly declared on line 64 [/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv:236]
+WARNING: [VRFC 10-3380] identifier 'pl_resetn' is used before its declaration [/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv:61]
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+xvhdl --incr --relax -prj ualink_mrmac_phy_tb_vhdl.prj
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.gen/sources_1/ip/mrmac_100g_gtm/ip_0/sim/mrmac_100g_gtm_axi_apb_bridge_0.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'mrmac_100g_gtm_axi_apb_bridge_0'
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '5' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_mrmac_phy_tb_behav xil_defaultlib.ualink_mrmac_phy_tb xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L gt_quad_base_v1_1_20 -L gtwiz_versal_v1_0_5 -L axi_apb_bridge_v3_0_21 -L mrmac_v3_2_0 -L uvm -L xilinx_vip -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_mrmac_phy_tb_behav xil_defaultlib.ualink_mrmac_phy_tb xil_defaultlib.glbl -log elaborate.log
+Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_TX0_ch_txdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1366]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_RX0_ch_rxdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1369]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_TX1_ch_txdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1396]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_RX1_ch_rxdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1399]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_TX2_ch_txdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1407]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_RX2_ch_rxdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1410]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_TX3_ch_txdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1418]
+WARNING: [VRFC 10-9543] actual bit length 160 differs from formal bit length 256 for port 'INTF0_RX3_ch_rxdata' [/home/a7048/ualink-c26-20261202/native-r5/generated_phy/ualink_mrmac_phy.sv:1421]
+WARNING: [VRFC 10-9543] actual bit length 3 differs from formal bit length 2 for port 'SIM_VERSION' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/verilog/src/unisims/GTME5_QUAD.sv:7218]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:673629]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:675241]
+WARNING: [VRFC 10-9543] actual bit length 2 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:629200]
+WARNING: [VRFC 10-9543] actual bit length 3 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:629202]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:800995]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:801004]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:665204]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:667182]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:624334]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:624336]
+WARNING: [VRFC 10-9543] actual bit length 1 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:624566]
+WARNING: [VRFC 10-9543] actual bit length 5 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:671686]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:671688]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:714308]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:714310]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:714348]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:714350]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:715300]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:715302]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:715340]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:715342]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:716292]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:716294]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:716332]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:716334]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:717284]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:717286]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:717324]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:717326]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:718271]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:718273]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:718311]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:718313]
+WARNING: [VRFC 10-9543] actual bit length 32 differs from formal bit length 48 for port 'P' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:718784]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:719725]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:720601]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:721909]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:721911]
+WARNING: [VRFC 10-9543] actual bit length 6 differs from formal bit length 8 for port 'CO' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:608302]
+WARNING: [VRFC 10-9543] actual bit length 7 differs from formal bit length 8 for port 'O' [/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_002.svp:608304]
+WARNING: [VRFC 10-5021] port 'c3_crc_fifo_reset' is not connected on this instance [/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv:298]
+WARNING: [VRFC 10-8967] first argument of $fatal is invalid; expected 0, 1 or 2 [/wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1626]
+WARNING: [VRFC 10-8967] first argument of $fatal is invalid; expected 0, 1 or 2 [/wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1627]
+Completed static elaboration
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1626, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+INFO: [XSIM 43-4329] Assuming default value 1 for the first arguement of $fatal at Line 1627, File /wrk/ci/prod/2025.2/sw/continuous/3083/output/customer/vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1fs
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package synopsys.attributes
+Compiling package ieee.std_logic_misc
+Compiling module xpm.xpm_cdc_async_rst(DEST_SYNC_FF=3...
+Compiling module xil_defaultlib.ualink_mrmac_keep_codec
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_fifo_rst(COMMON_CLOCK=0,CDC_...
+Compiling module xpm.xpm_fifo_reg_bit
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=6...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=5...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=5)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=5,INIT...
+Compiling module xpm.xpm_fifo_reg_vec(REG_WIDTH=6)
+Compiling module xpm.xpm_cdc_gray(DEST_SYNC_FF=3,INIT...
+Compiling module xpm.xpm_counter_updn(COUNTER_WIDTH=2...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xpm.xpm_memory_base(MEMORY_TYPE=1,ME...
+Compiling module xpm.xpm_fifo_base(COMMON_CLOCK=0,FIF...
+Compiling module xpm.xpm_fifo_async(FIFO_MEMORY_TYPE=...
+Compiling module xil_defaultlib.ualink_frame_cdc_default
+Compiling module xil_defaultlib.ualink_mrmac_debug_datapath
+Compiling module xil_defaultlib.ualink_native_mrmac_client
+Compiling module unisims_ver.BUFG
+Compiling module unisims_ver.MMCME5(BANDWIDTH="LOW",CLKFBOUT_...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0_cl...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0_cl...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0
+Compiling module unisims_ver.MRMAC(CTL_AXIS_CFG_0=3'b101,CTL_...
+Compiling architecture rtl of entity axi_apb_bridge_v3_0_21.psel_decoder [\psel_decoder(c_family="versal",...]
+Compiling architecture rtl of entity axi_apb_bridge_v3_0_21.multiplexor [\multiplexor(c_apb_num_slaves=1)...]
+Compiling architecture imp of entity axi_apb_bridge_v3_0_21.counter_f [\counter_f(c_num_bits=4,c_family...]
+Compiling architecture rtl of entity axi_apb_bridge_v3_0_21.axilite_sif [\axilite_sif(c_family="versal",c...]
+Compiling architecture rtl of entity axi_apb_bridge_v3_0_21.apb_mif [\apb_mif(c_apb_num_slaves=1)(1,4...]
+Compiling architecture rtl of entity axi_apb_bridge_v3_0_21.axi_apb_bridge [\axi_apb_bridge(c_family="versal...]
+Compiling architecture mrmac_100g_gtm_axi_apb_bridge_0_arch of entity xil_defaultlib.mrmac_100g_gtm_axi_apb_bridge_0 [mrmac_100g_gtm_axi_apb_bridge_0_...]
+Compiling module xil_defaultlib.mrmac_100g_gtm_wrapper
+Compiling module xil_defaultlib.mrmac_100g_gtm
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xpm.xpm_cdc_async_rst(DEST_SYNC_FF=3...
+Compiling module gtwiz_versal_v1_0_5.mrmac_100g_gtm_gtwiz_versal_rese...
+Compiling module gt_quad_base_v1_1_20.mrmac_100g_gtm_gtwiz_versal_gt_q...
+Compiling module gt_quad_base_v1_1_20.mrmac_100g_gtm_gtwiz_versal_gt_q...
+Compiling module gt_quad_base_v1_1_20.mrmac_100g_gtm_gtwiz_versal_gt_q...
+WARNING: [XSIM 43-3373] "/proj/xbuilds/SWIP/2025.2_1113_1742/installs/lin64/2025.2/data/secureip/gtme5_quad/gtme5_quad_001.svp" Line 13197. System function $fgets is used as system task. This system function should have a LHS e.g. x=$fgets().
+Compiling module unisims_ver.GTME5_QUAD(A_CFG0=32'b0111011111...
+Compiling module gt_quad_base_v1_1_20.mrmac_100g_gtm_gtwiz_versal_gt_q...
+Compiling module xil_defaultlib.mrmac_100g_gtm_gtwiz_versal_gt_q...
+Compiling module gtwiz_versal_v1_0_5.mrmac_100g_gtm_gtwiz_versal_quad...
+Compiling module gtwiz_versal_v1_0_5.mrmac_100g_gtm_gtwiz_versal_intf...
+Compiling module gtwiz_versal_v1_0_5.mrmac_100g_gtm_gtwiz_versal_powe...
+Compiling module gtwiz_versal_v1_0_5.mrmac_100g_gtm_gtwiz_versal_inst...
+Compiling module xil_defaultlib.mrmac_100g_gtm_gtwiz_versal
+Compiling module unisims_ver.MBUFG_GT
+Compiling module unisims_ver.IBUFDS_GTME5
+Compiling module xil_defaultlib.ualink_mrmac_phy
+Compiling module xil_defaultlib.ualink_mrmac_phy_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot ualink_mrmac_phy_tb_behav
+execute_script: Time (s): cpu = 00:24:48 ; elapsed = 00:06:37 . Memory (MB): peak = 1811.617 ; gain = 0.000 ; free physical = 112818 ; free virtual = 156678
+INFO: [USF-XSim-69] 'elaborate' step finished in '397' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/a7048/ualink-c27-20261202-r3/native-r4/project/optical_reset_cosim.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ualink_mrmac_phy_tb_behav -key {Behavioral:sim_1:Functional:ualink_mrmac_phy_tb} -tclbatch {ualink_mrmac_phy_tb.tcl} -protoinst "protoinst_files/bd_d3da.protoinst" -protoinst "protoinst_files/bd_8700.protoinst" -protoinst "protoinst_files/mrmac_100g_gtm_cips.protoinst" -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+INFO: [Wavedata 42-565] Reading protoinst file protoinst_files/bd_d3da.protoinst
+WARNING: [Wavedata 42-558] Couldn't load one or more protocol instances from protoinst file protoinst_files/bd_d3da.protoinst for the following reason(s):
+There are no instances of module "bd_d3da" in the design.
+
+INFO: [Wavedata 42-565] Reading protoinst file protoinst_files/bd_8700.protoinst
+WARNING: [Wavedata 42-558] Couldn't load one or more protocol instances from protoinst file protoinst_files/bd_8700.protoinst for the following reason(s):
+There are no instances of module "bd_8700" in the design.
+
+INFO: [Wavedata 42-565] Reading protoinst file protoinst_files/mrmac_100g_gtm_cips.protoinst
+WARNING: [Wavedata 42-558] Couldn't load one or more protocol instances from protoinst file protoinst_files/mrmac_100g_gtm_cips.protoinst for the following reason(s):
+There are no instances of module "mrmac_100g_gtm_cips" in the design.
+
+Time resolution is 1 fs
+source ualink_mrmac_phy_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 3 ms
+################################################################- MRMAC Example Design Simulation Started - ##################################################################
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_124  Scope: ualink_mrmac_phy_tb.client.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_226  Scope: ualink_mrmac_phy_tb.client.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_124  Scope: ualink_mrmac_phy_tb.client.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_226  Scope: ualink_mrmac_phy_tb.client.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance ualink_mrmac_phy_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+############ 1x100G TEST STARTED
+INFO : SET GT RATE PORT
+INFO : SYS_RESET APPLIED TO GT and MRMAC IP(AXI4-LIte)
+INFO : SYS_RESET RELEASED TO GT and MRMAC IP(AXI4-LIte)
+INFO : WAITING FOR MST RESET DONE FROM GT..........
+INFO : GT LOCKED..........
+INFO : READ MRMAC CORE VERSION ..........
+ Core_Version  =  1
+INFO : START MRMAC CONFIGURATION ..........
+INFO : SET CORE SPEED 1x100GE ..........
+NATIVE Narrow MODE=40000a24 FEC=00000000 verified
+NATIVE configured
+INFO : WAITING FOR RX ALIGNED ..........
+NATIVE PCS aligned
+INFO : RX ALIGNED ..........
+NATIVE_CLIENT_ORACLE_DONE tx=52 rx=50 checked_bytes=5629 crc_errors=3
+PASS MRMAC_PHY_PORTS tx=52 tx_good=51 rx=52 rx_good=51 checked_bytes=5629 crc_errors=3
+$finish called at time : 116810 ns : File "/home/a7048/ualink-c26-20261202/native-r5/ualink_mrmac_phy_tb.sv" Line 80
+run: Time (s): cpu = 00:00:17 ; elapsed = 00:11:01 . Memory (MB): peak = 1811.617 ; gain = 0.000 ; free physical = 126079 ; free virtual = 169967
+xsim: Time (s): cpu = 00:00:17 ; elapsed = 00:11:04 . Memory (MB): peak = 1811.617 ; gain = 0.000 ; free physical = 126079 ; free virtual = 169967
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ualink_mrmac_phy_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 3 ms
+launch_simulation: Time (s): cpu = 00:25:26 ; elapsed = 00:18:05 . Memory (MB): peak = 1811.617 ; gain = 279.043 ; free physical = 126079 ; free virtual = 169967
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 848448 KB (Peak: 899844 KB), Simulation CPU Usage: 664420 ms
+INFO: [Simtcl 6-16] Simulation closed
+# set log $out/project/optical_reset_cosim.sim/sim_1/behav/xsim/simulate.log
+# file copy $log $out/simulate.log
+# set f [open $log]
+# set data [read $f]
+# close $f
+# if {[regexp {Input port 'wr_en' has unknown|Fatal:|Error:|ERROR:|Test FAILED|AXI4 (read|write) error} $data]} {error "native regression failed"}
+# if {![regexp {PASS MRMAC_PHY_PORTS tx=52 tx_good=51 rx=52 rx_good=51 checked_bytes=5629 crc_errors=([0-9]+)} $data match errors] || $errors<1} {error "native byte evidence incomplete"}
+# close_project
+# puts C27_FRAME_RESET_NATIVE_MAC_GTM_FAST_REGRESSION_PASS_NOT_SESSION_OR_BOARD
+C27_FRAME_RESET_NATIVE_MAC_GTM_FAST_REGRESSION_PASS_NOT_SESSION_OR_BOARD
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 22:01:25 2026...

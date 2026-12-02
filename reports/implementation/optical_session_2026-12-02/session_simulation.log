@@ -1,0 +1,50 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Dec  2 21:59:49 2026
+# Process ID         : 2319314
+# Current directory  : /home/a7048/ualink-c27-20261202-r3/sim-r6
+# Command line       : xsim -log xsim.log -mode tcl -source {xsim.dir/optical_session_tb/xsim_script.tcl}
+# Log file           : /home/a7048/ualink-c27-20261202-r3/sim-r6/xsim.log
+# Journal file       : /home/a7048/ualink-c27-20261202-r3/sim-r6/xsim.jou
+# Running On         : a7048-Super-Server
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz
+# CPU Frequency      : 1200.393 MHz
+# CPU Physical cores : 40
+# CPU Logical cores  : 80
+# Host memory        : 270294 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 278884 MB
+# Available Virtual  : 178185 MB
+#-----------------------------------------------------------
+source xsim.dir/optical_session_tb/xsim_script.tcl
+# xsim {optical_session_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/small_case/dut/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_200  Scope: ualink_optical_session_tb.small_case.dut.path.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/small_case/dut/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_293  Scope: ualink_optical_session_tb.small_case.dut.path.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/small_case/dut/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_200  Scope: ualink_optical_session_tb.small_case.dut.path.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/small_case/dut/path/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_293  Scope: ualink_optical_session_tb.small_case.dut.path.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/production_case/dut/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_717  Scope: ualink_optical_session_tb.production_case.dut.path.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/production_case/dut/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_810  Scope: ualink_optical_session_tb.production_case.dut.path.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/production_case/dut/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_717  Scope: ualink_optical_session_tb.production_case.dut.path.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_session_tb/production_case/dut/path/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_810  Scope: ualink_optical_session_tb.production_case.dut.path.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+PASS OPTICAL_SESSION SLOTS=2 normal_bytes=120 core_loss=1 user_reset=1 rx_pulse_loss=1 no_auto_flush_or_replay
+PASS OPTICAL_SESSION SLOTS=16 normal_bytes=120 core_loss=1 user_reset=1 rx_pulse_loss=1 no_auto_flush_or_replay
+PASS OPTICAL_SESSION real_XPM_HIFM_FIFO_interface_only_NOT_MAC_GT
+$finish called at time : 3182001 ps : File "/home/a7048/ualink-c27-20261202-r3/verification/tb/ualink_optical_session_tb.sv" Line 145
+exit
+INFO: xsimkernel Simulation Memory Usage: 271792 KB (Peak: 337068 KB), Simulation CPU Usage: 1650 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 21:59:53 2026...

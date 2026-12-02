@@ -64,3 +64,7 @@ C22按[WRITE/Atomic发射合同](../interfaces/UPLI_WRITE_TX_CONTRACT.md)开放N
 C25按[HIFM DDR预取绑定](../interfaces/HIFM_DDR_PREFETCH.md)开放实际HIFM 0.1.4读DMA的512bit同域薄适配：1..256B、完整准备、固定ID0串行burst、lease身份保持、fault隔离和显式done消费。只消费已核对的真实源hash，不修改原DMA，不解除完整顶层/管理入口保护、光口或标准codec门禁。
 
 C26按[MRMAC原生wrapper合同](../interfaces/MRMAC_NATIVE_PHY_WRAPPER.md)开放实际Narrow MAC/GTM的可实例化384b用户端口生成和native模型联仿；保留原始供体/hash，不保留第二套CIPS或例程发生器。fast功能证据不解除完整B03、时钟/板卡物理或标准Core承载门禁。
+
+用户已按[ADR-0004](../architecture/decisions/ADR_0004_PROTOCOL_BASELINE_2_0.md)选定2.0；DL/PL2.0正文未齐的协议部分等待，禁止实现1.0后冒称2.0。HIFM/光口/通用buffer和已冻结独立Common2.0模块的绑定继续推进。
+
+C27按[光口会话/buffer合同](../interfaces/OPTICAL_SESSION_OWNERSHIP.md)开放carrier局部隔离：复用HIFM FIFO和C12、PHY loss停止新接管、保持已承诺引用/offer、真实用户reset取消后的unknown不自动重放；协调reset由系统owner负责。本批同时修订C11复位到普通使能路径。整系统地址/DDR保护、管理快照/时钟监测和正式协议仍为独立门禁。

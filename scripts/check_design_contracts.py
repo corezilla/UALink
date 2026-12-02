@@ -51,13 +51,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -122,6 +122,33 @@ def check():
                 assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
                 assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
                 assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+            elif u['id'] == 'C27':
+                assert u['boundary'] == 'reset_indicated_fault_local_ownership_not_link_up_or_HIFM_system'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                assert confirmation['remote_source_sha256'] == confirmation['source_sha256']
+                assert confirmation['clock_period_ns'] == {'app': 4, 'tx': 2.56, 'rx': 2.56, 'ctrl': 10}
+                assert confirmation['cdc']['full_signoff'] is False
+                log = (ROOT / 'reports/implementation/optical_session_2026-12-02/session_simulation.log').read_text()
+                assert not re.search(r'Fatal:|Error:|ERROR:', log)
+                for slots in (2, 16):
+                    assert f'PASS OPTICAL_SESSION SLOTS={slots}' in log
+                assert 'PASS OPTICAL_SESSION real_XPM_HIFM_FIFO_interface_only_NOT_MAC_GT' in log
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert u['physical_acceptance'] == confirmation['physical_acceptance']
+                if u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD':
+                    assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                    result = (ROOT / confirmation['result']).read_text()
+                    assert 'SCOPE=registered_session_leaf_not_board' in result
+                    assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
+                    assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+                    timing = (ROOT / confirmation['timing']).read_text()
+                    assert 'checking no_clock (0)' in timing
+                    assert 'checking unconstrained_internal_endpoints (0)' in timing
             elif u['id'] == 'C26':
                 assert u['boundary'] == 'native_100G_MAC_GTM_ports_no_runtime_owner_or_full_system'
                 assert u['physical_acceptance'] == 'NOT_RUN'
@@ -153,7 +180,7 @@ def check():
         else:
             assert u['boundary'] == 'standalone_debug_frame_leaf_no_Core_bearer_or_board_binding'
             assert (ROOT / u['contract']).exists()
-            assert u['physical_acceptance'] in ('RUNNING_NOT_SIGNED_OFF', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD', 'OOC_INTERNAL_TIMING_FAIL_NOT_BOARD')
+            assert u['physical_acceptance'] in ('NOT_RUN', 'RUNNING_NOT_SIGNED_OFF', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD', 'OOC_INTERNAL_TIMING_FAIL_NOT_BOARD')
             if u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD':
                 assert u['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
                 physical = read(u['physical_evidence'])['physical']

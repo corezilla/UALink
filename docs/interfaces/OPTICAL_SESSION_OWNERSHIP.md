@@ -1,0 +1,19 @@
+# 光口会话与buffer局部所有权
+
+C27，2026-12-02。ualink_optical_session组合C12，不生成标准ULink帧。app域、MAC TX域、MAC RX域与C26导出的真实时钟/复位连接；start在app域置位后保持请求，下降/重新上升不清会话或fault。session_ready仅表示本模块已建立本地资源/PHY资格，不表示对端协议连接。C11 RX在协调reset后先丢弃到第一个last以重建帧边界，首帧不保证交付；载体初始化/协议重放须覆盖该行为，不得将ready解释为首帧必达。
+
+isolation_reset是唯一清本模块/C12引用的共享reset。调用方须先隔离业务/处理未知引用，并同时协调真实MAC AXI用户reset以终止外部offer；板卡全局reset同样须按镜像epoch重新建立上层资源。不得直接将PHY loss/Core reset接入该信号。
+
+所有xpm_cdc_async_rst显式RST_ACTIVE_HIGH=1。PHY用户/Core reset经XPM异步断言、各域同步释放捕获，再经3级数据同步后参与普通ready/valid/CE控制。真实MAC AXI用户reset通过独立offer许可寄存器的异步reset端取消外部valid；普通AXIS组合逻辑不直接使用异步reset/watch。同步链和sticky取消状态覆盖解除复位后的保持窗口。初始等待不清帧；一旦已见到本地方向就绪，之后reset为sticky fault。MAC域可停钟，app域仍捕获reset事件；无reset指示的任意停钟由上层进展watchdog处理，不能用本模块ready宣称时钟一定活动。
+
+fault后停止新app TX接管及新native TX边界接管、停止新RX存储；已接管的app TX字可以继续在本模块内转交C12，已存RX数据可以继续由app显式消费。所有已经提出的私有FIFO offer保持，不靠取消valid清占用。应用必须fault优先，不把消费隔离数据当作成功事务。新PHY就绪、start重试都不能自动解除fault；只有协调isolation_reset可恢复。
+
+native TX增加451bit保持字（384data+66user+last）。Core reset/fault不撤回已提出的MAC valid；允许该offer迟到握手并记录真实tail事件，之后停止新offer。真实MAC AXI用户reset允许取消外部valid，但保持该载荷pending/unknown，解除用户reset不自动重放。pending包含已持有字或用户reset后的保守unknown；真实握手可释放已知保持字，但不能清用户reset的unknown标志。该标志保持至系统协调reset，不是远端完成事实。正常绑定中用户reset须与系统隔离协调；单独意外用户reset时握手/计数有效性归为unknown，不依这些计数释放上层引用。
+
+app TX入口增加433bit保持字，再复用HIFM axis_fifo，DATA_WIDTH=433、DEPTH=2、RAM_PIPELINE=1、OUTPUT_FIFO_ENABLE=0、KEEP/LAST/ID/DEST/USER专用字段禁用，真实last/keep/data整体置于opaque word。原FIFO有2个存储字及2级读pipeline，共4个word引用，不可只计DEPTH=2。RX交付使用同一FIFO配置。加上native TX保持字，本wrapper逻辑payload存储为433×(1+4+4)+451=4348bit；不包括C12帧存储和原生硬IP。payload不复位，valid/指针由协调reset清理。实际映射/时序需另行测量。
+
+C12 tx_delivered在本组合中表示转交native保持字，rx_delivered表示转交app交付FIFO；wrapper输出明确名为tx_to_boundary/rx_to_boundary，并另计tx_tail_handshakes和rx_tail_handshakes。均非DL确认、远端执行或DDR可见性。跨域状态用保持型单bit CDC，原生计数保持原域，管理快照另做完整握手。
+
+C27修订C11的普通active/payload RAM使能，只使用本域同步FIFO reset；异步reset限于控制寄存器reset端，FIFO busy继续参与门禁。原C11/C12物理记录为修订前历史证据，当前源码由C27组合夹具重新验证；仍须在完整系统真实clock/reset约束下重新检查CDC、RDC和STA。
+
+异常检测输入仅为真实MAC用户/Core reset；未直接监视LOS、aligned或GT电气状态。无reset指示的链路异常和停钟由后续真实状态/管理控制器及上层进展监测负责。session_ready不表示光链路已训练、持续100G可用或对端协议连接。

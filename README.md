@@ -2,13 +2,15 @@
 
 本项目以在 FPGA 上实现 UALink IP Core 为目标，研究协议要求、实现可行性、架构、验证与工程实现，并评估未来在 HIFM 中使用的条件。
 
-当前阶段：已完成首轮公开资料研究和 MA-X3 资料/工具核对。按用户决定，基础工程后续由 HIFM 验证，本项目已进入 P1，交付 [详细设计与参考模型](reports/ma_x3/P1_DESIGN_MODEL_2026-12-01.md)。事务模型 21 项测试通过；正式规范/profile、wire codec 和标准互通尚未冻结或验收。历史平台证据见 [P0 核对报告](reports/ma_x3/P0_PLATFORM_AUDIT_2026-12-01.md)。
+当前阶段：已完成首轮公开资料研究和 MA-X3 资料/工具核对。按用户决定，基础工程后续由 HIFM 验证，本项目已进入 P1，交付 [详细设计与参考模型](reports/ma_x3/P1_DESIGN_MODEL_2026-12-01.md)。事务模型 21 项测试通过；首期版本已按用户选择固定为[UALink 2.0](docs/architecture/decisions/ADR_0004_PROTOCOL_BASELINE_2_0.md)；Common2.0已取得，DL/PL2.0正文、详细profile、wire codec及标准互通仍未齐备或验收。历史平台证据见 [P0 核对报告](reports/ma_x3/P0_PLATFORM_AUDIT_2026-12-01.md)。
 
 当前建议：优先评估 200G 规范族中的 100G/lane 单端口端点，先验证 PCS/RS/FEC 接口与标准码流，再决定完整 RTL 实现。完整依据见 [FPGA 可行性评估](docs/reviews/feasibility/FPGA_FEASIBILITY_2026-12-01.md)；该建议不代表已经实现或通过互操作验证。
 
-当前开发路径：协议工程模型与通用 RTL 可先推进，标准 PCS/RS/FEC 及 codec 条款并行冻结，不等待基础平台或 FC4 改板。
+当前开发路径：继续实现不依赖DL/PL2.0正文的HIFM、光口和buffer绑定，以及已有独立Common2.0条款支持的模块。依赖DL/PL2.0格式的协议部分等正文齐备，不使用1.0替代。
 
 交付边界：IP Core 独立；HIFM 基座不变，验证构建暂不实例化原业务。寄存器读写、PCIe/DMA、DDR/NoC 和驱动/访问库全部复用，只增加独立 CSR/DDR 区和 UALink 测试业务，见 [业务替换决定](docs/architecture/decisions/ADR_0002_HIFM_BASE_BUSINESS_REPLACEMENT.md)。外围配套 [FPGA 调试测试壳、既有 HIFM API 绑定、CLI 与自动测试](reports/ma_x3/SHELL_SOFTWARE_HARDWARE_DESIGN_2026-12-01.md)。已补齐软硬件设计和私有 ABI；真实壳 RTL/CLI 尚未实现，驱动沿用 HIFM，不另建。
+
+最新增量：[C27光口会话与buffer隔离](reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md)已完成真实XPM回归和局部物理时序验证；完整HIFM顶层CSR/DDR/光口绑定、系统STA和标准Core仍未完成。
 
 图示：[OmniGraffle 统一架构与流程图册](docs/architecture/UALink_System_Architecture_and_Flows.graffle)，共 17 张画布；[PNG 预览与索引](docs/assets/README.md)。后续架构/流程图均维护原生可编辑文件。
 

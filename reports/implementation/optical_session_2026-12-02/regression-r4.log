@@ -1,0 +1,11 @@
+test_real_xpm_frames_reset_congestion_and_clocks (test_frame_cdc_rtl.FrameCDCTests.test_real_xpm_frames_reset_congestion_and_clocks) ... ok
+test_real_xpm_duplex_user_interface (test_mrmac_datapath_rtl.MrmacDatapathTests.test_real_xpm_duplex_user_interface) ... ok
+test_detect_wrong_reset_polarity_with_stopped_native_clock (test_optical_session_rtl.OpticalSessionTests.test_detect_wrong_reset_polarity_with_stopped_native_clock) ... ok
+test_real_xpm_buffers_and_stopped_clock_faults (test_optical_session_rtl.OpticalSessionTests.test_real_xpm_buffers_and_stopped_clock_faults) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 64.386s
+
+OK
+MUTATION DETECTED stopped-clock reset polarity
+PASS actual XPM/HIFM FIFO, 2/16 slots, offer retention and reset isolation

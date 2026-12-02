@@ -2,7 +2,7 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.4 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.5 |
 | Status / Date | Draft / 2026-12-02 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
@@ -49,6 +49,8 @@ DDR是静态业务区：staged/expected、peer-target和可选预留区互不重
 所有权按PREPARE/ARM/RUN/DRAIN/READBACK交接；本地发起与本地接收target分别收束。每个buffer的写者、读者、可见/回收事件和容量见 [buffer/光口合同](../interfaces/BUFFER_AND_OPTICAL_CONTRACT.md)。详细存储表的未定深度/映射须在生产参数小样中冻结，不能当作已经完成资源估算。
 
 ## 5. 接口、字段和ABI权威源
+
+首期协议核按用户决定固定为Common2.0及其配套DL/PL2.0，见[ADR-0004](decisions/ADR_0004_PROTOCOL_BASELINE_2_0.md)。缺少DL/PL2.0正文的协议实现等待，不以1.0代替；不依赖该正文的HIFM/光口绑定继续。
 
 - [接口目录](../interfaces/UALINK_INTERFACE_CATALOG.json)记录工程通道与未冻结边界；[P1工程接口](../interfaces/P1_INTERNAL_INTERFACES.md)提供现有逻辑合同。它们不是正式UPLI/线上端口表。
 - [私有ABI v0.4](../interfaces/SHELL_HW_SW_ABI.md)及唯一 [JSON](../../sw/abi/shell_abi_v0_4.json)定义64B描述符、128B结果和8KiB相对窗口。光口扩展字段尚未分配，不占用未定义地址冒充已支持。

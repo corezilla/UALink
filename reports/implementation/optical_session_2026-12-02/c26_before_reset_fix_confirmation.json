@@ -1,0 +1,59 @@
+{
+  "base_commit": "100783c76d49c239f510c82a6370b83207f93993",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "profile": "1x100GE CAUI-4 Narrow, GTM, 156.25, Independent 384b Non-Segmented",
+  "source_sha256": {
+    "scripts/prepare_mrmac_phy.py": "b8766cef8e81d5b609004b4ad1fd3fc77364f87c85445fd2645276f231f14062",
+    "scripts/prepare_mrmac_phy_cosim.py": "33fcc98489099afc3a2d7e9f368ec3da8454d3c547a552fc5d8da6e4cdca664a",
+    "scripts/ma_x3_mrmac_phy_cosim.tcl": "040b0cb5fabecdafffca3e0e986a9384339d76ab03ef1e3dbc3bb30ad88bf10f",
+    "scripts/prepare_native_gt_cosim.py": "9264c692d4fba028cc0d8554f3e6e65032569e96f14a72cf58f83b30f206e5fe",
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "verification/tb/ualink_native_mrmac_client.sv": "80553d4f9705ea27fc59f6805cc35fcbd679785f0baf981bef5d647087396e74",
+    "verification/tests/test_mrmac_phy_prepare.py": "ed142bd466885cb4c4c00a1ab2691b781ad8e79a4979b31b91e76f865e4170eb"
+  },
+  "runtime_acceptance": "REAL_NATIVE_IP_FAST_SIM_PASS",
+  "physical_acceptance": "NOT_RUN",
+  "native_run": "/home/a7048/ualink-c26-20261202/native-r5",
+  "project": "/home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.xpr",
+  "flow": "investigative incremental rebuild of current generated source; source donor untouched",
+  "tx": 52,
+  "tx_good": 51,
+  "rx": 52,
+  "rx_good": 51,
+  "C12_delivered": 50,
+  "bytes_checked": 5629,
+  "bad_fcs_indicator_samples": 3,
+  "mode_readback": "0x40000A24",
+  "fec_readback": "0x00000000",
+  "simulation_finish_ns": 116810,
+  "production_source_sha256": "31c5479448118918d11ce57676c22486c5e2fe7d144639206d8533108d787d64",
+  "generated_tb_sha256": "55ee9c02305df28d8a866ac812ed03481002cb4239b28d150493e5a933450230",
+  "remote_helper_sha256": {
+    "scripts/prepare_mrmac_phy.py": "b8766cef8e81d5b609004b4ad1fd3fc77364f87c85445fd2645276f231f14062",
+    "scripts/prepare_mrmac_phy_cosim.py": "33fcc98489099afc3a2d7e9f368ec3da8454d3c547a552fc5d8da6e4cdca664a",
+    "scripts/ma_x3_mrmac_phy_cosim.tcl": "040b0cb5fabecdafffca3e0e986a9384339d76ab03ef1e3dbc3bb30ad88bf10f"
+  },
+  "open": [
+    "clock wizard fractional BANDWIDTH warning",
+    "runtime PHY loss owner isolation",
+    "HIFM and standard Core binding",
+    "board GT placement and complete STA",
+    "full AM interval simulation"
+  ],
+  "evidence_sha256": {
+    "reports/implementation/mrmac_phy_2026-12-02/sideband_pin_check.tsv": "55ad05cae6e0e89a40d1fb2986a06650f3db9b911736f354e2882c4e5f546b12",
+    "reports/implementation/mrmac_phy_2026-12-02/testbench_manifest.json": "8955fc4b1d915930791b7edaa59f36951d0ac8f0a77157747495550415b0356c",
+    "reports/implementation/mrmac_phy_2026-12-02/investigative_incremental_rerun.tcl": "d2b82183b503757c1d52d2cfc8fb10dfba334317888500d2c0003698f5e19dae",
+    "reports/implementation/mrmac_phy_2026-12-02/ip_receipt.tsv": "639804c0315b379ec79f295706b9d1add23fce3b4a422273fe238775f1f62598",
+    "reports/implementation/mrmac_phy_2026-12-02/phy_source_manifest.json": "d5d78ed6b5d29d244504f37c03c8e9d5a89b3b7e9fcab75afe350600ae0e3af2",
+    "reports/implementation/mrmac_phy_2026-12-02/simulate.log": "d68e077328a2af44c4da244f4066076554839afd366a48aa41669c3d4ee46ab4",
+    "reports/implementation/mrmac_phy_2026-12-02/source_tests.txt": "6fe8094d19747667b781b48ffee3a79c9976dd2e107fe8d166692aa25070186f"
+  },
+  "simulation_log": "reports/implementation/mrmac_phy_2026-12-02/simulate.log",
+  "helper_equivalence": "After docstring-only correction, current helper executed on same original TB and regenerated identical SHA256 55ee9c02305df28d8a866ac812ed03481002cb4239b28d150493e5a933450230; HDL unchanged from r5 simulation.",
+  "simulation_log_remote_sha256": "426336e3c997bf750c5fece7a5e31eb4470dd997eef1c35462684935272ddf64",
+  "report_normalization": "trailing whitespace removed from stored simulation log; remote raw log hash retained"
+}

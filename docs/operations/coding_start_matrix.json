@@ -168,11 +168,13 @@
       "implementation": "RTL_FRAME_CDC_AND_NON_SEGMENTED_KEEP_CODEC",
       "runtime_acceptance": "REAL_XPM_SIM_PASS",
       "scope": "engineering_leaf_only",
-      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "physical_acceptance": "NOT_RUN",
       "contract": "docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md",
       "evidence": "reports/implementation/C11_FRAME_CDC_2026-12-02.md",
       "boundary": "standalone_debug_frame_leaf_no_Core_bearer_or_board_binding",
-      "physical_evidence": "reports/implementation/frame_cdc_2026-12-02/confirmation.json"
+      "historical_physical_evidence": "reports/implementation/frame_cdc_2026-12-02/confirmation.json",
+      "current_source_note": "C27 reset-to-enable fix; original standalone physical result is historical. Current combination physical/runtime evidence is C27.",
+      "current_runtime_evidence": "reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md"
     },
     {
       "id": "C12",
@@ -181,14 +183,16 @@
       "implementation": "RTL_DUPLEX_C11_BUFFERS_WITH_REGISTERED_RX_AND_KEEP_CODEC",
       "runtime_acceptance": "REAL_XPM_SIM_PASS",
       "scope": "engineering_leaf_only",
-      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "physical_acceptance": "NOT_RUN",
       "contract": "docs/interfaces/MRMAC_DEBUG_DATAPATH.md",
       "evidence": "reports/implementation/C12_MRMAC_DATAPATH_2026-12-02.md",
       "boundary": "standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding",
-      "physical_evidence": "reports/implementation/mrmac_datapath_physical_2026-12-02/confirmation.json",
       "additional_evidence": [
         "reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md"
-      ]
+      ],
+      "historical_physical_evidence": "reports/implementation/mrmac_datapath_physical_2026-12-02/confirmation.json",
+      "current_source_note": "C27 reset-to-enable fix; original standalone physical result is historical. Current combination physical/runtime evidence is C27.",
+      "current_runtime_evidence": "reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md"
     },
     {
       "id": "C20",
@@ -254,6 +258,20 @@
       "evidence": "reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md",
       "boundary": "native_100G_MAC_GTM_ports_no_runtime_owner_or_full_system",
       "runtime_evidence": "reports/implementation/mrmac_phy_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C27",
+      "name": "Optical session local ownership and reset-indicated fault isolation",
+      "coding": "STARTABLE",
+      "implementation": "C12_REAL_HIFM_FIFO_AND_OFFER_PERMISSION",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/OPTICAL_SESSION_OWNERSHIP.md",
+      "evidence": "reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md",
+      "boundary": "reset_indicated_fault_local_ownership_not_link_up_or_HIFM_system",
+      "runtime_evidence": "reports/implementation/optical_session_2026-12-02/confirmation.json",
+      "physical_evidence": "reports/implementation/optical_session_2026-12-02/confirmation.json"
     }
   ]
 }

@@ -57,3 +57,7 @@ C22增加[N1/Port0准备/发射叶子](../../reports/implementation/C22_UPLI_WRI
 C25增加[真实HIFM读DMA预取适配](../../reports/implementation/C25_HIFM_DDR_PREFETCH_2026-12-02.md)，完整冻结和lease引用保持、AXI响应校验及故障隔离已有RTL/内部物理证据。不是管理保护入口、target或整板绑定，紧凑字节仍需UPLI自然lane适配。
 
 C26增加[原生MRMAC/GTM wrapper](../../reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md)：实际Narrow/384b端口与C12联仿通过，MODE/FEC回读及字节/硬IP统计留证；用户/Core reset分开暴露。运行中PHY loss/owner、实际HIFM全顶层/地址/BAR/DDR集成与完整协议仍OPEN，例程clock wizard fractional BANDWIDTH警告待物理集成关闭。
+
+目标版本已按用户决定固定为[UALink2.0](../architecture/decisions/ADR_0004_PROTOCOL_BASELINE_2_0.md)。DL/PL2.0正文未取得时，依赖该格式的协议部分等待；200G1.0只供历史比较，不作为实现fallback。继续完成不依赖该选择的HIFM/光口/所有权绑定，完整标准Core/互通保持未完成。
+
+C27增加[光口会话/局部buffer隔离](../../reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md)：复用真实HIFM FIFO；reset指示的异常保留既有引用、保持Core reset下的发送offer，真实用户reset取消后的unknown不自动重放。修正C11/C27复位到普通使能路径后，当前组合夹具setup/hold通过；CDC/RDC完整签核、真实光链路状态/管理策略、HIFM顶层CSR/DDR资源绑定和完整协议仍OPEN。当前C11/C12独立夹具的旧物理证据标为历史，不冒用到新源码。

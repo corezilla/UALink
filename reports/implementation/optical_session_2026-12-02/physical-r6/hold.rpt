@@ -1,0 +1,504 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 21:58:51 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type min -max_paths 10 -file hold.rpt
+| Design            : optical_session_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.029ns  (arrival time - required time)
+  Source:                 dut/app_hold_reg[125]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/tx_queue/mem_reg_0_1_112_125/RAMG_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.140ns  (logic 0.049ns (35.000%)  route 0.091ns (65.000%))
+  Logic Levels:           0
+  Clock Path Skew:        0.062ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.199ns
+    Source Clock Delay      (SCD):    1.817ns
+    Clock Pessimism Removal (CPR):    0.320ns
+  Clock Net Delay (Source):      1.729ns (routing 0.745ns, distribution 0.983ns)
+  Clock Net Delay (Destination): 2.082ns (routing 0.969ns, distribution 1.113ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.729     1.817    dut/ac
+    SLICE_X293Y228       FDRE                                         r  dut/app_hold_reg[125]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X293Y228       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.049     1.866 r  dut/app_hold_reg[125]/Q
+                         net (fo=1, routed)           0.091     1.957    dut/tx_queue/mem_reg_0_1_112_125/DIG1
+    SLICE_X291Y228       RAMD32                                       r  dut/tx_queue/mem_reg_0_1_112_125/RAMG_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.082     2.199    dut/tx_queue/mem_reg_0_1_112_125/WCLK
+    SLICE_X291Y228       RAMD32                                       r  dut/tx_queue/mem_reg_0_1_112_125/RAMG_D1/CLK
+                         clock pessimism             -0.320     1.879
+    SLICE_X291Y228       RAMD32 (Hold_G6LUT_SLICEM_CLK_I)
+                                                      0.049     1.928    dut/tx_queue/mem_reg_0_1_112_125/RAMG_D1
+  -------------------------------------------------------------------
+                         required time                         -1.928
+                         arrival time                           1.957
+  -------------------------------------------------------------------
+                         slack                                  0.029
+
+Slack (MET) :             0.030ns  (arrival time - required time)
+  Source:                 dut/app_hold_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/tx_queue/mem_reg_0_1_42_55/RAMG_D1/I
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.140ns  (logic 0.049ns (35.000%)  route 0.091ns (65.000%))
+  Logic Levels:           0
+  Clock Path Skew:        0.061ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.190ns
+    Source Clock Delay      (SCD):    1.809ns
+    Clock Pessimism Removal (CPR):    0.320ns
+  Clock Net Delay (Source):      1.721ns (routing 0.745ns, distribution 0.975ns)
+  Clock Net Delay (Destination): 2.073ns (routing 0.969ns, distribution 1.104ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.721     1.809    dut/ac
+    SLICE_X293Y239       FDRE                                         r  dut/app_hold_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X293Y239       FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.049     1.858 r  dut/app_hold_reg[55]/Q
+                         net (fo=1, routed)           0.091     1.949    dut/tx_queue/mem_reg_0_1_42_55/DIG1
+    SLICE_X291Y239       RAMD32                                       r  dut/tx_queue/mem_reg_0_1_42_55/RAMG_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.073     2.190    dut/tx_queue/mem_reg_0_1_42_55/WCLK
+    SLICE_X291Y239       RAMD32                                       r  dut/tx_queue/mem_reg_0_1_42_55/RAMG_D1/CLK
+                         clock pessimism             -0.320     1.870
+    SLICE_X291Y239       RAMD32 (Hold_G6LUT_SLICEM_CLK_I)
+                                                      0.049     1.919    dut/tx_queue/mem_reg_0_1_42_55/RAMG_D1
+  -------------------------------------------------------------------
+                         required time                         -1.919
+                         arrival time                           1.949
+  -------------------------------------------------------------------
+                         slack                                  0.030
+
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 dut/path/tx_frames/pend_keep_reg[30]/C
+                            (rising edge-triggered cell FDCE clocked by tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Destination:            dut/path/tx_frames/q_keep_reg[2][30]/D
+                            (rising edge-triggered cell FDRE clocked by tx  {rise@0.000ns fall@1.280ns period=2.560ns})
+  Path Group:             tx
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (tx rise@0.000ns - tx rise@0.000ns)
+  Data Path Delay:        0.173ns  (logic 0.050ns (28.843%)  route 0.123ns (71.157%))
+  Logic Levels:           0
+  Clock Path Skew:        0.106ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.847ns
+    Source Clock Delay      (SCD):    1.531ns
+    Clock Pessimism Removal (CPR):    0.209ns
+  Clock Net Delay (Source):      1.443ns (routing 0.458ns, distribution 0.986ns)
+  Clock Net Delay (Destination): 1.730ns (routing 0.574ns, distribution 1.156ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock tx rise edge)         0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.043     0.043    mac_tx_clk
+    BUFGCE_X10Y20        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_tc/O
+    X7Y3 (CLOCK_ROOT)    net (fo=2624, routed)        1.443     1.531    dut/path/tx_frames/tc
+    SLICE_X290Y223       FDCE                                         r  dut/path/tx_frames/pend_keep_reg[30]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X290Y223       FDCE (Prop_BFF2_SLICEL_C_Q)
+                                                      0.050     1.581 r  dut/path/tx_frames/pend_keep_reg[30]/Q
+                         net (fo=3, routed)           0.123     1.705    dut/path/tx_frames/pend_keep[30]
+    SLICE_X286Y223       FDRE                                         r  dut/path/tx_frames/q_keep_reg[2][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock tx rise edge)         0.000     0.000 r
+                                                      0.000     0.000 r  mac_tx_clk (IN)
+                         net (fo=0)                   0.056     0.056    mac_tx_clk
+    BUFGCE_X10Y20        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_tc/O
+    X7Y3 (CLOCK_ROOT)    net (fo=2624, routed)        1.730     1.847    dut/path/tx_frames/tc
+    SLICE_X286Y223       FDRE                                         r  dut/path/tx_frames/q_keep_reg[2][30]/C
+                         clock pessimism             -0.209     1.638
+    SLICE_X286Y223       FDRE (Hold_CFF2_SLICEL_C_D)
+                                                      0.035     1.673    dut/path/tx_frames/q_keep_reg[2][30]
+  -------------------------------------------------------------------
+                         required time                         -1.673
+                         arrival time                           1.705
+  -------------------------------------------------------------------
+                         slack                                  0.032
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_154_167/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][167]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.254ns
+    Source Clock Delay      (SCD):    1.810ns
+    Clock Pessimism Removal (CPR):    0.387ns
+  Clock Net Delay (Source):      1.722ns (routing 0.745ns, distribution 0.977ns)
+  Clock Net Delay (Destination): 2.137ns (routing 0.969ns, distribution 1.168ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.722     1.810    dut/rx_queue/mem_reg_0_1_154_167/WCLK
+    SLICE_X307Y181       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_154_167/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X307Y181       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.920 r  dut/rx_queue/mem_reg_0_1_154_167/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.937    dut/rx_queue/p_3_out__0[167]
+    SLICE_X307Y181       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][167]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.137     2.254    dut/rx_queue/ac
+    SLICE_X307Y181       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][167]/C
+                         clock pessimism             -0.387     1.867
+    SLICE_X307Y181       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.902    dut/rx_queue/m_axis_pipe_reg_reg[0][167]
+  -------------------------------------------------------------------
+                         required time                         -1.902
+                         arrival time                           1.937
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_238_251/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][251]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.258ns
+    Source Clock Delay      (SCD):    1.816ns
+    Clock Pessimism Removal (CPR):    0.384ns
+  Clock Net Delay (Source):      1.728ns (routing 0.745ns, distribution 0.983ns)
+  Clock Net Delay (Destination): 2.141ns (routing 0.969ns, distribution 1.171ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.728     1.816    dut/rx_queue/mem_reg_0_1_238_251/WCLK
+    SLICE_X301Y191       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_238_251/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X301Y191       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.926 r  dut/rx_queue/mem_reg_0_1_238_251/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.943    dut/rx_queue/p_3_out__0[251]
+    SLICE_X301Y191       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][251]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.141     2.258    dut/rx_queue/ac
+    SLICE_X301Y191       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][251]/C
+                         clock pessimism             -0.384     1.873
+    SLICE_X301Y191       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.908    dut/rx_queue/m_axis_pipe_reg_reg[0][251]
+  -------------------------------------------------------------------
+                         required time                         -1.908
+                         arrival time                           1.943
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_14_27/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][27]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.243ns
+    Source Clock Delay      (SCD):    1.807ns
+    Clock Pessimism Removal (CPR):    0.379ns
+  Clock Net Delay (Source):      1.719ns (routing 0.745ns, distribution 0.974ns)
+  Clock Net Delay (Destination): 2.126ns (routing 0.969ns, distribution 1.157ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.719     1.807    dut/rx_queue/mem_reg_0_1_14_27/WCLK
+    SLICE_X299Y176       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_14_27/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X299Y176       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.917 r  dut/rx_queue/mem_reg_0_1_14_27/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.934    dut/rx_queue/p_3_out__0[27]
+    SLICE_X299Y176       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.126     2.243    dut/rx_queue/ac
+    SLICE_X299Y176       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][27]/C
+                         clock pessimism             -0.379     1.864
+    SLICE_X299Y176       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.899    dut/rx_queue/m_axis_pipe_reg_reg[0][27]
+  -------------------------------------------------------------------
+                         required time                         -1.899
+                         arrival time                           1.934
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_280_293/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][293]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.259ns
+    Source Clock Delay      (SCD):    1.816ns
+    Clock Pessimism Removal (CPR):    0.385ns
+  Clock Net Delay (Source):      1.728ns (routing 0.745ns, distribution 0.983ns)
+  Clock Net Delay (Destination): 2.142ns (routing 0.969ns, distribution 1.173ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.728     1.816    dut/rx_queue/mem_reg_0_1_280_293/WCLK
+    SLICE_X303Y196       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_280_293/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X303Y196       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.926 r  dut/rx_queue/mem_reg_0_1_280_293/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.943    dut/rx_queue/p_3_out__0[293]
+    SLICE_X303Y196       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][293]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.142     2.259    dut/rx_queue/ac
+    SLICE_X303Y196       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][293]/C
+                         clock pessimism             -0.385     1.873
+    SLICE_X303Y196       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.908    dut/rx_queue/m_axis_pipe_reg_reg[0][293]
+  -------------------------------------------------------------------
+                         required time                         -1.908
+                         arrival time                           1.943
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_336_349/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][349]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.245ns
+    Source Clock Delay      (SCD):    1.808ns
+    Clock Pessimism Removal (CPR):    0.380ns
+  Clock Net Delay (Source):      1.720ns (routing 0.745ns, distribution 0.975ns)
+  Clock Net Delay (Destination): 2.128ns (routing 0.969ns, distribution 1.159ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.720     1.808    dut/rx_queue/mem_reg_0_1_336_349/WCLK
+    SLICE_X303Y201       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_336_349/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X303Y201       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.918 r  dut/rx_queue/mem_reg_0_1_336_349/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.935    dut/rx_queue/p_3_out__0[349]
+    SLICE_X303Y201       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][349]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.128     2.245    dut/rx_queue/ac
+    SLICE_X303Y201       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][349]/C
+                         clock pessimism             -0.380     1.865
+    SLICE_X303Y201       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.900    dut/rx_queue/m_axis_pipe_reg_reg[0][349]
+  -------------------------------------------------------------------
+                         required time                         -1.900
+                         arrival time                           1.935
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_378_391/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][391]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.254ns
+    Source Clock Delay      (SCD):    1.811ns
+    Clock Pessimism Removal (CPR):    0.385ns
+  Clock Net Delay (Source):      1.723ns (routing 0.745ns, distribution 0.978ns)
+  Clock Net Delay (Destination): 2.137ns (routing 0.969ns, distribution 1.168ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.723     1.811    dut/rx_queue/mem_reg_0_1_378_391/WCLK
+    SLICE_X299Y196       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_378_391/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X299Y196       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.921 r  dut/rx_queue/mem_reg_0_1_378_391/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.938    dut/rx_queue/p_3_out__0[391]
+    SLICE_X299Y196       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][391]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.137     2.254    dut/rx_queue/ac
+    SLICE_X299Y196       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][391]/C
+                         clock pessimism             -0.385     1.868
+    SLICE_X299Y196       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.903    dut/rx_queue/m_axis_pipe_reg_reg[0][391]
+  -------------------------------------------------------------------
+                         required time                         -1.903
+                         arrival time                           1.938
+  -------------------------------------------------------------------
+                         slack                                  0.035
+
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 dut/rx_queue/mem_reg_0_1_392_405/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            dut/rx_queue/m_axis_pipe_reg_reg[0][405]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.248ns
+    Source Clock Delay      (SCD):    1.806ns
+    Clock Pessimism Removal (CPR):    0.385ns
+  Clock Net Delay (Source):      1.718ns (routing 0.745ns, distribution 0.973ns)
+  Clock Net Delay (Destination): 2.131ns (routing 0.969ns, distribution 1.161ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.043     0.043    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        1.718     1.806    dut/rx_queue/mem_reg_0_1_392_405/WCLK
+    SLICE_X297Y189       RAMD32                                       r  dut/rx_queue/mem_reg_0_1_392_405/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X297Y189       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     1.916 r  dut/rx_queue/mem_reg_0_1_392_405/RAMG_D1/O
+                         net (fo=1, routed)           0.017     1.933    dut/rx_queue/p_3_out__0[405]
+    SLICE_X297Y189       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][405]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  app_clk (IN)
+                         net (fo=0)                   0.056     0.056    app_clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_ac/O
+    X7Y2 (CLOCK_ROOT)    net (fo=6666, routed)        2.131     2.248    dut/rx_queue/ac
+    SLICE_X297Y189       FDRE                                         r  dut/rx_queue/m_axis_pipe_reg_reg[0][405]/C
+                         clock pessimism             -0.385     1.863
+    SLICE_X297Y189       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     1.898    dut/rx_queue/m_axis_pipe_reg_reg[0][405]
+  -------------------------------------------------------------------
+                         required time                         -1.898
+                         arrival time                           1.933
+  -------------------------------------------------------------------
+                         slack                                  0.035

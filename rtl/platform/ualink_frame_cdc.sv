@@ -45,8 +45,8 @@ module ualink_frame_cdc #(
     wire desc_pop,free_push;
     wire free_pop=wr_active && !free_empty;
     wire [SA-1:0] free_in;
-    assign wr_active=!wr_rst && !fifo_wr_reset && !desc_wbusy && !free_rbusy;
-    assign rd_active=!rd_rst && !fifo_rd_reset && !desc_rbusy && !free_wbusy;
+    assign wr_active=!fifo_wr_reset && !desc_wbusy && !free_rbusy;
+    assign rd_active=!fifo_rd_reset && !desc_rbusy && !free_wbusy;
     xpm_fifo_async #(.FIFO_MEMORY_TYPE("distributed"),.FIFO_WRITE_DEPTH(32),
         .WRITE_DATA_WIDTH(DW),.READ_DATA_WIDTH(DW),.WR_DATA_COUNT_WIDTH(6),.RD_DATA_COUNT_WIDTH(6),
         .READ_MODE("fwft"),.FIFO_READ_LATENCY(0),.CDC_SYNC_STAGES(3),.RELATED_CLOCKS(0),
@@ -83,7 +83,7 @@ module ualink_frame_cdc #(
     reg [SA+4:0] p_address;
     reg [383:0] p_data;
     reg [47:0] p_keep;
-    always @(posedge wr_clk) if(!wr_rst && p_store) memory[p_address]<=p_data;
+    always @(posedge wr_clk) if(!fifo_wr_reset && p_store) memory[p_address]<=p_data;
 
     // Input capture, local bank reservation, and streaming metadata parser.
     reg v_valid,v_first,v_last,v_error,v_owned,v_legal;

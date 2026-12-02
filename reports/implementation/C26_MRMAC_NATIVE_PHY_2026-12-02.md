@@ -9,3 +9,5 @@ A7048实际Narrow profile（MRMAC3.2、GTM、156.25MHz配置、Independent384b�
 fullreview修正：空括号TB头识别；只白名单原厂串行模型桥；初始化须覆盖真实GT/Core reset，避免C12 X状态；Narrow模式不能套Wide MODE预期。4项本地结构/拒绝回归通过，实际联仿零未知wr_en。[review/失败](../../docs/reviews/optical-phy-wrapper-20261202/REVIEW.md)、[证据](mrmac_phy_2026-12-02/confirmation.json)。原例程axis clock wizard的fractional BANDWIDTH=LOW警告保留，物理集成须修正/验证，不能据功能仿真关闭。
 
 生产buffer的协调reset、运行中PHY loss隔离/引用保留、HIFM BAR/CSR/DDR绑定、实际GT9/ref18及板卡XDC、标准Core承载和完整STA仍须继续。只导出复位/状态，不自动用PHY reset清C12/DDR占用。新wrapper没有新增payload buffer；原生硬IP资源映射和完整物理检查NOT_RUN。
+
+C27后续源码复验：C11 reset到普通使能逻辑修正后，在独立clone的真实MRMAC/GTM项目重新执行fast联仿（/home/a7048/ualink-c27-20261202-r3/native-r4），52TX/52RX、51good双向、5629字节、3次bad-FCS indicator样本、Narrow MODE/FEC回读及116810ns结束均通过。当前confirmation更新为该源码/日志，原C26 receipt和日志保留作历史记录；C27 session本体不在这次native联仿中，不能合并宣称运行中故障端到端已验证。
