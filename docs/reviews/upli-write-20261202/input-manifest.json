@@ -1,0 +1,29 @@
+{
+  "base_commit": "e28dbd03892335b8c523d6db6ee68b4923e6e644",
+  "contract": "docs/interfaces/UPLI_WRITE_TX_CONTRACT.md",
+  "contract_sha256": "817ade3104fdca7ff52520f1a1f05048d5ee545782f7d40b467558b5c0c23f7f",
+  "Common2.0_sha256": "d1431f080621c46b2df9b34bbeb2b7fe7bdc95b14785e717e17687fe37fcc8e6",
+  "initial_worktree": "clean",
+  "accepted_revised_contract_sha256": "8f27517d4bfa96263a5ae18eaedf3c0c14d337fedc2e4c3d5a4553a80f01a6c1",
+  "failure_logs": [
+    {
+      "path": "docs/reviews/upli-write-20261202/before-first-reservation-fix.txt",
+      "original_sha256": "deeb46da76770dbc4998d9dc4600c24091de648673502b65a2092ea725e0fb75",
+      "stored_sha256": "bb38d26e466c0d7ba1c1d4da3387c85cb2661166b212141125bd5d31048f36d1",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "docs/reviews/upli-write-20261202/before-injection-timing-fix.txt",
+      "original_sha256": "1ec0c6f6802951a9e20dbd9f377881b1c0ffd50ed15634fb56b26fa46407cf4b",
+      "stored_sha256": "80025d7d9c1a857ade04414f5d7f82760a175454b3a37cf1ac0aaa6dd0060ffa",
+      "normalization": "trailing whitespace and final blank lines only"
+    },
+    {
+      "path": "docs/reviews/upli-write-20261202/before-ram-inference-fix.txt",
+      "original_sha256": "5edd2885cea68817c145eea96502be40b2c79279266c03c102b6177732524747",
+      "stored_sha256": "4144d821852b2b80d0059916f55677a2ca4e19640399ba968cd496764d95c239",
+      "normalization": "trailing whitespace and final blank lines only",
+      "capture": "remote r1 console snapshot after synthesis, before obsolete build termination"
+    }
+  ]
+}

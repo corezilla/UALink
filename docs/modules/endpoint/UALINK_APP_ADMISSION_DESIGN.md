@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.7 |
+| Document Version | 0.1.0-draft.8 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -107,3 +107,5 @@ C07已实现 [本地多tag拥有权表](../../../reports/implementation/C07_TAG_
 私有IF-APP的紧凑字节、tag8和valid/ready只作为本地合同；真实UPLI须另适配57bit地址/11bit tag、DW长度与自然字节位置、256B区域约束。写/原子Req与首beat同周期、数据连续及全部必要信用预留；Single-Beat读响应须按tag/offset接收去交织，不能直接施加本地whole-response锁。UPLI连接与同步reset不替代本地HIFM迟到返回隔离。C04/C07仍保留工程叶子范围，不改私有ABI冒充标准。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
 
 C21实现的同域[UPLI连接控制](../../interfaces/UPLI_CONNECTION_CONTRACT.md)区分方向信用资格与双向beat资格。只控制Req/Ack及本地许可，不提供接收buffer、不完成整个adapter或生产RAS。
+
+C22 [单port发射合同](../../interfaces/UPLI_WRITE_TX_CONTRACT.md)实现已自然定位的WRITE与预定义Atomic单槽准备/同步预取；显式response_reserved、独占C20双银行、完整数据与信用就绪后发射，Req与首数据同拍，N1后续逐周期连续。SENT只交接本地buffer，不退休应用tag/响应context；请求地址/操作码/语义、完整标准codec、多port、响应去交织和生产控制RAS仍OPEN。[交付报告](../../../reports/implementation/C22_UPLI_WRITE_TX_2026-12-02.md)。

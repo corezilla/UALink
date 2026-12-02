@@ -1,0 +1,54 @@
+test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) ...
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=32) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=128) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=32) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=128) ... FAIL
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=271',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+       Time: 97221000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=271',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+       Time: 97221000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=271',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+       Time: 97221000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=271',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+       Time: 97221000  Scope: ualink_upli_write_tx_tb
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.778s
+
+FAILED (failures=4)

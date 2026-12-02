@@ -215,6 +215,19 @@
       "evidence": "reports/implementation/C21_UPLI_CONNECTION_2026-12-02.md",
       "boundary": "local_synchronous_connection_only_no_PHY_clock_gating_or_RAS",
       "physical_evidence": "reports/implementation/upli_connect_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C22",
+      "name": "Prepared single-port WRITE/predefined-Atomic emission",
+      "coding": "STARTABLE",
+      "implementation": "RTL_SINGLE_BUFFER_SYNCHRONOUS_PREFETCH_EXCLUSIVE_C20_BANKS",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/UPLI_WRITE_TX_CONTRACT.md",
+      "evidence": "reports/implementation/C22_UPLI_WRITE_TX_2026-12-02.md",
+      "boundary": "single_port_prepared_write_atomic_no_full_codec_TDM_or_board",
+      "physical_evidence": "reports/implementation/upli_write_2026-12-02/confirmation.json"
     }
   ]
 }

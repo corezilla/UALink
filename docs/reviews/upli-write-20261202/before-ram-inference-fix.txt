@@ -1,0 +1,304 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 12:41:31 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_upli_write_ooc.tcl
+# if {$argc!=1} {error "usage: <fresh-output-directory>"}
+# set out [file normalize [lindex $argv 0]]
+# if {[file exists $out]} {error "output directory already exists"}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# file mkdir $out
+# cd $out
+# set_param general.maxThreads 1
+# set part xcvp1502-vsva2785-2MHP-e-S
+# create_project -in_memory -part $part
+# read_verilog -sv [file join $root rtl/endpoint/ualink_upli_connect.sv]
+# read_verilog -sv [file join $root rtl/endpoint/ualink_upli_tx_credit.sv]
+# read_verilog -sv [file join $root rtl/endpoint/ualink_upli_write_tx.sv]
+# read_verilog -sv [file join $root verification/physical/upli_write_probe.sv]
+# synth_design -top upli_write_probe -part $part -mode out_of_context
+Command: synth_design -top upli_write_probe -part xcvp1502-vsva2785-2MHP-e-S -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvp1502'
+validate_noc  -part xcvp1502-vsva2785-2MHP-e-S -no_compile
+INFO: [Vivado 12-29114] Run validate_noc command, to invoke NoC compiler, catch the DRC at design entry & populate the project level NoC view
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1865.387 ; gain = 322.656 ; free physical = 149055 ; free virtual = 187778
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1960.355 ; gain = 417.625 ; free physical = 148899 ; free virtual = 187624
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1969.262 ; gain = 426.531 ; free physical = 148899 ; free virtual = 187623
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1969.262 ; gain = 426.531 ; free physical = 148899 ; free virtual = 187623
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1980.230 ; gain = 0.000 ; free physical = 149126 ; free virtual = 187850
+synth_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:10 . Memory (MB): peak = 1980.230 ; gain = 437.500 ; free physical = 149060 ; free virtual = 187784
+validate_noc: Time (s): cpu = 00:00:13 ; elapsed = 00:00:10 . Memory (MB): peak = 1980.230 ; gain = 437.500 ; free physical = 149060 ; free virtual = 187784
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1988.270 ; gain = 8.039 ; free physical = 148856 ; free virtual = 187580
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'upli_write_probe' [/home/a7048/ualink-upli-write-20261202-r1/verification/physical/upli_write_probe.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [/home/a7048/tools/amd/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [/home/a7048/tools/amd/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6157] synthesizing module 'ualink_upli_connect' [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_connect.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'ualink_upli_connect' (0#1) [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_connect.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'ualink_upli_write_tx' [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:4]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'payload[0]' is not inferred as ram due to incorrect usage [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:61]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'payload[1]' is not inferred as ram due to incorrect usage [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:61]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'payload[2]' is not inferred as ram due to incorrect usage [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:61]
+WARNING: [Synth 8-7186] Applying attribute ram_style = "distributed" is ignored, object 'payload[3]' is not inferred as ram due to incorrect usage [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:61]
+INFO: [Synth 8-6157] synthesizing module 'ualink_upli_tx_credit' [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_tx_credit.sv:4]
+	Parameter MAX_CREDITS bound to: 255 - type: integer
+	Parameter INIT_STABLE_CYCLES bound to: 2 - type: integer
+INFO: [Synth 8-6155] done synthesizing module 'ualink_upli_tx_credit' (0#1) [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_tx_credit.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'ualink_upli_write_tx' (0#1) [/home/a7048/ualink-upli-write-20261202-r1/rtl/endpoint/ualink_upli_write_tx.sv:4]
+WARNING: [Synth 8-7071] port 'hdr_ready' of module 'ualink_upli_write_tx' is unconnected for instance 'dut' [/home/a7048/ualink-upli-write-20261202-r1/verification/physical/upli_write_probe.sv:187]
+WARNING: [Synth 8-7071] port 'load_ready' of module 'ualink_upli_write_tx' is unconnected for instance 'dut' [/home/a7048/ualink-upli-write-20261202-r1/verification/physical/upli_write_probe.sv:187]
+WARNING: [Synth 8-7023] instance 'dut' of module 'ualink_upli_write_tx' has 59 connections declared, but only 57 given [/home/a7048/ualink-upli-write-20261202-r1/verification/physical/upli_write_probe.sv:187]
+INFO: [Synth 8-6155] done synthesizing module 'upli_write_probe' (0#1) [/home/a7048/ualink-upli-write-20261202-r1/verification/physical/upli_write_probe.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2012.234 ; gain = 32.004 ; free physical = 148777 ; free virtual = 187503
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2027.078 ; gain = 46.848 ; free physical = 148786 ; free virtual = 187511
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvp1502-vsva2785-2MHP-e-S
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2035.984 ; gain = 55.754 ; free physical = 148786 ; free virtual = 187511
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2052.898 ; gain = 72.668 ; free physical = 148754 ; free virtual = 187480
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Adders :
+	   2 Input   32 Bit       Adders := 1
+	   4 Input   11 Bit       Adders := 10
+	   2 Input    3 Bit       Adders := 1
+	   4 Input    3 Bit       Adders := 1
+	   3 Input    3 Bit       Adders := 1
+	   2 Input    2 Bit       Adders := 2
+	   2 Input    1 Bit       Adders := 2
++---XORs :
+	   2 Input      8 Bit         XORs := 1
++---XORs :
+	               65 Bit    Wide XORs := 2
+	               64 Bit    Wide XORs := 17
+	                9 Bit    Wide XORs := 1
++---Registers :
+	              586 Bit    Registers := 5
+	              512 Bit    Registers := 2
+	              128 Bit    Registers := 3
+	               64 Bit    Registers := 2
+	               32 Bit    Registers := 2
+	                8 Bit    Registers := 23
+	                4 Bit    Registers := 3
+	                3 Bit    Registers := 5
+	                2 Bit    Registers := 14
+	                1 Bit    Registers := 56
++---Muxes :
+	   4 Input  586 Bit        Muxes := 1
+	   2 Input  586 Bit        Muxes := 1
+	   4 Input    8 Bit        Muxes := 2
+	   4 Input    4 Bit        Muxes := 1
+	   2 Input    3 Bit        Muxes := 10
+	   8 Input    3 Bit        Muxes := 2
+	   2 Input    2 Bit        Muxes := 11
+	   8 Input    2 Bit        Muxes := 1
+	   2 Input    1 Bit        Muxes := 25
+	   6 Input    1 Bit        Muxes := 2
+	   8 Input    1 Bit        Muxes := 10
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 7440 (col length:155)
+BRAMs: 5082 (col length: RAMB18 312 RAMB36 156)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147135 ; free virtual = 185866
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:35 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147166 ; free virtual = 185898
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11322] No global retiming is needed without any clock constraint
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:35 ; elapsed = 00:00:36 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147083 ; free virtual = 185816
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11322] No global retiming is needed without any clock constraint
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147149 ; free virtual = 185882
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147150 ; free virtual = 185882
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147149 ; free virtual = 185882
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147149 ; free virtual = 185881
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147154 ; free virtual = 185887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147154 ; free virtual = 185887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |BUFG       |     1|
+|2     |LOOKAHEAD8 |    20|
+|3     |LUT1       |     1|
+|4     |LUT2       |    42|
+|5     |LUT3       |    47|
+|6     |LUT4       |   755|
+|7     |LUT5       |   102|
+|8     |LUT6       |   822|
+|9     |LUT6CY     |    90|
+|10    |LUT6       |    11|
+|11    |FDRE       |  4830|
++------+-----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147154 ; free virtual = 185887
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 7 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.305 ; gain = 1775.074 ; free physical = 147154 ; free virtual = 185887
+Synthesis Optimization Complete : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 3755.312 ; gain = 1775.074 ; free physical = 147154 ; free virtual = 185887
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3755.312 ; gain = 0.000 ; free physical = 147326 ; free virtual = 186059
+INFO: [Netlist 29-17] Analyzing 102 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 0 insts (0 INI), 0 paths (0 INI). After Merge: 0 insts (0 INI), 0 paths (0 INI). 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 4 insts (0 INI), 2 paths (0 INI). 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3906.023 ; gain = 0.000 ; free physical = 147214 ; free virtual = 185948
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 102 instances were transformed.
+  BUFG => BUFGCE: 1 instance
+  LUT6CY => LUT6CY (LUTCY1, LUTCY2): 90 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 11 instances
+
+Synth Design complete | Checksum: ebb45039
+INFO: [Common 17-83] Releasing license: Synthesis
+28 Infos, 7 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:02 ; elapsed = 00:00:58 . Memory (MB): peak = 3906.059 ; gain = 2363.363 ; free physical = 147199 ; free virtual = 185932
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3210.108; main = 3125.983; forked = 276.367
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4741.941; main = 3906.027; forked = 986.633
+# create_clock -name credit -period 4.000 [get_ports clk]
+create_clock: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 146821 ; free virtual = 185573
+# opt_design
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:00.46 ; elapsed = 00:00:00.48 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 146807 ; free virtual = 185560
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 31526a886
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 147259 ; free virtual = 185985
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 31526a886
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 147259 ; free virtual = 185985
+Phase 1 Initialization | Checksum: 31526a886
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 147259 ; free virtual = 185985
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 31526a886
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3906.059 ; gain = 0.000 ; free physical = 147259 ; free virtual = 185985
+
+Phase 2.2 Timer Update
+INFO: [Timing 38-35] Done setting XDC timing constraints.

@@ -23,3 +23,5 @@
 `ma_x3_upli_credit_ooc.tcl <fresh-output-directory>`：C20默认五bank、MAX255、Init2的250MHz注册边界VP1502小样，执行综合/布局布线并检查内部setup/hold。外部IO、连接/多通道仲裁、控制RAS及整板未签核，无全局false_path。
 
 `ma_x3_upli_connect_ooc.tcl <fresh-output-directory>`：C21 Originator注册边界、250MHz单域VP1502综合/place/route与内部setup/hold，不是板级/外部IO签核。
+
+`ma_x3_upli_write_ooc.tcl <fresh-output-directory>`：C22默认128bit旁带、4×586bit、MAX255，实际C20+C21+C22组合；注册全部接口（包括两ready）、显式BUFG、250MHz VP1502物理小样。检查实际RAM映射与内部setup/hold，非板级签核。

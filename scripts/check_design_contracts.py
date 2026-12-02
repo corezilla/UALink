@@ -51,7 +51,7 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
@@ -62,9 +62,10 @@ def check():
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
         if u['id'] != 'C11':
-            if u['id'] in ('C20', 'C21'):
+            if u['id'] in ('C20', 'C21', 'C22'):
                 boundaries = {'C20': 'single_port_channel_UPLI_tx_credit_only_no_connection_codec_or_TL_credit',
-                              'C21': 'local_synchronous_connection_only_no_PHY_clock_gating_or_RAS'}
+                              'C21': 'local_synchronous_connection_only_no_PHY_clock_gating_or_RAS',
+                              'C22': 'single_port_prepared_write_atomic_no_full_codec_TDM_or_board'}
                 assert u['boundary'] == boundaries[u['id']]
                 assert (ROOT / u['contract']).exists()
                 assert u['physical_acceptance'] in ('NOT_RUN', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD', 'OOC_INTERNAL_TIMING_FAIL_NOT_BOARD')
@@ -75,15 +76,22 @@ def check():
                     assert physical['setup_slack_ns'] >= 0 and physical['hold_slack_ns'] >= 0
                     assert physical['scope'] == 'registered_fixture_internal_only'
                     assert physical['clock_period_ns'] == 4.0
-                    if u['id'] == 'C21':
+                    if u['id'] in ('C21', 'C22'):
                         assert physical['explicit_global_clock_buffer']
                         assert '[Timing 38-242]' not in (ROOT / confirmation['console']).read_text()
                         timing = (ROOT / confirmation['timing']).read_text()
+                        if u['id'] == 'C22':
+                            assert physical['payload_logical_bits'] == 2344
+                            assert physical['lutram_luts'] > 0
+                            console = (ROOT / confirmation['console']).read_text()
+                            assert '[Synth 8-7186]' not in console
+                            assert '[Synth 8-7071]' not in console
                         assert 'checking no_clock (0)' in timing
                         assert 'checking unconstrained_internal_endpoints (0)' in timing
                     inputs = {
                         'C20': {'rtl/endpoint/ualink_upli_tx_credit.sv', 'verification/physical/upli_credit_probe.sv', 'scripts/ma_x3_upli_credit_ooc.tcl'},
-                        'C21': {'rtl/endpoint/ualink_upli_connect.sv', 'verification/physical/upli_connect_probe.sv', 'scripts/ma_x3_upli_connect_ooc.tcl'}}
+                        'C21': {'rtl/endpoint/ualink_upli_connect.sv', 'verification/physical/upli_connect_probe.sv', 'scripts/ma_x3_upli_connect_ooc.tcl'},
+                        'C22': {'rtl/endpoint/ualink_upli_connect.sv', 'rtl/endpoint/ualink_upli_tx_credit.sv', 'rtl/endpoint/ualink_upli_write_tx.sv', 'verification/physical/upli_write_probe.sv', 'scripts/ma_x3_upli_write_ooc.tcl'}}
                     assert {source['path'] for source in confirmation['sources']} == inputs[u['id']]
                     for source in confirmation['sources']:
                         assert hashlib.sha256((ROOT / source['path']).read_bytes()).hexdigest() == source['sha256'] == source['remote_sha256']

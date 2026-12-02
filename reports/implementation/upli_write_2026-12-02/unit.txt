@@ -1,0 +1,27 @@
+test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) ... ok
+test_detect_control_and_buffer_mutations (verification.tests.test_upli_write_tx.WriteTxTests.test_detect_control_and_buffer_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.796s
+
+OK
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+MUTATION DETECTED skip_credit_initialization : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED multi_beat_atomic : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:214: illegal multi-beat Atomic accepted
+MUTATION DETECTED late_reservation_withdrawal : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+MUTATION DETECTED ignore_response_reservation : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=1 seen=0 wanted=1
+MUTATION DETECTED drop_credit_after_local_fault : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:88: VC credit conservation bank=0
+MUTATION DETECTED partial_data_credit : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED missing_first_request : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:65: emission without full buffer/request
+MUTATION DETECTED enable_stalls_burst : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=0 seen=1 wanted=2
+MUTATION DETECTED release_before_handoff : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:138: sent buffer reused before handoff
+MUTATION DETECTED stale_prefetch : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=1 job=17
+MUTATION DETECTED ignore_control_parity : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:202: BE corruption not quarantined before issue
+MUTATION DETECTED hide_data_poison : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506

@@ -17,7 +17,7 @@
 | 标识与地址 | 项目tag8/addr64不是ReqTag11/ReqAddr57；端口、源/目的10bit身份、其他字段和tag命名空间须完整翻译，越界不得截断 | §2.7.4，pp49—50 |
 | 长度/字节位置 | 标准Read的DW长度、4B对齐、不跨256B与64B自然字节lane不同于紧凑工程流；如私有addr60/len8，工程一拍8B，UPLI须两个自然位置数据beat。不能直接用ceil(length/64)作为标准beat数 | §2.8，pp74—83 |
 | 拆分 | 工程Read/Write如需拆分/重组，发生在初始UPLI请求生成前，检查授权物理足迹，保留parent/child/错误身份；UPLI/TL内部不得擅自分解已成立的标准请求。Atomic语义未映射时拒绝，不拆成普通读写冒充 | §2.7.10/2.8，pp73—83 |
-| 写/原子发射 | 在标准Request发出前取得所有所需Request及OrigData信用、数据已冻结；Request与第一数据beat同周期，余下beat连续；私有COLLECT可以有停顿，标准发射不可照搬 | §2.6/2.7.8，pp44/71—72 |
+| 写/原子发射 | 在标准Request发出前取得所有所需Request及OrigData信用、数据已冻结；Request与第一数据beat同周期，余下beat在该port适用TDM周期连续（N1才是每物理周期）；私有COLLECT可以有停顿，标准发射不可照搬 | §2.6/2.7.8，pp44/71—72 |
 | 读响应 | 必须区分Multi-Beat连续模式与Single-Beat可乱offset/有间隙/交织模式；按tag+offset完整接收与检查后再适配为私有整响应。私有whole-response锁不约束线上UPLI | §2.7.8/2.7.9，pp71—73 |
 | 请求排序 | 按源/目的、VC和256B区域、所选严格排序/安全模式落实顺序；“最多128并发”不是允许任意改序。未实现模式不得宣称支持 | §2.7.9，pp72—73 |
 | UPLI信用 | 四个通道分别计beat，按port、Pool/四个VC计账；Num编码加1；InitDone在最后初始返信用后至少下一周期，发送方连续观察大于1周期确认，此后忽略其变化直到reset | §2.6，pp43—44 |
@@ -33,3 +33,5 @@
 Manageability1.0 §2.5（PDFp19）允许NMA内部与加速器的接口由实现定义；既有HIFM+私有CSR可作为这种内部访问基础，不要求重写驱动，但不自动满足NMA/Pod的外部标准接口/数据模型。Pod/Node管理由上层软件/固件集成；FPGA导出真实link、错误、资源/能力。Chiplet1.01 §4.11.2（PDFp43）明确协议RAS与芯粒附加RAS不是同一层，本板不声明Chiplet符合。Common2.0 §6.7（PDFp182）的INC支持组合、§8安全模式及§3 RAS均须按具体角色形成feature矩阵；不能以私有READ/WRITE/ADD64测试覆盖代替强制功能审查。
 
 C21方向连接许可、准备保持、reset间隔及故障合同见[连接控制](UPLI_CONNECTION_CONTRACT.md)。§4.3细化§2.7.8的连接前提，信用方向不能与beat资格混为一谈。
+
+Common2.0 §2.5 pp41—42的每port TDM周期约束、§2.7.7 pp69—70的OrigDataVC匹配及§2.8 pp80—82预定义Atomic单数据beat，落实在[C22发射合同](UPLI_WRITE_TX_CONTRACT.md)。本批仅N1/Port0，不宣称已实现多port发射或Atomic语义codec。

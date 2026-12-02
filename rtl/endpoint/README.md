@@ -49,3 +49,7 @@ response_hold的expect字段tag8/op16/length16，加META_W旁带；WRITE只收wr
 ## C21 连接控制
 
 `ualink_upli_connect.sv`按[连接合同](../../docs/interfaces/UPLI_CONNECTION_CONTRACT.md)实现Originator/Completer同域Req/Ack保持、reset后间隔及两个信用方向/双向beat的寄存许可。rx_prepared由真实接收资源owner给出并保持；不生成时钟、不清DDR副作用、不提供payload buffer或生产控制RAS。[验证报告](../../reports/implementation/C21_UPLI_CONNECTION_2026-12-02.md)。
+
+## C22 准备与发射
+
+`ualink_upli_write_tx.sv`：N1/Port0，已验证request_fields和自然位置data/BE输入，4×586bit含局部parity、单同步读/写、单槽独占C20 Request/Data信用银行，response_reserved与C21连接许可共同门禁；首Req/Data同拍、完整burst连续、SENT应答前不复用。缺拍等待owner watchdog，禁止ready直连UPLI。sent不是响应/DDR完成；[合同](../../docs/interfaces/UPLI_WRITE_TX_CONTRACT.md)及[报告](../../reports/implementation/C22_UPLI_WRITE_TX_2026-12-02.md)明确边界。

@@ -1,0 +1,62 @@
+test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) ...
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=32) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=128) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=32) ... FAIL
+  test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=128) ... FAIL
+test_detect_control_and_buffer_mutations (verification.tests.test_upli_write_tx.WriteTxTests.test_detect_control_and_buffer_mutations) ... ok
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=262',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
+       Time: 95085000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=7, width=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=262',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
+       Time: 95085000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=262',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
+       Time: 95085000  Scope: ualink_upli_write_tx_tb
+
+
+======================================================================
+FAIL: test_actual_connection_credit_buffer_and_burst (verification.tests.test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) (maximum=255, width=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_upli_write_tx.py", line 25, in test_actual_connection_credit_buffer_and_burst
+    self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('PASS UPLI_WRITE_TX completed=262',r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
+       Time: 95085000  Scope: ualink_upli_write_tx_tb
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.594s
+
+FAILED (failures=4)
+MUTATION DETECTED partial_data_credit : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED missing_first_request : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:65: emission without full buffer/request
+MUTATION DETECTED enable_stalls_burst : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=0 seen=1 wanted=2
+MUTATION DETECTED release_before_handoff : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:138: sent buffer reused before handoff
+MUTATION DETECTED stale_prefetch : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=1 job=17
+MUTATION DETECTED ignore_control_parity : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
+MUTATION DETECTED hide_data_poison : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506
