@@ -272,6 +272,20 @@
       "boundary": "reset_indicated_fault_local_ownership_not_link_up_or_HIFM_system",
       "runtime_evidence": "reports/implementation/optical_session_2026-12-02/confirmation.json",
       "physical_evidence": "reports/implementation/optical_session_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C28",
+      "name": "Actual HIFM diagnostic CSR and DDR read binding",
+      "coding": "STARTABLE",
+      "implementation": "HIFM_AXIL_C25_REAL_NOC_BD_AND_HOST_SERVICE_BINDING",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "scope": "engineering_leaf_only",
+      "boundary": "diagnostic_control_and_read_probe_no_capture_optical_job_ABI_or_standard_Core",
+      "contract": "docs/interfaces/HIFM_CONTROL_BINDING.md",
+      "evidence": "reports/implementation/C28_HIFM_CONTROL_BINDING_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/hifm_control_2026-12-02/confirmation.json",
+      "physical_evidence": "reports/implementation/hifm_control_2026-12-02/confirmation.json"
     }
   ]
 }

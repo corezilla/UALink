@@ -1,0 +1,76 @@
+{
+  "profile": "ma_x3_hifm_control_v1",
+  "hifm_version": "0.1.4",
+  "hifm_commit": "8b2ec9da8801435eccd9b38c3e7f55c7a84bebf4",
+  "diagnostic_id": 1430536775,
+  "diagnostic_version": 1,
+  "diagnostic_capabilities": 1,
+  "bar2_bytes": 1048576,
+  "bar2_axi_base": 2203318222848,
+  "diagnostic_offset": 16384,
+  "diagnostic_bytes": 4096,
+  "minimum_mmio_map_bytes": 20480,
+  "reserved_bar_regions": [
+    {
+      "name": "HIFM_original_CSR_and_msg",
+      "offset": 0,
+      "bytes": 8192,
+      "instantiated": false
+    },
+    {
+      "name": "UALink_job_ABI",
+      "offset": 8192,
+      "bytes": 8192,
+      "instantiated": false
+    },
+    {
+      "name": "MRMAC_control",
+      "offset": 65536,
+      "bytes": 65536,
+      "instantiated": false
+    },
+    {
+      "name": "GTM_control",
+      "offset": 262144,
+      "bytes": 262144,
+      "instantiated": false
+    }
+  ],
+  "ddr": {
+    "channel": "c2",
+    "reservation_bytes": 67108864,
+    "staged": {
+      "host_base": 8522825728,
+      "pl_base": 42882564096,
+      "bytes": 33554432,
+      "pl_read_implemented": true
+    },
+    "capture": {
+      "host_base": 8556380160,
+      "pl_base": 42916118528,
+      "bytes": 33554432,
+      "pl_write_implemented": false
+    },
+    "hardware_blocks_raw_host_dma": false,
+    "owner": "existing upper software, held across the entire operation and uncertain recovery"
+  },
+  "clock_hz": 100000000,
+  "read_axi": {
+    "data_bits": 512,
+    "address_bits": 64,
+    "id_bits": 4,
+    "max_burst_beats": 8
+  },
+  "probe_bytes": {
+    "minimum": 1,
+    "maximum": 256
+  },
+  "host_services": [
+    "HIFM Mmio",
+    "HIFM bounded_dma",
+    "existing caller resource owner guard"
+  ],
+  "standard_core_implemented": false,
+  "optical_path_in_this_build": false,
+  "whole_system_implementation": "NOT_RUN"
+}

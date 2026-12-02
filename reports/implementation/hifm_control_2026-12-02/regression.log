@@ -1,0 +1,28 @@
+test_actual_hifm_csr_dma_and_ownership (test_hifm_control_rtl.ControlRTLTests.test_actual_hifm_csr_dma_and_ownership) ... ok
+test_detect_address_owner_sum_and_early_result_mutations (test_hifm_control_rtl.ControlRTLTests.test_detect_address_owner_sum_and_early_result_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 63.836s
+
+OK
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 22:38:53 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/c28_tb/xsim_script.tcl
+# xsim {c28_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS HIFM_CONTROL probes=69 alignment_offsets=64 range_checks=4 actual_HIFM_AXIL_DMA error_and_quarantine=1
+$finish called at time : 145626 ns : File "/home/a7048/ualink-c28-20261202-r4/verification/tb/ualink_hifm_control_tb.sv" Line 136
+exit
+INFO: xsimkernel Simulation Memory Usage: 274180 KB (Peak: 335356 KB), Simulation CPU Usage: 1690 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 22:38:56 2026...
+MUTATION DETECTED stalled AR changed
+MUTATION DETECTED write addr=
+MUTATION DETECTED independent byte sum
+MUTATION DETECTED early result publication

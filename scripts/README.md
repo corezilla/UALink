@@ -29,3 +29,7 @@
 `ma_x3_hifm_prefetch_ooc.tcl <HIFM-root> <fresh-output-directory>`：真实HIFM读DMA与C25预取适配的250MHz注册边界物理检查；不是完整NoC/DDR/板卡签核，实际顶层须消费自身generated clock重新验证。
 
 `prepare_mrmac_phy.py <generated-exdes.sv> <fresh-output>`：从本次真实AMD供体生成可实例化的`ualink_mrmac_phy`，移除例程traffic/mux，显式导出384b native用户口、时钟与分开的用户/Core复位；保留原源/hash。`ma_x3_mrmac_phy_cosim.tcl <Narrow-example.xpr> <fresh-output> [full|fast]`：真实native端口接C12/字节oracle，无用户口force；只保留AMD GTM整数串行loopback桥。实现与范围见[C26](../reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md)。
+
+`ma_x3_hifm_control_bd.tcl <HIFM-root> <fresh-output>`：直接消费HIFM 0.1.4 clock/CIPS/NoC/DDR helpers，新增C28诊断控制端点及真实读DMA；不实例化旧业务。显式扩大BAR2、分配诊断窗口，保留原窗口/未来job与光口控制地址，增加NoC原生管理时钟读入口。实际validate/generate结果与完整实现分开，无光口或标准Core通过声明。
+
+`ma_x3_hifm_control_ooc.tcl <HIFM-root> <fresh-output>`：真实HIFM AXI-Lite/DMA+C25+C28+XPM reset，100MHz名义注册边界的内部setup/hold检查。既有实际管理频率由BD生成的IP传播，不能以OOC primary clock代替完整系统generated clock。

@@ -1,0 +1,44 @@
+create_bd_cell: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 5007.539 ; gain = 0.000 ; free physical = 123144 ; free virtual = 167029
+ print ce_sync_ext is false
+ print ce_sync_ext is false
+ERROR: [filemgmt 56-195] Reference 'fc4_channel_init' contains top file '/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/platform/vp1502/fc4_channel_init.v' of type SystemVerilog. This type is not allowed as the top file in the reference.
+ERROR: [BD 41-1690] Unable to resolve module-source based on inputs: fc4_channel_init
+ERROR: [BD 5-7] Error: running create_bd_cell  -type module -reference fc4_channel_init -name pl_reset .
+ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors.
+
+    while executing
+"create_bd_cell -type module -reference fc4_channel_init $cell"
+    ("foreach" body line 2)
+    invoked from within
+"foreach {cell local_clock} [list pl_reset $business host_reset $management] {
+        create_bd_cell -type module -reference fc4_channel_init $cell
+  ..."
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'MAX_BURST_LENGTH' with value '8'.
+INFO: [IP_Flow 19-7067] Note that bus interface 'CLK' has a fixed FREQ_HZ of '100000000'. This value will be respected whenever this IP is instantiated in IP Integrator.
+# set_property CONFIG.BUILD_ID 64'h$build [get_bd_cells control]
+ERROR: [IP_Flow 19-3452] Invalid long/float value '64'hb75b6055c71942d5' specified for parameter 'Build Id(BUILD_ID)' for BD Cell 'control'.
+INFO: [IP_Flow 19-3438] Customization errors found on 'control'. Restoring to previous valid configuration.
+ERROR: [BD 41-245] set_property error - Invalid long/float value '64'hb75b6055c71942d5' specified for parameter 'Build Id(BUILD_ID)' for BD Cell 'control'.
+Customization errors found on 'control'. Restoring to previous valid configuration.
+
+ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+    while executing
+"rdi::set_property CONFIG.BUILD_ID 64'hb75b6055c71942d5 /control"
+    invoked from within
+"set_property CONFIG.BUILD_ID 64'h$build [get_bd_cells control]"
+    (file "scripts/ma_x3_hifm_control_bd.tcl" line 53)
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 22:31:16 2026...
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+CRITICAL WARNING: [BD 41-1348] Reset pin /control/rst_n (associated clock /control/clk) is connected to asynchronous reset source /host_reset/initialized.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+ERROR: [BD 41-237] Bus Interface property FREQ_HZ does not match between /c2/S00_AXI(99999001) and /control/mem(100000000)
+ERROR: [BD 41-237] Bus Interface property FREQ_HZ does not match between /control/csr(100000000) and /host_access/M00_AXI(99999001)
+ERROR: [BD 41-238] Port/Pin property FREQ_HZ does not match between /control/clk(100000000) and /pl_clocks/clk_out2(99999001)
+validate_bd_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 6360.973 ; gain = 166.359 ; free physical = 118003 ; free virtual = 161918
+ERROR: [Common 17-39] 'validate_bd_design' failed due to earlier errors.
+
+    while executing
+"validate_bd_design -force"
+    (file "scripts/ma_x3_hifm_control_bd.tcl" line 84)
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 22:36:04 2026...

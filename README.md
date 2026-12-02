@@ -10,7 +10,7 @@
 
 交付边界：IP Core 独立；HIFM 基座不变，验证构建暂不实例化原业务。寄存器读写、PCIe/DMA、DDR/NoC 和驱动/访问库全部复用，只增加独立 CSR/DDR 区和 UALink 测试业务，见 [业务替换决定](docs/architecture/decisions/ADR_0002_HIFM_BASE_BUSINESS_REPLACEMENT.md)。外围配套 [FPGA 调试测试壳、既有 HIFM API 绑定、CLI 与自动测试](reports/ma_x3/SHELL_SOFTWARE_HARDWARE_DESIGN_2026-12-01.md)。已补齐软硬件设计和私有 ABI；真实壳 RTL/CLI 尚未实现，驱动沿用 HIFM，不另建。
 
-最新增量：[C27光口会话与buffer隔离](reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md)已完成真实XPM回归和局部物理时序验证；完整HIFM顶层CSR/DDR/光口绑定、系统STA和标准Core仍未完成。
+最新增量：[C28管理/DDR实际绑定](reports/implementation/C28_HIFM_CONTROL_BINDING_2026-12-02.md)完成独立诊断CSR、staged分区、真实HIFM服务及NoC读绑定，BD/NoC编译和控制叶子局部时序通过；[C27光口会话与buffer隔离](reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md)保留其已验证范围。真实光口控制、capture写入、完整job ABI、系统STA和标准Core仍未完成。
 
 图示：[OmniGraffle 统一架构与流程图册](docs/architecture/UALink_System_Architecture_and_Flows.graffle)，共 17 张画布；[PNG 预览与索引](docs/assets/README.md)。后续架构/流程图均维护原生可编辑文件。
 

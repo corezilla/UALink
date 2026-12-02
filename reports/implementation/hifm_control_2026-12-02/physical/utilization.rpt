@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 22:45:14 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : hifm_control_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|           Instance          |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| hifm_control_probe          |                (top) |       4198 |       3826 |     372 |    0 | 3004 |      7 |      2 |    0 |          0 |
+|   (hifm_control_probe)      |                (top) |          0 |          0 |       0 |    0 |  695 |      0 |      0 |    0 |          0 |
+|   dut                       |  ualink_hifm_control |       4198 |       3826 |     372 |    0 | 2309 |      7 |      2 |    0 |          0 |
+|     (dut)                   |  ualink_hifm_control |        285 |        285 |       0 |    0 |  475 |      0 |      0 |    0 |          0 |
+|     boundary                |        axil_register |        277 |        277 |       0 |    0 |  205 |      0 |      0 |    0 |          0 |
+|       axil_register_rd_inst |     axil_register_rd |        172 |        172 |       0 |    0 |   96 |      0 |      0 |    0 |          0 |
+|       axil_register_wr_inst |     axil_register_wr |        105 |        105 |       0 |    0 |  109 |      0 |      0 |    0 |          0 |
+|     prefetch                | ualink_hifm_prefetch |       3636 |       3264 |     372 |    0 | 1626 |      7 |      2 |    0 |          0 |
+|       (prefetch)            | ualink_hifm_prefetch |       1240 |        908 |     332 |    0 |  752 |      0 |      0 |    0 |          0 |
+|       reader                |           axi_dma_rd |       2399 |       2359 |      40 |    0 |  874 |      7 |      2 |    0 |          0 |
++-----------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

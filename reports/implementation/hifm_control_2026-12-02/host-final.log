@@ -1,0 +1,13 @@
+test_actual_hifm_dma_and_one_owner_across_whole_operation (test_control_probe.ProbeTests.test_actual_hifm_dma_and_one_owner_across_whole_operation) ... ok
+test_busy_wrong_image_invalid_range_never_write_buffer (test_control_probe.ProbeTests.test_busy_wrong_image_invalid_range_never_write_buffer) ... ok
+test_cli_reads_with_actual_hifm_mmio_helper_and_no_file_writes (test_control_probe.ProbeTests.test_cli_reads_with_actual_hifm_mmio_helper_and_no_file_writes) ... ok
+test_cli_rejects_legacy_aperture_before_device_open (test_control_probe.ProbeTests.test_cli_rejects_legacy_aperture_before_device_open) ... range exceeds the assigned window
+ok
+test_dma_error_and_readback_mismatch_never_submit (test_control_probe.ProbeTests.test_dma_error_and_readback_mismatch_never_submit) ... ok
+test_status_geometry_and_mapping_rejected (test_control_probe.ProbeTests.test_status_geometry_and_mapping_rejected) ... ok
+test_timeout_bad_result_or_post_submit_error_retains_owner_no_retry (test_control_probe.ProbeTests.test_timeout_bad_result_or_post_submit_error_retains_owner_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.555s
+
+OK

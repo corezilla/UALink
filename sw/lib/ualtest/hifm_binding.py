@@ -173,12 +173,12 @@ class DdrRegion:
     @property
     def uncertain(self):return self._uncertain
 
-    def _transfer(self,offset,length,payload=None):
+    def _transfer(self,offset,length,payload=None,*,_guard_held=False):
         validate_range(offset,length,self.bytes)
         if length>64*1024*1024:raise AbiError('HIFM debug service is limited to 64 MiB per call')
         step={'op':'dma_load' if payload is not None else 'dma_read','address':self.base+offset,'bytes':length}
         if payload is not None:step['_payload']=payload
-        with self.guard:
+        with (nullcontext() if _guard_held else self.guard):
             if self._uncertain:raise BindingUncertain('earlier DDR operation requires coordinated recovery')
             self._uncertain=True
             try:
@@ -196,3 +196,102 @@ class DdrRegion:
     def upload(self,offset,payload):
         if not isinstance(payload,(bytes,bytearray,memoryview)):raise AbiError('byte buffer required')
         data=bytes(payload);return self._transfer(offset,len(data),data)
+
+
+CONTROL_ID=0x55444247
+CONTROL_VERSION=1
+CONTROL_BAR_OFFSET=0x4000
+CONTROL_TX_HOST=0x1fc000000
+CONTROL_TX_PL=0x9fc000000
+CONTROL_REGION_BYTES=32*1024*1024
+
+
+def control_status(mmio,*,bar_offset,mapped_bytes,expected_build_id):
+    """Read C28 directly via the existing HIFM Mmio; not a coherent snapshot."""
+    _uint('bar_offset',bar_offset,32);_uint('mapped_bytes',mapped_bytes,32)
+    _uint('expected_build_id',expected_build_id,64,positive=True)
+    if bar_offset!=CONTROL_BAR_OFFSET:raise AbiError('C28 diagnostic bank must be at BAR2+0x4000')
+    validate_range(bar_offset,4096,mapped_bytes)
+    r=lambda offset:mmio.read32(bar_offset+offset)
+    pair=lambda offset:r(offset)|(r(offset+4)<<32)
+    if r(0)!=CONTROL_ID or r(4)!=CONTROL_VERSION or r(8)!=1:
+        raise AbiError('incompatible diagnostic ID/version/capability, not shell job ABI')
+    before=pair(0x68)
+    tx_host,tx_pl,tx_bytes,rx_bytes=pair(0x40),pair(0x48),r(0x50),r(0x54)
+    rx_host,rx_pl=pair(0x58),pair(0x60)
+    if (before!=expected_build_id or pair(0x68)!=expected_build_id or
+        (tx_host,tx_pl,tx_bytes,rx_bytes,rx_host,rx_pl)!=(CONTROL_TX_HOST,CONTROL_TX_PL,
+        CONTROL_REGION_BYTES,CONTROL_REGION_BYTES,CONTROL_TX_HOST+CONTROL_REGION_BYTES,
+        CONTROL_TX_PL+CONTROL_REGION_BYTES)):
+        raise AbiError('diagnostic build/resource map mismatch')
+    state=r(0xc)
+    if state not in (0,1,3,5):raise AbiError('invalid diagnostic ownership state')
+    return dict(scope='independent_C28_register_reads_not_atomic_snapshot',build_id=before,
+                state=state,owned=bool(state&1),result=bool(state&2),quarantined=bool(state&4),
+                staged_host_base=tx_host,staged_pl_base=tx_pl,staged_bytes=tx_bytes,
+                capture_host_base=rx_host,capture_pl_base=rx_pl,capture_bytes=rx_bytes,
+                capture_implemented=False,standard_core_implemented=False)
+
+
+class ControlProbe:
+    """Single-owner C28 DDR probe over HIFM Mmio + DdrRegion services.
+
+    The caller's resource owner persists across uncertainty; a context lock alone
+    is not a DMA lease. This object never clears/retries an uncertain operation.
+    """
+    def __init__(self,mmio,region,*,mapped_bytes,expected_build_id,timeout=2):
+        if not isinstance(region,DdrRegion):raise AbiError('existing HIFM DdrRegion binding required')
+        if region.base!=CONTROL_TX_HOST or region.bytes!=CONTROL_REGION_BYTES:
+            raise AbiError('C28 requires its exact assigned staged region')
+        _uint('mapped_bytes',mapped_bytes,32)
+        _uint('expected_build_id',expected_build_id,64,positive=True)
+        validate_range(CONTROL_BAR_OFFSET,4096,mapped_bytes)
+        self.mmio,self.region,self.mapped_bytes=mmio,region,mapped_bytes
+        self.build_id,self.timeout=expected_build_id,_timeout(timeout)
+        self._uncertain=False
+
+    @property
+    def uncertain(self):return self._uncertain or self.region.uncertain
+
+    def probe(self,offset,payload,*,sequence):
+        _uint('offset',offset,64);_uint('sequence',sequence,32)
+        if not isinstance(payload,(bytes,bytearray,memoryview)):raise AbiError('byte buffer required')
+        payload=bytes(payload)
+        if not 1<=len(payload)<=256:raise AbiError('C28 probe requires 1..256 bytes')
+        validate_range(offset,len(payload),CONTROL_REGION_BYTES)
+        m,b=self.mmio,CONTROL_BAR_OFFSET
+        with self.region.guard:
+            if self.uncertain:raise BindingUncertain('owner must recover prior uncertain operation, no retry')
+            status=control_status(m,bar_offset=b,mapped_bytes=self.mapped_bytes,expected_build_id=self.build_id)
+            if status['owned']:raise BindingBusy('diagnostic hardware still owns buffer/result')
+            # Before any DMA: exceptions may follow a side effect even with no return.
+            self._uncertain=True
+            try:
+                self.region._transfer(offset,len(payload),payload,_guard_held=True)
+                readback=self.region._transfer(offset,len(payload),_guard_held=True)
+                if readback!=payload:raise BindingUncertain('host DDR readback mismatch; preserve owner')
+                for address,value in ((0x10,offset&0xffffffff),(0x14,offset>>32),
+                                      (0x18,len(payload)),(0x1c,sequence)):
+                    m.write32(b+address,value)
+                m.write32(b+0x20,1)
+                deadline=time.monotonic()+self.timeout
+                while True:
+                    state=m.read32(b+0xc)
+                    if state==3:break
+                    if state not in (0,1):raise BindingUncertain('hardware quarantine/invalid state; preserve owner')
+                    if time.monotonic()>=deadline:raise BindingUncertain('probe timeout; not cancelled/retried')
+                    time.sleep(.0001)
+                got_sequence,error,count,checksum=(m.read32(b+x) for x in (0x24,0x28,0x2c,0x30))
+                if got_sequence!=sequence or error or count!=len(payload) or checksum!=sum(payload):
+                    raise BindingUncertain('probe sequence/error/count/byte sum mismatch; result remains owned')
+                # Revalidate actual image before consuming a result; no Core/remote-completion claim.
+                control_status(m,bar_offset=b,mapped_bytes=self.mapped_bytes,expected_build_id=self.build_id)
+                m.write32(b+0x20,2)
+                if m.read32(b+0xc)!=0:raise BindingUncertain('result consume did not release local owner')
+                self._uncertain=False
+                return dict(scope='local_DDR_read_probe_byte_sum_only',sequence=sequence,bytes=count,
+                            checksum=checksum,host_readback_verified_bytes=len(payload),
+                            pl_byte_sum_match=True,standard_core_tested=False)
+            except Exception as exc:
+                if isinstance(exc,BindingUncertain):raise
+                raise BindingUncertain('HIFM control/DMA operation failed; no retry or implicit release') from exc

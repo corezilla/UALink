@@ -2,7 +2,7 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.5 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.6 |
 | Status / Date | Draft / 2026-12-02 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
@@ -100,3 +100,5 @@ Fullreview修订：工程操作/紧凑字节/tag见P1接口§7；ABI候选v0.4�
 Common2.0的相关UPLI/TL条款作为本轮研究及叶子实现依据；200G1.0的DL/PL仅版本限定研究，不与Common2.0直接拼接成完整2.0。私有valid/ready、紧凑字节、tag/length与标准UPLI之间存在信用、同拍/连续数据、自然字节lane/对齐、响应去交织和身份映射，不能直接接线。两级信用与Core存储保护详见[标准边界合同](../interfaces/UPLI_STANDARD_BOUNDARY.md)。模块/host/RAS角色分配在同一合同中统一，既有HIFM基座和上层恢复边界保持。
 
 本轮[fullreview](../reviews/normative-design-20261202/01-findings.md)修订设计，下一批只实现[单port单通道UPLI发送信用叶子](../interfaces/UPLI_TX_CREDIT_CONTRACT.md)，不等待厂家新资料；完整连接FSM、跨通道发射、codec、保护及DL/PL仍单独闭合。原图册为逻辑模块分解，不能把其线条当标准信号/时序图，本轮未新画或改变连线。
+
+C28实际管理/DDR构建采用[资源表](../../fpga/targets/ma_x3/hifm_control_binding.json)与[诊断绑定](../interfaces/HIFM_CONTROL_BINDING.md)：诊断银行+0x4000、完整job ABI窗口仅预留+0x2000；C28不公布完整shell身份。分区为c2最后64MiB，host/PL地址分开，capture尚未写入。此构建不实例化原业务，生产Core/光口绑定仍按门禁逐级开放。

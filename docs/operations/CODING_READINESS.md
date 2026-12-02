@@ -68,3 +68,5 @@ C26按[MRMAC原生wrapper合同](../interfaces/MRMAC_NATIVE_PHY_WRAPPER.md)开�
 用户已按[ADR-0004](../architecture/decisions/ADR_0004_PROTOCOL_BASELINE_2_0.md)选定2.0；DL/PL2.0正文未齐的协议部分等待，禁止实现1.0后冒称2.0。HIFM/光口/通用buffer和已冻结独立Common2.0模块的绑定继续推进。
 
 C27按[光口会话/buffer合同](../interfaces/OPTICAL_SESSION_OWNERSHIP.md)开放carrier局部隔离：复用HIFM FIFO和C12、PHY loss停止新接管、保持已承诺引用/offer、真实用户reset取消后的unknown不自动重放；协调reset由系统owner负责。本批同时修订C11复位到普通使能路径。整系统地址/DDR保护、管理快照/时钟监测和正式协议仍为独立门禁。
+
+C28按[实际管理/DDR合同](../interfaces/HIFM_CONTROL_BINDING.md)开放独立diagnostic CSR、静态staged范围、真实HIFM服务和NoC读绑定；扩BAR仅限UALink构建配置。当前100MHz名义功能bringup并继承IP实际频率，XPM reset同步普通控制。该诊断身份不是完整job ABI，capture/光口/标准Core均未开放；host原始DMA入口保护由实际上层owner负责。

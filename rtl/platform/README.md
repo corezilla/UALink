@@ -17,3 +17,5 @@ WORD_BYTES=64时RTL声明的状态/地址/足迹/片段寄存合计约348bit，�
 C11整帧buffer/真实XPM与C12双向MRMAC调试用户口组合见[帧合同](../../docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md)及[数据通路合同](../../docs/interfaces/MRMAC_DEBUG_DATAPATH.md)。不包含MAC/GT或Core封装，诊断端口分域且不是管理快照。
 
 `ualink_hifm_prefetch`复用HIFM现有`axi_dma_rd`，按[冻结合同](../../docs/interfaces/HIFM_DDR_PREFETCH.md)完整预取并持有1..256B紧凑payload。HIFM依赖文件不复制入本仓库；源码版本/SHA和真实DDR oracle在C25测试中核验。必须完整冻结、消费DMA终态后才发布，不能把它当标准UPLI自然lane或远端完成。
+
+`ualink_hifm_control.sv`及纯接线`ualink_hifm_control_bd.v`为C28：复用HIFM axil_register/axi_dma_rd、C25与真实XPM同步reset，独立诊断CSR和DDR read-probe；不是完整shell ABI、光口或标准Core。固定DDR分区、caller owner及结果消费语义见[合同](../../docs/interfaces/HIFM_CONTROL_BINDING.md)。

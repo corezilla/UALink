@@ -21,3 +21,5 @@ PYTHONPATH=sw/lib python3 -c 'from ualtest import decode_descriptor'
 `ualtest/result_validation.py`与`python -m ualtest inspect-result`校核归档结果的计数/首错/计时语义；见[合同](../../docs/interfaces/OFFLINE_RESULT_VALIDATION.md)。文件检查成功不会将FAIL/UNKNOWN转成PASS，工作流完整性始终未建立。
 
 `ualtest/hifm_binding.py`为既有HIFM服务之上的GroupWindow/DdrRegion适配，入口和约束见[薄绑定合同](../../docs/interfaces/HIFM_DEBUG_THIN_BINDING.md)。需要实际构建资源与既有独占上下文；不产生新的设备访问实现或真板通过结论。
+
+C28在同一`hifm_binding.py`增加`control_status`和`ControlProbe`，直接访问当前诊断银行，复用HIFM Mmio/DMA及调用方owner。旧GroupWindow只适用于其冻结的旧portal协议，不能用于HIFM 0.1.4板级scanner访问新诊断银行。诊断与shell job ABI分开识别，详见[实际管理/DDR绑定](../../docs/interfaces/HIFM_CONTROL_BINDING.md)。`control-status`是显式设备只读CLI；bulk写入/probe API必须在上层持有真实owner时调用，异常后不自动重试/解占用。文件fixture上的实际HIFM服务测试不代表真板成功。

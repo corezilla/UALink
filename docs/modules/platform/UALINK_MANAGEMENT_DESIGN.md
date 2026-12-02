@@ -102,3 +102,5 @@ v0.4核心域计数在core时钟同一沿冻结；跨域快照只提供各域一
 ## C19规范正文复核修订（2026-12-02）
 
 私有8KiB ABI只承载本项目测试/诊断，不等同Manageability1.0的外部NMA/Pod接口。依其§2.5（PDFp19），NMA到加速器内部接口由实现定义，继续复用HIFM；Node/Pod的软件/固件负责外部标准数据模型和管理协议。FPGA提供真实链路/错误/能力及必要硬件隔离，不能把UPLI/链路reset当作已接受DDR访问取消。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
+
+C28实际诊断增量：独立UDBG银行、真实HIFM AXI-Lite/DMA及结果保持语义见[管理/DDR绑定合同](../../interfaces/HIFM_CONTROL_BINDING.md)。该银行位于BAR2+0x4000，完整job ABI仅预留+0x2000/8KiB，不把诊断ID当作完整shell ID。直接复用Mmio，旧GroupWindow不用于当前HIFM板级scanner。门禁、实际工具结果与完整系统未运行项按C28报告记录。

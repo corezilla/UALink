@@ -51,13 +51,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -122,6 +122,46 @@ def check():
                 assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
                 assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
                 assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+            elif u['id'] == 'C28':
+                assert u['boundary'] == 'diagnostic_control_and_read_probe_no_capture_optical_job_ABI_or_standard_Core'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                assert confirmation['physical_acceptance'] == u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD'
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['remote_source_sha256'].items():
+                    assert confirmation['source_sha256'][path] == sha
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                assert confirmation['clock_ns'] == 10.0
+                result = (ROOT / confirmation['result']).read_text()
+                assert 'SCOPE=registered_control_leaf_not_full_HIFM_system' in result
+                for kind, key in [('max','setup_slack_ns'),('min','hold_slack_ns')]:
+                    assert float(re.search(r'^'+kind+r' SLACK=([-0-9.]+)$',result,re.M)[1]) == confirmation[key]
+                timing = (ROOT / confirmation['timing']).read_text()
+                assert 'checking no_clock (0)' in timing and 'checking unconstrained_internal_endpoints (0)' in timing
+                console = (ROOT / confirmation['board_console']).read_text()
+                assert 'NoC Compiler Finished Successfully' in console
+                assert 'UALINK_HIFM_CONTROL_BD_VALIDATED_GENERATED_NOT_IMPLEMENTED' in console
+                assert 'ERROR:' not in console
+                audit = (ROOT / confirmation['board_audit']).read_text()
+                assert 'CONNECTED control/mem c2/S00_AXI' in audit
+                assert 'control/clk FREQ_HZ=99999001' in audit
+                profile = read('fpga/targets/ma_x3/hifm_control_binding.json')
+                assert profile['diagnostic_id'] == 0x55444247 and profile['bar2_bytes'] == 1<<20
+                assert profile['bar2_axi_base'] == 0x20100000000
+                assert profile['diagnostic_offset'] == 0x4000 and profile['diagnostic_bytes'] == 4096
+                tx, rx = profile['ddr']['staged'], profile['ddr']['capture']
+                assert tx['host_base'] == 0x1fc000000 and tx['pl_base'] == 0x9fc000000
+                assert tx['bytes'] == rx['bytes'] == 32*1024*1024
+                assert rx['host_base'] == tx['host_base']+tx['bytes'] and rx['pl_base'] == tx['pl_base']+tx['bytes']
+                assert rx['host_base']+rx['bytes'] == 8*1024**3
+                spans = [(x['offset'],x['offset']+x['bytes']) for x in profile['reserved_bar_regions']]
+                spans.append((0x4000,0x5000));spans.sort()
+                assert all(a[1]<=b[0] for a,b in zip(spans,spans[1:])) and spans[-1][1]<=profile['bar2_bytes']
+                assert not rx['pl_write_implemented'] and not profile['standard_core_implemented']
             elif u['id'] == 'C27':
                 assert u['boundary'] == 'reset_indicated_fault_local_ownership_not_link_up_or_HIFM_system'
                 assert (ROOT / u['contract']).exists()
