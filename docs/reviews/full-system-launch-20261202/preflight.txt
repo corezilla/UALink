@@ -1,0 +1,21 @@
+TOOL=2025.2 PROJECT=/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/DATA/full-system-base/project/fc4_noc_context.xpr TOP=fc4_noc_context_wrapper
+SCOPE=necessary_integration_checks_only; SYNTH=NOT_STARTED ROUTE=NOT_STARTED
+CELL=/c2 TYPE=ip
+CELL=/c3 TYPE=ip
+CELL=/cips TYPE=ip
+CELL=/core TYPE=ip
+CELL=/cpm_noc TYPE=ip
+CELL=/dma_const_12_0 TYPE=ip
+CELL=/dma_const_1_0 TYPE=ip
+CELL=/dma_const_1_1 TYPE=ip
+CELL=/dma_const_3_0 TYPE=ip
+CELL=/host_access TYPE=ip
+CELL=/host_reset TYPE=ip
+CELL=/pl_clocks TYPE=ip
+CELL=/pl_reset TYPE=ip
+CELL=/result_access TYPE=ip
+MODULE=/core REF=fc4_external_channels
+MODULE=/host_reset REF=fc4_channel_init
+MODULE=/pl_reset REF=fc4_channel_init
+FAILURES=NO_UALINK_MODULE_IN_FULL_PLATFORM_BD NO_INSTANTIATED_MRMAC NO_INSTANTIATED_GTM
+RESULT=BLOCKED_INCOMPLETE_TOP
