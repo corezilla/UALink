@@ -12,7 +12,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 
 | 对象 | 尚缺实现 | 现在需要的输入/冻结出口 |
 |---|---|---|
-| 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：本地已下载200G1.0完整正文；由本项目继续确定目标版本/实现范围、研读勘误并形成逐字段条款表与独立向量，2.0正文获取状态见规范下载清单；不把对象序列化做成私有“UALink” |
+| 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：本地已下载200G1.0、Common2.0等完整正文；由本项目继续确定目标版本/实现范围、研读勘误并形成逐字段条款表与独立向量，200G DL/PL2.0正文获取状态见规范下载清单；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
 | 光口 | 真实MRMAC/GTM与C11帧buffer联接、MAC寄存器初始化、板级GT/时钟/模块控制、完整诊断与单板/双板闭环 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；仍缺模块/通道/pin/refclk/Si5341映射与正式Core承载；顶层直接复用HIFM，不能常量ready或自选隧道 |
 | HIFM寄存器/DDR绑定 | 新字段接真实管理分发、buffer分区/保护、payload硬件拆分/重组、prefetch/target仲裁、返回路由/真正可见性 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
@@ -22,13 +22,13 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 
 ## 本轮核对所得的实际依赖
 
-2026-12-02已从官方直接下载200G1.0完整规范，原PDF只保存在本地references/specs/local，253页且校验通过；[规范下载清单](../../references/specs/download_manifest.json)记录来源/hash及五个其他版本的获取状态。Common2.0、200G DL/PL2.0等入口有下载表单，正文尚未取得；未代填身份或提交表单。已有1.0正文可继续开展研究，不能再把“完全没有规范正文”列为外部阻塞；条款映射、目标版本/实现范围及独立验证向量仍由本项目落实。
+2026-12-02本地已保存四份官方完整规范：200G1.0（253页）、Common2.0（249页）、Chiplet1.01（51页）、Manageability1.0（71页）。原PDF只保存在references/specs/local；[规范下载清单](../../references/specs/download_manifest.json)记录来源/hash。用户确认评估协议后五个官方表单均已提交；128G DL/PL1.0及200G DL/PL2.0只返回已收到申请、稍后联系，尚无PDF链接，不伪称正文已取得。条款映射、目标版本/实现范围及独立验证向量仍由本项目落实，不能再把“完全没有规范正文”列为外部阻塞，也不能把1.0与2.0无依据混用。
 
 已有HIFM源码可确认真实管理请求为group/instance/offset/count/data，fc4_axi_noc_port提供512bit AXI边界，已有fc4_replay.Mmio读写和DMA工具可复用。这是当前工作树的接口证据；MA-X3可构建顶层按用户确认直接复用HIFM，不再要求重新提供。新增地址/全局同步/可见性仍按实际使用处绑定；HIFM工具README本身仍标物理BAR/驱动/DDR地址待绑定。来源指纹见 [implementation_dependencies.json](implementation_dependencies.json)。未修改HIFM。
 
 本项目继续落实的工作及必要平台输入：
 
-1. 本项目研读已下载的UALink200G1.0正文，确定目标版本/实现范围并形成条款/向量依据；需2.0功能时继续按官方渠道取得对应正文，不要求余工提供协议规范。
+1. 本项目研读已下载的UALink200G1.0、Common2.0等正文，确定目标版本/实现范围并形成条款/向量依据；需2.0功能时继续按官方渠道取得对应正文，不要求余工提供协议规范。
 2. 光口增量连接（模块、通道、pin/refclk、Si5341、FEC/对端约束）；100G MRMAC配置/许可/用户口已有本地证据，MA-X3顶层/构建/基础约束直接复用HIFM。
 3. 本项目在既有HIFM版本上落实UALink管理分组/DDR子区/端口与ID分配、消费可见性/同步API合同；不要求重复交付或验证HIFM基础工程。
 

@@ -126,10 +126,18 @@
     "checked_date": "2026-12-02",
     "scope": "local working tree only; original PDFs excluded from git",
     "available_versions": [
-      "UALink_200 Rev 1.0 Evaluation Copy"
+      "UALink_200 Rev 1.0",
+      "UALink Common 2.0",
+      "UALink Chiplet 1.01",
+      "UALink Manageability 1.0"
     ],
     "manifest": "references/specs/download_manifest.json",
-    "latest_2_0_bodies": "DOWNLOAD_FORMS_PRESENT_NOT_DOWNLOADED",
-    "clause_mapping_and_implementation_scope": "NOT_COMPLETED"
+    "latest_2_0_bodies": "COMMON_2_0_AVAILABLE; 200G_DL_PL_2_0_REQUEST_ACCEPTED_NO_PDF_LINK",
+    "clause_mapping_and_implementation_scope": "NOT_COMPLETED",
+    "pending_versions": [
+      "UALink 128G DL/PL 1.0",
+      "UALink 200G DL/PL 2.0"
+    ],
+    "five_forms_submitted_with_user_confirmation": true
   }
 }

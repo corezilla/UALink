@@ -19,13 +19,64 @@
         "cover rendered and visually inspected"
       ],
       "uploaded_to_git": false
+    },
+    {
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/04/UALink_Common_Specification_v2.0_Final_evaluationcopy-1.pdf",
+      "local_path": "references/specs/local/UALink_Common_Specification_v2.0_Final_evaluationcopy-1.pdf",
+      "bytes": 10699046,
+      "sha256": "d1431f080621c46b2df9b34bbeb2b7fe7bdc95b14785e717e17687fe37fcc8e6",
+      "pages": 249,
+      "title": "UALink Common 2.0",
+      "copy": "Official evaluation download; cover version verified",
+      "status": "DOWNLOADED_AND_VALIDATED",
+      "validation": [
+        "PDF magic",
+        "all pages parsed",
+        "cover version text",
+        "cover rendered and visually inspected"
+      ],
+      "uploaded_to_git": false
+    },
+    {
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/05/UALink-Chiplet-Specification_v1.01_Final_evaluationcopy-1.pdf",
+      "local_path": "references/specs/local/UALink-Chiplet-Specification_v1.01_Final_evaluationcopy-1.pdf",
+      "bytes": 1034768,
+      "sha256": "8573bba0b5700cb57cf005fd79fe7cf07fc26e4946153d7b2cd7ede0b8f32086",
+      "pages": 51,
+      "title": "UALink Chiplet 1.01",
+      "copy": "Official evaluation download; cover version verified",
+      "status": "DOWNLOADED_AND_VALIDATED",
+      "validation": [
+        "PDF magic",
+        "all pages parsed",
+        "cover version text",
+        "cover rendered and visually inspected"
+      ],
+      "uploaded_to_git": false
+    },
+    {
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/04/UALink-Manageability-Specification-v1.0_Final_evaluationcopy.pdf",
+      "local_path": "references/specs/local/UALink-Manageability-Specification-v1.0_Final_evaluationcopy.pdf",
+      "bytes": 4970944,
+      "sha256": "deeaa73c2686f498e8c304c57a5990065ab97be780fa4aa9884c94469586c559",
+      "pages": 71,
+      "title": "UALink Manageability 1.0",
+      "copy": "Official evaluation download; cover version verified",
+      "status": "DOWNLOADED_AND_VALIDATED",
+      "validation": [
+        "PDF magic",
+        "all pages parsed",
+        "cover version text",
+        "cover rendered and visually inspected"
+      ],
+      "uploaded_to_git": false
     }
   ],
   "other_versions": [
     {
       "title": "UALink Common 2.0",
       "page_url": "https://ualinkconsortium.org/specification/ualink-common-2-0-specification/",
-      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "status": "DOWNLOADED_AND_VALIDATED",
       "required_fields": [
         "First Name",
         "Last Name",
@@ -33,14 +84,20 @@
         "Email",
         "Consent"
       ],
-      "public_direct_spec_pdf_link_found": false,
-      "form_submitted": false,
-      "local_page_snapshot": "local/ualink-common-2-0-specification.html"
+      "public_direct_spec_pdf_link_found": true,
+      "form_submitted": true,
+      "local_page_snapshot": "local/ualink-common-2-0-specification.html",
+      "evaluation_agreement_accepted": true,
+      "user_confirmation_received": true,
+      "submission_date": "2026-12-02",
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/04/UALink_Common_Specification_v2.0_Final_evaluationcopy-1.pdf",
+      "local_path": "references/specs/local/UALink_Common_Specification_v2.0_Final_evaluationcopy-1.pdf",
+      "official_form_result": "redirected_to_pdf"
     },
     {
       "title": "UALink 128G DL/PL 1.0",
       "page_url": "https://ualinkconsortium.org/specification/ualink-128g-data-link-and-physical-layers-1-0-specification/",
-      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "status": "REQUEST_ACCEPTED_NO_PDF_LINK",
       "required_fields": [
         "First Name",
         "Last Name",
@@ -49,13 +106,17 @@
         "Consent"
       ],
       "public_direct_spec_pdf_link_found": false,
-      "form_submitted": false,
-      "local_page_snapshot": "local/ualink-128g-data-link-and-physical-layers-1-0-specification.html"
+      "form_submitted": true,
+      "local_page_snapshot": "local/ualink-128g-data-link-and-physical-layers-1-0-specification.html",
+      "evaluation_agreement_accepted": true,
+      "user_confirmation_received": true,
+      "submission_date": "2026-12-02",
+      "official_form_result": "Thanks for contacting us! We will get in touch with you shortly."
     },
     {
       "title": "UALink 200G DL/PL 2.0",
       "page_url": "https://ualinkconsortium.org/specification/ualink-data-link-and-physical-layers-2-0-specification/",
-      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "status": "REQUEST_ACCEPTED_NO_PDF_LINK",
       "required_fields": [
         "First Name",
         "Last Name",
@@ -64,13 +125,17 @@
         "Consent"
       ],
       "public_direct_spec_pdf_link_found": false,
-      "form_submitted": false,
-      "local_page_snapshot": "local/ualink-data-link-and-physical-layers-2-0-specification.html"
+      "form_submitted": true,
+      "local_page_snapshot": "local/ualink-data-link-and-physical-layers-2-0-specification.html",
+      "evaluation_agreement_accepted": true,
+      "user_confirmation_received": true,
+      "submission_date": "2026-12-02",
+      "official_form_result": "Thanks for contacting us! We will get in touch with you shortly."
     },
     {
       "title": "UALink Chiplet 1.01",
       "page_url": "https://ualinkconsortium.org/specification/ualink-chiplet-1-0-specification/",
-      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "status": "DOWNLOADED_AND_VALIDATED",
       "required_fields": [
         "First Name",
         "Last Name",
@@ -78,14 +143,20 @@
         "Email",
         "Consent"
       ],
-      "public_direct_spec_pdf_link_found": false,
-      "form_submitted": false,
-      "local_page_snapshot": "local/ualink-chiplet-1-0-specification.html"
+      "public_direct_spec_pdf_link_found": true,
+      "form_submitted": true,
+      "local_page_snapshot": "local/ualink-chiplet-1-0-specification.html",
+      "evaluation_agreement_accepted": true,
+      "user_confirmation_received": true,
+      "submission_date": "2026-12-02",
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/05/UALink-Chiplet-Specification_v1.01_Final_evaluationcopy-1.pdf",
+      "local_path": "references/specs/local/UALink-Chiplet-Specification_v1.01_Final_evaluationcopy-1.pdf",
+      "official_form_result": "redirected_to_pdf"
     },
     {
       "title": "UALink Manageability 1.0",
       "page_url": "https://ualinkconsortium.org/specification/ualink-manageability-1-0-specification/",
-      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "status": "DOWNLOADED_AND_VALIDATED",
       "required_fields": [
         "First Name",
         "Last Name",
@@ -93,9 +164,15 @@
         "Email",
         "Consent"
       ],
-      "public_direct_spec_pdf_link_found": false,
-      "form_submitted": false,
-      "local_page_snapshot": "local/ualink-manageability-1-0-specification.html"
+      "public_direct_spec_pdf_link_found": true,
+      "form_submitted": true,
+      "local_page_snapshot": "local/ualink-manageability-1-0-specification.html",
+      "evaluation_agreement_accepted": true,
+      "user_confirmation_received": true,
+      "submission_date": "2026-12-02",
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2026/04/UALink-Manageability-Specification-v1.0_Final_evaluationcopy.pdf",
+      "local_path": "references/specs/local/UALink-Manageability-Specification-v1.0_Final_evaluationcopy.pdf",
+      "official_form_result": "redirected_to_pdf"
     }
   ]
 }
