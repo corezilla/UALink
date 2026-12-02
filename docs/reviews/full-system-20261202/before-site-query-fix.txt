@@ -1,0 +1,203 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 14:31:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/a7048/ualink-full-system-pin-probe-20261202.tcl
+# if {$argc!=1} {error "usage: <fresh-output-directory>"}
+# set out [file normalize [lindex $argv 0]]
+# if {[file exists $out]} {error "fresh output required"}
+# file mkdir $out
+# create_project -in_memory -part xcvp1502-vsva2785-2MHP-e-S
+# set seed [open [file join $out pin_probe.v] w]
+# puts $seed {module pin_probe(input clk,d,output reg q);always @(posedge clk)q<=d;endmodule}
+# close $seed
+# read_verilog [file join $out pin_probe.v]
+# synth_design -top pin_probe -part xcvp1502-vsva2785-2MHP-e-S -mode out_of_context
+Command: synth_design -top pin_probe -part xcvp1502-vsva2785-2MHP-e-S -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvp1502'
+validate_noc  -part xcvp1502-vsva2785-2MHP-e-S -no_compile
+INFO: [Vivado 12-29114] Run validate_noc command, to invoke NoC compiler, catch the DRC at design entry & populate the project level NoC view
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1881.328 ; gain = 282.672 ; free physical = 152249 ; free virtual = 190997
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1966.297 ; gain = 367.641 ; free physical = 152094 ; free virtual = 190843
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1978.172 ; gain = 379.516 ; free physical = 152093 ; free virtual = 190841
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1978.172 ; gain = 379.516 ; free physical = 152093 ; free virtual = 190841
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1978.180 ; gain = 0.000 ; free physical = 152253 ; free virtual = 191001
+synth_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 1978.180 ; gain = 379.523 ; free physical = 152260 ; free virtual = 191008
+validate_noc: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 1978.180 ; gain = 379.523 ; free physical = 152260 ; free virtual = 191008
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1978.207 ; gain = 0.027 ; free physical = 152031 ; free virtual = 190779
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'pin_probe' [/home/a7048/ualink-full-system-pin-probe-20261202-r2/pin_probe.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'pin_probe' (0#1) [/home/a7048/ualink-full-system-pin-probe-20261202-r2/pin_probe.v:1]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2007.172 ; gain = 28.992 ; free physical = 151999 ; free virtual = 190748
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2024.984 ; gain = 46.805 ; free physical = 151927 ; free virtual = 190675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvp1502-vsva2785-2MHP-e-S
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2033.891 ; gain = 55.711 ; free physical = 151926 ; free virtual = 190675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2042.797 ; gain = 64.617 ; free physical = 151938 ; free virtual = 190688
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics
+---------------------------------------------------------------------------------
+Detailed RTL Component Info :
++---Registers :
+	                1 Bit    Registers := 1
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 7440 (col length:155)
+BRAMs: 5082 (col length: RAMB18 312 RAMB36 156)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150363 ; free virtual = 189112
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150363 ; free virtual = 189112
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11322] No global retiming is needed without any clock constraint
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150363 ; free virtual = 189112
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11322] No global retiming is needed without any clock constraint
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes:
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage:
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |FDRE |     1|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.406 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3500.414 ; gain = 1522.227 ; free physical = 150408 ; free virtual = 189158
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3506.344 ; gain = 0.000 ; free physical = 150492 ; free virtual = 189242
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 0 insts (0 INI), 0 paths (0 INI). After Merge: 0 insts (0 INI), 0 paths (0 INI). 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 4 insts (0 INI), 2 paths (0 INI). 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3877.602 ; gain = 0.000 ; free physical = 150166 ; free virtual = 188915
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 471c0266
+INFO: [Common 17-83] Releasing license: Synthesis
+18 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:48 ; elapsed = 00:00:43 . Memory (MB): peak = 3877.637 ; gain = 2278.980 ; free physical = 150180 ; free virtual = 188929
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3059.137; main = 3059.137; forked = 277.571
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4487.043; main = 3877.605; forked = 986.633
+# set fd [open [file join $out pins.tsv] w]
+# puts $fd "pin\tpin_func\tbank\tsite"
+# foreach name {M8 M9 C5 D5 A6 B6 C7 D7 A8 B8 F6 G6 F8 G8 D9 E9 F10 G10 M37 M38 M33 L33 M32 M31 M36 L35 L32} {
+#  set p [get_package_pins -quiet $name]
+#  if {[llength $p]!=1} {error "missing package pin $name"}
+#  set values [list $name]
+#  foreach prop {PIN_FUNC BANK SITE} {lappend values [get_property $prop $p]}
+#  puts $fd [join $values \t]
+# }
+ERROR: [Common 17-54] The object 'package_pin' does not have a property 'SITE'.
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 14:31:55 2026...

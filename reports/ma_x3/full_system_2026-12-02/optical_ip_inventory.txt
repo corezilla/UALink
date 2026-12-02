@@ -1,0 +1,9 @@
+mrmac_100g_gtm	xilinx.com:ip:mrmac:3.2
+mrmac_100g_gtm_axis_clk_wiz_0	xilinx.com:ip:clk_wizard:1.0
+mrmac_100g_gtm_cips_axi_gpio_debug_0	xilinx.com:ip:axi_gpio:2.0
+mrmac_100g_gtm_cips_axi_gpio_gt_prbs_comm_ctl_0	xilinx.com:ip:axi_gpio:2.0
+mrmac_100g_gtm_cips_axi_gpio_prbs_ctl_0	xilinx.com:ip:axi_gpio:2.0
+mrmac_100g_gtm_cips_proc_sys_reset_0_0	xilinx.com:ip:proc_sys_reset:5.0
+mrmac_100g_gtm_cips_smartconnect_0_0	xilinx.com:ip:smartconnect:1.0
+mrmac_100g_gtm_cips_versal_cips_0_0	xilinx.com:ip:versal_cips:3.4
+mrmac_100g_gtm_gtwiz_versal	xilinx.com:ip:gtwiz_versal:1.0

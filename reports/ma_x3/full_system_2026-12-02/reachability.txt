@@ -1,0 +1,18 @@
+TOOL=2025.2 TARGET_GTM=GTM_QUAD_X0Y9 TARGET_REF=GTM_REFCLK_X0Y18
+MRMAC_TARGET_REJECT MRMAC_X0Y2 1x100GE CAUI-4 Narrow : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X0Y2 1x100GE CAUI-4 Wide : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X0Y3 1x100GE CAUI-4 Narrow : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X0Y3 1x100GE CAUI-4 Wide : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X1Y0 1x100GE CAUI-4 Narrow : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X1Y0 1x100GE CAUI-4 Wide : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X1Y1 1x100GE CAUI-4 Narrow : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+MRMAC_TARGET_REJECT MRMAC_X1Y1 1x100GE CAUI-4 Wide : ERROR: [Common 17-39] 'set_property' failed due to earlier errors.
+
+DCMAC_100G_CONFIG_ACCEPT

@@ -1,0 +1,29 @@
+{
+  "scope": "C23 source/IP preparation only; not integrated, synthesized, routed or post-simulated",
+  "host": "a7048",
+  "tool": "Vivado 2025.2",
+  "HIFM_commit": "8b2ec9da8801435eccd9b38c3e7f55c7a84bebf4",
+  "HIFM_VERSION": "0.1.4",
+  "UALink_RTL_commit": "ec67c049895acf9f0f730988eace437197cb64d7",
+  "run_root": "/home/a7048/ualink-full-system-20261202-c23-r4",
+  "prepare_log_sha256": "bb48ba87d062d693ee34dfa3b4776128b32e62ab843bf1269768c28f05444a01",
+  "inputs_json_sha256": "7cc4c3bd286f3bcbaea7d4a4a4d881357e6105dde9d38aef4c0a2951cc4f1903",
+  "orchestration": "investigative C23 working files, separate from archived UALink RTL commit",
+  "orchestration_sha256": {
+    "prepare_ma_x3_full_system.py": "b653f5e75833f6ba05787eae716888a6f485158727568ea0b343a2cbe4fd5b02",
+    "ma_x3_full_system_pin_probe.tcl": "1833db1a4d366eda7be33a2f27a4598f06fa31c7360e2fe91e67a529966faecf",
+    "ma_x3_full_system_prepare.tcl": "73128ba840cc5edd74b7fd5dd2a2c2870d1de8d9de4b93efd948482288a051e8"
+  },
+  "evidence_sha256": {
+    "full_ip_status.rpt": "e13dcb1615d44343317f38a1a635d6a33595cef563473df252054952ec820682",
+    "source_freeze_tests.txt": "8fad7b23075e6b3fe82efc3a181ac5c544ca39a2a1c62846edebd25608c91fd0",
+    "sites.tsv": "2458d47130769a2865fcca23475034b865de3586fbd50894d1c511fbd477b8d2",
+    "optical_ip_inventory.txt": "22dda855281a1418c44c89fb5e0518ec8419f7e1a3b3e3d1379a48fe0bf9dc56",
+    "dcmac_backup_config.txt": "1ee15825e1c670b88623b2bcac25dba1c28475128e08d709a5dd8a75f759d447",
+    "preparation.txt": "5a31b15981be823c85e950ccaee5bbf739e80aa8584f67dff3fdcef383e08dbc",
+    "pins.tsv": "4ad90671627dbdbd441f229bc7c05ec2d9dcf35bf9a3c6c6d820064f99c715f3",
+    "reachability.txt": "32b0c9deb3b95b845c6ecd77eb61b748bece15cb811887947dc2beb35e1e2364",
+    "critical_warnings.txt": "e401455f2bb41920b4f18a80e16fdd2d8ebee141c2e5ad2ae34b933ca15353b4"
+  },
+  "evidence_normalization": "IP status trailing blank lines removed; missing TSV bank/site rendered as dash; original generated files retained on A7048."
+}

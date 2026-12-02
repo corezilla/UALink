@@ -1,0 +1,9 @@
+test_committed_version_and_modified_source_are_rejected (test_full_system_prepare.FreezeTests.test_committed_version_and_modified_source_are_rejected) ... ok
+test_dirty_worktrees_are_excluded_and_hashes_are_exact (test_full_system_prepare.FreezeTests.test_dirty_worktrees_are_excluded_and_hashes_are_exact) ... ok
+test_invalid_revision_creates_no_bundle (test_full_system_prepare.FreezeTests.test_invalid_revision_creates_no_bundle) ... fatal: Needed a single revision
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.595s
+
+OK

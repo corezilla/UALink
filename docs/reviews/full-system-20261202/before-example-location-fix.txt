@@ -1,0 +1,3 @@
+ERROR: [IP_Flow 19-3461] Value 'GTM_QUAD_X0Y9' is out of the range for parameter 'EXDES GT Site(MRMAC_EXDES_GT_LOCATION_C0)' for IP 'mrmac_100g_gtm' . Valid values are - GTM_QUAD_X0Y8
+ERROR: [IP_Flow 19-3461] Value 'GTM_REFCLK_X0Y18' is out of the range for parameter 'EXDES GT REFCLK Site(MRMAC_EXDES_GT_REFCLK_LOCATION_C0)' for IP 'mrmac_100g_gtm' . Valid values are - GTM_REFCLK_X0Y16
+ERROR: [Common 17-39] 'set_property' failed due to earlier errors.

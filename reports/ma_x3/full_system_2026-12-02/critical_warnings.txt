@@ -1,0 +1,4 @@
+CRITICAL WARNING: [BD 41-1348] Reset pin /pl_reset/card_reset_n (associated clock /pl_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+CRITICAL WARNING: [BD 41-1348] Reset pin /host_reset/card_reset_n (associated clock /host_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+CRITICAL WARNING: [BD 41-1348] Reset pin /core/reset_n (associated clock /core/clk_b) is connected to asynchronous reset source /pl_reset/initialized.
+CRITICAL WARNING: [BD 41-1348] Reset pin /core/mgmt_init_n (associated clock /core/clk_m) is connected to asynchronous reset source /host_reset/initialized.
