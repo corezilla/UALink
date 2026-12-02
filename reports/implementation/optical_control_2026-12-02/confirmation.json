@@ -1,0 +1,91 @@
+{
+  "base_commit": "222a282af65a0077561a86a1c1e8167799581be3",
+  "tool": "Vivado 2025.2",
+  "part": "xcvp1502-vsva2785-2MHP-e-S",
+  "source_sha256": {
+    "rtl/platform/ualink_axil_fullword.sv": "7e9195388cc0d48a4e1987af088fa350d9cb72e79a3c9d499ca6481c297705f0",
+    "scripts/ma_x3_axil_fullword_ooc.tcl": "1010eb159ed8a5aaae564800584ac12997465f8e0a39edb6103d5ad178466111",
+    "verification/physical/axil_fullword_probe.sv": "0e9e3618e3725bc3553d57c7ed5c9d8f29fbc166f26a1b1ddd49e150d2b8b440",
+    "verification/tb/ualink_axil_fullword_tb.sv": "cb84c9e5e7e5db13bc279a51f46f9bee0ba2523f679f4a4722f9e9b85bdae5de",
+    "verification/tests/test_axil_fullword.py": "e28f0bfb5d39f3ac09cb12f68027157db00d7c80d7685be2344e13d163ee8e18",
+    "scripts/ma_x3_axis_clock_check.tcl": "2ef35604171ef81246e7aacabd3c8a74a7e586c5817d869927a13f2385eeff15",
+    "verification/tb/ualink_axis_clock_tb.sv": "672a4aaf9d46e5b185943182d0ff869cf77c9581e49c872545f53630ac452c9f"
+  },
+  "remote_source_sha256": {
+    "rtl/platform/ualink_axil_fullword.sv": "7e9195388cc0d48a4e1987af088fa350d9cb72e79a3c9d499ca6481c297705f0",
+    "scripts/ma_x3_axil_fullword_ooc.tcl": "1010eb159ed8a5aaae564800584ac12997465f8e0a39edb6103d5ad178466111",
+    "verification/physical/axil_fullword_probe.sv": "0e9e3618e3725bc3553d57c7ed5c9d8f29fbc166f26a1b1ddd49e150d2b8b440",
+    "verification/tb/ualink_axil_fullword_tb.sv": "cb84c9e5e7e5db13bc279a51f46f9bee0ba2523f679f4a4722f9e9b85bdae5de",
+    "verification/tests/test_axil_fullword.py": "e28f0bfb5d39f3ac09cb12f68027157db00d7c80d7685be2344e13d163ee8e18",
+    "scripts/ma_x3_axis_clock_check.tcl": "2ef35604171ef81246e7aacabd3c8a74a7e586c5817d869927a13f2385eeff15",
+    "verification/tb/ualink_axis_clock_tb.sv": "672a4aaf9d46e5b185943182d0ff869cf77c9581e49c872545f53630ac452c9f"
+  },
+  "runtime_acceptance": "REAL_XPM_SIM_PASS",
+  "runtime_scope": "HIFM_AXIL_XPM_guard_peripheral_fixture_not_native_MAC_GT",
+  "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+  "physical_scope": "registered_dual_fullword_guard_not_native_IP_or_board",
+  "widths": [
+    16,
+    18
+  ],
+  "timeouts_tested_cycles": [
+    128,
+    65536
+  ],
+  "production_timeout_cycles": 65536,
+  "mutation_cases": 6,
+  "local_tests": 128,
+  "local_skips": 8,
+  "physical_run": "/home/a7048/ualink-c29-20261202-r3/physical",
+  "result": "reports/implementation/optical_control_2026-12-02/physical/result.txt",
+  "timing": "reports/implementation/optical_control_2026-12-02/physical/timing.rpt",
+  "setup_slack_ns": 8.045,
+  "hold_slack_ns": 0.053,
+  "clock_ns": 10.0,
+  "routed_dcp_sha256": "ffc613f06174fed6b22d3fe92bcb3f18ffead5b1783c6b9774f542c7028c4d0b",
+  "dut_utilization": {
+    "lut_total": 370,
+    "ff_total": 750,
+    "mac_lut": 183,
+    "mac_ff": 369,
+    "gt_lut": 187,
+    "gt_ff": 381,
+    "bram": 0
+  },
+  "drc": "RTSTAT-10 1 OOC boundary warning; no waivers",
+  "clock_check": {
+    "scope": "actual_clock_wizard_unisim_minimal_model_diagnostic_not_board_clock_validation",
+    "run": "/home/a7048/ualink-c29-20261202-r1/clock-check",
+    "bandwidth": "LOW",
+    "cycles_measured": 100,
+    "period_ps": 2560,
+    "model_patched": false,
+    "clock_forced": false,
+    "source_model_sha256": "7698803fc9b7fac7dfe6012fcd4c909ccf1534f494286591dce7d6424331131e",
+    "warning": "preserved; packed string BANDWIDTH_REG compared to integer enumeration BANDWIDTH_LOW"
+  },
+  "open": [
+    "real native MAC/GT and local status bank HIFM binding",
+    "board GT9/ref18 and GPIO constraint realization",
+    "full system clock/CDC/RDC/STA and postsim",
+    "DDR optical loop and capture writer",
+    "formal UALink 2.0 DL/PL body and Core"
+  ],
+  "artifact_sha256": {
+    "reports/implementation/optical_control_2026-12-02/remote-artifact-sha256.txt": "21a5475f47510aae8262fdb2d440bb785c6a38252c4a82ff307202202e71406d",
+    "reports/implementation/optical_control_2026-12-02/remote-source-sha256.txt": "6a1e83ba3145513792f0988f9ab6eaaec7f40c938e99fd880871e6a02e1ea8a4",
+    "reports/implementation/optical_control_2026-12-02/guard-tests.log": "d36e0cd579b485d7b9c2ad8ecfbd1a07967d5693af745ebb735878c19c2401ea",
+    "reports/implementation/optical_control_2026-12-02/local-regression.log": "bac4b7c5ec9b3e40ce1292473aee9e57770bff0332089d1ba6b31c454e035b91",
+    "reports/implementation/optical_control_2026-12-02/physical/timing.rpt": "747f17548971e1441ea98debd652f388ae4747b9aa78359cbebcad3fed3f78ce",
+    "reports/implementation/optical_control_2026-12-02/physical/clockInfo.txt": "a32587a2854960f10ffc7e5248797b1b2ed14fdd9096f58987b3b2bea77a5e6a",
+    "reports/implementation/optical_control_2026-12-02/physical/utilization.rpt": "21eb9f9ca96298b6b1c2a352fc39464ddf7a590a9a74354b2b2ea5751023a6fc",
+    "reports/implementation/optical_control_2026-12-02/physical/result.txt": "3332c62a5be8cdd5f73189db5a82bd9550e9dd574877cf25f86dcc956b8096d0",
+    "reports/implementation/optical_control_2026-12-02/physical/console.log": "9146fcfd1fe7b67a5c8f2cdbaa6fc2ab6a77c1caddb68283abaf9bd9951486db",
+    "reports/implementation/optical_control_2026-12-02/physical/hold.rpt": "c4a7602e68e3d74693f983ba666db86c65f9f95b953ee74811e2d997ffa40331",
+    "reports/implementation/optical_control_2026-12-02/physical/setup.rpt": "1d807820c57299aeb4fa460dac557e48add639f7cea642f91070da09744c92a5",
+    "reports/implementation/optical_control_2026-12-02/physical/drc.rpt": "829a44614b156f4838ad8025fa33a39f8b77ae5af5902cd2180f1848467df858",
+    "reports/implementation/optical_control_2026-12-02/clock/console.log": "059aae980a4a117e070e72c5cb311c8df744b86b969df5b62aa440dc76e30dc7",
+    "reports/implementation/optical_control_2026-12-02/clock/source_receipt.txt": "38cd13240db6963e52cc9babe190bf03988221d3349eb1b2b80ed971c3e4e35a",
+    "reports/implementation/optical_control_2026-12-02/clock/simulate.log": "faf1bddb62848a2bf4fad2160d3d15d223e03ff33d09dcd2bed98a28a7c02ea8"
+  }
+}

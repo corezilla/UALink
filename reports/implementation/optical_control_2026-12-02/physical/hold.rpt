@@ -1,0 +1,527 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Dec  2 23:22:36 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type min -max_paths 10 -file hold.rpt
+| Design            : axil_fullword_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[15]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/read_address_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.191ns  (logic 0.049ns (25.654%)  route 0.142ns (74.346%))
+  Logic Levels:           0
+  Clock Path Skew:        0.103ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.057ns
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.637ns (routing 0.447ns, distribution 1.190ns)
+  Clock Net Delay (Destination): 1.940ns (routing 0.569ns, distribution 1.371ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.637     1.725    gt/boundary/axil_register_rd_inst/clock
+    SLICE_X118Y179       FDRE                                         r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X118Y179       FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.049     1.774 r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[15]/Q
+                         net (fo=1, routed)           0.142     1.916    gt/boundary_n_17
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.940     2.057    gt/clock
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[15]/C
+                         clock pessimism             -0.229     1.828
+    SLICE_X120Y178       FDRE (Hold_HFF2_SLICEL_C_D)
+                                                      0.035     1.863    gt/read_address_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -1.863
+                         arrival time                           1.916
+  -------------------------------------------------------------------
+                         slack                                  0.053
+
+Slack (MET) :             0.054ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_wr_inst/m_axil_wdata_reg_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/write_data_reg[22]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.172ns  (logic 0.050ns (29.070%)  route 0.122ns (70.930%))
+  Logic Levels:           0
+  Clock Path Skew:        0.083ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.032ns
+    Source Clock Delay      (SCD):    1.720ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.632ns (routing 0.447ns, distribution 1.185ns)
+  Clock Net Delay (Destination): 1.915ns (routing 0.569ns, distribution 1.346ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.632     1.720    gt/boundary/axil_register_wr_inst/clock
+    SLICE_X121Y172       FDRE                                         r  gt/boundary/axil_register_wr_inst/m_axil_wdata_reg_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X121Y172       FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.050     1.770 r  gt/boundary/axil_register_wr_inst/m_axil_wdata_reg_reg[22]/Q
+                         net (fo=1, routed)           0.122     1.892    gt/boundary_n_104
+    SLICE_X119Y172       FDRE                                         r  gt/write_data_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.915     2.032    gt/clock
+    SLICE_X119Y172       FDRE                                         r  gt/write_data_reg[22]/C
+                         clock pessimism             -0.229     1.803
+    SLICE_X119Y172       FDRE (Hold_BFF_SLICEM_C_D)
+                                                      0.035     1.838    gt/write_data_reg[22]
+  -------------------------------------------------------------------
+                         required time                         -1.838
+                         arrival time                           1.892
+  -------------------------------------------------------------------
+                         slack                                  0.054
+
+Slack (MET) :             0.055ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/read_address_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.193ns  (logic 0.050ns (25.907%)  route 0.143ns (74.093%))
+  Logic Levels:           0
+  Clock Path Skew:        0.103ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.057ns
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.637ns (routing 0.447ns, distribution 1.190ns)
+  Clock Net Delay (Destination): 1.940ns (routing 0.569ns, distribution 1.371ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.637     1.725    gt/boundary/axil_register_rd_inst/clock
+    SLICE_X118Y179       FDRE                                         r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X118Y179       FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.050     1.775 r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[17]/Q
+                         net (fo=1, routed)           0.143     1.918    gt/boundary_n_15
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.940     2.057    gt/clock
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[17]/C
+                         clock pessimism             -0.229     1.828
+    SLICE_X120Y178       FDRE (Hold_GFF_SLICEL_C_D)
+                                                      0.035     1.863    gt/read_address_reg[17]
+  -------------------------------------------------------------------
+                         required time                         -1.863
+                         arrival time                           1.918
+  -------------------------------------------------------------------
+                         slack                                  0.055
+
+Slack (MET) :             0.056ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[16]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/read_address_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.194ns  (logic 0.049ns (25.258%)  route 0.145ns (74.742%))
+  Logic Levels:           0
+  Clock Path Skew:        0.103ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.057ns
+    Source Clock Delay      (SCD):    1.725ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.637ns (routing 0.447ns, distribution 1.190ns)
+  Clock Net Delay (Destination): 1.940ns (routing 0.569ns, distribution 1.371ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.637     1.725    gt/boundary/axil_register_rd_inst/clock
+    SLICE_X118Y179       FDRE                                         r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X118Y179       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.049     1.774 r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[16]/Q
+                         net (fo=1, routed)           0.145     1.919    gt/boundary_n_16
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.940     2.057    gt/clock
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[16]/C
+                         clock pessimism             -0.229     1.828
+    SLICE_X120Y178       FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.035     1.863    gt/read_address_reg[16]
+  -------------------------------------------------------------------
+                         required time                         -1.863
+                         arrival time                           1.919
+  -------------------------------------------------------------------
+                         slack                                  0.056
+
+Slack (MET) :             0.056ns  (arrival time - required time)
+  Source:                 gt_m_rdata_q_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/read_data_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.191ns  (logic 0.069ns (36.126%)  route 0.122ns (63.874%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.101ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.047ns
+    Source Clock Delay      (SCD):    1.718ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.630ns (routing 0.447ns, distribution 1.183ns)
+  Clock Net Delay (Destination): 1.930ns (routing 0.569ns, distribution 1.361ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.630     1.718    clock
+    SLICE_X119Y181       FDRE                                         r  gt_m_rdata_q_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X119Y181       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     1.767 r  gt_m_rdata_q_reg[6]/Q
+                         net (fo=1, routed)           0.098     1.865    gt/read_data_reg[31]_0[6]
+    SLICE_X121Y181       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.020     1.885 r  gt/read_data[6]_i_1__0/O
+                         net (fo=1, routed)           0.024     1.909    gt/read_data[6]_i_1__0_n_0
+    SLICE_X121Y181       FDRE                                         r  gt/read_data_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.930     2.047    gt/clock
+    SLICE_X121Y181       FDRE                                         r  gt/read_data_reg[6]/C
+                         clock pessimism             -0.229     1.818
+    SLICE_X121Y181       FDRE (Hold_FFF2_SLICEM_C_D)
+                                                      0.034     1.852    gt/read_data_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.852
+                         arrival time                           1.909
+  -------------------------------------------------------------------
+                         slack                                  0.056
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/write_address_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.195ns  (logic 0.050ns (25.641%)  route 0.145ns (74.359%))
+  Logic Levels:           0
+  Clock Path Skew:        0.103ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.049ns
+    Source Clock Delay      (SCD):    1.717ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.629ns (routing 0.447ns, distribution 1.182ns)
+  Clock Net Delay (Destination): 1.932ns (routing 0.569ns, distribution 1.363ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.629     1.717    gt/boundary/axil_register_wr_inst/clock
+    SLICE_X119Y174       FDRE                                         r  gt/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X119Y174       FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.050     1.767 r  gt/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[6]/Q
+                         net (fo=1, routed)           0.145     1.912    gt/boundary_n_45
+    SLICE_X120Y175       FDRE                                         r  gt/write_address_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.932     2.049    gt/clock
+    SLICE_X120Y175       FDRE                                         r  gt/write_address_reg[6]/C
+                         clock pessimism             -0.229     1.820
+    SLICE_X120Y175       FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.035     1.855    gt/write_address_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.855
+                         arrival time                           1.912
+  -------------------------------------------------------------------
+                         slack                                  0.057
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 mac/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            mac/write_address_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.199ns  (logic 0.049ns (24.623%)  route 0.150ns (75.377%))
+  Logic Levels:           0
+  Clock Path Skew:        0.107ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.372ns
+    Source Clock Delay      (SCD):    2.019ns
+    Clock Pessimism Removal (CPR):    0.247ns
+  Clock Net Delay (Source):      1.931ns (routing 0.447ns, distribution 1.485ns)
+  Clock Net Delay (Destination): 2.255ns (routing 0.569ns, distribution 1.686ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.931     2.019    mac/boundary/axil_register_wr_inst/clock
+    SLICE_X291Y176       FDRE                                         r  mac/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X291Y176       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     2.068 r  mac/boundary/axil_register_wr_inst/m_axil_awaddr_reg_reg[9]/Q
+                         net (fo=1, routed)           0.150     2.218    mac/m_axil_awaddr_reg[9]
+    SLICE_X294Y176       FDRE                                         r  mac/write_address_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        2.255     2.372    mac/clock
+    SLICE_X294Y176       FDRE                                         r  mac/write_address_reg[9]/C
+                         clock pessimism             -0.247     2.126
+    SLICE_X294Y176       FDRE (Hold_DFF_SLICEL_C_D)
+                                                      0.035     2.161    mac/write_address_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -2.161
+                         arrival time                           2.218
+  -------------------------------------------------------------------
+                         slack                                  0.057
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 gt/read_address_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt_m_araddr_q_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.165ns  (logic 0.049ns (29.697%)  route 0.116ns (70.303%))
+  Logic Levels:           0
+  Clock Path Skew:        0.065ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.062ns
+    Source Clock Delay      (SCD):    1.730ns
+    Clock Pessimism Removal (CPR):    0.266ns
+  Clock Net Delay (Source):      1.642ns (routing 0.447ns, distribution 1.196ns)
+  Clock Net Delay (Destination): 1.945ns (routing 0.569ns, distribution 1.375ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.642     1.730    gt/clock
+    SLICE_X120Y178       FDRE                                         r  gt/read_address_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X120Y178       FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.049     1.779 r  gt/read_address_reg[0]/Q
+                         net (fo=1, routed)           0.116     1.895    gt_n_116
+    SLICE_X120Y177       FDRE                                         r  gt_m_araddr_q_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.945     2.062    clock
+    SLICE_X120Y177       FDRE                                         r  gt_m_araddr_q_reg[0]/C
+                         clock pessimism             -0.266     1.795
+    SLICE_X120Y177       FDRE (Hold_GFF_SLICEL_C_D)
+                                                      0.035     1.830    gt_m_araddr_q_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.830
+                         arrival time                           1.895
+  -------------------------------------------------------------------
+                         slack                                  0.065
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt/read_address_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.163ns  (logic 0.049ns (30.061%)  route 0.114ns (69.939%))
+  Logic Levels:           0
+  Clock Path Skew:        0.062ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.058ns
+    Source Clock Delay      (SCD):    1.724ns
+    Clock Pessimism Removal (CPR):    0.271ns
+  Clock Net Delay (Source):      1.636ns (routing 0.447ns, distribution 1.190ns)
+  Clock Net Delay (Destination): 1.941ns (routing 0.569ns, distribution 1.372ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.636     1.724    gt/boundary/axil_register_rd_inst/clock
+    SLICE_X117Y178       FDRE                                         r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X117Y178       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.049     1.773 r  gt/boundary/axil_register_rd_inst/m_axil_araddr_reg_reg[7]/Q
+                         net (fo=1, routed)           0.114     1.887    gt/boundary_n_25
+    SLICE_X118Y178       FDRE                                         r  gt/read_address_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.941     2.058    gt/clock
+    SLICE_X118Y178       FDRE                                         r  gt/read_address_reg[7]/C
+                         clock pessimism             -0.271     1.787
+    SLICE_X118Y178       FDRE (Hold_HFF2_SLICEL_C_D)
+                                                      0.035     1.822    gt/read_address_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -1.822
+                         arrival time                           1.887
+  -------------------------------------------------------------------
+                         slack                                  0.066
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 gt/write_data_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gt_m_wdata_q_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by management  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             management
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (management rise@0.000ns - management rise@0.000ns)
+  Data Path Delay:        0.162ns  (logic 0.049ns (30.247%)  route 0.113ns (69.753%))
+  Logic Levels:           0
+  Clock Path Skew:        0.061ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.050ns
+    Source Clock Delay      (SCD):    1.720ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Net Delay (Source):      1.632ns (routing 0.447ns, distribution 1.185ns)
+  Clock Net Delay (Destination): 1.933ns (routing 0.569ns, distribution 1.364ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.632     1.720    gt/clock
+    SLICE_X121Y174       FDRE                                         r  gt/write_data_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X121Y174       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.049     1.769 r  gt/write_data_reg[11]/Q
+                         net (fo=1, routed)           0.113     1.882    gt_n_87
+    SLICE_X120Y174       FDRE                                         r  gt_m_wdata_q_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock management rise edge)
+                                                      0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  buf_clk/O
+    X3Y2 (CLOCK_ROOT)    net (fo=1210, routed)        1.933     2.050    clock
+    SLICE_X120Y174       FDRE                                         r  gt_m_wdata_q_reg[11]/C
+                         clock pessimism             -0.269     1.780
+    SLICE_X120Y174       FDRE (Hold_AFF2_SLICEL_C_D)
+                                                      0.035     1.815    gt_m_wdata_q_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -1.815
+                         arrival time                           1.882
+  -------------------------------------------------------------------
+                         slack                                  0.066

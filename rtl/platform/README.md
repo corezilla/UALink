@@ -19,3 +19,5 @@ C11整帧buffer/真实XPM与C12双向MRMAC调试用户口组合见[帧合同](..
 `ualink_hifm_prefetch`复用HIFM现有`axi_dma_rd`，按[冻结合同](../../docs/interfaces/HIFM_DDR_PREFETCH.md)完整预取并持有1..256B紧凑payload。HIFM依赖文件不复制入本仓库；源码版本/SHA和真实DDR oracle在C25测试中核验。必须完整冻结、消费DMA终态后才发布，不能把它当标准UPLI自然lane或远端完成。
 
 `ualink_hifm_control.sv`及纯接线`ualink_hifm_control_bd.v`为C28：复用HIFM axil_register/axi_dma_rd、C25与真实XPM同步reset，独立诊断CSR和DDR read-probe；不是完整shell ABI、光口或标准Core。固定DDR分区、caller owner及结果消费语义见[合同](../../docs/interfaces/HIFM_CONTROL_BINDING.md)。
+
+`ualink_axil_fullword.sv`为C29原生MAC/GT前置桥，复用HIFM寄存级，拒绝部分/未对齐操作；超时向上游返回错误，但原生pending/VALID保持至真实排空，quarantine不自动解除。完整光口平台后续连接，见[合同](../../docs/interfaces/OPTICAL_CONTROL_BINDING.md)。

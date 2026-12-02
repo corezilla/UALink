@@ -286,6 +286,20 @@
       "evidence": "reports/implementation/C28_HIFM_CONTROL_BINDING_2026-12-02.md",
       "runtime_evidence": "reports/implementation/hifm_control_2026-12-02/confirmation.json",
       "physical_evidence": "reports/implementation/hifm_control_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C29",
+      "name": "Native MAC GT fullword control guard and real axis clock assessment",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "HIFM_AXIL_XPM_WORD_GUARD_AND_HELD_NATIVE_TIMEOUT_REFERENCE",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "boundary": "fullword_guard_and_clock_diagnostic_not_native_platform_binding",
+      "contract": "docs/interfaces/OPTICAL_CONTROL_BINDING.md",
+      "evidence": "reports/implementation/C29_OPTICAL_CONTROL_GUARD_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_control_2026-12-02/confirmation.json",
+      "physical_evidence": "reports/implementation/optical_control_2026-12-02/confirmation.json"
     }
   ]
 }

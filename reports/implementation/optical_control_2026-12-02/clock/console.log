@@ -1,0 +1,136 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 22:58:49 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_axis_clock_check.tcl
+# if {$argc!=2} {error "usage: <real-axis-clock.xci> <fresh-output>"}
+# lassign $argv donor out
+# set out [file normalize $out]
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# if {[file exists $out]} {error "fresh output required"}
+# create_project axis_clock_check $out/project -part xcvp1502-vsva2785-2MHP-e-S
+# import_ip -files $donor
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+# set ip [get_ips mrmac_100g_gtm_axis_clk_wiz_0]
+# set ipfile [file normalize [get_property IP_FILE $ip]]
+# if {[string first "${out}/" $ipfile]!=0} {error "donor was not copied; refuse to mutate it"}
+# if {[get_property CONFIG.BANDWIDTH $ip] ne "LOW"} {error "expected unchanged LOW donor profile"}
+# generate_target all $ip
+# add_files -fileset sim_1 $root/verification/tb/ualink_axis_clock_tb.sv
+# set_property top ualink_axis_clock_tb [get_filesets sim_1]
+# set_property xsim.simulate.runtime {100 us} [get_filesets sim_1]
+# launch_simulation -mode behavioral
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host a7048-Super-Server (64) - Ubuntu 24.04.4 LTS
+INFO: [Vivado 12-28535] Process started - Wed Dec  2 22:58:54 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'ualink_axis_clock_tb'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-13303] Checking logical NoC and simulation wrapper generation status...
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/a7048/tools/amd/2025.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File '/home/a7048/tools/amd/2025.2/data/xsim/xsim.ini' copied to run dir:'/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'ualink_axis_clock_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj ualink_axis_clock_tb_vlog.prj
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_structure.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_structure
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_MBUFGCE_CE_DLY.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_MBUFGCE_CE_DLY
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_cmt_dpll_fd_cal.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_cmt_dpll_fd_cal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_Synchronizer3.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clocking_Synchronizer3
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clk_wiz_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0_clk_wiz_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/sim/mrmac_100g_gtm_axis_clk_wiz_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mrmac_100g_gtm_axis_clk_wiz_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c29-20261202-r1/verification/tb/ualink_axis_clock_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_axis_clock_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_axis_clock_tb_behav xil_defaultlib.ualink_axis_clock_tb xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_axis_clock_tb_behav xil_defaultlib.ualink_axis_clock_tb xil_defaultlib.glbl -log elaborate.log
+Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.BUFG
+Compiling module unisims_ver.MMCME5(BANDWIDTH="LOW",CLKFBOUT_...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0_cl...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0_cl...
+Compiling module xil_defaultlib.mrmac_100g_gtm_axis_clk_wiz_0
+Compiling module xil_defaultlib.ualink_axis_clock_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot ualink_axis_clock_tb_behav
+execute_script: Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1538.016 ; gain = 0.000 ; free physical = 131393 ; free virtual = 175435
+INFO: [USF-XSim-69] 'elaborate' step finished in '6' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/a7048/ualink-c29-20261202-r1/clock-check/project/axis_clock_check.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ualink_axis_clock_tb_behav -key {Behavioral:sim_1:Functional:ualink_axis_clock_tb} -tclbatch {ualink_axis_clock_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source ualink_axis_clock_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 100 us
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                    1. Instance ualink_axis_clock_tb.CW.inst.clock_primitive_inst.MMCME5_inst
+PASS AXIS_CLOCK bandwidth=LOW fraction_model_warning_reproduced cycles=100 period_ps=2560 no_model_patch
+$finish called at time : 2257400 ps : File "/home/a7048/ualink-c29-20261202-r1/verification/tb/ualink_axis_clock_tb.sv" Line 21
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ualink_axis_clock_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 100 us
+launch_simulation: Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1567.270 ; gain = 34.691 ; free physical = 131384 ; free virtual = 175426
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 284112 KB (Peak: 337024 KB), Simulation CPU Usage: 1530 ms
+INFO: [Simtcl 6-16] Simulation closed
+# set log $out/project/axis_clock_check.sim/sim_1/behav/xsim/simulate.log
+# file copy $log $out/simulate.log
+# set f [open $log]
+# set data [read $f]
+# close $f
+# if {[regexp {Fatal:|Error:|ERROR:} $data]} {error "actual clock reproduction failed"}
+# if {![string match {*PASS AXIS_CLOCK bandwidth=LOW fraction_model_warning_reproduced cycles=100 period_ps=2560 no_model_patch*} $data]} {error "actual clock period/state not verified"}
+# set f [open $out/source_receipt.txt w]
+# puts $f [exec sha256sum $donor $ipfile $root/verification/tb/ualink_axis_clock_tb.sv]
+# puts $f [exec sha256sum $::env(XILINX_VIVADO)/data/verilog/src/unisims/MMCME5.v]
+# close $f
+# close_project
+# puts ACTUAL_AXIS_CLOCK_PERIOD_AND_MODEL_WARNING_REPRODUCED
+ACTUAL_AXIS_CLOCK_PERIOD_AND_MODEL_WARNING_REPRODUCED
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 22:59:07 2026...

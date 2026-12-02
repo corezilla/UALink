@@ -33,3 +33,7 @@
 `ma_x3_hifm_control_bd.tcl <HIFM-root> <fresh-output>`：直接消费HIFM 0.1.4 clock/CIPS/NoC/DDR helpers，新增C28诊断控制端点及真实读DMA；不实例化旧业务。显式扩大BAR2、分配诊断窗口，保留原窗口/未来job与光口控制地址，增加NoC原生管理时钟读入口。实际validate/generate结果与完整实现分开，无光口或标准Core通过声明。
 
 `ma_x3_hifm_control_ooc.tcl <HIFM-root> <fresh-output>`：真实HIFM AXI-Lite/DMA+C25+C28+XPM reset，100MHz名义注册边界的内部setup/hold检查。既有实际管理频率由BD生成的IP传播，不能以OOC primary clock代替完整系统generated clock。
+
+`ma_x3_axil_fullword_ooc.tcl <HIFM-root> <fresh-output>`：16/18bit整字桥、默认65536周期timeout、HIFM注册级与真实XPM复位的100MHz注册边界物理检查；不含MAC/GTM或板卡路径。
+
+`ma_x3_axis_clock_check.tcl <actual-axis-clock.xci> <fresh-output>`：复制本次真实Clocking Wizard，实测100个输出周期并检查当前Unisim fractional warning的字符串/枚举条件，不改IP配置、模型或force时钟。仅该工具版本的最小核查，不代替完整clock DRC。

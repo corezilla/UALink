@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                    1. Instance ualink_axis_clock_tb.CW.inst.clock_primitive_inst.MMCME5_inst
+PASS AXIS_CLOCK bandwidth=LOW fraction_model_warning_reproduced cycles=100 period_ps=2560 no_model_patch
+$finish called at time : 2257400 ps : File "/home/a7048/ualink-c29-20261202-r1/verification/tb/ualink_axis_clock_tb.sv" Line 21
+INFO: xsimkernel Simulation Memory Usage: 284112 KB (Peak: 337024 KB), Simulation CPU Usage: 1530 ms

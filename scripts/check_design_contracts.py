@@ -51,13 +51,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -122,6 +122,32 @@ def check():
                 assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
                 assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
                 assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+            elif u['id'] == 'C29':
+                assert u['boundary'] == 'fullword_guard_and_clock_diagnostic_not_native_platform_binding'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                assert confirmation['physical_acceptance'] == u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD'
+                assert confirmation['source_sha256'] == confirmation['remote_source_sha256']
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert confirmation['clock_ns'] == 10.0 and confirmation['production_timeout_cycles'] == 65536
+                assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                result = (ROOT / confirmation['result']).read_text()
+                assert 'SCOPE=registered_fullword_leaf_not_native_IP_or_board' in result
+                for kind, key in [('max','setup_slack_ns'),('min','hold_slack_ns')]:
+                    assert float(re.search(r'^'+kind+r' SLACK=([-0-9.]+)$',result,re.M)[1]) == confirmation[key]
+                timing = (ROOT / confirmation['timing']).read_text()
+                assert 'checking no_clock (0)' in timing and 'checking unconstrained_internal_endpoints (0)' in timing
+                log = (ROOT / 'reports/implementation/optical_control_2026-12-02/guard-tests.log').read_text()
+                for width in (16,18):
+                    assert f'PASS AXIL_FULLWORD WIDTH={width}' in log
+                assert log.count('MUTATION DETECTED AXIL_FULLWORD') == 6
+                clock = (ROOT / 'reports/implementation/optical_control_2026-12-02/clock/simulate.log').read_text()
+                assert 'PASS AXIS_CLOCK bandwidth=LOW fraction_model_warning_reproduced cycles=100 period_ps=2560 no_model_patch' in clock
+                assert not re.search(r'Fatal:|Error:|ERROR:',clock)
             elif u['id'] == 'C28':
                 assert u['boundary'] == 'diagnostic_control_and_read_probe_no_capture_optical_job_ABI_or_standard_Core'
                 assert (ROOT / u['contract']).exists()

@@ -1,0 +1,32 @@
+test_actual_xpm_boundary_filters_and_independent_channels (test_axil_fullword.FullwordTests.test_actual_xpm_boundary_filters_and_independent_channels) ... ok
+test_reject_zero_partial_alignment_and_hold_mutations (test_axil_fullword.FullwordTests.test_reject_zero_partial_alignment_and_hold_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 84.083s
+
+OK
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 23:17:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/guard_tb/xsim_script.tcl
+# xsim {guard_tb} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS AXIL_FULLWORD WIDTH=16 TIMEOUT=128 zero_partial_masks=15 unaligned=3 native_normal_writes=4 native_normal_reads=4 late_native=1 held_refs_quarantine_no_reopen
+PASS AXIL_FULLWORD WIDTH=18 TIMEOUT=65536 zero_partial_masks=15 unaligned=3 native_normal_writes=4 native_normal_reads=4 late_native=1 held_refs_quarantine_no_reopen
+PASS AXIL_FULLWORD_REAL_XPM_HIFM_BOUNDARY_NOT_MAC_MODEL
+$finish called at time : 660150 ns : File "/home/a7048/ualink-c29-20261202-r3/verification/tb/ualink_axil_fullword_tb.sv" Line 160
+exit
+INFO: xsimkernel Simulation Memory Usage: 270064 KB (Peak: 335340 KB), Simulation CPU Usage: 1940 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 23:17:40 2026...
+MUTATION DETECTED AXIL_FULLWORD write response
+MUTATION DETECTED AXIL_FULLWORD write response
+MUTATION DETECTED AXIL_FULLWORD unaligned native read
+MUTATION DETECTED AXIL_FULLWORD native
+MUTATION DETECTED AXIL_FULLWORD native W withdrawn
+MUTATION DETECTED AXIL_FULLWORD late write changed ownership or reopened guard

@@ -63,3 +63,5 @@ C26增加[原生MRMAC/GTM wrapper](../../reports/implementation/C26_MRMAC_NATIVE
 C27增加[光口会话/局部buffer隔离](../../reports/implementation/C27_OPTICAL_SESSION_2026-12-02.md)：复用真实HIFM FIFO；reset指示的异常保留既有引用、保持Core reset下的发送offer，真实用户reset取消后的unknown不自动重放。修正C11/C27复位到普通使能路径后，当前组合夹具setup/hold通过；CDC/RDC完整签核、真实光链路状态/管理策略、HIFM顶层CSR/DDR资源绑定和完整协议仍OPEN。当前C11/C12独立夹具的旧物理证据标为历史，不冒用到新源码。
 
 C28已完成[管理/DDR第一阶段实际绑定](../../reports/implementation/C28_HIFM_CONTROL_BINDING_2026-12-02.md)：独立UDBG CSR、BAR2扩大、staged/capture静态分区与双地址、真实HIFM AXI-Lite/读DMA和host服务、结果保持/不确定隔离。实际CIPS/CPM+NoC/双DDR控制构建validate/generate和NoC编译通过，独立控制叶子setup/hold通过；capture写入、真实光口、完整job ABI及标准Core未因此完成。下一批接真实MAC/GTM控制与状态，然后DDR光口闭环，最后完整系统物理构建。
+
+C29完成[光口管理前置接口](../../reports/implementation/C29_OPTICAL_CONTROL_GUARD_2026-12-02.md)：真实HIFM/XPM的整字桥、保留原生引用的有界等待和局部时序；核查Clocking Wizard fractional warning为当前模型字符串/数值比较误触发，保留LOW和原始warning。实际光口platform/NoC窗口、状态/GPIO、GT9/ref18放置仍需下一批完成，第二阶段尚未全部交付。
