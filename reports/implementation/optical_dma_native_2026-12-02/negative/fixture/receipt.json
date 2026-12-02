@@ -1,0 +1,11 @@
+{
+  "scope": "expected_native_oracle_rejection_not_hardware_fault_injection_or_DUT_pass",
+  "source_tb_sha256": "52d3d42a5428e60f90e9a296a0e93829128da9af8643f996a23a83a85181c048",
+  "source_runner_sha256": "fc9e42f60e1e866a0680f4b276aa9c873d74c226fedf715b3542110fc419e452",
+  "changed_tb_exactly": {
+    "old": "reg [63:0] expected_rx_source=64'h9fc001000;",
+    "new": "reg [63:0] expected_rx_source=64'h9fc001001;"
+  },
+  "derived_tb_sha256": "60c1937060136caa5c2ab203c8af42af68279f5bfcfa7e482b9aa3907b406d72",
+  "derived_runner_sha256": "c941811b08ada8a3bf62f694349d1933442afc43a291e23767a3484a005d3a4c"
+}

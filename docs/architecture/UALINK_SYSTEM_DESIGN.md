@@ -2,7 +2,7 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.11 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.12 |
 | Status / Date | Draft / 2026-12-02 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
@@ -112,3 +112,5 @@ C32新增[工程RX捕获/写回](../interfaces/OPTICAL_DDR_RX_ENGINE.md)，完�
 C33新增[TX/RX调试管理银行](../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)，组合C31/C32、逐引擎配置冻结、真实helper GO握手、结果/UNKNOWN所有权和APP帧尾计数。复用原HIFM AXI-Lite/DMA/writer/fence，不新增payload缓存或驱动；尚未接入实际NoC/光口顶层，独立APP环回模型不能充当原生光口/真板证据。
 
 C34完成[实际活动数据薄绑定](../interfaces/OPTICAL_DMA_SYSTEM_BINDING.md)的工程生成/地址接线验收：真实c2三路NoC源、C33↔C30 APP双向、UDMA BAR2+0x6000及XPM同步reset；三个bank指纹98c7a59a4a39b58d。此版本实际频率99999001Hz、逐帧工程profile，非100G持续RX；原生MAC+DDR整体联仿、host设备访问及新整机物理/CDC/RDC/SDF仍待完成，不沿用C30静态构建的时序结论。
+
+C35[真实原生组合快仿](../../reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md)已验证MAC/GTM+C33/C34/HIFM客户端及明确DDR模型：4个好帧、1634B及padding、blocked writer后的下一帧保持与真实MAC reset UNKNOWN引用。不是实际NoC/DDRMC/PCIe事务或新整机STA/SDF。W/B计数按原writer start清零，capture ARM前后可能仍是上个writer的raw值，不能跨tag归因。

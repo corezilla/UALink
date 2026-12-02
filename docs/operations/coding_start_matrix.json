@@ -365,6 +365,19 @@
       "contract": "docs/interfaces/OPTICAL_DMA_SYSTEM_BINDING.md",
       "evidence": "reports/implementation/C34_OPTICAL_DMA_BINDING_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_dma_binding_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C35",
+      "name": "Real native optical MAC GTM and HIFM DDR engines co-simulation",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "REAL_MAC_GTM_HIFM_CLIENTS_WITH_EXPLICIT_DDR_MODEL",
+      "runtime_acceptance": "REAL_NATIVE_IP_FAST_SIM_PASS",
+      "physical_acceptance": "NOT_RUN",
+      "boundary": "actual_MAC_GTM_DDR_clients_with_memory_model_no_NoC_host_STA_board_or_Core",
+      "contract": "docs/interfaces/OPTICAL_DMA_NATIVE_COSIM.md",
+      "evidence": "reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_dma_native_2026-12-02/confirmation.json"
     }
   ]
 }

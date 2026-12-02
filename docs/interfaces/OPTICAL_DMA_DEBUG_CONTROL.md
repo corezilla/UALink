@@ -30,3 +30,5 @@ CSR五通道均经原HIFM axil_register、REG_TYPE=2切断组合边界；内部A
 局部testbench通过直接APP环回和显式首帧丢弃模型测试管理编排；这不是C27或原生MRMAC联仿。近饱和测试只deposit计数器到0xfffffffe，再由实际握手递增，未force DUT请求/数据/完成。正式软件warmup、原生光口数据和NoC/PCIe设备访问仍待系统集成。
 
 lease_valid在本静态诊断组合内恒1，仅表示两片固定资源表存在，不授予host/其他master所有权；上层必须独占并保持所有权直到已知完成，UNKNOWN不能由进程退出或mutex解锁变成可重用。原host裸DMA仍可绕过这些局部范围检查，此银行不是安全隔离器。
+
+74/78为原HIFM writer的raw W/B诊断：清零时点是完整帧冻结后writer start，不是RX GO。新capture尚未启动writer时可仍显示上一笔的值（即使新tag/UNKNOWN已出现），不得跨tag归因或据此释放buffer；仅已知VISIBLE按本次writer结果解读。新软件需分别记录命令/结果tag与原始诊断采样范围，不新增私有counter/恢复语义。

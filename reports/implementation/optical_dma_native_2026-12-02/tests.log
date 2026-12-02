@@ -1,0 +1,10 @@
+test_full_physical_address_guards_reject_high_aliases (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_full_physical_address_guards_reject_high_aliases) ... ok
+test_negative_changes_only_RX_golden_reference (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_negative_changes_only_RX_golden_reference) ... ok
+test_only_original_sixteen_vendor_serial_forces (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_only_original_sixteen_vendor_serial_forces) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.054s
+
+OK
+PASS VERIFICATION_MODEL_FULL_64BIT_ADDRESS_GUARDS
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmpxk_eq87x/guards.sv:22: $finish called at 6 (1s)

@@ -14,7 +14,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 |---|---|---|
 | 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：目标已固定Common2.0及配套DL/PL2.0；继续取得DL/PL2.0正文并形成逐字段条款表与独立向量，下载状态见规范清单；200G1.0仅历史比较；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
-| 光口 | C34实际NoC/光口绑定后的原生MAC+DDR数据联仿、host初始化、完整诊断、单板/双板闭环及正式Core承载 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；C30已实现实际MAC/GTM/C27控制组合、NoC管理窗口及真实板脚物理路由；参考时钟板上测量/实际模块与对端仍待验证，PRESENT/LOS按raw呈现，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
+| 光口 | C35原生MAC/DDR客户端模型联仿后的真实NoC事务/host初始化、完整诊断、单板/双板闭环及正式Core承载 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；C30已实现实际MAC/GTM/C27控制组合、NoC管理窗口及真实板脚物理路由；参考时钟板上测量/实际模块与对端仍待验证，PRESENT/LOS按raw呈现，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
 | HIFM寄存器/DDR绑定 | C34实际顶层生成后的DDR事务验证与主机闭环、prefetch/target仲裁和完整job ABI；C28/C30已绑定诊断管理与静态DDR分区 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
 | 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
 | 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |
@@ -74,4 +74,6 @@ C32实现[完整帧捕获/原HIFM写回与fence](../../reports/implementation/C3
 
 C33新增[TX/RX调试管理银行](../../reports/implementation/C33_OPTICAL_DMA_2026-12-02.md)，复用真实HIFM AXI-Lite/DMA/writer/fence并组合C31/C32。本批APP直接环回模型及独立物理不等于实际MAC/NoC/host访问；下一批需真实板级薄绑定和软件编排。
 
-C34完成[实际NoC/光口活动数据接线与生成](../../reports/implementation/C34_OPTICAL_DMA_BINDING_2026-12-02.md)：三源真实DDR映射、七个两PF slave目标、XPM reset及APP连通已由实际工具回读；修正了NoC带宽参数序列化导致的静默缺图路径。尚无原生MAC+DDR整体数据/host/新整机STA/CDC/RDC/SDF/板级结论，下一批补软件和真实原生数据联仿，再完整构建。
+C34完成[实际NoC/光口活动数据接线与生成](../../reports/implementation/C34_OPTICAL_DMA_BINDING_2026-12-02.md)：三源真实DDR映射、七个两PF slave目标、XPM reset及APP连通已由实际工具回读；修正了NoC带宽参数序列化导致的静默缺图路径。尚无原生MAC+DDR整体数据/host/新整机STA/CDC/RDC/SDF/板级结论，后续补软件与原生数据联仿，再完整构建。
+
+C35完成[真实MAC/GTM + HIFM DDR客户端组合快仿](../../reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md)：实际4个原生好帧、1634B独立校验与padding、RX写/fence阻塞及真实MAC reset UNKNOWN保持；DDR为明确模型。主机编排、实际NoC/设备、新整机物理/SDF和完整2.0 Core仍未完成。

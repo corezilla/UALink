@@ -82,3 +82,5 @@ C32按[RX捕获合同](../interfaces/OPTICAL_DDR_RX_ENGINE.md)开放完整帧scr
 C33按[调试银行合同](../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)开放C31/C32与原HIFM AXI-Lite register的同域组合，逐引擎冻结配置、保留UNKNOWN与饱和本地APP计数。实际NoC/光口/host尚未由本批绑定，不改变B01—B07。
 
 C34按[实际NoC/光口数据薄绑定](../interfaces/OPTICAL_DMA_SYSTEM_BINDING.md)实现C33 reset/元数据wrapper与真实三路NoC/APP接线；实际BD生成/编译/地址审计及XPM组合通过，不关闭完整原生活动数据、host、STA/CDC/RDC/SDF或B01—B07。
+
+C35按[原生MAC/GTM与DDR组合合同](../interfaces/OPTICAL_DMA_NATIVE_COSIM.md)完成显式fast联仿：真实IP/客户端、明确DDR模型及独立黄金参考/反压/故障检查，不改变功能RTL；不关闭实际NoC/host/新整机物理与正式Core门禁。

@@ -1,0 +1,17 @@
+Time resolution is 1 fs
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_dma_native_tb/EXDES/session/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_337  Scope: ualink_optical_dma_native_tb.EXDES.session.path.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_dma_native_tb/EXDES/session/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_439  Scope: ualink_optical_dma_native_tb.EXDES.session.path.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_dma_native_tb/EXDES/session/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_337  Scope: ualink_optical_dma_native_tb.EXDES.session.path.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_dma_native_tb/EXDES/session/path/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_439  Scope: ualink_optical_dma_native_tb.EXDES.session.path.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance ualink_optical_dma_native_tb.EXDES.phy.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst 
+C35 actual GT done t=32665000000
+C35 real MRMAC version=00000001 t=45030000000
+C35 actual MAC configured, session ready t=89780000000
+Fatal: real native RX byte mismatch 0
+Time: 91795 ns  Iteration: 0  Process: /ualink_optical_dma_native_tb/Always395_96817  Scope: ualink_optical_dma_native_tb.Block400_96818  File: /home/a7048/ualink-c35-20261202-r2/negative-fixture-r1/negative.sv Line: 401
+$finish called at time : 91795 ns
+INFO: xsimkernel Simulation Memory Usage: 849468 KB (Peak: 900864 KB), Simulation CPU Usage: 651890 ms

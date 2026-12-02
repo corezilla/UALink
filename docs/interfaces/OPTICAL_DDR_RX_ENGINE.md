@@ -17,3 +17,5 @@ result_error=0仅表示HIFM写者及既有fence合同完成（VISIBLE到host交�
 完整合法帧在scratch冻结后（OFFER/WRITE），它已脱离源PHY拥有权：后续app资格丢失不取消本地DDR写回/fence，已捕获数据仍可向host发布局部VISIBLE用于诊断。CHECK/CAPTURE期间的源失效仍UNKNOWN；目标lease或AXI错误在整个活动阶段继续隔离。C30/runner必须独立报告链路故障，不能因本地写回成功宣称链路成功。
 
 容量/验证补充：新scratch外另有384bit读字和32bit回调数据，共52B；优化前控制/metadata 415bit，实际器件占用见报告，不能据逻辑字节数推断BRAM分配。mapped原语验证使用同DCP导出的真实cell及父层组合逻辑，仅旁路显式测量边界FF；不是生产wrapper，也不用于SDF，内部别名相关检查保留在RTL模式。w_accepted_bytes/bursts_retired为实时诊断，UNKNOWN仍排空时可继续变化，不是稳定成功结果或可见字节快照。
+
+诊断生命周期澄清（C35）：这些W/B数值直接引用冻结HIFM writer；按其start_fire规则清零，并非capture_valid/ready时清零。CHECK/CAPTURE/无效请求或尚未start的故障可能仍显示上一笔writer值。只有本次已知VISIBLE才能归于本次writer结果；UNKNOWN等情况下必须报告为raw诊断，不能用于推算新job写入量、取消完成或释放DDR。原HIFM合同/实现不改。

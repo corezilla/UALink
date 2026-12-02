@@ -52,13 +52,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33', 'C34'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33', 'C34', 'C35'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] in ('C26', 'C30') else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29', 'C34') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] in ('C26', 'C30', 'C35') else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29', 'C34') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -184,6 +184,35 @@ def check():
                         assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
                         timing = (ROOT / confirmation['physical_timing']).read_text()
                         assert 'All user specified timing constraints are met.' in timing
+            elif u['id'] == 'C35':
+                assert u['boundary'] == 'actual_MAC_GTM_DDR_clients_with_memory_model_no_NoC_host_STA_board_or_Core'
+                assert u['physical_acceptance'] == 'NOT_RUN'
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_NATIVE_IP_FAST_SIM_PASS'
+                assert confirmation['full_AM_acceptance'] == 'NOT_RUN'
+                assert set(confirmation['source_sha256']) == {
+                    'verification/tb/ualink_optical_dma_native_tb.sv', 'scripts/ma_x3_optical_dma_native_sim.tcl',
+                    'scripts/prepare_optical_dma_native_negative.py', 'verification/tests/test_optical_dma_native.py'}
+                for group in ('source_sha256', 'inherited_source_sha256', 'artifact_sha256'):
+                    for path, sha in confirmation[group].items():
+                        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert confirmation['source_sha256'] == confirmation['remote_source_sha256']
+                assert confirmation['inherited_source_sha256'] == confirmation['remote_inherited_source_sha256']
+                log = (ROOT / confirmation['native_log']).read_text()
+                assert 'native_frames=4 native_good=4 APP_RX_bytes=1634 DDR_checked_bytes=1634' in log
+                assert 'blocked_writer_held_next_frame fence_wait real_MAC_reset_unknown_retained' in log
+                assert not re.search(r'Fatal:|Error:|ERROR:', log)
+                negative = (ROOT / confirmation['negative_log']).read_text()
+                assert negative.count('Fatal:') == 1 and 'Fatal: real native RX byte mismatch 0' in negative
+                assert 'PASS OPTICAL_DMA_NATIVE' not in negative and not re.search(r'Error:|ERROR:', negative)
+                fixture = read(confirmation['negative_receipt'])
+                tb = (ROOT / 'verification/tb/ualink_optical_dma_native_tb.sv').read_text()
+                assert fixture['source_tb_sha256'] == hashlib.sha256(tb.encode()).hexdigest()
+                change = fixture['changed_tb_exactly']
+                assert (ROOT / confirmation['negative_tb']).read_text() == tb.replace(change['old'],change['new'])
+                assert len(re.findall(r'^force .*;$', tb, re.M)) == 16
+                tests = (ROOT / confirmation['test_log']).read_text()
+                assert 'PASS VERIFICATION_MODEL_FULL_64BIT_ADDRESS_GUARDS' in tests and '\nOK\n' in tests
             elif u['id'] == 'C34':
                 assert u['boundary'] == 'actual_BD_and_real_XPM_APP_model_no_native_data_host_STA_board_or_Core'
                 assert u['physical_acceptance'] == 'NOT_RUN'
