@@ -1,0 +1,85 @@
+......ss.........range exceeds the assigned window
+....s..fatal: Needed a single revision
+............ss............s........ss............ss................................................................
+----------------------------------------------------------------------
+Ran 139 tests in 46.385s
+
+OK (skipped=10)
+MUTATION DETECTED stalled_AXI_offer_withdrawal
+PASS HIFM_PREFETCH completed=842 AXI_integrity_faults=3 lease_faults=5
+/Users/ben/work/UALink/verification/tb/ualink_hifm_prefetch_tb.sv:128: $finish called at 430286000 (1ps)
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX premature or invalid VISIBLE result
+MUTATION DETECTED OPTICAL_DDR_RX wrong BID retired writer
+MUTATION DETECTED OPTICAL_DDR_RX wrong RID retired fence
+MUTATION DETECTED OPTICAL_DDR_RX late channel error rewrote VISIBLE
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held AW
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held fence AR
+MUTATION DETECTED OPTICAL_DDR_RX result timeout
+MUTATION DETECTED OPTICAL_DDR_RX fault canceled promised RAM callback
+MUTATION DETECTED OPTICAL_DDR_RX orphan B accepted new capture request
+MUTATION DETECTED OPTICAL_DDR_RX frozen captured frame incorrectly depends on PHY
+PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87 lengths14 offsets6 padding_sentinels IDs held_AW_W_AR visibility quarantine
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_rx_tb.sv:209: $finish called at 170476000 (1ps)
+MUTATION DETECTED OPTICAL_DDR_TX DDR byte mismatch
+MUTATION DETECTED OPTICAL_DDR_TX frame keep mismatch
+MUTATION DETECTED OPTICAL_DDR_TX QUEUED result incorrect
+MUTATION DETECTED OPTICAL_DDR_TX fault withdrew/changed held app offer
+MUTATION DETECTED OPTICAL_DDR_TX whole frame range not rejected before DDR
+MUTATION DETECTED OPTICAL_DDR_TX consume recovered quarantine
+MUTATION DETECTED OPTICAL_DDR_TX late source fault rewrote held QUEUED result
+MUTATION DETECTED OPTICAL_DDR_TX late source fault rewrote held QUEUED result
+DIAGNOSTIC_INJECTION C25_fault_after_QUEUED_and_IDLE_not_late_AXI_reproduction
+PASS OPTICAL_DDR_TX real_HIFM_DMA frames=199 lengths14 offsets14 held_app_AR late_error whole_range tail_handshake
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:139: $finish called at 166216000 (1ps)
+PASS OPTICAL_DMA actual_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+/Users/ben/work/UALink/verification/tb/ualink_optical_dma_tb.sv:262: $finish called at 25666000 (1ps)
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA posted rejection not observable
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA RX independent byte/padding mismatch
+PASS REJECT_ACTUAL_FIRST_DMA_BD_MISSING_DDR_MAPPING
+PASS ACTUAL_SAVED_DMA_BD_AUDIT
+MUTATION DETECTED SAVED_DMA_BD mapping
+MUTATION DETECTED SAVED_DMA_BD ddr
+MUTATION DETECTED SAVED_DMA_BD app
+MUTATION DETECTED SAVED_DMA_BD mode
+MUTATION DETECTED SAVED_DMA_BD qualification
+MUTATION DETECTED SAVED_DMA_BD quiescent
+MUTATION DETECTED SAVED_DMA_BD identity
+MUTATION DETECTED SAVED_DMA_BD clock
+MUTATION DETECTED early_reset_release
+MUTATION DETECTED originator_waits
+MUTATION DETECTED all_four_for_credit
+MUTATION DETECTED withdraw_request
+MUTATION DETECTED num_plus_one : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:48: pool mismatch cycle=4 port=0
+MUTATION DETECTED early_init_done : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=6 port=0
+MUTATION DETECTED new_return_bypass : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:43: old-credit admission cycle=13 port=0
+MUTATION DETECTED capacity_not_checked : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=13 port=0
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+MUTATION DETECTED skip_credit_initialization : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED multi_beat_atomic : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:214: illegal multi-beat Atomic accepted
+MUTATION DETECTED late_reservation_withdrawal : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+MUTATION DETECTED ignore_response_reservation : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=1 seen=0 wanted=1
+MUTATION DETECTED drop_credit_after_local_fault : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:88: VC credit conservation bank=0
+MUTATION DETECTED partial_data_credit : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED missing_first_request : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:65: emission without full buffer/request
+MUTATION DETECTED enable_stalls_burst : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=0 seen=1 wanted=2
+MUTATION DETECTED release_before_handoff : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:138: sent buffer reused before handoff
+MUTATION DETECTED stale_prefetch : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=1 job=17
+MUTATION DETECTED ignore_control_parity : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:202: BE corruption not quarantined before issue
+MUTATION DETECTED hide_data_poison : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506

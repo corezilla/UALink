@@ -1,0 +1,18 @@
+test_actual_first_candidate_missing_DDR_mapping_is_rejected (test_optical_dma_binding.OpticalDmaBindingTests.test_actual_first_candidate_missing_DDR_mapping_is_rejected) ... ok
+test_actual_saved_BD_targets_and_connections (test_optical_dma_binding.OpticalDmaBindingTests.test_actual_saved_BD_targets_and_connections) ... ok
+test_detect_mapping_wiring_mode_and_identity_mutants (test_optical_dma_binding.OpticalDmaBindingTests.test_detect_mapping_wiring_mode_and_identity_mutants) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+OK
+PASS REJECT_ACTUAL_FIRST_DMA_BD_MISSING_DDR_MAPPING
+PASS ACTUAL_SAVED_DMA_BD_AUDIT
+MUTATION DETECTED SAVED_DMA_BD mapping
+MUTATION DETECTED SAVED_DMA_BD ddr
+MUTATION DETECTED SAVED_DMA_BD app
+MUTATION DETECTED SAVED_DMA_BD mode
+MUTATION DETECTED SAVED_DMA_BD qualification
+MUTATION DETECTED SAVED_DMA_BD quiescent
+MUTATION DETECTED SAVED_DMA_BD identity
+MUTATION DETECTED SAVED_DMA_BD clock

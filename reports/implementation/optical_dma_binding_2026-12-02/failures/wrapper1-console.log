@@ -1,0 +1,162 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 05:28:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_optical_dma_bd_sim.tcl
+# if {$argc!=2} {error "usage: <frozen-HIFM> <fresh-output>"}
+# lassign $argv hifm out
+# set hifm [file normalize $hifm]
+# set out [file normalize $out]
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# if {[file exists $out]} {error "fresh output required"}
+# file mkdir $out
+# set derived [exec python3 $root/scripts/prepare_optical_dma_bd_tb.py $out/ualink_optical_dma_bd_tb.sv]
+# set f [open $out/fixture-receipt.json w]
+# puts $f $derived
+# close $f
+# create_project optical_dma_bd $out/project -part xcvp1502-vsva2785-2MHP-e-S
+# set_property XPM_LIBRARIES XPM_CDC [current_project]
+# foreach n {axil_register.v axil_register_rd.v axil_register_wr.v axi_dma_rd.v} {read_verilog $hifm/firmware/acu-fpga/src/rtl/vendor/verilog-axi/$n}
+# foreach n {fc4_fcp_writer.sv fc4_ram_stream.sv fc4_read_queue.sv fc4_axi_fence.sv} {read_verilog -sv $hifm/firmware/acu-fpga/src/rtl/fc4/$n}
+# foreach n {ualink_hifm_prefetch.sv ualink_optical_ddr_tx.sv ualink_optical_ddr_rx.sv ualink_optical_dma.sv} {read_verilog -sv $root/rtl/platform/$n}
+# read_verilog $root/rtl/platform/ualink_optical_dma_bd.v
+# add_files -fileset sim_1 $out/ualink_optical_dma_bd_tb.sv
+# set_property top ualink_optical_dma_bd_tb [get_filesets sim_1]
+# set_property xsim.elaborate.mt_level 4 [get_filesets sim_1]
+# set_property xsim.simulate.runtime {1 ms} [get_filesets sim_1]
+# launch_simulation -mode behavioral
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host a7048-Super-Server (64) - Ubuntu 24.04.4 LTS
+INFO: [Vivado 12-28535] Process started - Thu Dec  3 05:28:21 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'ualink_optical_dma_bd_tb'
+INFO: [Vivado 12-13303] Checking logical NoC and simulation wrapper generation status...
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/a7048/tools/amd/2025.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File '/home/a7048/tools/amd/2025.2/data/xsim/xsim.ini' copied to run dir:'/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'ualink_optical_dma_bd_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj ualink_optical_dma_bd_tb_vlog.prj
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axi_dma_rd
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axil_register
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_rd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axil_register_rd
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_wr.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axil_register_wr
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c34-20261202-r1/rtl/platform/ualink_optical_dma_bd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_bd
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_axi_fence.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fc4_axi_fence
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_fcp_writer.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fc4_fcp_writer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_ram_stream.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fc4_ram_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_read_queue.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fc4_read_queue
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c34-20261202-r1/rtl/platform/ualink_hifm_prefetch.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_hifm_prefetch
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c34-20261202-r1/rtl/platform/ualink_optical_ddr_rx.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c34-20261202-r1/rtl/platform/ualink_optical_ddr_tx.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_tx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c34-20261202-r1/rtl/platform/ualink_optical_dma.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/ualink_optical_dma_bd_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_bd_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_optical_dma_bd_tb_behav xil_defaultlib.ualink_optical_dma_bd_tb xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n -L xpm --snapshot ualink_optical_dma_bd_tb_behav xil_defaultlib.ualink_optical_dma_bd_tb xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xpm.xpm_cdc_sync_rst(DEST_SYNC_FF=3,...
+Compiling module xil_defaultlib.axil_register_wr(ADDR_WIDTH=12,S...
+Compiling module xil_defaultlib.axil_register_rd(ADDR_WIDTH=12,S...
+Compiling module xil_defaultlib.axil_register(ADDR_WIDTH=12,AW_R...
+Compiling module xil_defaultlib.axi_dma_rd(AXI_DATA_WIDTH=512,AX...
+Compiling module xil_defaultlib.ualink_hifm_prefetch
+Compiling module xil_defaultlib.ualink_optical_ddr_tx
+Compiling module xil_defaultlib.fc4_read_queue(WIDTH=32'b0100000...
+Compiling module xil_defaultlib.fc4_ram_stream
+Compiling module xil_defaultlib.fc4_fcp_writer
+Compiling module xil_defaultlib.fc4_axi_fence
+Compiling module xil_defaultlib.ualink_optical_ddr_rx
+Compiling module xil_defaultlib.ualink_optical_dma(BUILD_ID=64'b...
+Compiling module xil_defaultlib.ualink_optical_dma_bd(BUILD_ID_L...
+Compiling module xil_defaultlib.ualink_optical_dma_bd_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot ualink_optical_dma_bd_tb_behav
+execute_script: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1598.625 ; gain = 0.000 ; free physical = 63393 ; free virtual = 125356
+INFO: [USF-XSim-69] 'elaborate' step finished in '7' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/project/optical_dma_bd.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ualink_optical_dma_bd_tb_behav -key {Behavioral:sim_1:Functional:ualink_optical_dma_bd_tb} -tclbatch {ualink_optical_dma_bd_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source ualink_optical_dma_bd_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/ualink_optical_dma_bd_tb/memory" to the wave window because it has 131072 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run 1 ms
+
+Time: 15 ns Started: 5 ns Scope: /ualink_optical_dma_bd_tb/dut/reset_boundary File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv Line:1159
+Error: [XPM_CDC_SYNC_RST S-1] Input data at 15000 is not stable long enough to be sampled twice by the destination clock. Reset from source domain may not transfer to destination clock domain.
+Time: 15 ns  Iteration: 0  Process: /ualink_optical_dma_bd_tb/dut/reset_boundary//ualink_optical_dma_bd_tb/dut/reset_boundary  Scope: ualink_optical_dma_bd_tb.dut.reset_boundary  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv Line: 1162
+PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+$finish called at time : 25666 ns : File "/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/ualink_optical_dma_bd_tb.sv" Line 263
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ualink_optical_dma_bd_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1 ms
+launch_simulation: Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 1598.625 ; gain = 0.000 ; free physical = 63375 ; free virtual = 125339
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 283552 KB (Peak: 336528 KB), Simulation CPU Usage: 1710 ms
+INFO: [Simtcl 6-16] Simulation closed
+# set logs [glob $out/project/*.sim/sim_1/behav/xsim/simulate.log]
+# if {[llength $logs]!=1} {error "unique simulation log required"}
+# file copy [lindex $logs 0] $out/simulation.log
+# set f [open $out/simulation.log]
+# set data [read $f]
+# close $f
+# if {[regexp {Fatal:|Error:|ERROR:} $data] || ![string match {*PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence*} $data]} {error "real wrapper/APP model simulation failed"}
+real wrapper/APP model simulation failed
+    while executing
+"error "real wrapper/APP model simulation failed""
+    invoked from within
+"if {[regexp {Fatal:|Error:|ERROR:} $data] || ![string match {*PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence*} $data]} {error "real wrapp..."
+    (file "scripts/ma_x3_optical_dma_bd_sim.tcl" line 26)
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 05:28:38 2026...

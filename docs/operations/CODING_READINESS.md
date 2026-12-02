@@ -80,3 +80,5 @@ C31按[DDR工程帧发送器合同](../interfaces/OPTICAL_DDR_TX_ENGINE.md)开�
 C32按[RX捕获合同](../interfaces/OPTICAL_DDR_RX_ENGINE.md)开放完整帧scratch/64B物理足迹、原HIFM写者和fence、响应ID路由及UNKNOWN引用保持。局部RTL/注册边界物理/映射原语功能通过不开放实际NoC/光口/host/完整Core及整机后仿；见[C32报告](../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)。
 
 C33按[调试银行合同](../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)开放C31/C32与原HIFM AXI-Lite register的同域组合，逐引擎冻结配置、保留UNKNOWN与饱和本地APP计数。实际NoC/光口/host尚未由本批绑定，不改变B01—B07。
+
+C34按[实际NoC/光口数据薄绑定](../interfaces/OPTICAL_DMA_SYSTEM_BINDING.md)实现C33 reset/元数据wrapper与真实三路NoC/APP接线；实际BD生成/编译/地址审计及XPM组合通过，不关闭完整原生活动数据、host、STA/CDC/RDC/SDF或B01—B07。

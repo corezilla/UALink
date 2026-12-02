@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+
+Time: 15 ns Started: 5 ns Scope: /ualink_optical_dma_bd_tb/dut/reset_boundary File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv Line:1159
+Error: [XPM_CDC_SYNC_RST S-1] Input data at 15000 is not stable long enough to be sampled twice by the destination clock. Reset from source domain may not transfer to destination clock domain.
+Time: 15 ns  Iteration: 0  Process: /ualink_optical_dma_bd_tb/dut/reset_boundary//ualink_optical_dma_bd_tb/dut/reset_boundary  Scope: ualink_optical_dma_bd_tb.dut.reset_boundary  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv Line: 1162
+PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+$finish called at time : 25666 ns : File "/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r1/ualink_optical_dma_bd_tb.sv" Line 263
+INFO: xsimkernel Simulation Memory Usage: 283552 KB (Peak: 336528 KB), Simulation CPU Usage: 1710 ms

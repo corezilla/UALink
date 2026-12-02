@@ -3,7 +3,7 @@
   "authority": "ualink",
   "document_id": "UALINK_OPTICAL_DESIGN",
   "document_type": "design.fpga.module",
-  "document_version": "0.1.0-draft.13",
+  "document_version": "0.1.0-draft.14",
   "title": "UALink 光口子系统与承载适配设计",
   "document_owner": "UALink 项目设计维护者",
   "authors": [

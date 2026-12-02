@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.13 |
+| Document Version | 0.1.0-draft.14 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -127,3 +127,5 @@ C30完成[实际光口控制平台](../../interfaces/OPTICAL_PLATFORM_BINDING.md
 C32实现[工程帧捕获与HIFM写回合同](../../interfaces/OPTICAL_DDR_RX_ENGINE.md)：新建完整帧scratch及32bit固定回调，原HIFM写者/fence仅引用复用，物理padding授权与零填充、实际响应/引用保持详见合同。完整帧冻结后与源PHY解耦，本地VISIBLE不是链路成功；[有限验证](../../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)不代表实际NoC/光口/host绑定或标准Core。
 
 C33新增[TX/RX调试管理银行](../../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)，组合C31/C32、逐引擎配置冻结、真实helper GO握手、结果/UNKNOWN所有权和APP帧尾计数。复用原HIFM AXI-Lite/DMA/writer/fence，不新增payload缓存或驱动；尚未接入实际NoC/光口顶层，独立APP环回模型不能充当原生光口/真板证据。
+
+C34完成[实际活动数据薄绑定](../../interfaces/OPTICAL_DMA_SYSTEM_BINDING.md)的工程生成/地址接线验收：真实c2三路NoC源、C33↔C30 APP双向、UDMA BAR2+0x6000及XPM同步reset；三个bank指纹98c7a59a4a39b58d。此版本实际频率99999001Hz、逐帧工程profile，非100G持续RX；原生MAC+DDR整体联仿、host设备访问及新整机物理/CDC/RDC/SDF仍待完成，不沿用C30静态构建的时序结论。

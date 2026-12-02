@@ -352,6 +352,19 @@
       "contract": "docs/interfaces/OPTICAL_DMA_DEBUG_CONTROL.md",
       "evidence": "reports/implementation/C33_OPTICAL_DMA_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_dma_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C34",
+      "name": "Actual HIFM NoC optical DMA thin binding",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "ACTUAL_THREE_NOC_SOURCES_AND_OPTICAL_APP_BD_GENERATED",
+      "runtime_acceptance": "REAL_XPM_SIM_PASS",
+      "physical_acceptance": "NOT_RUN",
+      "boundary": "actual_BD_and_real_XPM_APP_model_no_native_data_host_STA_board_or_Core",
+      "contract": "docs/interfaces/OPTICAL_DMA_SYSTEM_BINDING.md",
+      "evidence": "reports/implementation/C34_OPTICAL_DMA_BINDING_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_dma_binding_2026-12-02/confirmation.json"
     }
   ]
 }

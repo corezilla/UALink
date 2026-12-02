@@ -1,0 +1,72 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 05:44:33 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source probe3.tcl
+# open_project /home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.xpr
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+WARNING: [BD 41-2576] File '/home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/ip/ip_0/bd_ae03_S01_AXI_nmu_0.xci' referenced by design 'bd_ae03' could not be found.
+WARNING: [BD 41-2576] File '/home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/ip/ip_1/bd_ae03_const_0_0.xci' referenced by design 'bd_ae03' could not be found.
+WARNING: [BD 41-2576] File '/home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/ip/ip_2/bd_ae03_S00_AXI_nmu_0.xci' referenced by design 'bd_ae03' could not be found.
+WARNING: [BD 41-2576] File '/home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/ip/ip_3/bd_ae03_M00_AXI_nsu_0.xci' referenced by design 'bd_ae03' could not be found.
+WARNING: [BD 41-2576] File '/home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_c3_0/bd_0/ip/ip_0/bd_8156_MC0_ddrc_0.xci' referenced by design 'bd_8156' could not be found.
+INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994.
+Utility IP Component Instances:
+ ualink_hifm_optical_dma_const_1_1_0
+ualink_hifm_optical_dma_const_1_0_0
+ualink_hifm_optical_dma_const_3_0_0
+ualink_hifm_optical_dma_const_12_0_0
+open_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1532.574 ; gain = 64.059 ; free physical = 64731 ; free virtual = 126883
+# open_bd_design /home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd
+Reading block design file </home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd>...
+Adding component instance block -- xilinx.com:ip:versal_cips:3.4 - cips
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - cpm_noc
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c2
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c3
+Adding component instance block -- xilinx.com:ip:clk_wizard:1.0 - pl_clocks
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - pl_reset
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - host_reset
+Adding component instance block -- xilinx.com:module_ref:ualink_hifm_control_bd:1.0 - control
+Adding component instance block -- xilinx.com:ip:smartconnect:1.0 - host_access
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_1
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_3_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_12_0
+Adding component instance block -- xilinx.com:module_ref:ualink_optical_platform_bd:1.0 - optical
+Adding component instance block -- xilinx.com:module_ref:ualink_optical_dma_bd:1.0 - optical_dma
+Successfully read diagram <ualink_hifm_optical> from block design file </home/a7048/ualink-c34-20261202-r1/board-r1/base/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd>
+INFO: [BD 41-433] Design successfully migrated to use XCI files...
+INFO: [BD 41-433] Design successfully migrated to use XCI files...
+open_bd_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1834.961 ; gain = 296.949 ; free physical = 64321 ; free virtual = 126475
+# foreach {port rb wb} {S00_AXI 500 0 S01_AXI 500 0 S02_AXI 10 500} {
+#  set_property CONFIG.CONNECTIONS [format {MC_0 {read_bw {%d} write_bw {%d}}} $rb $wb] [get_bd_intf_pins c2/$port]
+#  puts "CANONICAL_$port=[get_property CONFIG.CONNECTIONS [get_bd_intf_pins c2/$port]]"
+# }
+CANONICAL_S00_AXI=MC_0 {read_bw {500} write_bw {0}}
+CANONICAL_S01_AXI=MC_0 {read_bw {500} write_bw {0}}
+CANONICAL_S02_AXI=MC_0 {read_bw {10} write_bw {500}}
+# foreach n {txmem rxmem} {
+#  puts "CANONICAL_ADDRESSABLE_$n=[get_bd_addr_segs -addressables -of_objects [get_bd_intf_pins optical_dma/$n]]"
+#  assign_bd_address -offset 0x800000000 -range 8G -target_address_space [get_bd_addr_spaces optical_dma/$n] [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+#  puts "CANONICAL_MAPPED_$n=[get_bd_addr_segs -of_objects [get_bd_addr_spaces optical_dma/$n]]"
+# }
+CANONICAL_ADDRESSABLE_txmem=/c2/DDR_MC_PORTS/DDR_LOW1
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/optical_dma/txmem' at <0x8_0000_0000 [ 8G ]>.
+CANONICAL_MAPPED_txmem=/optical_dma/txmem/SEG_c2_DDR_LOW1
+CANONICAL_ADDRESSABLE_rxmem=/c2/DDR_MC_PORTS/DDR_LOW1
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/optical_dma/rxmem' at <0x8_0000_0000 [ 8G ]>.
+CANONICAL_MAPPED_rxmem=/optical_dma/rxmem/SEG_c2_DDR_LOW1
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 05:44:54 2026...

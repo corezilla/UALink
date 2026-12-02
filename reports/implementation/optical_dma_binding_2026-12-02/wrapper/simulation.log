@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+$finish called at time : 25666 ns : File "/home/a7048/ualink-c34-20261202-r1/wrapper-sim-r2/ualink_optical_dma_bd_tb.sv" Line 263
+INFO: xsimkernel Simulation Memory Usage: 283552 KB (Peak: 336528 KB), Simulation CPU Usage: 1710 ms

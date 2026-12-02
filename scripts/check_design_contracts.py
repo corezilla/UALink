@@ -4,6 +4,7 @@ import hashlib
 import json
 import plistlib
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,13 +52,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33', 'C34'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] in ('C26', 'C30') else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] in ('C26', 'C30') else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29', 'C34') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -183,6 +184,40 @@ def check():
                         assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
                         timing = (ROOT / confirmation['physical_timing']).read_text()
                         assert 'All user specified timing constraints are met.' in timing
+            elif u['id'] == 'C34':
+                assert u['boundary'] == 'actual_BD_and_real_XPM_APP_model_no_native_data_host_STA_board_or_Core'
+                assert u['physical_acceptance'] == 'NOT_RUN'
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
+                assert confirmation['bd_acceptance'] == 'ACTUAL_GENERATED_COMPILED_AUDITED_PASS'
+                assert set(confirmation['source_sha256']) == {
+                    'rtl/platform/ualink_optical_dma_bd.v', 'scripts/ma_x3_optical_dma_bd.tcl',
+                    'scripts/check_optical_dma_bd.py', 'scripts/ma_x3_optical_dma_audit.tcl',
+                    'scripts/ma_x3_optical_dma_bd_sim.tcl', 'scripts/prepare_optical_dma_bd_tb.py',
+                    'verification/tests/test_optical_dma_binding.py'}
+                for group in ('source_sha256', 'inherited_source_sha256', 'artifact_sha256'):
+                    for path, sha in confirmation[group].items():
+                        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert confirmation['source_sha256'] == confirmation['remote_source_sha256']
+                assert confirmation['inherited_source_sha256'] == confirmation['remote_inherited_source_sha256']
+                actual = (ROOT / confirmation['bd_console']).read_text()
+                final = actual.split('# create_bd_cell -type module -reference ualink_optical_dma_bd optical_dma', 1)[1]
+                assert 'NoC Compiler Finished Successfully' in final
+                assert 'ACTUAL_HIFM_OPTICAL_DMA_BD_GENERATED_NOT_IMPLEMENTED' in final
+                assert 'ERROR:' not in actual and '41-2670' not in final
+                audit = (ROOT / confirmation['audit_receipt']).read_text()
+                assert 'ACTUAL_DMA_BD_AUDIT=PASS CLOCK_HZ=99999001 SI=3 HOST_MI=5' in audit
+                sim = (ROOT / confirmation['wrapper_log']).read_text()
+                assert 'PASS OPTICAL_DMA_BD real_XPM_HIFM_register_DMA_writer_fence' in sim
+                assert not re.search(r'Fatal:|Error:|ERROR:', sim)
+                tests = (ROOT / confirmation['test_log']).read_text()
+                assert tests.count('MUTATION DETECTED SAVED_DMA_BD') == 8 and '\nOK\n' in tests
+                assert 'PASS REJECT_ACTUAL_FIRST_DMA_BD_MISSING_DDR_MAPPING' in tests
+                manifest = ROOT / confirmation['build_manifest']
+                assert hashlib.sha256(manifest.read_bytes()).hexdigest()[:16] == confirmation['build_id']
+                sys.path.insert(0, str(ROOT / 'scripts'))
+                from check_optical_dma_bd import audit as dma_bd_audit
+                assert 'SAVED_BD_DMA_MAPPING=PASS' in dma_bd_audit(ROOT / confirmation['saved_bd'])
             elif u['id'] == 'C33':
                 assert u['boundary'] == 'actual_HIFM_CSR_DMA_writer_fence_APP_model_no_NoC_MAC_host_binding'
                 assert (ROOT / u['contract']).exists()
