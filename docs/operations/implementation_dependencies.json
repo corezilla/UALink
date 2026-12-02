@@ -20,7 +20,7 @@
       "sha256": "f06a320681790762577c84bcbaa4bd0e0684aff1eb3370fe7800eb84ed96f3cc"
     }
   ],
-  "UALink_normative_body_in_repository": false,
+  "UALink_normative_body_in_repository": true,
   "official_specification_catalog": "https://ualinkconsortium.org/specification/",
   "selected_optical_IP_config": null,
   "MA_X3_buildable_top_binding": {
@@ -120,5 +120,16 @@
     "report": "reports/implementation/C11_FRAME_CDC_2026-12-02.md",
     "complete_optical_binding": "OPEN",
     "HIFM_modified": false
+  },
+  "UALink_normative_body_in_git": false,
+  "UALink_normative_downloads": {
+    "checked_date": "2026-12-02",
+    "scope": "local working tree only; original PDFs excluded from git",
+    "available_versions": [
+      "UALink_200 Rev 1.0 Evaluation Copy"
+    ],
+    "manifest": "references/specs/download_manifest.json",
+    "latest_2_0_bodies": "DOWNLOAD_FORMS_PRESENT_NOT_DOWNLOADED",
+    "clause_mapping_and_implementation_scope": "NOT_COMPLETED"
   }
 }

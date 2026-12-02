@@ -1,0 +1,101 @@
+{
+  "checked_date": "2026-12-02",
+  "official_catalog": "https://ualinkconsortium.org/specification/",
+  "local_only_originals": true,
+  "downloads": [
+    {
+      "title": "UALink_200 Rev 1.0",
+      "copy": "Evaluation Copy; filename v2 is not specification Rev2.0",
+      "status": "DOWNLOADED_AND_VALIDATED",
+      "source_url": "https://ualinkconsortium.org/wp-content/uploads/2025/12/UALink200_Specification_v1.0_Evaluation_Copy-v2.pdf",
+      "local_path": "references/specs/local/UALink200_Specification_v1.0_Evaluation_Copy-v2.pdf",
+      "bytes": 6868216,
+      "sha256": "84e5a5dc2230c8830221e029025fa5cf1396d940a3312bbc5af19ee9834ad3ac",
+      "pages": 253,
+      "validation": [
+        "PDF magic",
+        "253 pages parsed",
+        "cover Rev1.0 text",
+        "cover rendered and visually inspected"
+      ],
+      "uploaded_to_git": false
+    }
+  ],
+  "other_versions": [
+    {
+      "title": "UALink Common 2.0",
+      "page_url": "https://ualinkconsortium.org/specification/ualink-common-2-0-specification/",
+      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "required_fields": [
+        "First Name",
+        "Last Name",
+        "Company/Organization",
+        "Email",
+        "Consent"
+      ],
+      "public_direct_spec_pdf_link_found": false,
+      "form_submitted": false,
+      "local_page_snapshot": "local/ualink-common-2-0-specification.html"
+    },
+    {
+      "title": "UALink 128G DL/PL 1.0",
+      "page_url": "https://ualinkconsortium.org/specification/ualink-128g-data-link-and-physical-layers-1-0-specification/",
+      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "required_fields": [
+        "First Name",
+        "Last Name",
+        "Company/Organization",
+        "Email",
+        "Consent"
+      ],
+      "public_direct_spec_pdf_link_found": false,
+      "form_submitted": false,
+      "local_page_snapshot": "local/ualink-128g-data-link-and-physical-layers-1-0-specification.html"
+    },
+    {
+      "title": "UALink 200G DL/PL 2.0",
+      "page_url": "https://ualinkconsortium.org/specification/ualink-data-link-and-physical-layers-2-0-specification/",
+      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "required_fields": [
+        "First Name",
+        "Last Name",
+        "Company/Organization",
+        "Email",
+        "Consent"
+      ],
+      "public_direct_spec_pdf_link_found": false,
+      "form_submitted": false,
+      "local_page_snapshot": "local/ualink-data-link-and-physical-layers-2-0-specification.html"
+    },
+    {
+      "title": "UALink Chiplet 1.01",
+      "page_url": "https://ualinkconsortium.org/specification/ualink-chiplet-1-0-specification/",
+      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "required_fields": [
+        "First Name",
+        "Last Name",
+        "Company/Organization",
+        "Email",
+        "Consent"
+      ],
+      "public_direct_spec_pdf_link_found": false,
+      "form_submitted": false,
+      "local_page_snapshot": "local/ualink-chiplet-1-0-specification.html"
+    },
+    {
+      "title": "UALink Manageability 1.0",
+      "page_url": "https://ualinkconsortium.org/specification/ualink-manageability-1-0-specification/",
+      "status": "DOWNLOAD_FORM_PRESENT_BODY_NOT_DOWNLOADED",
+      "required_fields": [
+        "First Name",
+        "Last Name",
+        "Company/Organization",
+        "Email",
+        "Consent"
+      ],
+      "public_direct_spec_pdf_link_found": false,
+      "form_submitted": false,
+      "local_page_snapshot": "local/ualink-manageability-1-0-specification.html"
+    }
+  ]
+}
