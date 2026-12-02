@@ -27,3 +27,5 @@
 `ma_x3_upli_write_ooc.tcl <fresh-output-directory>`：C22默认128bit旁带、4×586bit、MAX255，实际C20+C21+C22组合；注册全部接口（包括两ready）、显式BUFG、250MHz VP1502物理小样。检查实际RAM映射与内部setup/hold，非板级签核。
 
 `ma_x3_hifm_prefetch_ooc.tcl <HIFM-root> <fresh-output-directory>`：真实HIFM读DMA与C25预取适配的250MHz注册边界物理检查；不是完整NoC/DDR/板卡签核，实际顶层须消费自身generated clock重新验证。
+
+`prepare_mrmac_phy.py <generated-exdes.sv> <fresh-output>`：从本次真实AMD供体生成可实例化的`ualink_mrmac_phy`，移除例程traffic/mux，显式导出384b native用户口、时钟与分开的用户/Core复位；保留原源/hash。`ma_x3_mrmac_phy_cosim.tcl <Narrow-example.xpr> <fresh-output> [full|fast]`：真实native端口接C12/字节oracle，无用户口force；只保留AMD GTM整数串行loopback桥。实现与范围见[C26](../reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md)。

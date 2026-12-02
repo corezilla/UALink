@@ -62,3 +62,5 @@ C21按[连接控制合同](../interfaces/UPLI_CONNECTION_CONTRACT.md)开放同�
 C22按[WRITE/Atomic发射合同](../interfaces/UPLI_WRITE_TX_CONTRACT.md)开放N1/Port0单槽准备、同步预取和独占C20双信用银行的连续发射叶子；上游标准语义/响应sink准备、完整codec、多port TDM与生产RAS仍OPEN。
 
 C25按[HIFM DDR预取绑定](../interfaces/HIFM_DDR_PREFETCH.md)开放实际HIFM 0.1.4读DMA的512bit同域薄适配：1..256B、完整准备、固定ID0串行burst、lease身份保持、fault隔离和显式done消费。只消费已核对的真实源hash，不修改原DMA，不解除完整顶层/管理入口保护、光口或标准codec门禁。
+
+C26按[MRMAC原生wrapper合同](../interfaces/MRMAC_NATIVE_PHY_WRAPPER.md)开放实际Narrow MAC/GTM的可实例化384b用户端口生成和native模型联仿；保留原始供体/hash，不保留第二套CIPS或例程发生器。fast功能证据不解除完整B03、时钟/板卡物理或标准Core承载门禁。

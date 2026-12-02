@@ -1,0 +1,25 @@
+Time resolution is 1 fs
+################################################################- MRMAC Example Design Simulation Started - ##################################################################
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_124  Scope: ualink_mrmac_phy_tb.client.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_226  Scope: ualink_mrmac_phy_tb.client.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_124  Scope: ualink_mrmac_phy_tb.client.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_mrmac_phy_tb/client/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_226  Scope: ualink_mrmac_phy_tb.client.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance ualink_mrmac_phy_tb.EXDES.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst
+############ 1x100G TEST STARTED
+INFO : SET GT RATE PORT
+INFO : SYS_RESET APPLIED TO GT and MRMAC IP(AXI4-LIte)
+INFO : SYS_RESET RELEASED TO GT and MRMAC IP(AXI4-LIte)
+INFO : WAITING FOR MST RESET DONE FROM GT..........
+INFO : GT LOCKED..........
+INFO : READ MRMAC CORE VERSION ..........
+ Core_Version  =  1
+INFO : START MRMAC CONFIGURATION ..........
+INFO : SET CORE SPEED 1x100GE ..........
+Fatal: native MODE readback
+Time: 69050 ns  Iteration: 0  Process: /ualink_mrmac_phy_tb/Initial430_96552  Scope: ualink_mrmac_phy_tb  File: /home/a7048/ualink-c26-20261202/native-r4/ualink_mrmac_phy_tb.sv Line: 542
+$finish called at time : 69050 ns
+INFO: xsimkernel Simulation Memory Usage: 848448 KB (Peak: 899844 KB), Simulation CPU Usage: 169410 ms

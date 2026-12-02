@@ -241,6 +241,19 @@
       "evidence": "reports/implementation/C25_HIFM_DDR_PREFETCH_2026-12-02.md",
       "boundary": "read_only_prefetch_not_full_lease_enforcement_target_UPLI_lane_codec_or_board",
       "physical_evidence": "reports/implementation/hifm_prefetch_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C26",
+      "name": "Real 100G MRMAC/GTM native-port wrapper",
+      "coding": "STARTABLE",
+      "implementation": "GENERATED_NATIVE_MAC_GT_WRAPPER_EXPLICIT_384B_PORTS",
+      "runtime_acceptance": "REAL_NATIVE_IP_FAST_SIM_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "NOT_RUN",
+      "contract": "docs/interfaces/MRMAC_NATIVE_PHY_WRAPPER.md",
+      "evidence": "reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md",
+      "boundary": "native_100G_MAC_GTM_ports_no_runtime_owner_or_full_system",
+      "runtime_evidence": "reports/implementation/mrmac_phy_2026-12-02/confirmation.json"
     }
   ]
 }

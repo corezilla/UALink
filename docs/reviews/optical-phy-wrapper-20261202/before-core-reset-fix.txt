@@ -1,0 +1,2 @@
+GT/Core reset not included in initial frame-store reset; run stopped (not PASS).
+Warning: Input port 'wr_en' has unknown value 'X' or 'Z' at 980080000. This may cause full/empty to be 'X' or 'Z' in simulation. Ensure 'wr_en' has a valid value ('0' or '1')

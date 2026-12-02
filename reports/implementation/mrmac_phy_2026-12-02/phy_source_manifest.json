@@ -1,0 +1,12 @@
+{
+  "source": "/home/a7048/ualink-full-system-20261202-c23-r4/optical-example/mrmac_100g_gtm_ex/imports/mrmac_100g_gtm_exdes.sv",
+  "source_sha256": "caaf53944ee64863e9825134ddafffb160b9941ed38dce4c627eab260685b606",
+  "output_sha256": "31c5479448118918d11ce57676c22486c5e2fe7d144639206d8533108d787d64",
+  "scope": "real MAC/GTM user boundary; no CIPS, traffic source, UALink codec or board pin signoff",
+  "changes": [
+    "four vendor traffic sources removed",
+    "example stream mux replaced with explicit native 384b port",
+    "native clocks/resets/status exported",
+    "blanket warning downgrade removed"
+  ]
+}

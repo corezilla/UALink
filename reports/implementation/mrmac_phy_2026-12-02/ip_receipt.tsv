@@ -1,0 +1,4 @@
+name	definition	file	sha256
+mrmac_100g_gtm	xilinx.com:ip:mrmac:3.2	/home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.srcs/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.xci	2ea123218af3c06fe10eac288eb32eaa757192a8d19658175eb8a91c16087b37
+mrmac_100g_gtm_gtwiz_versal	xilinx.com:ip:gtwiz_versal:1.0	/home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.srcs/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal.xci	35282ab535dc15ed65503744b99984d4b9a8499188abc84836967320b27e3b6e
+mrmac_100g_gtm_axis_clk_wiz_0	xilinx.com:ip:clk_wizard:1.0	/home/a7048/ualink-c26-20261202/native-r3/project/ualink_phy_cosim.srcs/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0.xci	b8a0cc865dbd04567ac8228a17760a02335feea8a86e37df47aa56475a12b3db

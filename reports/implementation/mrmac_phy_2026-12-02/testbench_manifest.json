@@ -1,0 +1,5 @@
+{
+  "source_sha256": "6dd46d70ee557727cea49597a058d9e5f0bed9cbf0b0932492f4edaf634ecc4e",
+  "output_sha256": "55ee9c02305df28d8a866ac812ed03481002cb4239b28d150493e5a933450230",
+  "scope": "native MAC/GTM direct-port cosim; not board or standard UALink"
+}

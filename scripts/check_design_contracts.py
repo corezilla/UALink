@@ -51,13 +51,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -122,6 +122,23 @@ def check():
                 assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
                 assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
                 assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+            elif u['id'] == 'C26':
+                assert u['boundary'] == 'native_100G_MAC_GTM_ports_no_runtime_owner_or_full_system'
+                assert u['physical_acceptance'] == 'NOT_RUN'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'REAL_NATIVE_IP_FAST_SIM_PASS'
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['remote_helper_sha256'].items():
+                    assert sha == confirmation['source_sha256'][path]
+                for path, sha in confirmation['evidence_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                log = (ROOT / confirmation['simulation_log']).read_text()
+                assert 'Input port \'wr_en\' has unknown' not in log
+                assert not re.search(r'Fatal:|Error:|ERROR:', log)
+                assert 'PASS MRMAC_PHY_PORTS tx=52 tx_good=51 rx=52 rx_good=51 checked_bytes=5629 crc_errors=3' in log
+                assert 'NATIVE Narrow MODE=40000a24 FEC=00000000 verified' in log
             elif u['id'] == 'C12':
                 assert u['boundary'] == 'standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding'
                 assert (ROOT / u['contract']).exists()

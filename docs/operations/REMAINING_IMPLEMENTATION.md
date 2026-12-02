@@ -55,3 +55,5 @@ C21增加[UPLI连接控制](../../reports/implementation/C21_UPLI_CONNECTION_202
 C22增加[N1/Port0准备/发射叶子](../../reports/implementation/C22_UPLI_WRITE_TX_2026-12-02.md)：本地单槽/自然位置/响应预留及双通道完整信用，不含多port TDM、标准Request语义codec或Atomic执行。生产control RAS、完整响应接收/关联及实际HIFM服务绑定仍须逐级实现，不将本地sent作为远端完成。
 
 C25增加[真实HIFM读DMA预取适配](../../reports/implementation/C25_HIFM_DDR_PREFETCH_2026-12-02.md)，完整冻结和lease引用保持、AXI响应校验及故障隔离已有RTL/内部物理证据。不是管理保护入口、target或整板绑定，紧凑字节仍需UPLI自然lane适配。
+
+C26增加[原生MRMAC/GTM wrapper](../../reports/implementation/C26_MRMAC_NATIVE_PHY_2026-12-02.md)：实际Narrow/384b端口与C12联仿通过，MODE/FEC回读及字节/硬IP统计留证；用户/Core reset分开暴露。运行中PHY loss/owner、实际HIFM全顶层/地址/BAR/DDR集成与完整协议仍OPEN，例程clock wizard fractional BANDWIDTH警告待物理集成关闭。
