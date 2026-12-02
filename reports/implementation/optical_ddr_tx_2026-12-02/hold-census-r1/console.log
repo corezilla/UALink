@@ -1,0 +1,69 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 03:01:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_optical_ddr_tx_hold_audit.tcl
+# if {$argc!=2} {error "usage: <routed-C31.dcp> <fresh-output>"}
+# set helper [file join [file dirname [file normalize [info script]]] ma_x3_cpm_hold_audit.tcl]
+# if {[lindex [exec sha256sum $helper] 0] ne "aa428c487068fb63bc8662c5655b0e38b87087b5bd6c782da203da7752a4d1e0"} {error "unreviewed C30 census helper"}
+# set f [open $helper]
+# set audit [read $f]
+# close $f
+# set old ualink_hifm_optical_i/control/inst/control/prefetch/
+# if {[regexp -all $old $audit]!=4} {error "census scope source changed"}
+# set audit [string map [list $old dut/prefetch/] $audit]
+# eval $audit
+Command: open_checkpoint physical-r1/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 1534.594 ; gain = 0.000 ; free physical = 65084 ; free virtual = 126369
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3090.746 ; gain = 0.000 ; free physical = 63350 ; free virtual = 124636
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3152.746 ; gain = 1.000 ; free physical = 63142 ; free virtual = 124428
+Reading NOC Solution File '/home/a7048/ualink-c31-20261202-r1/physical-r1/routed/ualink_optical_ddr_tx_probe.ncr'
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4278.672 ; gain = 0.000 ; free physical = 62218 ; free virtual = 123505
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.26 . Memory (MB): peak = 4350.586 ; gain = 71.914 ; free physical = 62127 ; free virtual = 123415
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4350.586 ; gain = 0.000 ; free physical = 62127 ; free virtual = 123415
+Read placeStorage: Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.31 . Memory (MB): peak = 4358.586 ; gain = 8.000 ; free physical = 62120 ; free virtual = 123407
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4358.586 ; gain = 0.000 ; free physical = 62120 ; free virtual = 123407
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 5253.617 ; gain = 895.031 ; free physical = 61221 ; free virtual = 122509
+Read Physdb Files: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 5253.617 ; gain = 974.945 ; free physical = 61210 ; free virtual = 122499
+Restored from archive | CPU: 23.330000 secs | Memory: 669.923615 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 5253.617 ; gain = 974.945 ; free physical = 61233 ; free virtual = 122522
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 0 insts (0 INI), 0 paths (0 INI). After Merge: 0 insts (0 INI), 0 paths (0 INI). 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 4 insts (0 INI), 2 paths (0 INI). 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5253.617 ; gain = 0.000 ; free physical = 61231 ; free virtual = 122519
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:01:11 ; elapsed = 00:01:14 . Memory (MB): peak = 5253.652 ; gain = 3719.059 ; free physical = 61231 ; free virtual = 122519
+get_timing_paths: Time (s): cpu = 00:00:31 ; elapsed = 00:00:24 . Memory (MB): peak = 5897.594 ; gain = 643.941 ; free physical = 60684 ; free virtual = 121974
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type min -sort_by slack.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+UALINK_CPM_HOLD_CENSUS=routed_sha256 4b80959789eff3f94a7b92345b8d1c84d5f6eb93c5662724b7cc58599fdf19b4 failed_endpoints 641 eligible 641 rejected 0 groups 47 classes {PREFETCH_PAYLOAD 577 DMA_KEEP 64} types {RAMD32->FDRE/D 641} target_input_setup 6.281 target_output_setup 4.092
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 03:03:20 2026...

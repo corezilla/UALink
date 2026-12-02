@@ -1,0 +1,15 @@
+test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) ... ok
+test_real_dma_framing_and_unknown_ownership (test_optical_ddr_tx.OpticalDdrTxTests.test_real_dma_framing_and_unknown_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.871s
+
+OK
+MUTATION DETECTED OPTICAL_DDR_TX DDR byte mismatch
+MUTATION DETECTED OPTICAL_DDR_TX frame keep mismatch
+MUTATION DETECTED OPTICAL_DDR_TX QUEUED result incorrect
+MUTATION DETECTED OPTICAL_DDR_TX fault withdrew/changed held app offer
+MUTATION DETECTED OPTICAL_DDR_TX whole frame range not rejected before DDR
+MUTATION DETECTED OPTICAL_DDR_TX consume recovered quarantine
+PASS OPTICAL_DDR_TX real_HIFM_DMA frames=198 lengths14 offsets14 held_app_AR late_error whole_range tail_handshake
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:128: $finish called at 165916000 (1ps)

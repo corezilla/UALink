@@ -1,0 +1,32 @@
+test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) ... 
+  test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('assign app_last=tx_remaining<=48;', 'assign app_last=block_remaining<=64;')) ... FAIL
+  test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('DRAIN:if(tx_fire && app_last)', 'DRAIN:if(tx_offer && app_last)')) ... FAIL
+test_real_dma_framing_and_unknown_ownership (test_optical_ddr_tx.OpticalDdrTxTests.test_real_dma_framing_and_unknown_ownership) ... ok
+
+======================================================================
+FAIL: test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('assign app_last=tx_remaining<=48;', 'assign app_last=block_remaining<=64;'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ddr_tx.py", line 36, in test_detect_corrupt_packing_early_tail_and_fault_withdrawal
+    self.assertIn(reason,run.stdout);print('MUTATION DETECTED OPTICAL_DDR_TX',reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'block boundary became frame last' not found in 'FATAL: /Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:47: frame keep mismatch seen=0\n       Time: 355000  Scope: ualink_optical_ddr_tx_tb\n'
+
+======================================================================
+FAIL: test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('DRAIN:if(tx_fire && app_last)', 'DRAIN:if(tx_offer && app_last)'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ddr_tx.py", line 36, in test_detect_corrupt_packing_early_tail_and_fault_withdrawal
+    self.assertIn(reason,run.stdout);print('MUTATION DETECTED OPTICAL_DDR_TX',reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'premature queued before final app handshake' not found in 'FATAL: /Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:82: QUEUED result incorrect\n       Time: 376000  Scope: ualink_optical_ddr_tx_tb.good_frame\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.252s
+
+FAILED (failures=2)
+MUTATION DETECTED OPTICAL_DDR_TX DDR byte mismatch
+MUTATION DETECTED OPTICAL_DDR_TX fault withdrew/changed held app offer
+MUTATION DETECTED OPTICAL_DDR_TX whole frame range not rejected before DDR
+PASS OPTICAL_DDR_TX real_HIFM_DMA frames=197 lengths14 offsets14 held_app_AR late_error whole_range tail_handshake
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:122: $finish called at 162816000 (1ps)

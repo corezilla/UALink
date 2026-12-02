@@ -51,7 +51,7 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
@@ -183,6 +183,35 @@ def check():
                         assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
                         timing = (ROOT / confirmation['physical_timing']).read_text()
                         assert 'All user specified timing constraints are met.' in timing
+            elif u['id'] == 'C31':
+                assert u['boundary'] == 'actual_HIFM_DDR_to_C27_APP_framer_no_capture_host_or_system_binding'
+                assert (ROOT / u['contract']).exists()
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'RTL_UNIT_PASS'
+                assert confirmation['physical_acceptance'] == u['physical_acceptance']
+                assert confirmation['hifm_dma_sha256'] == '8e3aa3b58d8a9d92bb1ce701064ed0faa1871fe31ac035221b152b1875098958'
+                expected = {'rtl/platform/ualink_optical_ddr_tx.sv', 'rtl/platform/ualink_hifm_prefetch.sv',
+                            'verification/tb/ualink_optical_ddr_tx_tb.sv', 'verification/tests/test_optical_ddr_tx.py',
+                            'verification/physical/optical_ddr_tx_probe.sv', 'scripts/ma_x3_optical_ddr_tx_ooc.tcl',
+                            'scripts/ma_x3_cpm_hold_audit.tcl', 'scripts/ma_x3_optical_ddr_tx_hold_audit.tcl',
+                            'scripts/ma_x3_optical_ddr_tx_hold_pair.tcl'}
+                assert set(confirmation['source_sha256']) == expected
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                assert confirmation['remote_source_sha256'] == confirmation['source_sha256']
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                log = (ROOT / confirmation['test_log']).read_text()
+                assert 'PASS OPTICAL_DDR_TX real_HIFM_DMA frames=199' in log
+                assert log.count('MUTATION DETECTED OPTICAL_DDR_TX') == 8 and '\nOK\n' in log
+                assert u['physical_acceptance'] in ('NOT_RUN', 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD')
+                if u['physical_acceptance'] != 'NOT_RUN':
+                    assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                    result = (ROOT / confirmation['physical_result']).read_text()
+                    assert 'CLOCK_NS=10.000 SETUP_HOLD_UNCERTAINTY_NS=0.100' in result
+                    assert 'FULLY_ROUTED=1' in result
+                    for kind, key in [('max', 'setup_slack_ns'), ('min', 'hold_slack_ns')]:
+                        assert float(re.search(r'^'+kind+r' SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation[key]
             elif u['id'] == 'C29':
                 assert u['boundary'] == 'fullword_guard_and_clock_diagnostic_not_native_platform_binding'
                 assert (ROOT / u['contract']).exists()

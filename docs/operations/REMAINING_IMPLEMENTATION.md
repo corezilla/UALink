@@ -12,10 +12,10 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 
 | 对象 | 尚缺实现 | 现在需要的输入/冻结出口 |
 |---|---|---|
-| 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：本地已下载200G1.0、Common2.0等完整正文；由本项目继续确定目标版本/实现范围、研读勘误并形成逐字段条款表与独立向量，200G DL/PL2.0正文获取状态见规范下载清单；不把对象序列化做成私有“UALink” |
+| 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：目标已固定Common2.0及配套DL/PL2.0；继续取得DL/PL2.0正文并形成逐字段条款表与独立向量，下载状态见规范清单；200G1.0仅历史比较；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
-| 光口 | 真实MRMAC/GTM与C11帧buffer联接、MAC寄存器初始化、板级GT/时钟/模块控制、完整诊断与单板/双板闭环 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；剩余封装pin/site/参考输入/极性核验与板级集成由本项目完成，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
-| HIFM寄存器/DDR绑定 | 新字段接真实管理分发、buffer分区/保护、payload硬件拆分/重组、prefetch/target仲裁、返回路由/真正可见性 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
+| 光口 | 活动DDR帧引擎/捕获写者/host初始化、完整诊断、单板/双板闭环及正式Core承载 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；C30已实现实际MAC/GTM/C27控制组合、NoC管理窗口及真实板脚物理路由；参考时钟板上测量/实际模块与对端仍待验证，PRESENT/LOS按raw呈现，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
+| HIFM寄存器/DDR绑定 | 活动payload拆分/重组、capture写入及可见性、prefetch/target仲裁和完整job ABI；C28/C30已绑定诊断管理与静态DDR分区 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
 | 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
 | 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |
 | 全量验证与物理交付 | CLI→真实RTL→真实光口/DDR链路、生产参数映射/综合/STA/CDC/RDC/板卡/独立标准对端 | 同版本RTL/IP/XDC/工具/器件及交付证据；当前单元仿真不是这一层完成 |
@@ -28,7 +28,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 
 本项目继续落实的工作及必要平台输入：
 
-1. 本项目研读已下载的UALink200G1.0、Common2.0等正文，确定目标版本/实现范围并形成条款/向量依据；需2.0功能时继续按官方渠道取得对应正文，不要求余工提供协议规范。
+1. 本项目按已固定2.0目标研读Common2.0，继续按官方渠道取得配套DL/PL2.0正文并形成条款/向量依据；200G1.0只作历史比较，不要求余工提供协议规范。
 2. 本项目消费已归档的余工回复，核对完整光口pin/site/refclk/极性并集成上电控制；不再要求厂家例程或Si5341初始化程序。模块/对端互通留后续硬件验证，HIFM基座直接复用。
 3. 本项目在既有HIFM版本上落实UALink管理分组/DDR子区/端口与ID分配、消费可见性/同步API合同；不要求重复交付或验证HIFM基础工程。
 
@@ -65,3 +65,7 @@ C27增加[光口会话/局部buffer隔离](../../reports/implementation/C27_OPTI
 C28已完成[管理/DDR第一阶段实际绑定](../../reports/implementation/C28_HIFM_CONTROL_BINDING_2026-12-02.md)：独立UDBG CSR、BAR2扩大、staged/capture静态分区与双地址、真实HIFM AXI-Lite/读DMA和host服务、结果保持/不确定隔离。实际CIPS/CPM+NoC/双DDR控制构建validate/generate和NoC编译通过，独立控制叶子setup/hold通过；capture写入、真实光口、完整job ABI及标准Core未因此完成。下一批接真实MAC/GTM控制与状态，然后DDR光口闭环，最后完整系统物理构建。
 
 C29完成[光口管理前置接口](../../reports/implementation/C29_OPTICAL_CONTROL_GUARD_2026-12-02.md)：真实HIFM/XPM的整字桥、保留原生引用的有界等待和局部时序；核查Clocking Wizard fractional warning为当前模型字符串/数值比较误触发，保留LOW和原始warning。实际光口platform/NoC窗口、状态/GPIO、GT9/ref18放置仍需下一批完成，第二阶段尚未全部交付。
+
+C30完成[真实光口平台控制与静态整机物理](../../reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md)：真实MAC/GTM/C27组合快仿、NoC管理窗口、板脚和硬IP位置、控制APP空闲构建setup/hold通过。DDR活动通路、完整CDC/RDC、后仿和真板未因此完成。
+
+C31新增[DDR工程帧发送器](../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)：真实HIFM读取、512b到384b固定整理、whole-range检查与held app/AR故障保持；独立叶子尚未接入C30控制BD，仍需RX捕获写者、主机初始化和整机活动数据闭环。

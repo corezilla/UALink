@@ -1,0 +1,1920 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 03:28:38 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 20 -file setup.rpt
+| Design            : ualink_optical_ddr_tx_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             4.041ns  (required time - arrival time)
+  Source:                 dut/fill_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[231]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Fast Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.829ns  (logic 0.115ns (1.973%)  route 5.714ns (98.027%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.439ns = ( 12.439 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.699ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.582ns (routing 1.431ns, distribution 1.151ns)
+  Clock Net Delay (Destination): 2.351ns (routing 1.160ns, distribution 1.191ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        2.582     2.699    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X206Y486       FDRE                                         r  dut/fill_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X206Y486       FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.065     2.764 r  dut/fill_reg[4]/Q
+                         net (fo=132, routed)         5.668     8.432    dut/prefetch/reservoir_reg[127][4]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X200Y490       LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.050     8.482 r  dut/prefetch/reservoir[231]_i_1/O
+                         net (fo=1, routed)           0.046     8.528    dut/reservoir[231]
+    SLICE_X200Y490       FDRE                                         r  dut/reservoir_reg[231]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.043    10.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045    10.088 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        2.351    12.439    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X200Y490       FDRE                                         r  dut/reservoir_reg[231]/C
+                         clock pessimism              0.276    12.715    
+                         clock uncertainty           -0.152    12.564    
+    SLICE_X200Y490       FDRE (Setup_GFF2_SLICEL_C_D)
+                                                      0.005    12.569    dut/reservoir_reg[231]
+  -------------------------------------------------------------------
+                         required time                         12.569    
+                         arrival time                          -8.528    
+  -------------------------------------------------------------------
+                         slack                                  4.041    
+
+Slack (MET) :             4.045ns  (required time - arrival time)
+  Source:                 dut/fill_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[229]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Fast Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.825ns  (logic 0.125ns (2.146%)  route 5.700ns (97.854%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.017ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.439ns = ( 12.439 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.699ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.582ns (routing 1.431ns, distribution 1.151ns)
+  Clock Net Delay (Destination): 2.351ns (routing 1.160ns, distribution 1.191ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        2.582     2.699    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X206Y486       FDRE                                         r  dut/fill_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X206Y486       FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.065     2.764 r  dut/fill_reg[4]/Q
+                         net (fo=132, routed)         5.657     8.421    dut/prefetch/reservoir_reg[127][4]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X200Y490       LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.060     8.481 r  dut/prefetch/reservoir[229]_i_1/O
+                         net (fo=1, routed)           0.043     8.524    dut/reservoir[229]
+    SLICE_X200Y490       FDRE                                         r  dut/reservoir_reg[229]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.043    10.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045    10.088 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        2.351    12.439    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X200Y490       FDRE                                         r  dut/reservoir_reg[229]/C
+                         clock pessimism              0.276    12.715    
+                         clock uncertainty           -0.152    12.564    
+    SLICE_X200Y490       FDRE (Setup_DFF2_SLICEL_C_D)
+                                                      0.005    12.569    dut/reservoir_reg[229]
+  -------------------------------------------------------------------
+                         required time                         12.569    
+                         arrival time                          -8.524    
+  -------------------------------------------------------------------
+                         slack                                  4.045    
+
+Slack (MET) :             4.150ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[208]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.746ns  (logic 1.252ns (21.788%)  route 4.494ns (78.212%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.906     9.436    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[208]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[208]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_GFF_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[208]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.436    
+  -------------------------------------------------------------------
+                         slack                                  4.150    
+
+Slack (MET) :             4.150ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[209]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.746ns  (logic 1.252ns (21.788%)  route 4.494ns (78.212%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.906     9.436    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[209]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[209]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_GFF2_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[209]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.436    
+  -------------------------------------------------------------------
+                         slack                                  4.150    
+
+Slack (MET) :             4.151ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[204]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.745ns  (logic 1.252ns (21.792%)  route 4.493ns (78.208%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.905     9.435    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[204]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[204]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_EFF_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[204]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.435    
+  -------------------------------------------------------------------
+                         slack                                  4.151    
+
+Slack (MET) :             4.151ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[205]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.745ns  (logic 1.252ns (21.792%)  route 4.493ns (78.208%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.905     9.435    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[205]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[205]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_EFF2_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[205]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.435    
+  -------------------------------------------------------------------
+                         slack                                  4.151    
+
+Slack (MET) :             4.151ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[206]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.745ns  (logic 1.252ns (21.792%)  route 4.493ns (78.208%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.905     9.435    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[206]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[206]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_FFF_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[206]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.435    
+  -------------------------------------------------------------------
+                         slack                                  4.151    
+
+Slack (MET) :             4.151ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[207]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.745ns  (logic 1.252ns (21.792%)  route 4.493ns (78.208%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.905     9.435    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[207]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[207]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_FFF2_SLICEL_C_CE)
+                                                     -0.090    13.586    dut/prefetch/read_word_reg[207]
+  -------------------------------------------------------------------
+                         required time                         13.586    
+                         arrival time                          -9.435    
+  -------------------------------------------------------------------
+                         slack                                  4.151    
+
+Slack (MET) :             4.154ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[200]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.743ns  (logic 1.252ns (21.800%)  route 4.491ns (78.200%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.903     9.433    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[200]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[200]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_CFF_SLICEL_C_CE)
+                                                     -0.089    13.587    dut/prefetch/read_word_reg[200]
+  -------------------------------------------------------------------
+                         required time                         13.587    
+                         arrival time                          -9.433    
+  -------------------------------------------------------------------
+                         slack                                  4.154    
+
+Slack (MET) :             4.154ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[201]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.743ns  (logic 1.252ns (21.800%)  route 4.491ns (78.200%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.903     9.433    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[201]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[201]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_CFF2_SLICEL_C_CE)
+                                                     -0.089    13.587    dut/prefetch/read_word_reg[201]
+  -------------------------------------------------------------------
+                         required time                         13.587    
+                         arrival time                          -9.433    
+  -------------------------------------------------------------------
+                         slack                                  4.154    
+
+Slack (MET) :             4.154ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[202]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.743ns  (logic 1.252ns (21.800%)  route 4.491ns (78.200%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.903     9.433    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[202]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[202]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_DFF_SLICEL_C_CE)
+                                                     -0.089    13.587    dut/prefetch/read_word_reg[202]
+  -------------------------------------------------------------------
+                         required time                         13.587    
+                         arrival time                          -9.433    
+  -------------------------------------------------------------------
+                         slack                                  4.154    
+
+Slack (MET) :             4.154ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[203]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.743ns  (logic 1.252ns (21.800%)  route 4.491ns (78.200%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.903     9.433    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[203]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[203]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_DFF2_SLICEL_C_CE)
+                                                     -0.089    13.587    dut/prefetch/read_word_reg[203]
+  -------------------------------------------------------------------
+                         required time                         13.587    
+                         arrival time                          -9.433    
+  -------------------------------------------------------------------
+                         slack                                  4.154    
+
+Slack (MET) :             4.159ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[196]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.740ns  (logic 1.252ns (21.810%)  route 4.488ns (78.190%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.900     9.430    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[196]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[196]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_AFF_SLICEL_C_CE)
+                                                     -0.087    13.589    dut/prefetch/read_word_reg[196]
+  -------------------------------------------------------------------
+                         required time                         13.589    
+                         arrival time                          -9.430    
+  -------------------------------------------------------------------
+                         slack                                  4.159    
+
+Slack (MET) :             4.159ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[197]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.740ns  (logic 1.252ns (21.810%)  route 4.488ns (78.190%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.900     9.430    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[197]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[197]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_AFF2_SLICEL_C_CE)
+                                                     -0.087    13.589    dut/prefetch/read_word_reg[197]
+  -------------------------------------------------------------------
+                         required time                         13.589    
+                         arrival time                          -9.430    
+  -------------------------------------------------------------------
+                         slack                                  4.159    
+
+Slack (MET) :             4.159ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[198]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.740ns  (logic 1.252ns (21.810%)  route 4.488ns (78.190%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.900     9.430    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[198]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[198]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_BFF_SLICEL_C_CE)
+                                                     -0.087    13.589    dut/prefetch/read_word_reg[198]
+  -------------------------------------------------------------------
+                         required time                         13.589    
+                         arrival time                          -9.430    
+  -------------------------------------------------------------------
+                         slack                                  4.159    
+
+Slack (MET) :             4.159ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/prefetch/read_word_reg[199]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.740ns  (logic 1.252ns (21.810%)  route 4.488ns (78.190%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.575ns = ( 13.575 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.455ns (routing 1.738ns, distribution 1.717ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.277     8.458    dut/prefetch/reader/state[2]_i_6__0_n_0
+    SLICE_X204Y488       LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.072     8.530 r  dut/prefetch/reader/read_word[576]_i_1/O
+                         net (fo=577, routed)         0.900     9.430    dut/prefetch/read_word0
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[199]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.455    13.575    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y500       FDRE                                         r  dut/prefetch/read_word_reg[199]/C
+                         clock pessimism              0.253    13.828    
+                         clock uncertainty           -0.152    13.676    
+    SLICE_X202Y500       FDRE (Setup_BFF2_SLICEL_C_CE)
+                                                     -0.087    13.589    dut/prefetch/read_word_reg[199]
+  -------------------------------------------------------------------
+                         required time                         13.589    
+                         arrival time                          -9.430    
+  -------------------------------------------------------------------
+                         slack                                  4.159    
+
+Slack (MET) :             4.173ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[458]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.709ns  (logic 1.276ns (22.351%)  route 4.433ns (77.649%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT5=1 LUT6=5 LUTCY1=1)
+  Clock Path Skew:        0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.560ns = ( 13.560 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.440ns (routing 1.738ns, distribution 1.703ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.252     8.433    dut/prefetch/reader/reservoir[383]_i_1/I4
+    SLICE_X209Y488       LUT5 (Prop_C5LUT_SLICEM_I4_O)
+                                                      0.096     8.529 r  dut/prefetch/reader/reservoir[383]_i_1/LUT5/O
+                         net (fo=128, routed)         0.870     9.399    dut/prefetch_n_780
+    SLICE_X201Y499       FDRE                                         r  dut/reservoir_reg[458]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.440    13.560    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X201Y499       FDRE                                         r  dut/reservoir_reg[458]/C
+                         clock pessimism              0.253    13.813    
+                         clock uncertainty           -0.152    13.662    
+    SLICE_X201Y499       FDRE (Setup_GFF2_SLICEM_C_CE)
+                                                     -0.090    13.572    dut/reservoir_reg[458]
+  -------------------------------------------------------------------
+                         required time                         13.572    
+                         arrival time                          -9.399    
+  -------------------------------------------------------------------
+                         slack                                  4.173    
+
+Slack (MET) :             4.177ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[338]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.699ns  (logic 1.268ns (22.251%)  route 4.431ns (77.749%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.116ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.553ns = ( 13.553 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.433ns (routing 1.737ns, distribution 1.696ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.252     8.433    dut/prefetch/reader/reservoir[383]_i_1/I4
+    SLICE_X209Y488       LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.088     8.521 r  dut/prefetch/reader/reservoir[383]_i_1/LUT6/O
+                         net (fo=128, routed)         0.868     9.389    dut/prefetch_n_781
+    SLICE_X198Y495       FDRE                                         r  dut/reservoir_reg[338]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.433    13.553    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X198Y495       FDRE                                         r  dut/reservoir_reg[338]/C
+                         clock pessimism              0.253    13.806    
+                         clock uncertainty           -0.152    13.655    
+    SLICE_X198Y495       FDRE (Setup_CFF2_SLICEL_C_CE)
+                                                     -0.089    13.566    dut/reservoir_reg[338]
+  -------------------------------------------------------------------
+                         required time                         13.566    
+                         arrival time                          -9.389    
+  -------------------------------------------------------------------
+                         slack                                  4.177    
+
+Slack (MET) :             4.177ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[339]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.699ns  (logic 1.268ns (22.251%)  route 4.431ns (77.749%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        0.116ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.553ns = ( 13.553 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.433ns (routing 1.737ns, distribution 1.696ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.252     8.433    dut/prefetch/reader/reservoir[383]_i_1/I4
+    SLICE_X209Y488       LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.088     8.521 r  dut/prefetch/reader/reservoir[383]_i_1/LUT6/O
+                         net (fo=128, routed)         0.868     9.389    dut/prefetch_n_781
+    SLICE_X198Y495       FDRE                                         r  dut/reservoir_reg[339]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.433    13.553    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X198Y495       FDRE                                         r  dut/reservoir_reg[339]/C
+                         clock pessimism              0.253    13.806    
+                         clock uncertainty           -0.152    13.655    
+    SLICE_X198Y495       FDRE (Setup_DFF2_SLICEL_C_CE)
+                                                     -0.089    13.566    dut/reservoir_reg[339]
+  -------------------------------------------------------------------
+                         required time                         13.566    
+                         arrival time                          -9.389    
+  -------------------------------------------------------------------
+                         slack                                  4.177    
+
+Slack (MET) :             4.178ns  (required time - arrival time)
+  Source:                 dut/prefetch/bytes_q_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/reservoir_reg[460]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.704ns  (logic 1.276ns (22.372%)  route 4.428ns (77.628%))
+  Logic Levels:           14  (LOOKAHEAD8=3 LUT2=3 LUT4=1 LUT5=1 LUT6=5 LUTCY1=1)
+  Clock Path Skew:        0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.560ns = ( 13.560 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.690ns
+    Clock Pessimism Removal (CPR):    0.253ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.544ns (routing 1.982ns, distribution 1.562ns)
+  Clock Net Delay (Destination): 3.440ns (routing 1.738ns, distribution 1.703ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.544     3.690    dut/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X213Y477       FDRE                                         r  dut/prefetch/bytes_q_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X213Y477       FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.090     3.780 r  dut/prefetch/bytes_q_reg[1]/Q
+                         net (fo=13, routed)          0.575     4.355    dut/prefetch/reader/axis_cmd_output_cycle_count_reg_reg[2]_0[1]
+    SLICE_X196Y481       LUT2 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     4.384 r  dut/prefetch/reader/axis_cmd_output_cycle_count_reg[0]_i_3/O
+                         net (fo=18, routed)          0.283     4.667    dut/prefetch/reader_n_607
+    SLICE_X199Y482       LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.133     4.800 r  dut/prefetch/fault_i_134/O
+                         net (fo=17, routed)          0.321     5.120    dut/prefetch/fault_i_134_n_0
+    SLICE_X198Y482       LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.087     5.207 r  dut/prefetch/fault_i_179/O
+                         net (fo=7, routed)           0.297     5.504    dut/prefetch/fault_i_179_n_0
+    SLICE_X198Y482       LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.071     5.575 r  dut/prefetch/fault_i_167/O
+                         net (fo=4, routed)           0.157     5.732    dut/prefetch/reader/fault_reg_i_110_3
+    SLICE_X198Y483       LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.119     5.851 f  dut/prefetch/reader/fault_i_166/O
+                         net (fo=2, routed)           0.273     6.124    dut/prefetch/reader/fault_reg_i_110/I0
+    SLICE_X199Y484       LUTCY1 (Prop_D5LUT_SLICEM_I0_PROP)
+                                                      0.122     6.246 r  dut/prefetch/reader/fault_reg_i_110/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.246    dut/prefetch/reader/fault_reg_i_110_n_3
+    SLICE_X199Y484       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPD_COUTH)
+                                                      0.163     6.409 r  dut/prefetch/reader/fault_reg_i_63/COUTH
+                         net (fo=3, routed)           0.001     6.410    dut/prefetch/reader/fault_reg_i_63_n_3
+    SLICE_X199Y485       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.450 r  dut/prefetch/reader/fault_reg_i_36/COUTH
+                         net (fo=3, routed)           0.001     6.451    dut/prefetch/reader/fault_reg_i_36_n_3
+    SLICE_X199Y486       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.491 r  dut/prefetch/reader/fault_reg_i_10/COUTH
+                         net (fo=1, routed)           0.322     6.813    dut/prefetch/reader/stream_bad1
+    SLICE_X202Y485       LUT6 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.121     6.934 r  dut/prefetch/reader/fault_i_5/O
+                         net (fo=15, routed)          0.463     7.397    dut/prefetch/reader/fault_i_5_n_0
+    SLICE_X204Y486       LUT6 (Prop_E6LUT_SLICEL_I5_O)
+                                                      0.049     7.446 f  dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4/O
+                         net (fo=12, routed)          0.317     7.764    dut/prefetch/reader/axis_cmd_input_cycle_count_reg[10]_i_4_n_0
+    SLICE_X206Y484       LUT6 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.029     7.793 f  dut/prefetch/reader/bytes_q[8]_i_4/O
+                         net (fo=23, routed)          0.301     8.094    dut/prefetch/reader/bytes_q[8]_i_4_n_0
+    SLICE_X209Y487       LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.087     8.181 r  dut/prefetch/reader/state[2]_i_6__0/O
+                         net (fo=22, routed)          0.252     8.433    dut/prefetch/reader/reservoir[383]_i_1/I4
+    SLICE_X209Y488       LUT5 (Prop_C5LUT_SLICEM_I4_O)
+                                                      0.096     8.529 r  dut/prefetch/reader/reservoir[383]_i_1/LUT5/O
+                         net (fo=128, routed)         0.865     9.394    dut/prefetch_n_780
+    SLICE_X201Y499       FDRE                                         r  dut/reservoir_reg[460]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y6 (CLOCK_ROOT)    net (fo=4822, routed)        3.440    13.560    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X201Y499       FDRE                                         r  dut/reservoir_reg[460]/C
+                         clock pessimism              0.253    13.813    
+                         clock uncertainty           -0.152    13.662    
+    SLICE_X201Y499       FDRE (Setup_EFF2_SLICEM_C_CE)
+                                                     -0.090    13.572    dut/reservoir_reg[460]
+  -------------------------------------------------------------------
+                         required time                         13.572    
+                         arrival time                          -9.394    
+  -------------------------------------------------------------------
+                         slack                                  4.178    
+
+
+
+

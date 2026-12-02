@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_DDR_BUFFER_DESIGN |
-| Document Version | 0.1.0-draft.5 |
+| Document Version | 0.1.0-draft.6 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -118,3 +118,5 @@ C06已实现 [对齐字节访问规划RTL与scatter/gather oracle](../../../repo
 C25落实[HIFM DDR预取同域薄适配](../../interfaces/HIFM_DDR_PREFETCH.md)：真实复用0.1.4读DMA，完整冻结后发布、逐burst ID/last检查和lease引用保持。该输出是紧凑逻辑字节；后续到UPLI自然字节lane仍需标准适配，不可直接接线声称完整WRITE。尚未实现target写/原子、管理入口保护或整板绑定。
 
 C28功能bringup的具体分配见[机器资源表](../../../fpga/targets/ma_x3/hifm_control_binding.json)与[管理/DDR合同](../../interfaces/HIFM_CONTROL_BINDING.md)：c2最后64MiB，staged/capture各32MiB，host/PL物理地址明确区分。当前只开放staged只读probe；capture写和peer-target保持禁用。上层owner必须覆盖DMA准备、独立回读、probe、结果消费和不确定恢复；原始CPM DMA不受本地硬件租约强制保护。
+
+C31按[DDR工程帧发送器合同](../../interfaces/OPTICAL_DDR_TX_ENGINE.md)复用C25真实读DMA，以96B固定整理buffer连接384b光口app口，完整帧范围先核验、块尾与帧尾分离，实际帧尾握手后仅报告QUEUED；晚故障保留partial/held-offer及未知引用。60—1514B为工程pre-FCS帧，按256B分块，不改变Core每事务256B边界。该独立模块尚未接入C30 NoC控制BD，capture/target写者及正式Core仍未开放；结果与有限物理范围见[C31报告](../../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)。

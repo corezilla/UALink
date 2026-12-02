@@ -1,0 +1,655 @@
+%Warning-PINCONNECTEMPTY: rtl/platform/ualink_hifm_prefetch.sv:74:38: Instance pin connected by name with empty reference: 'm_axis_read_data_tid'
+   74 |   .m_axis_read_data_tlast(dma_last),.m_axis_read_data_tid(),.m_axis_read_data_tdest(),.m_axis_read_data_tuser(),
+      |                                      ^~~~~~~~~~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.054
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/platform/ualink_hifm_prefetch.sv:74:62: Instance pin connected by name with empty reference: 'm_axis_read_data_tdest'
+   74 |   .m_axis_read_data_tlast(dma_last),.m_axis_read_data_tid(),.m_axis_read_data_tdest(),.m_axis_read_data_tuser(),
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: rtl/platform/ualink_hifm_prefetch.sv:74:88: Instance pin connected by name with empty reference: 'm_axis_read_data_tuser'
+   74 |   .m_axis_read_data_tlast(dma_last),.m_axis_read_data_tid(),.m_axis_read_data_tdest(),.m_axis_read_data_tuser(),
+      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:278:98: Operator SUB expects 32 or 10 bits on the RHS, but RHS's VARREF 'offset_reg' generates 6 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  278 | wire [AXI_DATA_WIDTH-1:0] shift_axi_rdata = {m_axi_rdata, save_axi_rdata_reg} >> ((AXI_STRB_WIDTH-offset_reg)*AXI_WORD_SIZE);
+      |                                                                                                  ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:278:43: Operator ASSIGNW expects 512 bits on the Assign RHS, but Assign RHS's SHIFTR generates 1024 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  278 | wire [AXI_DATA_WIDTH-1:0] shift_axi_rdata = {m_axi_rdata, save_axi_rdata_reg} >> ((AXI_STRB_WIDTH-offset_reg)*AXI_WORD_SIZE);
+      |                                           ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:299:21: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'AXI_BURST_SIZE' generates 32 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  299 | assign m_axi_arsize = AXI_BURST_SIZE;
+      |                     ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:339:42: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's COND generates 64 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  339 |                     axis_cmd_offset_next = AXI_STRB_WIDTH > 1 ? AXI_STRB_WIDTH - (s_axis_read_desc_addr & OFFSET_MASK) : 0;
+      |                                          ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:341:53: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's AND generates 32 or 16 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  341 |                     axis_cmd_last_cycle_offset_next = s_axis_read_desc_len & OFFSET_MASK;
+      |                                                     ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:346:53: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's AND generates 32 or 16 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  346 |                     axis_cmd_last_cycle_offset_next = s_axis_read_desc_len & OFFSET_MASK;
+      |                                                     ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:356:75: Operator ADD expects 64 bits on the LHS, but LHS's VARREF 'op_word_count_next' generates 16 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  356 |                     axis_cmd_input_cycle_count_next = (op_word_count_next + (s_axis_read_desc_addr & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                                           ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:356:53: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 64 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  356 |                     axis_cmd_input_cycle_count_next = (op_word_count_next + (s_axis_read_desc_addr & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                     ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:358:53: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  358 |                     axis_cmd_input_cycle_count_next = (op_word_count_next - 1) >> AXI_BURST_SIZE;
+      |                                                     ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:360:50: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  360 |                 axis_cmd_output_cycle_count_next = (op_word_count_next - 1) >> AXI_BURST_SIZE;
+      |                                                  ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:386:36: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'page_bytes_reg' generates 13 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  386 |                 tr_word_count_next = page_bytes_reg;
+      |                                    ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:388:36: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  388 |                 tr_word_count_next = burst_limit_reg;
+      |                                    ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:397:55: Operator ADD expects 64 bits on the LHS, but LHS's VARREF 'tr_word_count_reg' generates 16 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  397 |                 m_axi_arlen_next = (tr_word_count_reg + (addr_reg & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                       ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:397:34: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 64 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  397 |                 m_axi_arlen_next = (tr_word_count_reg + (addr_reg & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                  ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:399:34: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  399 |                 m_axi_arlen_next = (tr_word_count_reg - 1) >> AXI_BURST_SIZE;
+      |                                  ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:403:34: Operator ADD expects 64 bits on the RHS, but RHS's VARREF 'tr_word_count_reg' generates 16 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  403 |             addr_next = addr_reg + tr_word_count_reg;
+      |                                  ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:420:25: Operator ASSIGNDLY expects 10 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  420 |         burst_limit_reg <= AXI_MAX_BURST_SIZE - (addr_reg & OFFSET_MASK);
+      |                         ^~
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:36: Operator SUB expects 64 bits on the LHS, but LHS's CONST '13'h1000' generates 13 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                                    ^
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:48: Operator AND expects 64 bits on the RHS, but RHS's CONST '12'hfff' generates 12 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                                                ^
+%Warning-WIDTHTRUNC: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:24: Operator ASSIGNDLY expects 13 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                        ^~
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:424:48: Operator LTE expects 16 bits on the RHS, but RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  424 |         op_fits_burst_reg <= op_word_count_reg <= burst_limit_reg;
+      |                                                ^~
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:425:47: Operator LTE expects 16 bits on the RHS, but RHS's VARREF 'page_bytes_reg' generates 13 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  425 |         op_fits_page_reg <= op_word_count_reg <= page_bytes_reg;
+      |                                               ^~
+%Warning-WIDTHEXPAND: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:426:49: Operator LTE expects 13 bits on the RHS, but RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  426 |         page_before_limit_reg <= page_bytes_reg <= burst_limit_reg;
+      |                                                 ^~
+%Warning-UNUSEDSIGNAL: rtl/platform/ualink_hifm_prefetch.sv:33:14: Bits of signal are not used: 'dma_araddr'[5:0]
+                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch'
+   33 |  wire [63:0] dma_araddr;
+      |              ^~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:124:39: Signal is not used: 'm_axi_rid'
+                                                                                                                                  : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  124 |     input  wire [AXI_ID_WIDTH-1:0]    m_axi_rid,
+      |                                       ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:127:39: Signal is not used: 'm_axi_rlast'
+                                                                                                                                  : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  127 |     input  wire                       m_axi_rlast,
+      |                                       ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:193:5: Parameter is not used: 'AXI_RESP_EXOKAY'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  193 |     AXI_RESP_EXOKAY = 2'b01,
+      |     ^~~~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.054
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:199:5: Parameter is not used: 'DMA_ERROR_TIMEOUT'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  199 |     DMA_ERROR_TIMEOUT = 4'd1,
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:200:5: Parameter is not used: 'DMA_ERROR_PARITY'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  200 |     DMA_ERROR_PARITY = 4'd2,
+      |     ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:203:5: Parameter is not used: 'DMA_ERROR_AXI_WR_SLVERR'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  203 |     DMA_ERROR_AXI_WR_SLVERR = 4'd6,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:204:5: Parameter is not used: 'DMA_ERROR_AXI_WR_DECERR'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  204 |     DMA_ERROR_AXI_WR_DECERR = 4'd7,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:205:5: Parameter is not used: 'DMA_ERROR_PCIE_FLR'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  205 |     DMA_ERROR_PCIE_FLR = 4'd8,
+      |     ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:206:5: Parameter is not used: 'DMA_ERROR_PCIE_CPL_POISONED'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  206 |     DMA_ERROR_PCIE_CPL_POISONED = 4'd9,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:207:5: Parameter is not used: 'DMA_ERROR_PCIE_CPL_STATUS_UR'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  207 |     DMA_ERROR_PCIE_CPL_STATUS_UR = 4'd10,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:208:5: Parameter is not used: 'DMA_ERROR_PCIE_CPL_STATUS_CA'
+                                                                                                                                : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+  208 |     DMA_ERROR_PCIE_CPL_STATUS_CA = 4'd11;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:217:27: Procedural assignment to declaration with initial value: 'axi_state_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  217 | reg [2:0] axi_state_reg = AXI_STATE_IDLE, axi_state_next;
+      |                           ^~~~~~~~~~~~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:577:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  577 |     axi_state_reg <= axi_state_next;
+      |     ^~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.054
+                      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:223:28: Procedural assignment to declaration with initial value: 'axis_state_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  223 | reg [0:0] axis_state_reg = AXIS_STATE_IDLE, axis_state_next;
+      |                            ^~~~~~~~~~~~~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:578:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  578 |     axis_state_reg <= axis_state_next;
+      |     ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:229:52: Procedural assignment to declaration with initial value: 'addr_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  229 | reg [AXI_ADDR_WIDTH-1:0] addr_reg = {AXI_ADDR_WIDTH{1'b0}}, addr_next;
+      |                                                    ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:591:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  591 |     addr_reg <= addr_next;
+      |     ^~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:230:51: Procedural assignment to declaration with initial value: 'op_word_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  230 | reg [LEN_WIDTH-1:0] op_word_count_reg = {LEN_WIDTH{1'b0}}, op_word_count_next;
+      |                                                   ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:592:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  592 |     op_word_count_reg <= op_word_count_next;
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:231:51: Procedural assignment to declaration with initial value: 'tr_word_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  231 | reg [LEN_WIDTH-1:0] tr_word_count_reg = {LEN_WIDTH{1'b0}}, tr_word_count_next;
+      |                                                   ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:593:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  593 |     tr_word_count_reg <= tr_word_count_next;
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:233:47: Procedural assignment to declaration with initial value: 'burst_limit_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  233 | reg [BURST_COUNT_WIDTH-1:0] burst_limit_reg = 0;
+      |                                               ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:420:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  420 |         burst_limit_reg <= AXI_MAX_BURST_SIZE - (addr_reg & OFFSET_MASK);
+      |         ^~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:234:29: Procedural assignment to declaration with initial value: 'page_bytes_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  234 | reg [12:0] page_bytes_reg = 0;
+      |                             ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |         ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:235:25: Procedural assignment to declaration with initial value: 'op_fits_burst_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  235 | reg op_fits_burst_reg = 0, op_fits_page_reg = 0, page_before_limit_reg = 0;
+      |                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:424:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  424 |         op_fits_burst_reg <= op_word_count_reg <= burst_limit_reg;
+      |         ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:235:47: Procedural assignment to declaration with initial value: 'op_fits_page_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  235 | reg op_fits_burst_reg = 0, op_fits_page_reg = 0, page_before_limit_reg = 0;
+      |                                               ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:425:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  425 |         op_fits_page_reg <= op_word_count_reg <= page_bytes_reg;
+      |         ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:235:74: Procedural assignment to declaration with initial value: 'page_before_limit_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  235 | reg op_fits_burst_reg = 0, op_fits_page_reg = 0, page_before_limit_reg = 0;
+      |                                                                          ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:426:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  426 |         page_before_limit_reg <= page_bytes_reg <= burst_limit_reg;
+      |         ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:236:22: Procedural assignment to declaration with initial value: 'last_burst_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  236 | reg last_burst_reg = 0;
+      |                      ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:429:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  429 |         last_burst_reg <= op_fits_burst_reg && op_fits_page_reg;
+      |         ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:238:59: Procedural assignment to declaration with initial value: 'axis_cmd_offset_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  238 | reg [OFFSET_WIDTH-1:0] axis_cmd_offset_reg = {OFFSET_WIDTH{1'b0}}, axis_cmd_offset_next;
+      |                                                           ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:595:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  595 |     axis_cmd_offset_reg <= axis_cmd_offset_next;
+      |     ^~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:239:70: Procedural assignment to declaration with initial value: 'axis_cmd_last_cycle_offset_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  239 | reg [OFFSET_WIDTH-1:0] axis_cmd_last_cycle_offset_reg = {OFFSET_WIDTH{1'b0}}, axis_cmd_last_cycle_offset_next;
+      |                                                                      ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:596:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  596 |     axis_cmd_last_cycle_offset_reg <= axis_cmd_last_cycle_offset_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:240:80: Procedural assignment to declaration with initial value: 'axis_cmd_input_cycle_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  240 | reg [CYCLE_COUNT_WIDTH-1:0] axis_cmd_input_cycle_count_reg = {CYCLE_COUNT_WIDTH{1'b0}}, axis_cmd_input_cycle_count_next;
+      |                                                                                ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:597:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  597 |     axis_cmd_input_cycle_count_reg <= axis_cmd_input_cycle_count_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:241:81: Procedural assignment to declaration with initial value: 'axis_cmd_output_cycle_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  241 | reg [CYCLE_COUNT_WIDTH-1:0] axis_cmd_output_cycle_count_reg = {CYCLE_COUNT_WIDTH{1'b0}}, axis_cmd_output_cycle_count_next;
+      |                                                                                 ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:598:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  598 |     axis_cmd_output_cycle_count_reg <= axis_cmd_output_cycle_count_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:242:33: Procedural assignment to declaration with initial value: 'axis_cmd_bubble_cycle_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  242 | reg axis_cmd_bubble_cycle_reg = 1'b0, axis_cmd_bubble_cycle_next;
+      |                                 ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:599:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  599 |     axis_cmd_bubble_cycle_reg <= axis_cmd_bubble_cycle_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:243:50: Procedural assignment to declaration with initial value: 'axis_cmd_tag_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  243 | reg [TAG_WIDTH-1:0] axis_cmd_tag_reg = {TAG_WIDTH{1'b0}}, axis_cmd_tag_next;
+      |                                                  ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:600:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  600 |     axis_cmd_tag_reg <= axis_cmd_tag_next;
+      |     ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:244:62: Procedural assignment to declaration with initial value: 'axis_cmd_axis_id_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  244 | reg [AXIS_ID_WIDTH-1:0] axis_cmd_axis_id_reg = {AXIS_ID_WIDTH{1'b0}}, axis_cmd_axis_id_next;
+      |                                                              ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:601:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  601 |     axis_cmd_axis_id_reg <= axis_cmd_axis_id_next;
+      |     ^~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:245:68: Procedural assignment to declaration with initial value: 'axis_cmd_axis_dest_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  245 | reg [AXIS_DEST_WIDTH-1:0] axis_cmd_axis_dest_reg = {AXIS_DEST_WIDTH{1'b0}}, axis_cmd_axis_dest_next;
+      |                                                                    ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:602:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  602 |     axis_cmd_axis_dest_reg <= axis_cmd_axis_dest_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:246:68: Procedural assignment to declaration with initial value: 'axis_cmd_axis_user_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  246 | reg [AXIS_USER_WIDTH-1:0] axis_cmd_axis_user_reg = {AXIS_USER_WIDTH{1'b0}}, axis_cmd_axis_user_next;
+      |                                                                    ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:603:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  603 |     axis_cmd_axis_user_reg <= axis_cmd_axis_user_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:247:26: Procedural assignment to declaration with initial value: 'axis_cmd_valid_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  247 | reg axis_cmd_valid_reg = 1'b0, axis_cmd_valid_next;
+      |                          ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:604:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  604 |     axis_cmd_valid_reg <= axis_cmd_valid_next;
+      |     ^~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:249:50: Procedural assignment to declaration with initial value: 'offset_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  249 | reg [OFFSET_WIDTH-1:0] offset_reg = {OFFSET_WIDTH{1'b0}}, offset_next;
+      |                                                  ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:606:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  606 |     offset_reg <= offset_next;
+      |     ^~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:250:61: Procedural assignment to declaration with initial value: 'last_cycle_offset_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  250 | reg [OFFSET_WIDTH-1:0] last_cycle_offset_reg = {OFFSET_WIDTH{1'b0}}, last_cycle_offset_next;
+      |                                                             ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:607:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  607 |     last_cycle_offset_reg <= last_cycle_offset_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:251:71: Procedural assignment to declaration with initial value: 'input_cycle_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  251 | reg [CYCLE_COUNT_WIDTH-1:0] input_cycle_count_reg = {CYCLE_COUNT_WIDTH{1'b0}}, input_cycle_count_next;
+      |                                                                       ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:608:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  608 |     input_cycle_count_reg <= input_cycle_count_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:252:72: Procedural assignment to declaration with initial value: 'output_cycle_count_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  252 | reg [CYCLE_COUNT_WIDTH-1:0] output_cycle_count_reg = {CYCLE_COUNT_WIDTH{1'b0}}, output_cycle_count_next;
+      |                                                                        ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:609:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  609 |     output_cycle_count_reg <= output_cycle_count_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:253:24: Procedural assignment to declaration with initial value: 'input_active_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  253 | reg input_active_reg = 1'b0, input_active_next;
+      |                        ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:610:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  610 |     input_active_reg <= input_active_next;
+      |     ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:254:25: Procedural assignment to declaration with initial value: 'output_active_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  254 | reg output_active_reg = 1'b0, output_active_next;
+      |                         ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:611:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  611 |     output_active_reg <= output_active_next;
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:255:24: Procedural assignment to declaration with initial value: 'bubble_cycle_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  255 | reg bubble_cycle_reg = 1'b0, bubble_cycle_next;
+      |                        ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:612:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  612 |     bubble_cycle_reg <= bubble_cycle_next;
+      |     ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:256:23: Procedural assignment to declaration with initial value: 'first_cycle_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  256 | reg first_cycle_reg = 1'b0, first_cycle_next;
+      |                       ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:613:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  613 |     first_cycle_reg <= first_cycle_next;
+      |     ^~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:257:29: Procedural assignment to declaration with initial value: 'output_last_cycle_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  257 | reg output_last_cycle_reg = 1'b0, output_last_cycle_next;
+      |                             ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:614:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  614 |     output_last_cycle_reg <= output_last_cycle_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:258:23: Procedural assignment to declaration with initial value: 'rresp_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  258 | reg [1:0] rresp_reg = AXI_RESP_OKAY, rresp_next;
+      |                       ^~~~~~~~~~~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:615:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  615 |     rresp_reg <= rresp_next;
+      |     ^~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:260:41: Procedural assignment to declaration with initial value: 'tag_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  260 | reg [TAG_WIDTH-1:0] tag_reg = {TAG_WIDTH{1'b0}}, tag_next;
+      |                                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:617:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  617 |     tag_reg <= tag_next;
+      |     ^~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:261:53: Procedural assignment to declaration with initial value: 'axis_id_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  261 | reg [AXIS_ID_WIDTH-1:0] axis_id_reg = {AXIS_ID_WIDTH{1'b0}}, axis_id_next;
+      |                                                     ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:618:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  618 |     axis_id_reg <= axis_id_next;
+      |     ^~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:262:59: Procedural assignment to declaration with initial value: 'axis_dest_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  262 | reg [AXIS_DEST_WIDTH-1:0] axis_dest_reg = {AXIS_DEST_WIDTH{1'b0}}, axis_dest_next;
+      |                                                           ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:619:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  619 |     axis_dest_reg <= axis_dest_next;
+      |     ^~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:263:59: Procedural assignment to declaration with initial value: 'axis_user_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  263 | reg [AXIS_USER_WIDTH-1:0] axis_user_reg = {AXIS_USER_WIDTH{1'b0}}, axis_user_next;
+      |                                                           ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:620:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  620 |     axis_user_reg <= axis_user_next;
+      |     ^~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:265:34: Procedural assignment to declaration with initial value: 's_axis_read_desc_ready_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  265 | reg s_axis_read_desc_ready_reg = 1'b0, s_axis_read_desc_ready_next;
+      |                                  ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:580:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  580 |     s_axis_read_desc_ready_reg <= s_axis_read_desc_ready_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:267:65: Procedural assignment to declaration with initial value: 'm_axis_read_desc_status_tag_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  267 | reg [TAG_WIDTH-1:0] m_axis_read_desc_status_tag_reg = {TAG_WIDTH{1'b0}}, m_axis_read_desc_status_tag_next;
+      |                                                                 ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:582:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  582 |     m_axis_read_desc_status_tag_reg <= m_axis_read_desc_status_tag_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:268:47: Procedural assignment to declaration with initial value: 'm_axis_read_desc_status_error_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  268 | reg [3:0] m_axis_read_desc_status_error_reg = 4'd0, m_axis_read_desc_status_error_next;
+      |                                               ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:583:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  583 |     m_axis_read_desc_status_error_reg <= m_axis_read_desc_status_error_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:269:41: Procedural assignment to declaration with initial value: 'm_axis_read_desc_status_valid_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  269 | reg m_axis_read_desc_status_valid_reg = 1'b0, m_axis_read_desc_status_valid_next;
+      |                                         ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:584:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  584 |     m_axis_read_desc_status_valid_reg <= m_axis_read_desc_status_valid_next;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:271:60: Procedural assignment to declaration with initial value: 'm_axi_araddr_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  271 | reg [AXI_ADDR_WIDTH-1:0] m_axi_araddr_reg = {AXI_ADDR_WIDTH{1'b0}}, m_axi_araddr_next;
+      |                                                            ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:586:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  586 |     m_axi_araddr_reg <= m_axi_araddr_next;
+      |     ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:272:29: Procedural assignment to declaration with initial value: 'm_axi_arlen_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  272 | reg [7:0] m_axi_arlen_reg = 8'd0, m_axi_arlen_next;
+      |                             ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:587:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  587 |     m_axi_arlen_reg <= m_axi_arlen_next;
+      |     ^~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:273:25: Procedural assignment to declaration with initial value: 'm_axi_arvalid_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  273 | reg m_axi_arvalid_reg = 1'b0, m_axi_arvalid_next;
+      |                         ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:588:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  588 |     m_axi_arvalid_reg <= m_axi_arvalid_next;
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:274:24: Procedural assignment to declaration with initial value: 'm_axi_rready_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  274 | reg m_axi_rready_reg = 1'b0, m_axi_rready_next;
+      |                        ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:589:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  589 |     m_axi_rready_reg <= m_axi_rready_next;
+      |     ^~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:276:62: Procedural assignment to declaration with initial value: 'save_axi_rdata_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  276 | reg [AXI_DATA_WIDTH-1:0] save_axi_rdata_reg = {AXI_DATA_WIDTH{1'b0}};
+      |                                                              ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:623:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  623 |         save_axi_rdata_reg <= m_axi_rdata;
+      |         ^~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:643:73: Procedural assignment to declaration with initial value: 'm_axis_read_data_tdata_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  643 | reg [AXIS_DATA_WIDTH-1:0] m_axis_read_data_tdata_reg  = {AXIS_DATA_WIDTH{1'b0}};
+      |                                                                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:697:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  697 |         m_axis_read_data_tdata_reg <= out_fifo_tdata[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:644:73: Procedural assignment to declaration with initial value: 'm_axis_read_data_tkeep_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  644 | reg [AXIS_KEEP_WIDTH-1:0] m_axis_read_data_tkeep_reg  = {AXIS_KEEP_WIDTH{1'b0}};
+      |                                                                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:698:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  698 |         m_axis_read_data_tkeep_reg <= out_fifo_tkeep[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:645:57: Procedural assignment to declaration with initial value: 'm_axis_read_data_tvalid_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  645 | reg                       m_axis_read_data_tvalid_reg = 1'b0;
+      |                                                         ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:682:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  682 |     m_axis_read_data_tvalid_reg <= m_axis_read_data_tvalid_reg && !m_axis_read_data_tready;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:646:57: Procedural assignment to declaration with initial value: 'm_axis_read_data_tlast_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  646 | reg                       m_axis_read_data_tlast_reg  = 1'b0;
+      |                                                         ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:700:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  700 |         m_axis_read_data_tlast_reg <= out_fifo_tlast[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:647:71: Procedural assignment to declaration with initial value: 'm_axis_read_data_tid_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  647 | reg [AXIS_ID_WIDTH-1:0]   m_axis_read_data_tid_reg    = {AXIS_ID_WIDTH{1'b0}};
+      |                                                                       ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:701:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  701 |         m_axis_read_data_tid_reg <= out_fifo_tid[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:648:73: Procedural assignment to declaration with initial value: 'm_axis_read_data_tdest_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  648 | reg [AXIS_DEST_WIDTH-1:0] m_axis_read_data_tdest_reg  = {AXIS_DEST_WIDTH{1'b0}};
+      |                                                                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:702:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  702 |         m_axis_read_data_tdest_reg <= out_fifo_tdest[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:649:73: Procedural assignment to declaration with initial value: 'm_axis_read_data_tuser_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  649 | reg [AXIS_USER_WIDTH-1:0] m_axis_read_data_tuser_reg  = {AXIS_USER_WIDTH{1'b0}};
+      |                                                                         ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:703:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  703 |         m_axis_read_data_tuser_reg <= out_fifo_tuser[out_fifo_rd_ptr_reg[OUTPUT_FIFO_ADDR_WIDTH-1:0]];
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:651:58: Procedural assignment to declaration with initial value: 'out_fifo_wr_ptr_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  651 | reg [OUTPUT_FIFO_ADDR_WIDTH+1-1:0] out_fifo_wr_ptr_reg = 0;
+      |                                                          ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:693:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  693 |         out_fifo_wr_ptr_reg <= out_fifo_wr_ptr_reg + 1;
+      |         ^~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:652:58: Procedural assignment to declaration with initial value: 'out_fifo_rd_ptr_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  652 | reg [OUTPUT_FIFO_ADDR_WIDTH+1-1:0] out_fifo_rd_ptr_reg = 0;
+      |                                                          ^
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:704:9: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  704 |         out_fifo_rd_ptr_reg <= out_fifo_rd_ptr_reg + 1;
+      |         ^~~~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:653:30: Procedural assignment to declaration with initial value: 'out_fifo_half_full_reg'
+                                                                                                                                 : ... note: In instance 'ualink_optical_ddr_tx.prefetch.reader'
+                                                                                                                                 : ... Location of variable initialization
+  653 | reg out_fifo_half_full_reg = 1'b0;
+      |                              ^~~~
+                      /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:684:5: ... Location of variable process write
+                                                                                                                                : ... Perhaps should initialize instead using a reset in this process
+  684 |     out_fifo_half_full_reg <= $unsigned(out_fifo_wr_ptr_reg - out_fifo_rd_ptr_reg) >= 2**(OUTPUT_FIFO_ADDR_WIDTH-1);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-CASEINCOMPLETE: /Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:331:5: Case values incompletely covered (example pattern 0x5)
+  331 |     case (axi_state_reg)
+      |     ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.054
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
+- Verilator: Built from 0.203 MB sources in 5 modules, into 0.222 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.036 s (elab=0.008, cvt=0.016, bld=0.000); cpu 0.025 s on 1 threads; allocated 16.406 MB

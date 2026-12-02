@@ -1,12 +1,12 @@
 <!-- STD_DOCUMENT_COVER_BEGIN -->
 # UALink 光口子系统与承载适配设计
 
-日期：2026-12-02。状态：Draft / C11独立帧buffer叶子已实现，完整光口未集成或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
+日期：2026-12-02。状态：Draft / C30真实IP管理/会话局部已集成，活动DDR/Core未绑定或签核。沿用 HIFM FPGA 模块设计的十二章结构，按本项目范围裁剪；未声明 STD 全项合规或独立批准。
 
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.10 |
+| Document Version | 0.1.0-draft.11 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -121,3 +121,5 @@ C15对C12默认16槽的三时钟注册边界组合完成VP1502布局布线，内
 ## C19规范正文复核修订（2026-12-02）
 
 MA-X3 100G 4×25G NRZ与400G 8×56G级PAM4是板级接口模式，不能据总带宽称为规范x1/x2/x4的106.25/212.5G串行native PHY。C16证实真实MRMAC/GTM开发帧路径，不等于标准DL CRC、TL packing或UALink PCS/FEC码字对齐。模块控制/FEC归此底层，对Core屏蔽；原生目标仍须取得适用DL/PL、核对实际暴露边界与独立向量。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
+
+C30完成[实际光口控制平台](../../interfaces/OPTICAL_PLATFORM_BINDING.md)，复用C27会话/C29管理桥，新增真实PHY一次性POR与HIFM管理窗口，100G NRZ/FEC off、GTM9/ref18/MRMAC3板脚物理候选及真实快仿已有证据。控制BD应用流仍显式空闲，全CDC/RDC、full AM和真板不因此通过。C31 [DDR工程帧发送器](../../interfaces/OPTICAL_DDR_TX_ENGINE.md)已实现512b到384b单帧整理，尚未替换静态流；RX捕获与host初始化继续实现，工程Ethernet帧不是标准UALink DL/PL码流。

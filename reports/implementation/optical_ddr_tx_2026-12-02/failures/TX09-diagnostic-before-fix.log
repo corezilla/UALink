@@ -1,0 +1,42 @@
+test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) ... 
+  test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('assign app_valid=!rst && tx_offer;', 'assign app_valid=!rst && tx_offer && !fault;')) ... FAIL
+  test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('if(result_valid && result_ready)result_valid<=0;', 'if(result_valid && result_ready)begin result_valid<=0;fault<=0;state<=IDLE;end')) ... FAIL
+test_real_dma_framing_and_unknown_ownership (test_optical_ddr_tx.OpticalDdrTxTests.test_real_dma_framing_and_unknown_ownership) ... FAIL
+
+======================================================================
+FAIL: test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('assign app_valid=!rst && tx_offer;', 'assign app_valid=!rst && tx_offer && !fault;'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ddr_tx.py", line 37, in test_detect_corrupt_packing_early_tail_and_fault_withdrawal
+    self.assertIn(reason,run.stdout);print('MUTATION DETECTED OPTICAL_DDR_TX',reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fault withdrew/changed held app offer' not found in 'FATAL: /Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:114: late source fault rewrote held QUEUED result or reacquired released lease\n       Time: 162596000  Scope: ualink_optical_ddr_tx_tb.$unm_blk_112\n'
+
+======================================================================
+FAIL: test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) (change=('if(result_valid && result_ready)result_valid<=0;', 'if(result_valid && result_ready)begin result_valid<=0;fault<=0;state<=IDLE;end'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ddr_tx.py", line 37, in test_detect_corrupt_packing_early_tail_and_fault_withdrawal
+    self.assertIn(reason,run.stdout);print('MUTATION DETECTED OPTICAL_DDR_TX',reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'consume recovered quarantine' not found in 'FATAL: /Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:114: late source fault rewrote held QUEUED result or reacquired released lease\n       Time: 162596000  Scope: ualink_optical_ddr_tx_tb.$unm_blk_113\n'
+
+======================================================================
+FAIL: test_real_dma_framing_and_unknown_ownership (test_optical_ddr_tx.OpticalDdrTxTests.test_real_dma_framing_and_unknown_ownership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_ddr_tx.py", line 25, in test_real_dma_framing_and_unknown_ownership
+    run=self.run_rtl();self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FATAL: /Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:114: late source fault rewrote held QUEUED result or reacquired released lease
+       Time: 162596000  Scope: ualink_optical_ddr_tx_tb.$unm_blk_112
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.872s
+
+FAILED (failures=3)
+MUTATION DETECTED OPTICAL_DDR_TX DDR byte mismatch
+MUTATION DETECTED OPTICAL_DDR_TX frame keep mismatch
+MUTATION DETECTED OPTICAL_DDR_TX QUEUED result incorrect
+MUTATION DETECTED OPTICAL_DDR_TX whole frame range not rejected before DDR
