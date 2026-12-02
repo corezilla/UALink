@@ -1,0 +1,13 @@
+Time resolution is 1 ps
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36723  Scope: ualink_native_mrmac_tb.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36825  Scope: ualink_native_mrmac_tb.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36723  Scope: ualink_native_mrmac_tb.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36825  Scope: ualink_native_mrmac_tb.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Fatal: native AXI read error address=00000000 resp=10 data=00000000
+Time: 805 ns  Iteration: 0  Process: /ualink_native_mrmac_tb/read_reg  Scope: ualink_native_mrmac_tb.read_reg  File: /home/a7048/ualink-native-mrmac-20261202-r1/verification/tb/ualink_native_mrmac_tb.sv Line: 97
+$finish called at time : 805 ns
+INFO: xsimkernel Simulation Memory Usage: 544424 KB (Peak: 595308 KB), Simulation CPU Usage: 3240 ms

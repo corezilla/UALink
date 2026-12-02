@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Generate C16 test-only wiring from the actual AMD-generated port header."""
+import argparse
+import re
+from pathlib import Path
+
+
+_AXI_WIDTHS = {'s_axi_aclk':1, 's_axi_aresetn':1, 's_axi_awaddr':32,
+               's_axi_awvalid':1, 's_axi_awready':1, 's_axi_wdata':32,
+               's_axi_wvalid':1, 's_axi_wready':1, 's_axi_bresp':2,
+               's_axi_bvalid':1, 's_axi_bready':1, 's_axi_araddr':32,
+               's_axi_arvalid':1, 's_axi_arready':1, 's_axi_rdata':32,
+               's_axi_rresp':2, 's_axi_rvalid':1, 's_axi_rready':1}
+_ZERO_INPUTS = {'ctl_rsvd_in':128, 'pm_tick':4, 'rx_flexif_clk':4,
+                'tx_flexif_clk':4, 'rx_ts_clk':4, 'tx_ts_clk':4}
+_ZERO_INPUTS.update({f'ctl_tx_lane0_vlm_bip7_override_{n}':1 for n in ('01','23')})
+_ZERO_INPUTS.update({f'ctl_tx_lane0_vlm_bip7_override_value_{n}':8 for n in ('01','23')})
+_ZERO_INPUTS.update({f'ctl_tx_send_{kind}_in_{n}':1 for kind in ('idle','lfi','rfi') for n in range(4)})
+_ZERO_INPUTS.update({f'rx_flex_cm_data{n}':66 for n in range(8)})
+_ZERO_INPUTS.update({f'rx_flex_cm_ena_{n}':1 for n in range(4)})
+_ZERO_INPUTS.update({f'tx_flex_almarker{n}':1 for n in range(8)})
+_ZERO_INPUTS.update({f'tx_flex_data{n}':66 for n in range(8)})
+_ZERO_INPUTS.update({f'tx_flex_ena_{n}':1 for n in range(4)})
+_ZERO_INPUTS.update({f'tx_preamblein_{n}':56 for n in range(4)})
+
+
+def instance(text):
+    if 'module mrmac_100g_gtm (' not in text:
+        raise ValueError('expected generated mrmac_100g_gtm header')
+    header = text.split('module mrmac_100g_gtm (', 1)[1].split(');', 1)[0]
+    header = re.sub(r'//[^\n]*|/\*.*?\*/', '', header, flags=re.S)
+    ports = re.findall(r'\b(input|output)\s+wire\s*(?:\[\s*(\d+)\s*:\s*0\s*\])?\s*(\w+)', header)
+    if len(re.findall(r'\b(?:input|output|inout)\b',header)) != len(ports):
+        raise ValueError('unreviewed native port declaration syntax')
+    widths = {name: int(msb)+1 if msb else 1 for _,msb,name in ports}
+    required = {'txdata_in_0':160,'rxdata_out_0':160,'rx_axi_clk':4,'tx_axi_clk':4,
+                'tx_axis_tvalid_0':1,'rx_axis_tvalid_0':1,'tx_axis_tready_0':1}
+    required.update(_AXI_WIDTHS)
+    required.update({f'{side}_axis_tlast_0':1 for side in ('tx','rx')})
+    required.update({f'{side}data_{part}_{j}':160 for side,part in (('tx','in'),('rx','out')) for j in range(4)})
+    required.update({name:4 for name in ('rx_core_clk','tx_core_clk','rx_serdes_clk','rx_alt_serdes_clk','tx_alt_serdes_clk','rx_core_reset','tx_core_reset','rx_serdes_reset','tx_serdes_reset','rx_flexif_reset')})
+    required.update({f'{side}_axis_tdata{j}':64 for side in ('tx','rx') for j in range(6)})
+    required.update({f'{side}_axis_tkeep_user{j}':11 for side in ('tx','rx') for j in range(6)})
+    if len(widths)!=len(ports) or any(widths.get(k)!=v for k,v in required.items()):
+        raise ValueError('native port widths do not match the selected 384b GTM profile')
+    connections=[]
+    for direction,msb,name in ports:
+        value=None
+        if name in _AXI_WIDTHS:
+            value=name
+        elif name in ('rx_core_clk','tx_core_clk','rx_serdes_clk'):
+            value='{4{core_clk}}'
+        elif name in ('rx_alt_serdes_clk','tx_alt_serdes_clk'):
+            value='{4{alt_clk}}'
+        elif name in ('rx_axi_clk','tx_axi_clk'):
+            value='{4{mac_clk}}'
+        elif name in ('rx_core_reset','tx_core_reset','rx_serdes_reset','tx_serdes_reset','rx_flexif_reset'):
+            value='{4{mac_reset}}'
+        elif re.fullmatch(r'txdata_in_[0-3]',name):value=f'lane_tx[{name[-1]}]'
+        elif re.fullmatch(r'rxdata_out_[0-3]',name):value=f'lane_loop[{name[-1]}]'
+        elif re.fullmatch(r'(tx|rx)_axis_tdata[0-5]',name):
+            side,j=name[:2],int(name[-1]);value=f'mac_{side}_data[{64*j}+:64]'
+        elif re.fullmatch(r'(tx|rx)_axis_tkeep_user[0-5]',name):
+            side,j=name[:2],int(name[-1]);value=f'mac_{side}_user[{11*j}+:11]'
+        elif name in ('tx_axis_tlast_0','tx_axis_tvalid_0','tx_axis_tready_0','rx_axis_tlast_0','rx_axis_tvalid_0'):
+            side=name[:2];field=name.split('_')[-2][1:];value=f'mac_{side}_{field}'
+        elif name in ('stat_rx_aligned_0','stat_rx_status_0','stat_rx_bad_fcs_0','stat_tx_axis_err_0','stat_tx_axis_unf_0'):
+            value=name
+        elif direction=='output':value=''
+        elif name in _ZERO_INPUTS:
+            if widths[name]!=_ZERO_INPUTS[name]:raise ValueError('inactive input width changed: '+name)
+            value=f"{widths[name]}'d0"
+        if value is None:raise ValueError('unreviewed native input: '+name)
+        connections.append(f'    .{name}({value})')
+    return 'mrmac_100g_gtm native_mac (\n'+',\n'.join(connections)+'\n);\n'
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('generated_wrapper');p.add_argument('output');a=p.parse_args()
+    Path(a.output).write_text(instance(Path(a.generated_wrapper).read_text()))
+
+
+if __name__=='__main__':main()

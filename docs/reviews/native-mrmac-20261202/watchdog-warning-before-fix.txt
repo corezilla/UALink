@@ -1,0 +1,7 @@
+83-INFO: [VRFC 10-311] analyzing module ualink_native_mrmac_gt_tb
+84:WARNING: [VRFC 10-9277] overflow of 32-bit signed integer 3000000000; using -1294967296 instead [/home/a7048/ualink-native-mrmac-20261202-r1/verification/tb/ualink_native_mrmac_gt_tb.sv:40]
+85-xvhdl --incr --relax -prj ualink_native_mrmac_gt_tb_vhdl.prj
+--
+248-Compiling module xil_defaultlib.ualink_native_mrmac_gt_tb
+249:WARNING: [XSIM 43-3368] "/home/a7048/ualink-native-mrmac-20261202-r1/verification/tb/ualink_native_mrmac_gt_tb.sv" Line 40. Negative delay (-1294967296000.000000) treated as 0.
+250-Compiling module xil_defaultlib.glbl

@@ -110,7 +110,9 @@
         "independent_AMD_example": "GENERATED",
         "vendor_loopback": "FAST_SIM_PASS_NOT_FULL_RATE_OR_BOARD",
         "evidence": "reports/ma_x3/MRMAC_100G_EXAMPLE_2026-12-01.md",
-        "product_wrapper_transport": "C11_C12_DEBUG_FRAME_DATAPATH_ONLY; MAC_GT_CORE_HIFM_BINDING_OPEN"
+        "product_wrapper_transport": "C11_C12_DEBUG_FRAME_DATAPATH_ONLY; MAC_GT_CORE_HIFM_BINDING_OPEN",
+        "native_C12_integration": "C16_REAL_MAC_GTM_FAST_SERIAL_LOOPBACK_BYTE_ORACLE_PASS_NOT_FULL_RATE_OR_BOARD",
+        "native_evidence": "reports/implementation/C16_NATIVE_MRMAC_COSIM_2026-12-02.md"
       }
     },
     {
@@ -121,7 +123,13 @@
         "OI-04",
         "OI-05"
       ],
-      "runtime_acceptance": "NOT_RUN"
+      "runtime_acceptance": "NOT_RUN",
+      "partial_progress": {
+        "host_binding": "C17_C18_EXISTING_MMIO_GROUP_WINDOW_AND_BOUNDED_DMA_ADAPTATION",
+        "validation": "REAL_HIFM_WINDOW_RTL_AND_FILE_DMA_PASS_NOT_BOARD",
+        "evidence": "reports/implementation/C17_C18_HIFM_THIN_BINDING_2026-12-02.md",
+        "device_resources_visibility_endpoint": "OPEN"
+      }
     },
     {
       "id": "B05",

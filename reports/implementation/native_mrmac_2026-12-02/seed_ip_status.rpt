@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 09:31:36 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_ip_status
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+IP Status Summary
+
+1. Project IP Status
+--------------------
+Your project uses 2 IP. Some of these IP may have undergone changes in this release of the software. Please review the recommended actions.
+
+More information on the Xilinx versioning policy is available at www.xilinx.com.
+
+Project IP Instances
++---------------------------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| Instance Name                   | Status     | Recommendation      | Change    | IP Name            | IP      | New Version   | New        | Original Part        |
+|                                 |            |                     | Log       |                    | Version |               | License    |                      |
++---------------------------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| mrmac_100g_gtm                  | Up-to-date | No changes required |  *(1)     | Versal Adaptive    | 3.2     | 3.2           | Purchased  | xcvp1502-vsva2785-2M |
+|                                 |            |                     |           | SoC 100G Multirate |         |               |            |                      |
+|                                 |            |                     |           | Ethernet MAC       |         |               |            |                      |
+|                                 |            |                     |           | (MRMAC)            |         |               |            |                      |
++---------------------------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| mrmac_100g_gtm_axi_apb_bridge_0 | Up-to-date | No changes required |  *(2)     | AXI APB Bridge     | 3.0     | 3.0 (Rev. 21) | Included   | xcvp1502-vsva2785-2M |
+|                                 |            |                     |           |                    | (Rev.   |               |            |                      |
+|                                 |            |                     |           |                    | 21)     |               |            |                      |
++---------------------------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+*(1) /home/a7048/tools/amd/2025.2/data/ip/xilinx/mrmac_v3_2/doc/mrmac_v3_2_changelog.txt
+*(2) /home/a7048/tools/amd/2025.2/data/ip/xilinx/axi_apb_bridge_v3_0/doc/axi_apb_bridge_v3_0_changelog.txt

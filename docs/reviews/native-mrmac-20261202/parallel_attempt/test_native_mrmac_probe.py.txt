@@ -1,0 +1,68 @@
+"""Parser/entry guards only; these fixtures are not a behavioral MAC model."""
+import importlib.util
+import subprocess
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('native_wiring',ROOT/'scripts/generate_native_mrmac_instance.py')
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+
+
+def header():
+    ports=[]
+    for side,part in [('tx','in'),('rx','out')]:
+        direction='output' if side=='tx' else 'input'
+        for j in range(4):ports.append(f'{direction} wire [159:0] {side}data_{part}_{j}')
+    for side in ('tx','rx'):
+        direction='input' if side=='tx' else 'output'
+        for j in range(6):
+            ports.extend([f'{direction} wire [63:0] {side}_axis_tdata{j}',f'{direction} wire [10:0] {side}_axis_tkeep_user{j}'])
+        ports.extend([f'{direction} wire {side}_axis_tvalid_0',f'{direction} wire {side}_axis_tlast_0'])
+    ports.append('output wire tx_axis_tready_0')
+    for name in ('aclk','aresetn','awvalid','wvalid','bready','arvalid','rready'):
+        ports.append('input wire s_axi_'+name)
+    for name in ('awready','wready','bvalid','arready','rvalid'):
+        ports.append('output wire s_axi_'+name)
+    for name in ('awaddr','wdata','araddr'):
+        ports.append('input wire [31:0] s_axi_'+name)
+    ports.extend(['output wire [31:0] s_axi_rdata','output wire [1:0] s_axi_rresp','output wire [1:0] s_axi_bresp'])
+    for name in ('rx_axi_clk','tx_axi_clk','rx_core_clk','tx_core_clk','rx_serdes_clk',
+                 'rx_alt_serdes_clk','tx_alt_serdes_clk','rx_core_reset','tx_core_reset',
+                 'rx_serdes_reset','tx_serdes_reset','rx_flexif_reset'):
+        ports.append('input wire [3:0] '+name)
+    return 'module mrmac_100g_gtm (\n'+',\n'.join(ports)+'\n);\n'
+
+
+class NativeMrmacProbeTests(unittest.TestCase):
+    def test_native_success_requires_initialization_bytes_and_crc_evidence(self):
+        source=(ROOT/'scripts/ma_x3_native_mrmac_sim.tcl').read_text().split('if {$argc<1',1)[0]
+        good='NATIVE configured\nNATIVE PCS aligned\nPASS NATIVE_MRMAC_C12_BYTE_ORACLE tx=52 rx=50 checked_bytes=5629 bad=1 warmup=1 crc_errors=1'
+        cases=[(good,True),('',False),(good.replace('rx=50','rx=0'),False),
+               (good.replace('crc_errors=1','crc_errors=0'),False),
+               (good.replace('NATIVE PCS aligned','not aligned'),False),(good+'\nFatal: injected',False)]
+        for log,valid in cases:
+            script=source+'\nputs [catch {validate_native_log {'+log+'}}]\n'
+            result=subprocess.run(['tclsh'],input=script,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(result.stdout.strip(),'0' if valid else '1')
+
+    def test_exact_parallel_and_axi_word_mapping(self):
+        wire=module.instance(header())
+        self.assertIn('.tx_axis_tdata5(mac_tx_data[320+:64])',wire)
+        self.assertIn('.rx_axis_tkeep_user5(mac_rx_user[55+:11])',wire)
+        self.assertIn('.rxdata_out_3(lane_loop[3])',wire)
+        self.assertIn('.tx_axis_tready_0(mac_tx_ready)',wire)
+        self.assertIn('.rx_alt_serdes_clk({4{alt_clk}})',wire)
+
+    def test_unknown_input_width_or_header_fails_closed(self):
+        for source in ('module other();',header().replace('[159:0] rxdata_out_3','[79:0] rxdata_out_3'),
+                       header().replace('\n);',',input wire new_control\n);'),
+                       header().replace('\n);',',input logic new_control\n);'),
+                       header().replace('\n);',',input wire ctl_future_control\n);'),
+                       header().replace('\n);',',input wire s_axi_future_control\n);')):
+            with self.assertRaises(ValueError):module.instance(source)
+
+    def test_tcl_entry_is_complete(self):
+        path=ROOT/'scripts/ma_x3_native_mrmac_sim.tcl'
+        result=subprocess.run(['tclsh'],input='set f [open {'+str(path)+'} r]\nset data [read $f]\nclose $f\nputs [info complete $data]\n',capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr);self.assertEqual(result.stdout.strip(),'1')

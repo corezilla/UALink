@@ -1,0 +1,32 @@
+test_actual_hifm_dma_reserved_region_and_snapshot (verification.tests.test_hifm_binding.HifmServiceTests.test_actual_hifm_dma_reserved_region_and_snapshot) ... ok
+test_short_and_timed_out_service_is_not_retried (verification.tests.test_hifm_binding.HifmServiceTests.test_short_and_timed_out_service_is_not_retried) ... ok
+setUpClass (verification.tests.test_hifm_binding.HifmWindowRTLTests) ... ERROR
+test_digest_mismatch_and_mutation_after_verification (verification.tests.test_hifm_binding.SourcePinTests.test_digest_mismatch_and_mutation_after_verification) ... FAIL
+
+======================================================================
+ERROR: setUpClass (verification.tests.test_hifm_binding.HifmWindowRTLTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_hifm_binding.py", line 83, in setUpClass
+    subprocess.run(['iverilog','-g2012','-s','ualink_hifm_group_window_tb','-o',str(cls.image),str(WINDOW),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(ROOT/'verification/tb/ualink_hifm_group_window_tb.sv')],check=True,capture_output=True,text=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['iverilog', '-g2012', '-s', 'ualink_hifm_group_window_tb', '-o', '/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmpra1f2__t/window.vvp', '/Users/ben/work/HIFM/firmware/acu-fpga/src/rtl/platform/vp1502/fc4_bar_window.sv', '/Users/ben/work/UALink/verification/tb/ualink_hifm_group_window_tb.sv']' returned non-zero exit status 2.
+
+======================================================================
+FAIL: test_digest_mismatch_and_mutation_after_verification (verification.tests.test_hifm_binding.SourcePinTests.test_digest_mismatch_and_mutation_after_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_hifm_binding.py", line 36, in test_digest_mismatch_and_mutation_after_verification
+    self.assertEqual(module.Mmio(),1,'must execute the verified bytes, not re-read changed source')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : must execute the verified bytes, not re-read changed source
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.087s
+
+FAILED (failures=1, errors=1)

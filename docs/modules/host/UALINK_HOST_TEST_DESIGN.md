@@ -1,6 +1,6 @@
 # UALink 主机控制库、CLI 与测试编排设计
 
-Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.5；Status：Draft；日期：2026-12-02。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。ABI/算术/参数校验与离线命令叶子已实现，真实设备控制库/CLI/runner尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
+Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.6；Status：Draft；日期：2026-12-02。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。ABI/算术/参数校验与离线命令叶子已实现，真实设备控制库/CLI/runner尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
 
 ## 1. 单元摘要：为什么存在
 
@@ -79,3 +79,7 @@ OI-03光口控制语义、OI-04真实HIFM API/同步与完成、OI-05资源范�
 ## C14离线结果语义检查增量（2026-12-02）
 
 新增`result_validation.inspect_result`及`python -m ualtest inspect-result`，对归档的128B结果与描述符/参数事实检查run_id、实际请求/完成/未知计数、验证字节、首错窗口与模计时；原始reported_job_status独立保留。输出只是offline_result_record_check，workflow_data_integrity始终NOT_ESTABLISHED。合同见[离线结果检查](../../interfaces/OFFLINE_RESULT_VALIDATION.md)。不是设备结果一致读取或双端runner。
+
+## C17/C18 HIFM调试访问薄绑定（2026-12-02）
+
+`hifm_binding.py`消费实际HIFM Mmio、fc4_bar_window与bounded_dma，完整接口/租约/身份/超时/可见性边界引用[薄绑定合同](../../interfaces/HIFM_DEBUG_THIN_BINDING.md)。没有新的BAR、驱动或DMA实现；当前仅提供实际既有服务之上的访问叶子，未接完整任务控制/资源分配或实卡CLI。真实窗口RTL和普通文件传输结果分列，见[实施报告](../../../reports/implementation/C17_C18_HIFM_THIN_BINDING_2026-12-02.md)。

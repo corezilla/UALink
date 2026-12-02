@@ -1,0 +1,15 @@
+test_ualink_write_requires_verified_shell_identity (verification.tests.test_hifm_binding.HifmWindowRTLTests.test_ualink_write_requires_verified_shell_identity) ... FAIL
+
+======================================================================
+FAIL: test_ualink_write_requires_verified_shell_identity (verification.tests.test_hifm_binding.HifmWindowRTLTests.test_ualink_write_requires_verified_shell_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_hifm_binding.py", line 155, in test_ualink_write_requires_verified_shell_identity
+    with self.assertRaises(AbiError):fresh.write32(0x400,0x11223344)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: AbiError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 2.329s
+
+FAILED (failures=1)

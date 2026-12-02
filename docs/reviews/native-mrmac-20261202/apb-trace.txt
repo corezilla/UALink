@@ -1,0 +1,73 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 08:24:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/ualink_native_mrmac_tb_behav/xsim_script.tcl
+# xsim {ualink_native_mrmac_tb_behav} -wdb {/home/a7048/ualink-native-mrmac-20261202-r1/apb-trace.wdb} -autoloadwcfg -tclbatch {/home/a7048/ualink-native-mrmac-20261202-r1/ualink-native-apb-trace.tcl}
+Time resolution is 1 ps
+source /home/a7048/ualink-native-mrmac-20261202-r1/ualink-native-apb-trace.tcl
+## add_force /ualink_native_mrmac_tb/s_axi_aresetn -radix bin {1 0ns} {0 1000ns} {1 2000ns}
+## add_force /ualink_native_mrmac_tb/mac_reset -radix bin {0 0ns} {1 1000ns} {0 2000ns}
+## run 4200 ns
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36723  Scope: ualink_native_mrmac_tb.dut.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36825  Scope: ualink_native_mrmac_tb.dut.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36723  Scope: ualink_native_mrmac_tb.dut.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_native_mrmac_tb/dut/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_36825  Scope: ualink_native_mrmac_tb.dut.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+## for {set n 0} {$n<40} {incr n} {
+##     run 10 ns
+##     puts "APB [current_time] sel=[get_value /ualink_native_mrmac_tb/native_mac/inst/m_apb_psel] en=[get_value /ualink_native_mrmac_tb/native_mac/inst/m_apb_penable] addr=[get_value /ualink_native_mrmac_tb/native_mac/inst/m_apb_paddr] ready=[get_value /ualink_native_mrmac_tb/native_mac/inst/m_apb_pready] err=[get_value /ualink_native_mrmac_tb/native_mac/inst/m_apb_pslverr]"
+## }
+APB 4210 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4220 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4230 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4240 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4250 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4260 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4270 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4280 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4290 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4300 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4310 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4320 ns sel=1 en=0 addr=00000000 ready=0 err=0
+APB 4330 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4340 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4350 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4360 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4370 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4380 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4390 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4400 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4410 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4420 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4430 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4440 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4450 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4460 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4470 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4480 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4490 ns sel=1 en=1 addr=00000000 ready=0 err=0
+APB 4500 ns sel=0 en=0 addr=00000000 ready=0 err=0
+NATIVE APB probe resp=10 data=00000000 pready=0 pslverr=0
+NATIVE core_version=00000000
+APB 4510 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4520 ns sel=0 en=0 addr=00000000 ready=0 err=0
+APB 4530 ns sel=1 en=0 addr=00000004 ready=0 err=0
+APB 4540 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4550 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4560 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4570 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4580 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4590 ns sel=1 en=1 addr=00000004 ready=0 err=0
+APB 4600 ns sel=1 en=1 addr=00000004 ready=0 err=0
+## quit
+INFO: xsimkernel Simulation Memory Usage: 544428 KB (Peak: 595312 KB), Simulation CPU Usage: 7400 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 08:24:54 2026...

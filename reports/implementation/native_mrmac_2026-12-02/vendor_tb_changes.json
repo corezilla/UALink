@@ -1,0 +1,10 @@
+{
+  "generated_tb": "/home/a7048/ualink-native-mrmac-20261202-r1/gt-r6/generated/example/mrmac_100g_gtm_ex/imports/mrmac_100g_gtm_exdes_tb.v",
+  "before_sha256": "6553f6fb406723d34f20d178861643347e1969b6a869b36aac9f18e737e476fa",
+  "after_sha256": "e188aba2c71ff7ec32cb1486eaa58a11702596f29e013eb4047798262eaa7f8b",
+  "changes": [
+    "poll real RX alignment/status instead of fixed wait",
+    "read back selected MAC config",
+    "defer finish/statistics to independent C12 client top"
+  ]
+}

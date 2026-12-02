@@ -1,0 +1,35 @@
+{
+  "scope": "existing_HIFM_debug_services_with_real_window_RTL_and_file_DMA_fixtures_not_board",
+  "sources": {
+    "sw/lib/ualtest/hifm_binding.py": "561b374839278958241d83e39c64785daba664f1eec6c3c728e063306d0f02e4",
+    "verification/tb/ualink_hifm_group_window_tb.sv": "4ffa1d636f919a429dd202cb3ad66cd75b1764c4834010e2ed140c28b963a9c8",
+    "verification/tests/test_hifm_binding.py": "9268b59392c157c3555e31adea69a74eac7e098514213cec370cfb8fbf8b6562"
+  },
+  "HIFM_binding": {
+    "UALink_base_commit": "b7fb39228d20216e2cec3cf21a4c3155f2f2e7ac",
+    "HIFM_HEAD": "3b34612bad8d125b4d603b3f10d087c41f2ddb47",
+    "HIFM_VERSION": "0.1.1",
+    "HIFM_working_tree_sources": {
+      "firmware/acu-fpga/tools/board_debug/fc4_replay.py": "c72b0de5be5337200c7fd7e89a41b18f7b0b1bc11106804e7b24d78e3dd97fe8",
+      "firmware/acu-fpga/tools/board_debug/mmio32.c": "679c6fadc419b8e000a26d42ba6cde7143abf7179c9a754202855658e45904c3",
+      "firmware/acu-fpga/src/rtl/platform/vp1502/fc4_bar_window.sv": "343e5ba8b18705b14b826c52bc230c96f1e6643d5340f34f16dc8e874028a605",
+      "firmware/acu-fpga/src/rtl/fc4/fc4_cp_packet.sv": "7123ae73591667804d1a5fd72a44b0a3d4487b7eb8366a8eabc3570ea0b80780"
+    },
+    "scope": "read-only consumption of HIFM working-tree interfaces, no base rebuild, no HIFM edits"
+  },
+  "local_suite": {
+    "run": 96,
+    "passed": 94,
+    "skipped": 2
+  },
+  "HIFM_specific_tests": 11,
+  "original_HIFM_source_modified": false,
+  "real_device_resources": "UNASSIGNED",
+  "PCIe_driver_and_DMA_visibility": "NOT_RUN",
+  "source_mutation_test": "FAIL_BEFORE_FIX_PASS_AFTER",
+  "shell_identity_write_gate": "FAIL_BEFORE_FIX_PASS_AFTER",
+  "artifacts": {
+    "unittest.txt": "454c2aefe5b98accf5e726a7ef50ed5a718d5a0cf08b17ccfdd63edbf2cbb4aa",
+    "contracts.json": "c97629c5fb294aa648ee420a5d51129b02f6713714debec0296b100a8c09be53"
+  }
+}

@@ -83,7 +83,13 @@
       "vendor_board_mapping": {
         "status": "LOCAL_FILES_ABSENT_USER_CONFIRMED_VENDOR_REPLY_PENDING",
         "earliest_reply_date": "2026-12-02",
-        "checklist": "docs/requirements/MA_X3_100G_VENDOR_QUESTIONS.md"
+        "checklist": "docs/requirements/MA_X3_OPTICAL_VENDOR_QUESTIONS.md",
+        "contact": "余工",
+        "requested_modes": [
+          "100G",
+          "400G"
+        ],
+        "scope_updated": "2026-12-02"
       }
     }
   },

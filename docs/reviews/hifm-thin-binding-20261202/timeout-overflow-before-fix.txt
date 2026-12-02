@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Users/ben/work/UALink/sw/lib/ualtest/hifm_binding.py", line 47, in _timeout
+    if type(value) not in (int,float) or not math.isfinite(value) or not 0<value<=60:
+                                             ~~~~~~~~~~~~~^^^^^^^
+OverflowError: int too large to convert to float

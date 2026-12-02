@@ -1,0 +1,53 @@
+{
+  "base_commit": "b7fb39228d20216e2cec3cf21a4c3155f2f2e7ac",
+  "sources": {
+    "scripts/ma_x3_mrmac_example.tcl": "d139e1717ae4b290ee1f2ef7011f406bfb8e8a043826dbedc4ed4988e04b2ca8",
+    "scripts/ma_x3_native_mrmac_sim.tcl": "d5a093d6fdd6c3cee75adb12abead1f509fc02dbee88ac939f87de1937af6876",
+    "scripts/prepare_native_gt_cosim.py": "9264c692d4fba028cc0d8554f3e6e65032569e96f14a72cf58f83b30f206e5fe",
+    "rtl/platform/ualink_frame_cdc.sv": "682358fd74496d302902a8e3784c03d43f1556536438d6fb002c292af8b133cb",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "verification/tb/ualink_native_mrmac_client.sv": "80553d4f9705ea27fc59f6805cc35fcbd679785f0baf981bef5d647087396e74",
+    "verification/tb/ualink_native_mrmac_gt_tb.sv": "86a486f59418810c5b99c0410e36eed681ae098b246c72e309211a01c6be08fe"
+  },
+  "remote_source_hash_match": true,
+  "tool": "Vivado 2025.2 XSim",
+  "ip": "AMD MRMAC 3.2 + gtwiz_versal + actual XPM",
+  "license": "Purchased",
+  "mode": "fast SIM_SPEED_UP explicit",
+  "scope": "AMD_MAC_GTM_serial_loopback_with_C12_not_board_or_standard_UALink",
+  "final_run": "gt-r6",
+  "exit_code": 0,
+  "simulated_completion_ns": 116880,
+  "TX_CONFIG1_test_override": "0x00400c03; bits[22:21]=2 corrupt last FCS byte on TX ERR; readback checked",
+  "observed": {
+    "tx_frames": 52,
+    "app_rx_good_frames": 50,
+    "independent_checked_bytes": 5629,
+    "C12_bad_frames": 1,
+    "warmup_frames": 1,
+    "bad_fcs_high_samples_s_axi_aclk": 3,
+    "MAC_tx_total": 52,
+    "MAC_tx_good": 51,
+    "MAC_rx_total": 52,
+    "MAC_rx_good": 51
+  },
+  "full_standard_AM_interval": "NOT_RUN",
+  "board": "NOT_RUN",
+  "integrated_STA_CDC_RDC": "NOT_RUN",
+  "production_RTL_modified": false,
+  "artifacts": {
+    "console.txt": "58b7efb00ab49fdd977a8bf6267cc6f6150955d24acdba5f6cc21f1cba58ce90",
+    "mrmac_config.txt": "320b26952609d4253d2042971c04150da306bc9730744621d7b5d9dbd7437705",
+    "seed_ip_status.rpt": "d1567eac1f926be079a423094ad203ec55d1e5506aaff31098cdc360adb72b1c",
+    "simulate.txt": "4fb1c034a029b3598acdc44cc27fb8a3d4c8b731e92fde04e4e721217197bf1c",
+    "source_sha256.txt": "52efecd94967ce55a579279fb83acecabab81ea6b35281036a34f9c4bb75aef0",
+    "vendor_tb_changes.json": "03f40f1bea66d326ff336ddf3be886fe09ffc852124385edc1f56d27c1d4420a"
+  },
+  "downloaded_raw_sha256_before_whitespace_normalization": {
+    "docs/reviews/native-mrmac-20261202/gt-r5-timeout.txt": "e6e9c29aac214a95a11aa8624f2bed4ce5f6671816bc7e7405bdc57187cad23c",
+    "reports/implementation/native_mrmac_2026-12-02/console.txt": "98ee67905cd299d1c8c324d8d01bc608bd5c940a03f00aa97aae91a18ed18794",
+    "reports/implementation/native_mrmac_2026-12-02/seed_ip_status.rpt": "f054189b1b304a2ad063fb81100869a777f9cbbaf519a76d4c2e6e0b03d8f730",
+    "reports/implementation/native_mrmac_2026-12-02/simulate.txt": "7183981e7a3c877e01d5e5442cf927b5c62db22a77c83b5086f7e091c556c947"
+  }
+}

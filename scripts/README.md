@@ -17,3 +17,5 @@
 `ma_x3_mrmac_datapath_sim.sh`：新目录中验证C12双向用户口，使用真实XPM、2/4/8/16槽，需Vivado2025.2；仅用户口激励，不是MAC/GT行为仿真。可选unittest入口为`verification.tests.test_mrmac_datapath_rtl`。
 
 `ma_x3_mrmac_datapath_ooc.tcl <fresh-output-directory>`：C15双向16槽三时钟注册边界小样；输出资源、setup/hold、CDC/DRC和复位拓扑报告。不是MAC/GT或板级签核。
+
+`ma_x3_native_mrmac_sim.tcl <fresh-output-directory> [full|fast]`：复用完整AMD MRMAC+GTM示例，接C12及独立字节oracle，默认full；fast须显式指定。`prepare_native_gt_cosim.py`只变换本次新生成的TB等待/配置回读/结束位置，保存前后hash，不修改已有示例或厂商模型。

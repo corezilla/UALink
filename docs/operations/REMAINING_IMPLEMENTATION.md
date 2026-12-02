@@ -41,3 +41,7 @@ C13已补纯主机有限job参数校验及离线validate-job入口（原C02范�
 C14已补归档结果的离线语义检查，见[C14报告](../../reports/implementation/C14_RESULT_VALIDATION_2026-12-02.md)；UNKNOWN/首错窗口/验证范围保留真实含义。结果文件检查不代替设备一致读取或工作流完整性结论。
 
 C15已补C12双向组合的三时钟内部夹具物理结果（setup/hold通过、CDC警告及复位审计留证），见[C15报告](../../reports/implementation/C15_MRMAC_DATAPATH_PHYSICAL_2026-12-02.md)。不关闭真实MAC/GT/板卡或整系统签核门禁。
+
+C17/C18已增加复用原HIFM Mmio、group-window协议与bounded_dma的主机薄绑定，见[报告](../../reports/implementation/C17_C18_HIFM_THIN_BINDING_2026-12-02.md)。真实HIFM窗口RTL/文件子区测试通过；新增CSR硬件endpoint、实际资源分配/设备访问/可见性与完整CLI仍OPEN。
+
+C16已完成真实AMD MRMAC/GTM串行环回与C12的显式fast联仿：52发、50好帧交付、5629字节独立校验、坏FCS隔离及恢复、真实MAC计数一致，见[C16报告](../../reports/implementation/C16_NATIVE_MRMAC_COSIM_2026-12-02.md)。标准AM间隔full模式、生产MAC控制器、板级光口和正式Core承载仍OPEN。

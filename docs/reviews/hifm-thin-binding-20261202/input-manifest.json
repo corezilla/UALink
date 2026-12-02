@@ -1,0 +1,12 @@
+{
+  "UALink_base_commit": "b7fb39228d20216e2cec3cf21a4c3155f2f2e7ac",
+  "HIFM_HEAD": "3b34612bad8d125b4d603b3f10d087c41f2ddb47",
+  "HIFM_VERSION": "0.1.1",
+  "HIFM_working_tree_sources": {
+    "firmware/acu-fpga/tools/board_debug/fc4_replay.py": "c72b0de5be5337200c7fd7e89a41b18f7b0b1bc11106804e7b24d78e3dd97fe8",
+    "firmware/acu-fpga/tools/board_debug/mmio32.c": "679c6fadc419b8e000a26d42ba6cde7143abf7179c9a754202855658e45904c3",
+    "firmware/acu-fpga/src/rtl/platform/vp1502/fc4_bar_window.sv": "343e5ba8b18705b14b826c52bc230c96f1e6643d5340f34f16dc8e874028a605",
+    "firmware/acu-fpga/src/rtl/fc4/fc4_cp_packet.sv": "7123ae73591667804d1a5fd72a44b0a3d4487b7eb8366a8eabc3570ea0b80780"
+  },
+  "scope": "read-only consumption of HIFM working-tree interfaces, no base rebuild, no HIFM edits"
+}

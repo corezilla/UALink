@@ -1,0 +1,47 @@
+# C16 actual MRMAC+XPM MAC/PCS parallel loopback, no GT or board access.
+proc validate_native_log {data} {
+    if {[regexp {Fatal:|Error:|ERROR:|Test FAILED} $data]} {error "native simulation reported failure"}
+    if {![regexp {PASS NATIVE_MRMAC_C12_BYTE_ORACLE tx=52 rx=50 checked_bytes=5629 bad=1 warmup=1 crc_errors=([0-9]+)} $data match crc] || $crc<1} {
+        error "native payload oracle completion/counters missing"
+    }
+    foreach marker {{NATIVE configured} {NATIVE PCS aligned}} {
+        if {[string first $marker $data]<0} {error "native initialization evidence missing"}
+    }
+}
+if {$argc<1 || $argc>2} {error "usage: <fresh-output-directory> ?full|fast?"}
+set out [file normalize [lindex $argv 0]]
+set mode full
+if {$argc==2} {set mode [lindex $argv 1]}
+if {$mode ni {full fast} || [file exists $out]} {error "invalid mode or existing output"}
+set root [file normalize [file join [file dirname [info script]] ..]]
+file mkdir $out
+cd $out
+set_param general.maxThreads 1
+create_project native_mrmac [file join $out project] -part xcvp1502-vsva2785-2MHP-e-S
+set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
+create_ip -name mrmac -vendor xilinx.com -library ip -version 3.2 -module_name mrmac_100g_gtm
+set ip [get_ips mrmac_100g_gtm]
+set settings {CONFIG.GT_TYPE_C0 GTM CONFIG.GT_REF_CLK_FREQ_C0 156.25 CONFIG.MRMAC_PRESET_C0 {1x100GE CAUI-4 Wide} CONFIG.MRMAC_DATA_PATH_INTERFACE_PORT0_C0 {Independent 384b Non-Segmented}}
+set_property -dict $settings $ip
+generate_target all $ip
+report_ip_status -file [file join $out native_ip_status.rpt]
+foreach {key expected} $settings {if {[get_property $key $ip] ne $expected} {error "IP configuration mismatch $key"}}
+set wrapper [file join $out project native_mrmac.gen sources_1 ip mrmac_100g_gtm mrmac_100g_gtm.v]
+exec python3 [file join $root scripts/generate_native_mrmac_instance.py] $wrapper [file join $out native_mrmac_instance.svh]
+foreach source {rtl/platform/ualink_frame_cdc.sv rtl/platform/ualink_mrmac_keep_codec.sv rtl/platform/ualink_mrmac_debug_datapath.sv verification/tb/ualink_native_mrmac_tb.sv} {
+    add_files -fileset sim_1 [file join $root $source]
+}
+set simset [get_filesets sim_1]
+set_property top ualink_native_mrmac_tb $simset
+set_property include_dirs [list $out] $simset
+set_property xsim.elaborate.mt_level 8 $simset
+if {[get_property xsim.elaborate.mt_level $simset] ne "8"} {error "xelab thread limit failed"}
+if {$mode eq "fast"} {set_property verilog_define {SIM_SPEED_UP} $simset}
+set_property xsim.simulate.runtime {1 ms} $simset
+launch_simulation -simset sim_1 -mode behavioral
+close_sim
+set log [file join $out project native_mrmac.sim sim_1 behav xsim simulate.log]
+set fd [open $log r];set data [read $fd];close $fd
+validate_native_log $data
+close_project
+puts "NATIVE_MRMAC_C12_VERIFIED mode=$mode scope=MAC_PCS_parallel_loopback_not_GT_or_board"
