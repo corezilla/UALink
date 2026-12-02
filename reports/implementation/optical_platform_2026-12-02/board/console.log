@@ -1,0 +1,1651 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 00:55:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_optical_platform_bd.tcl
+# if {$argc!=4} {error "usage: <frozen-HIFM> <native-IP-directory> <vendor-exdes.sv> <fresh-output>"}
+# lassign $argv c30_hifm c30_ipdir c30_vendor c30_out
+# foreach name {c30_hifm c30_ipdir c30_vendor c30_out} {set $name [file normalize [set $name]]}
+# set c30_root [file normalize [file join [file dirname [info script]] ..]]
+# if {![file isfile $c30_vendor] || ![file isdirectory $c30_ipdir]} {error "existing original vendor source and native IP directory required before generation"}
+# if {[file exists $c30_out]} {error "fresh output required"}
+# set argc 2
+# set argv [list $c30_hifm $c30_out/base]
+# source $c30_root/scripts/ma_x3_hifm_control_bd.tcl
+## if {$argc!=2} {error "usage: <HIFM-root> <fresh-output>"}
+## lassign $argv hifm out
+## set hifm [file normalize $hifm]
+## set out [file normalize $out]
+## set root [file normalize [file join [file dirname [info script]] ..]]
+## set fw [file join $hifm firmware acu-fpga]
+## if {[file exists $out] || [string trim [read [set fd [open [file join $hifm VERSION]]]]] ne "0.1.4"} {error "fresh output and reviewed HIFM 0.1.4 required"}
+## close $fd
+## set_param general.maxThreads 4
+## source $fw/constraints/fc4/ma_x3_provisional.tcl
+### set fc4_board [dict create \
+###     board MA-X3 \
+###     status vendor_topology_received_binding_pending \
+###     ordering_code xcvp1502-vsva2785-2MHP-e-S \
+###     device_pattern xcvp1502* \
+###     part {} \
+###     business_clock_hz 300000000 \
+###     management_clock_hz 100000000 \
+###     pcie_mode {} \
+###     ddr_channels 2 \
+###     ddr_payload_bits 64 \
+###     ddr_ecc_bits 8 \
+###     ddr_vendor_capacity_label_per_channel {8 GB} \
+###     ddr_capacity_bytes_per_channel 8589934592 \
+###     axi_logical_ports 4 \
+###     axi_data_bits 512 \
+###     logical_window_lsb 32 \
+###     logical_to_ddr [dict create 0 c2 1 c2 2 c3 3 c3] \
+###     address_map_status candidate_requires_capacity_and_noc_validation \
+###     ddr_data_rate_mt_s 3200 \
+###     ddr_port_prefixes {c2_ddr4 c3_ddr4} \
+###     package_pins [dict create] \
+###     ddr_component_parts [dict create] \
+###     ddr_channel_physical_map [dict create] \
+###     pcie_gt_selection {} \
+###     external_clock_pins {} \
+###     external_reset_pins {}]
+### dict set fc4_board clock_initialization existing_board_mechanism
+### dict set fc4_board board_top {}
+### dict set fc4_board board_bd_tcl {}
+### dict set fc4_board board_xdc {}
+### dict set fc4_board board_sources {
+###     src/rtl/platform/vp1502/fc4_axi_noc_bd.v
+###     src/rtl/platform/vp1502/fc4_ddr_platform_bd.v
+###     src/rtl/platform/vp1502/fc4_axi_noc_port.sv
+###     src/rtl/platform/vp1502/fc4_ddr_input_completion.sv
+###     src/rtl/platform/vp1502/fc4_result_route.sv
+###     src/rtl/platform/vp1502/fc4_ddr_output_completion.sv
+###     src/rtl/platform/vp1502/fc4_ddr_platform_top.sv
+###     src/rtl/platform/vp1502/fc4_debug_clock.sv
+###     src/rtl/platform/vp1502/fc4_debug_bank.sv
+###     src/rtl/platform/vp1502/fc4_board_health.sv
+###     src/rtl/platform/vp1502/fc4_debug_platform_top.sv
+### }
+### dict set fc4_board ddr_geometry [dict create \
+###     device_type Components speed_bin DDR4-3200AA \
+###     component_width x16 component_density_gbit 16 row_bits 17 \
+###     bank_group_bits 1 bank_bits 2 ranks 1 stack_height 1 \
+###     cas_latency 22 cas_write_latency 16 command_address_parity true \
+###     write_dbi DM_NO_DBI read_dbi false \
+###     tfaw_ps 30000 trrd_s_nck 9 trrd_l_nck 11 tras_ps 32000 \
+###     trcd_ps 13750 trp_ps 13750 trc_ps 45750 trfc_ps 550000 \
+###     trefi_ps 7800000 trtp_ps 7500 twr_ps 15000 twtr_s_ps 2500 \
+###     twtr_l_ps 7500 txpr_nck 896 tccd_l_nck 8]
+### dict set fc4_board ddr_reference_clock_hz 300000000
+### dict set fc4_board pcie_reference_clock_hz 100000000
+### dict set fc4_board pmc_reference_clock_mhz 33.333
+### dict set fc4_board system_reference_clock_hz 100000000
+### dict set fc4_board cpm_controllers [dict create \
+###     0 [dict create mode DMA lanes 8] \
+###     1 [dict create mode DMA lanes 8]]
+### dict set fc4_board pcie_reset_mio [dict create reset1_n PMC_MIO24 reset2_n PMC_MIO25]
+### dict set fc4_board active_pcie_controller {}
+### dict set fc4_board host_slot CPU2_SLOT10
+### dict set fc4_board host_pcie_generation 3
+### dict set fc4_board host_pcie_lanes 8
+### dict set fc4_board ddr_clock_pins [dict create c2_p K26 c2_n K25 c3_p BL9 c3_n BK8]
+### dict set fc4_board vendor_pin_constraints constraints/fc4/ma_x3_ddr_pins.xdc
+## source $fw/tools/vivado/fc4_core_noc.tcl
+### source [file join [file dirname [info script]] fc4_clock_noc.tcl]
+#### source [file join [file dirname [info script]] fc4_cips_noc.tcl]
+##### source [file join [file dirname [info script]] fc4_ddr_noc.tcl]
+###### proc fc4_ddr_noc_properties {board} {
+######     set g [dict get $board ddr_geometry]
+######     set p [dict create CONFIG.NUM_SI 0 CONFIG.NUM_MI 0 CONFIG.NUM_MC 1 \
+######         CONFIG.NUM_NSI 2 CONFIG.NUM_NMI 0 CONFIG.NUM_CLKS 1 CONFIG.NUM_MCP 4 CONFIG.MC_SHARED_SEGMENTS 1 \
+######         CONFIG.MC_MEMORY_DEVICETYPE Components \
+######         CONFIG.MC_MEMORY_SPEEDGRADE {DDR4-3200AA(22-22-22)} \
+######         CONFIG.MC_FREQ_SEL SYS_CLK_FROM_MEMORY_CLK \
+######         CONFIG.MC_MEMORY_TIMEPERIOD0 625 \
+######         CONFIG.MC_INPUTCLK0_PERIOD [expr {round(1.0e12/[dict get $board ddr_reference_clock_hz])}] \
+######         CONFIG.MC_SYSTEM_CLOCK Differential CONFIG.MC_INTERNAL_SYSCLK_EN false \
+######         CONFIG.MC_NO_CHANNELS Single CONFIG.MC_ECC true \
+######         CONFIG.MC_DATAWIDTH [expr {[dict get $board ddr_payload_bits]+[dict get $board ddr_ecc_bits]}] \
+######         CONFIG.MC_SLOT Single CONFIG.MC_NUM_CK 1 CONFIG.MC_CHANNEL_INTERLEAVING false]
+######     foreach {property field} {
+######         MC_COMPONENT_WIDTH component_width MC_ROWADDRESSWIDTH row_bits
+######         MC_BG_WIDTH bank_group_bits MC_BA_WIDTH bank_bits MC_RANK ranks
+######         MC_STACKHEIGHT stack_height MC_CASLATENCY cas_latency
+######         MC_CASWRITELATENCY cas_write_latency MC_PARITY command_address_parity
+######         MC_WRITE_DM_DBI write_dbi MC_READ_DBI read_dbi MC_TFAW tfaw_ps
+######         MC_TRRD_S trrd_s_nck MC_TRRD_L trrd_l_nck MC_TRAS tras_ps
+######         MC_TRCD trcd_ps MC_TRP trp_ps MC_TRC trc_ps MC_TRFC trfc_ps
+######         MC_TREFI trefi_ps MC_TRTP trtp_ps MC_TWR twr_ps
+######         MC_TWTR_S twtr_s_ps MC_TWTR_L twtr_l_ps MC_TXPR txpr_nck MC_TCCD_L tccd_l_nck
+######     } { dict set p CONFIG.$property [dict get $g $field] }
+######     return $p
+###### }
+###### proc fc4_add_ddr_noc {name board} {
+######     if {$name ni {c2 c3}} {error "Only installed c2/c3 groups are supported"}
+######     if {[llength [get_bd_cells -quiet $name]]} {error "DDR cell already exists: $name"}
+######     set cell [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:1.1 $name]
+######     set p [fc4_ddr_noc_properties $board]
+######     dict set p CONFIG.MC_CHAN_REGION0 [expr {$name eq "c2" ? "DDR_LOW1" : "DDR_CH1"}]
+######     set_property -dict $p $cell
+######     # INPUT_FREQUENCY0 is disabled/derived in AXI NoC 1.1, not a writable setting.
+######     # Validate it after applying the writable integer-ps period selection.
+######     dict set p CONFIG.MC_INPUT_FREQUENCY0 [expr {[dict get $board ddr_reference_clock_hz]/1000000.0}]
+######     dict for {key expected} $p {
+######         set actual [get_property $key $cell]
+######         set match [expr {$actual eq $expected}]
+######         if {[string is double -strict $actual] && [string is double -strict $expected]} {set match [expr {$actual == $expected}]}
+######         if {$expected in {true false} && [string is boolean -strict $actual]} {set match [expr {bool($actual)==bool($expected)}]}
+######         if {!$match} {error "DDR parameter mismatch $name $key expected=$expected actual=$actual"}
+######     }
+######     return $cell
+###### }
+##### proc fc4_cips_properties {board} {
+#####     if {[dict get $board ddr_channels] != 2 || [dict get $board axi_logical_ports] != 4} {
+#####         error "FC4 CIPS topology requires two DDR groups and four PL AXI ports"
+#####     }
+#####     # The host uses memory-mapped DMA and BARs. Both transfer through the NoC.
+#####     set cpm [dict create CPM_PRESET Custom CPM_PL_AXI0_EN 0 CPM_PL_AXI1_EN 0 CPM_DMA_IS_MM_ONLY 0]
+#####     foreach controller {0 1} {
+#####         if {[dict get $board cpm_controllers $controller mode] ne "DMA" ||
+#####             [dict get $board cpm_controllers $controller lanes] != 8} {
+#####             error "MA-X3 baseline requires two x8 DMA controllers"
+#####         }
+#####         set p CPM_PCIE${controller}_
+#####         foreach {key value} {
+#####             MODES DMA FUNCTIONAL_MODE QDMA MODE_SELECTION Advanced
+#####             PORT_TYPE PCI_Express_Endpoint_device PL_LINK_CAP_MAX_LINK_WIDTH X8
+#####             MAX_LINK_SPEED 8.0_GT/s DMA_INTF AXI4 DMA_DATA_WIDTH 512bits
+#####             DSC_BYPASS_RD 0 DSC_BYPASS_WR 0
+#####             PF0_BAR2_QDMA_ENABLED 1 PF0_BAR2_QDMA_TYPE AXI_Bridge_Master
+#####             PF0_BAR2_QDMA_SIZE 8 PF0_BAR2_QDMA_SCALE Kilobytes
+#####             PF0_BAR2_QDMA_STEERING CPM_PCIE_NOC_0 PF0_PCIEBAR2AXIBAR_QDMA_2 0x0000020100000000
+#####             BRIDGE_AXI_SLAVE_IF 0 XDMA_AXILITE_SLAVE_IF 0
+#####         } {dict set cpm ${p}$key $value}
+#####     }
+#####     dict set cpm CPM_PCIE0_DSC_BYPASS_WR 1
+#####     # Only board-confirmed reset/clock facts. Do not copy another board's MIO,
+#####     # flash, GPIO, UART or Si5341 initialization into this design.
+#####     set ps [dict create PS_PCIE1_PERIPHERAL_ENABLE 1 PS_PCIE2_PERIPHERAL_ENABLE 1 \
+#####         PS_PCIE_EP_RESET1_IO {PMC_MIO 24} PS_PCIE_EP_RESET2_IO {PMC_MIO 25} \
+#####         PS_PCIE_RESET [dict create ENABLE 1] \
+#####         PMC_REF_CLK_FREQMHZ [dict get $board pmc_reference_clock_mhz]]
+#####     return [dict create CONFIG.CPM_CONFIG $cpm CONFIG.PS_PMC_CONFIG $ps]
+##### }
+##### proc fc4_bd_one {kind name} {
+#####     switch -- $kind {
+#####         cell {set objects [get_bd_cells -quiet $name]}
+#####         interface {set objects [get_bd_intf_pins -quiet $name]}
+#####         pin {set objects [get_bd_pins -quiet $name]}
+#####         default {error "Unknown BD object kind: $kind"}
+#####     }
+#####     if {[llength $objects] != 1} {error "Expected one $kind '$name'; got [llength $objects]"}
+#####     return [lindex $objects 0]
+##### }
+##### proc fc4_add_cips {name board} {
+#####     set wanted [fc4_cips_properties $board]
+#####     if {[llength [get_bd_cells -quiet $name]]} {error "CIPS already exists: $name"}
+#####     set defs [get_ipdefs -all -quiet xilinx.com:ip:versal_cips:3.4]
+#####     if {[llength $defs] != 1} {error "versal_cips 3.4 unavailable; report installed IP version"}
+#####     set cell [create_bd_cell -type ip -vlnv [lindex $defs 0] $name]
+#####     set_property -dict $wanted $cell
+#####     # CIPS expands dict-valued settings; compare requested keys, not the whole
+#####     # expanded string or tool-generated derived/internal parameters.
+#####     dict for {group fields} $wanted {
+#####         set actual [get_property $group $cell]
+#####         dict for {key value} $fields {
+#####             if {![dict exists $actual $key]} {error "CIPS omitted $group/$key"}
+#####             set got [dict get $actual $key]
+#####             if {$got ne $value && !([string is double -strict $got] && [string is double -strict $value] && $got == $value)} {
+#####                 error "CIPS mismatch $group/$key expected=$value actual=$got"
+#####             }
+#####         }
+#####     }
+#####     foreach port {CPM_PCIE_NOC_0 CPM_PCIE_NOC_1} {fc4_bd_one interface $name/$port}
+#####     foreach port {cpm_pcie_noc_axi0_clk cpm_pcie_noc_axi1_clk} {fc4_bd_one pin $name/$port}
+#####     return $cell
+##### }
+##### proc fc4_add_cpm_memory_noc {cips board} {
+#####     foreach name {cpm_noc c2 c3} {
+#####         if {[llength [get_bd_cells -quiet $name]]} {error "NoC cell already exists: $name"}
+#####     }
+#####     set cips [fc4_bd_one cell $cips]
+#####     foreach i {0 1} {
+#####         fc4_bd_one interface $cips/CPM_PCIE_NOC_$i
+#####         fc4_bd_one pin $cips/cpm_pcie_noc_axi${i}_clk
+#####     }
+#####     create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:1.1 cpm_noc
+#####     set_property -dict {CONFIG.NUM_SI 2 CONFIG.NUM_MI 1 CONFIG.NUM_MC 0 CONFIG.NUM_NSI 0 CONFIG.NUM_NMI 4 CONFIG.NUM_CLKS 3 CONFIG.MC_SHARED_SEGMENTS 1} [fc4_bd_one cell cpm_noc]
+#####     foreach name {c2 c3} {fc4_add_ddr_noc $name $board}
+#####     # Keep scalar braces: 2025.2 accepts unbraced dict values but then omits the
+#####     # reachable DDR segments. Each INI has ONE driver and ONE DDR MC destination.
+#####     # CPM0/1 -> MC3/2 (compiler's preferred CPM entry points).
+#####     foreach {out name in mc} {0 c2 0 3 1 c2 1 2 2 c3 0 3 3 c3 1 2} {
+#####         set src [fc4_bd_one interface cpm_noc/[format M%02d_INI $out]]
+#####         set dst [fc4_bd_one interface $name/[format S%02d_INI $in]]
+#####         connect_bd_intf_net $src $dst
+#####         set_property CONFIG.CONNECTIONS [format {MC_%d {read_bw {7000} write_bw {500}}} $mc] $dst
+#####     }
+#####     foreach {i m2 m3} {0 M00_INI M02_INI 1 M01_INI M03_INI} {
+#####         set si [format S%02d_AXI $i]
+#####         set dst [fc4_bd_one interface cpm_noc/$si]
+#####         set links [format {M00_AXI {read_bw {100} write_bw {100}} %s {read_bw {1000} write_bw {500}} %s {read_bw {1000} write_bw {500}}} $m2 $m3]
+#####         set remaps [format {%s {{0x0 0x800000000 8G}} %s {{0x200000000 0x50000000000 8G}}} $m2 $m3]
+#####         set_property -dict [list CONFIG.CATEGORY ps_pcie CONFIG.DATA_WIDTH 128 CONFIG.CONNECTIONS $links CONFIG.REMAPS $remaps] $dst
+#####         set clk [fc4_bd_one pin cpm_noc/aclk$i]
+#####         set_property CONFIG.ASSOCIATED_BUSIF $si $clk
+#####         connect_bd_intf_net [fc4_bd_one interface $cips/CPM_PCIE_NOC_$i] $dst
+#####         connect_bd_net [fc4_bd_one pin $cips/cpm_pcie_noc_axi${i}_clk] $clk
+#####     }
+#####     # ERP/FCP PL initiators are disabled. Both CPM DMA masters still reach both DDRMCs.
+#####     set_property -dict {CONFIG.CATEGORY pl CONFIG.DATA_WIDTH 32} [fc4_bd_one interface cpm_noc/M00_AXI]
+#####     set_property CONFIG.ASSOCIATED_BUSIF M00_AXI [fc4_bd_one pin cpm_noc/aclk2]
+#####     return [dict create host_axi cpm_noc/M00_AXI management_clock cpm_noc/aclk2 \
+#####         pl_axi {} \
+#####         pl_clocks {c2/aclk0 c3/aclk0}]
+##### }
+#### proc fc4_connect_pl_clocks {cips boundary board} {
+####     set cips [fc4_bd_one cell $cips]
+####     if {[dict get $board business_clock_hz] != 300000000 ||
+####         [dict get $board management_clock_hz] != 100000000} {
+####         error "FC4 reviewed clock plan is 300/100 MHz"
+####     }
+####     foreach name {pl_clocks pl_reset host_reset} {
+####         if {[llength [get_bd_cells -quiet $name]]} {error "Clock cell already exists: $name"}
+####     }
+####     set wanted [dict create PS_USE_PMCPL_CLK0 1 PMC_CRP_PL0_REF_CTRL_FREQMHZ 100 PS_NUM_FABRIC_RESETS 1]
+####     set_property CONFIG.PS_PMC_CONFIG [dict merge [get_property CONFIG.PS_PMC_CONFIG $cips] $wanted] $cips
+####     set actual [get_property CONFIG.PS_PMC_CONFIG $cips]
+####     dict for {key value} $wanted {
+####         if {![dict exists $actual $key] || [dict get $actual $key] != $value} {error "CIPS clock mismatch: $key"}
+####     }
+####     set ref [fc4_bd_one pin $cips/pl0_ref_clk]
+####     set reset [fc4_bd_one pin $cips/pl0_resetn]
+####     set ref_mhz [expr {[get_property CONFIG.FREQ_HZ $ref] / 1000000.0}]
+####     create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:1.0 pl_clocks
+####     set clocks [fc4_bd_one cell pl_clocks]
+####     set properties [dict create CONFIG.PRIM_SOURCE No_buffer CONFIG.PRIM_IN_FREQ $ref_mhz \
+####         CONFIG.USE_LOCKED true CONFIG.USE_RESET true CONFIG.RESET_TYPE ACTIVE_LOW \
+####         CONFIG.CLKOUT_USED {true,true,false,false,false,false,false} \
+####         CONFIG.CLKOUT_REQUESTED_OUT_FREQUENCY {300.000,100.000,100.000,100.000,100.000,100.000,100.000} \
+####         CONFIG.CLKOUT_REQUESTED_PHASE {0.000,0.000,0.000,0.000,0.000,0.000,0.000}]
+####     set_property -dict $properties $clocks
+####     dict for {key value} $properties {
+####         set got [get_property $key $clocks]
+####         if {$got ne $value && !([string is double -strict $got] && [string is double -strict $value] && $got==$value)} {error "Clocking Wizard omitted/changed $key"}
+####     }
+####     connect_bd_net $ref [fc4_bd_one pin pl_clocks/clk_in1]
+####     connect_bd_net $reset [fc4_bd_one pin pl_clocks/resetn]
+####     set business [fc4_bd_one pin pl_clocks/clk_out1]
+####     set management [fc4_bd_one pin pl_clocks/clk_out2]
+####     foreach pin [dict get $boundary pl_clocks] {connect_bd_net $business [fc4_bd_one pin $pin]}
+####     connect_bd_net $management [fc4_bd_one pin [dict get $boundary management_clock]]
+####     # Core already synchronizes asynchronous assertion/release in each domain.
+####     # Sample lock in each generated domain. The CIPS reference clock
+####     # does not launch a reset release onto the separate MMCM clock trees.
+####     foreach {cell local_clock} [list pl_reset $business host_reset $management] {
+####         create_bd_cell -type module -reference fc4_channel_init $cell
+####         connect_bd_net $local_clock [fc4_bd_one pin $cell/clk]
+####         connect_bd_net $reset [fc4_bd_one pin $cell/card_reset_n]
+####         connect_bd_net [fc4_bd_one pin pl_clocks/locked] [fc4_bd_one pin $cell/locked]
+####     }
+####     # CPM5 DMA interface clocks are INPUTS (PG347), not recovered clocks.
+####     # DS959 permits nominal 300 MHz at -2/M; reset stays low until clock lock.
+####     foreach i {0 1} {
+####         connect_bd_net $business [fc4_bd_one pin $cips/dma${i}_intrfc_clk]
+####         connect_bd_net [fc4_bd_one pin pl_reset/initialized] [fc4_bd_one pin $cips/dma${i}_intrfc_resetn]
+####     }
+####     return [dict create clk_b $business clk_m $management reset_n pl_reset/initialized \
+####         mgmt_reset_n host_reset/initialized clock_locked pl_clocks/locked reference $ref]
+#### }
+### proc fc4_external_interface {pin name} {
+###     set pin [fc4_bd_one interface $pin]
+###     make_bd_intf_pins_external $pin
+###     # make_bd_intf_pins_external is a command, not a returned port handle.
+###     set ports [get_bd_intf_ports -of_objects [get_bd_intf_nets -of_objects $pin]]
+###     if {[llength $ports] != 1} {error "Expected one external interface for $pin"}
+###     set_property name $name $ports
+###     return [get_bd_intf_ports $name]
+### }
+### proc fc4_external_pin {pin name} {
+###     set pin [fc4_bd_one pin $pin]
+###     if {[llength [get_bd_ports -quiet $name]]} {error "External port already exists: $name"}
+###     set options [list -dir [get_property DIR $pin]]
+###     set type [get_property TYPE $pin]
+###     if {$type in {clk rst}} {lappend options -type $type}
+###     if {$type eq "clk" && [get_property DIR $pin] eq "I"} {lappend options -freq_hz [get_property CONFIG.FREQ_HZ $pin]}
+###     if {[get_property LEFT $pin] ne ""} {
+###         lappend options -from [get_property LEFT $pin] -to [get_property RIGHT $pin]
+###     }
+###     set port [create_bd_port {*}$options $name]
+###     connect_bd_net $pin $port
+###     if {$type eq "clk"} {set_property CONFIG.FREQ_HZ [get_property CONFIG.FREQ_HZ $pin] $port}
+###     return $port
+### }
+### proc fc4_export_ddr_ports {} {
+###     foreach c {c2 c3} {
+###         fc4_external_interface $c/CH0_DDR4_0 ${c}_ddr4
+###         set clock [fc4_external_interface $c/sys_clk0 ${c}_sys_clk]
+###         set_property CONFIG.FREQ_HZ 300000000 $clock
+###     }
+### }
+### proc fc4_connect_core_noc {core boundary clocks} {
+###     fc4_bd_one cell $core
+###     foreach {name pin} $clocks {
+###         if {$name in {clk_b clk_m reset_n}} {connect_bd_net [fc4_bd_one pin $pin] [fc4_bd_one pin $core/$name]}
+###     }
+###     set ports [dict get $boundary pl_axi]
+###     if {[llength $ports] != 4} {error "Four logical memory ports required"}
+###     for {set p 0} {$p < 4} {incr p} {
+###         set a noc_port$p
+###         create_bd_cell -type module -reference fc4_axi_noc_bd $a
+###         connect_bd_net [fc4_bd_one pin [dict get $clocks clk_b]] [fc4_bd_one pin $a/aclk]
+###         connect_bd_net [fc4_bd_one pin [dict get $clocks reset_n]] [fc4_bd_one pin $a/aresetn]
+###         connect_bd_intf_net [fc4_bd_one interface $a/M_AXI] [fc4_bd_one interface [lindex $ports $p]]
+###     }
+###     # core -> NoC: four little-endian packed lane slices, preserving each ID.
+###     foreach {signal width} {awvalid 1 awaddr 64 awlen 8 awid 5 awsize 3 awburst 2 wvalid 1 wdata 512 wstrb 64 wlast 1 bready 1 arvalid 1 araddr 64 arlen 8 arid 6 rready 1} {
+###         for {set p 0} {$p < 4} {incr p} {
+###             set slice noc_${signal}_$p
+###             create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 $slice
+###             set_property -dict [dict create CONFIG.DIN_WIDTH [expr {4*$width}] CONFIG.DIN_FROM [expr {($p+1)*$width-1}] CONFIG.DIN_TO [expr {$p*$width}] CONFIG.DOUT_WIDTH $width] [get_bd_cells $slice]
+###             connect_bd_net [fc4_bd_one pin $core/m_$signal] [fc4_bd_one pin $slice/Din]
+###             connect_bd_net [fc4_bd_one pin $slice/Dout] [fc4_bd_one pin noc_port$p/s_$signal]
+###         }
+###     }
+###     # NoC -> core: each external beat goes straight to the existing raw FIFO.
+###     foreach {signal width} {awready 1 wready 1 bvalid 1 bid 5 bresp 2 arready 1 rvalid 1 rdata 512 rid 6 rresp 2 rlast 1} {
+###         set cat noc_$signal
+###         create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 $cat
+###         set_property -dict [dict create CONFIG.NUM_PORTS 4 CONFIG.IN0_WIDTH $width CONFIG.IN1_WIDTH $width CONFIG.IN2_WIDTH $width CONFIG.IN3_WIDTH $width] [get_bd_cells $cat]
+###         for {set p 0} {$p < 4} {incr p} {
+###             connect_bd_net [fc4_bd_one pin noc_port$p/s_$signal] [fc4_bd_one pin $cat/In$p]
+###         }
+###         connect_bd_net [fc4_bd_one pin $cat/dout] [fc4_bd_one pin $core/m_$signal]
+###     }
+###     return {noc_port0 noc_port1 noc_port2 noc_port3}
+### }
+### proc fc4_assign_noc_addresses {cips} {
+###     foreach {i group region offset} {0 c2 DDR_LOW1 0x0 1 c2 DDR_LOW1 0x0 2 c3 DDR_CH1 0x200000000 3 c3 DDR_CH1 0x200000000} {
+###         set segment [get_bd_addr_segs -quiet $group/DDR_MC_PORTS/$region]
+###         if {[llength $segment] != 1} {error "Missing DDR address segment: $group/$region"}
+###         assign_bd_address -offset $offset -range 8G -target_address_space [get_bd_addr_spaces noc_port$i/M_AXI] $segment -force
+###     }
+###     foreach i {0 1} {
+###         set space [get_bd_addr_spaces $cips/CPM_PCIE_NOC_$i]
+###         assign_bd_address -offset 0x0 -range 8G -target_address_space $space [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+###         assign_bd_address -offset 0x200000000 -range 8G -target_address_space $space [get_bd_addr_segs c3/DDR_MC_PORTS/DDR_CH1] -force
+###         # External management target; not an assertion that host DMA is bound.
+###         assign_bd_address -offset 0x20100000000 -range 64K -target_address_space $space [get_bd_addr_segs host_axi/Reg] -force
+###     }
+###     assign_bd_address -offset 0 -range 4K -target_address_space [get_bd_addr_spaces msg] [get_bd_addr_segs core/msg/reg0] -force
+### }
+## create_project ualink_hifm_control $out/project -part [dict get $fc4_board ordering_code]
+## set_property target_language Verilog [current_project]
+## set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
+## set sources [list $fw/src/rtl/platform/vp1502/fc4_channel_init.v]
+## foreach f {axil_register.v axil_register_rd.v axil_register_wr.v axi_dma_rd.v} {lappend sources $fw/src/rtl/vendor/verilog-axi/$f}
+## lappend sources $root/rtl/platform/ualink_hifm_prefetch.sv $root/rtl/platform/ualink_hifm_control.sv $root/rtl/platform/ualink_hifm_control_bd.v
+## foreach f $sources {if {[file extension $f] eq ".sv"} {read_verilog -sv $f} else {read_verilog $f}}
+## set manifest [open $out/sources.sha256 w]
+## foreach f [concat $sources [list [info script]] [glob $fw/tools/vivado/fc4_*noc.tcl] [list $fw/constraints/fc4/ma_x3_provisional.tcl]] {
+##  set key $f
+##  if {[string first "${hifm}/" $f]==0} {set key HIFM/[string range $f [expr {[string length $hifm]+1}] end]}
+##  if {[string first "${root}/" $f]==0} {set key UALink/[string range $f [expr {[string length $root]+1}] end]}
+##  puts $manifest "[lindex [exec sha256sum $f] 0] $key"
+## }
+## close $manifest
+## set digest [lindex [exec sha256sum $out/sources.sha256] 0]
+## set build [string range $digest 0 15]
+## if {$build eq "0000000000000000"} {error "zero build fingerprint"}
+## create_bd_design ualink_hifm_control
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd> 
+## fc4_add_cips cips $fc4_board
+create_bd_cell: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1890.398 ; gain = 248.219 ; free physical = 140926 ; free virtual = 189039
+create_bd_cell: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2591.961 ; gain = 167.625 ; free physical = 139305 ; free virtual = 187421
+## set cpm [get_property CONFIG.CPM_CONFIG [get_bd_cells cips]]
+## foreach i {0 1} {
+##  dict set cpm CPM_PCIE${i}_PF0_BAR2_QDMA_SIZE 1
+##  dict set cpm CPM_PCIE${i}_PF0_BAR2_QDMA_SCALE Megabytes
+## }
+## set_property CONFIG.CPM_CONFIG $cpm [get_bd_cells cips]
+create_bd_cell: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 4029.430 ; gain = 2.969 ; free physical = 137104 ; free virtual = 185223
+## set actual [get_property CONFIG.CPM_CONFIG [get_bd_cells cips]]
+## foreach i {0 1} {
+##  foreach {key value} {PF0_BAR2_QDMA_SIZE 1 PF0_BAR2_QDMA_SCALE Megabytes PF0_PCIEBAR2AXIBAR_QDMA_2 0x0000020100000000} {
+##   if {[dict get $actual CPM_PCIE${i}_$key] ne $value} {error "BAR2 mismatch $i $key"}
+##  }
+## }
+## set boundary [fc4_add_cpm_memory_noc cips $fc4_board]
+## set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_CLKS 2} [get_bd_cells c2]
+## set_property -dict {CONFIG.CATEGORY pl CONFIG.DATA_WIDTH 512 CONFIG.CONNECTIONS {MC_0 {read_bw {500} write_bw {0}}}} [fc4_bd_one interface c2/S00_AXI]
+## set_property CONFIG.ASSOCIATED_BUSIF {} [fc4_bd_one pin c2/aclk0]
+## set_property CONFIG.ASSOCIATED_BUSIF S00_AXI [fc4_bd_one pin c2/aclk1]
+create_bd_cell: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 5015.555 ; gain = 0.000 ; free physical = 134624 ; free virtual = 182788
+ print ce_sync_ext is false
+ print ce_sync_ext is false
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CARD_RESET_N' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CARD_RESET_N' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'INITIALIZED' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'INITIALIZED' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_RESET' with value 'INITIALIZED'.
+INFO: [IP_Flow 19-4728] Bus Interface 'CARD_RESET_N': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'INITIALIZED': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+WARNING: [IP_Flow 19-5661] Bus Interface 'CLK' does not have any bus interfaces associated with it.
+WARNING: [IP_Flow 19-11770] Clock interface 'CLK' has no FREQ_HZ parameter.
+WARNING: [IP_Flow 19-3157] Bus Interface 'INITIALIZED': Bus parameter POLARITY is ACTIVE_LOW but port 'initialized' is not *resetn - please double check the POLARITY setting.
+## set clocks [fc4_connect_pl_clocks cips $boundary $fc4_board]
+## connect_bd_net [fc4_bd_one pin [dict get $clocks clk_m]] [fc4_bd_one pin c2/aclk1]
+## create_bd_cell -type module -reference ualink_hifm_control_bd control
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST_N' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST_N' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'csr' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'csr' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'mem' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'mem' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'csr'.
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_RESET' with value 'rst_n'.
+INFO: [IP_Flow 19-4728] Bus Interface 'RST_N': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'csr': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'csr': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'csr': Added interface parameter 'ADDR_WIDTH' with value '12'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'PROTOCOL' with value 'AXI4'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'READ_WRITE_MODE' with value 'READ_ONLY'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'DATA_WIDTH' with value '512'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'ADDR_WIDTH' with value '64'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'ID_WIDTH' with value '4'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mem': Added interface parameter 'MAX_BURST_LENGTH' with value '8'.
+WARNING: [IP_Flow 19-11770] Clock interface 'CLK' has no FREQ_HZ parameter.
+## set_property -dict [list CONFIG.BUILD_ID_HI [scan [string range $build 0 7] %x] CONFIG.BUILD_ID_LO [scan [string range $build 8 15] %x]] [get_bd_cells control]
+## connect_bd_net [fc4_bd_one pin [dict get $clocks clk_m]] [fc4_bd_one pin control/clk]
+## connect_bd_net [fc4_bd_one pin [dict get $clocks mgmt_reset_n]] [fc4_bd_one pin control/rst_n]
+## create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 host_access
+## set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1} [get_bd_cells host_access]
+## connect_bd_net [fc4_bd_one pin [dict get $clocks clk_m]] [fc4_bd_one pin host_access/aclk]
+## connect_bd_net [fc4_bd_one pin [dict get $clocks mgmt_reset_n]] [fc4_bd_one pin host_access/aresetn]
+## foreach {from to} {cpm_noc/M00_AXI host_access/S00_AXI host_access/M00_AXI control/csr control/mem c2/S00_AXI} {
+##  connect_bd_intf_net [fc4_bd_one interface $from] [fc4_bd_one interface $to]
+## }
+## foreach {width value pins} {
+##  1 1 {dma0_qsts_out_rdy dma1_qsts_out_rdy dma0_tm_dsc_sts_rdy dma1_tm_dsc_sts_rdy dma0_mgmt_cpl_rdy dma1_mgmt_cpl_rdy dma0_st_rx_msg_tready dma1_st_rx_msg_tready}
+##  1 0 {dma0_c2h_byp_out_ready dma0_c2h_byp_in_mm_0_valid dma0_c2h_byp_in_mm_1_valid dma0_dsc_crdt_in_valid dma1_dsc_crdt_in_valid dma0_usr_irq_valid dma1_usr_irq_valid dma0_mgmt_req_vld dma1_mgmt_req_vld dma0_c2h_byp_in_mm_0_error dma0_c2h_byp_in_mm_0_no_dma dma0_c2h_byp_in_mm_0_mrkr_req dma0_c2h_byp_in_mm_0_sdi}
+##  3 0 {dma0_c2h_byp_in_mm_0_port_id}
+##  12 0 {dma0_c2h_byp_in_mm_0_qid dma0_c2h_byp_in_mm_0_func}
+## } {
+##  set cell [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 dma_const_${width}_${value}]
+##  set_property -dict [list CONFIG.CONST_WIDTH $width CONFIG.CONST_VAL $value] $cell
+##  foreach pin $pins {connect_bd_net [fc4_bd_one pin $cell/dout] [fc4_bd_one pin cips/$pin]}
+## }
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_qsts_out_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_qsts_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_qsts_out_rdy> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_qsts_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_tm_dsc_sts_rdy> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_tm_dsc_sts>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_tm_dsc_sts_rdy> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_tm_dsc_sts>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_mgmt_cpl_rdy> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_mgmt_cpl_rdy> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_st_rx_msg_tready> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_st_rx_msg>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_st_rx_msg_tready> is being overridden by the user with net </dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_st_rx_msg>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_out_ready> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_1_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_1>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_dsc_crdt_in_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_dsc_crdt_in>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_dsc_crdt_in_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_dsc_crdt_in>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_usr_irq_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_usr_irq>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_usr_irq_valid> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_usr_irq>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_mgmt_req_vld> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_mgmt_req_vld> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_error> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_no_dma> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_mrkr_req> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_sdi> is being overridden by the user with net </dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_port_id> is being overridden by the user with net <dma_const_3_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_qid> is being overridden by the user with net <dma_const_12_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_func> is being overridden by the user with net </dma_const_12_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+## assign_bd_address -offset 0x800000000 -range 8G -target_address_space [get_bd_addr_spaces control/mem] [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/control/mem' at <0x8_0000_0000 [ 8G ]>.
+## foreach i {0 1} {
+##  set space [get_bd_addr_spaces cips/CPM_PCIE_NOC_$i]
+##  foreach {segment offset range} {c2/DDR_MC_PORTS/DDR_LOW1 0 8G c3/DDR_MC_PORTS/DDR_CH1 0x200000000 8G control/csr/reg0 0x20100004000 4K} {
+##   assign_bd_address -offset $offset -range $range -target_address_space $space [get_bd_addr_segs $segment] -force
+##  }
+## }
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x0_0000_0000 [ 8G ]>.
+Slave segment '/c3/DDR_MC_PORTS/DDR_CH1' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x2_0000_0000 [ 8G ]>.
+Slave segment '/control/csr/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x201_0000_4000 [ 4K ]>.
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x0_0000_0000 [ 8G ]>.
+Slave segment '/c3/DDR_MC_PORTS/DDR_CH1' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x2_0000_0000 [ 8G ]>.
+Slave segment '/control/csr/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x201_0000_4000 [ 4K ]>.
+## fc4_export_ddr_ports
+## foreach name {PCIE0_GT PCIE1_GT gt_refclk0 gt_refclk1} {fc4_external_interface cips/$name $name}
+## save_bd_design
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd> 
+## validate_bd_design -force
+WARNING: [BD 41-3052] NOC Block /c2 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c2 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+WARNING: [BD 41-3052] NOC Block /c3 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c3 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+INFO: [BD 41-3097] Setting empty PL aperture on /cpm_noc/M00_AXI will be ignored. PL bucketting or assign operation will compute the aperture.
+Generating placement and routing for NoC components
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 6 insts (0 INI), 7 paths (0 INI). After Merge: 6 insts (0 INI), 7 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 6 insts (0 INI), 7 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 10 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+NoC TrafficSpec | Checksum: 18e8540
+NoC Constraints | Checksum: b950be5
+NoC Incremental Solution | Checksum: 1718652a
+INFO: [Ipconfig 75-92] Running NoC Placement
+INFO: [Ipconfig 75-122] Detailed placement phase
+INFO: [Ipconfig 75-133] Running NoC Routing
+NoC Compiler Finished Successfully
+NoC Solution | Checksum: 95e6a7d0
+INFO: [Ipconfig 75-108] Writing file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/common/nsln/NOC_Power.xpe.
+INFO: [BD 5-943] Reserving offset range <0x201_0000_4000 [ 4K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] ualink_hifm_control_host_access_0: SmartConnect ualink_hifm_control_host_access_0 is in Low-Area Mode.
+CRITICAL WARNING: [BD 41-1348] Reset pin /pl_reset/card_reset_n (associated clock /pl_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out1.
+CRITICAL WARNING: [BD 41-1348] Reset pin /host_reset/card_reset_n (associated clock /host_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+CRITICAL WARNING: [BD 41-1348] Reset pin /control/rst_n (associated clock /control/clk) is connected to asynchronous reset source /host_reset/initialized.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+validate_bd_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 6354.949 ; gain = 164.305 ; free physical = 131216 ; free virtual = 179600
+## set mhz_actual [get_property CONFIG.FREQ_HZ [get_bd_pins pl_clocks/clk_out2]]
+## if {abs($mhz_actual-100000000)>10000 || [get_property CONFIG.FREQ_HZ [get_bd_pins control/clk]]!=$mhz_actual || [get_property CONFIG.FREQ_HZ [get_bd_pins c2/aclk1]]!=$mhz_actual} {error "diagnostic/NoC PL read clock must inherit the real management clock"}
+## set f [open $out/binding.txt w]
+## puts $f "BUILD_ID=$build"
+## puts $f "BAR2_BYTES=1048576 BAR2_AXI=0x20100000000 CSR_OFFSET=0x4000 CSR_BYTES=4096"
+## puts $f "TX_HOST=0x1fc000000 TX_PL=0x9fc000000 TX_BYTES=33554432 RX_RESERVED_BYTES=33554432"
+## puts $f "CLK_M_HZ=[get_property CONFIG.FREQ_HZ [get_bd_pins control/clk]] NOC_PL_HZ=[get_property CONFIG.FREQ_HZ [get_bd_pins c2/aclk1]]"
+## foreach space [get_bd_addr_spaces] {foreach seg [get_bd_addr_segs -of_objects $space] {puts $f "$space $seg OFFSET=[get_property OFFSET $seg] RANGE=[get_property RANGE $seg]"}}
+## puts $f "SCOPE=HIFM_PLATFORM_PLUS_DIAGNOSTIC_CONTROL_AND_READ_DMA NOT_OPTICAL_OR_CORE SYNTH=NOT_RUN ROUTE=NOT_RUN"
+## close $f
+## set bd [get_files */ualink_hifm_control.bd]
+## set_property SYNTH_CHECKPOINT_MODE None $bd
+## generate_target all $bd
+INFO: [BD 41-1662] The design 'ualink_hifm_control.bd' is already validated. Therefore parameter propagation will not be re-run.
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd> 
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/synth/ualink_hifm_control.v
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/sim/ualink_hifm_control.v
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/hdl/ualink_hifm_control_wrapper.v
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'CPM_PCIE_NOC_0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'CPM_PCIE_NOC_1'. A default connection has been created.
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: XDC Generation
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: Time taken by generate_ps_data 2519 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: Time taken by XDC_generate is 2519 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: REG Generation
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: Time taken by generate_ps_data 2007 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_01eb_pspmc_0_0: Time taken by reg_generate is 2008 ms
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_cips_0/bd_0/hw_handoff/ualink_hifm_control_cips_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_cips_0/bd_0/synth/ualink_hifm_control_cips_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block cips .
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S00_AXI'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S01_AXI'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M00_AXI'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_45dc_S01_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_45dc_S01_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_45dc_S00_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_45dc_S00_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nsu:1.0-1] bd_45dc_M00_AXI_nsu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nsu:1.0-1] bd_45dc_M00_AXI_nsu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'MAXI4'. A default connection has been created.
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_cpm_noc_0/bd_0/hw_handoff/ualink_hifm_control_cpm_noc_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_cpm_noc_0/bd_0/synth/ualink_hifm_control_cpm_noc_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block cpm_noc .
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S00_AXI'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_60e8_S00_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_60e8_S00_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+Calling reg_generate
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_c2_0/bd_0/hw_handoff/ualink_hifm_control_c2_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_c2_0/bd_0/synth/ualink_hifm_control_c2_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block c2 .
+Calling reg_generate
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_c3_0/bd_0/hw_handoff/ualink_hifm_control_c3_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_c3_0/bd_0/synth/ualink_hifm_control_c3_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block c3 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pl_clocks .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pl_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block host_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block control .
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_host_access_0/bd_0/hw_handoff/ualink_hifm_control_host_access_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ip/ualink_hifm_control_host_access_0/bd_0/synth/ualink_hifm_control_host_access_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block host_access .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_1_1 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_1_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_3_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_12_0 .
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/hw_handoff/ualink_hifm_control.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/synth/ualink_hifm_control.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ualink_hifm_control.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ualink_hifm_control.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_control/ualink_hifm_control_sv.sveo
+generate_target: Time (s): cpu = 00:01:33 ; elapsed = 00:01:38 . Memory (MB): peak = 6693.695 ; gain = 310.723 ; free physical = 128857 ; free virtual = 177403
+## add_files -norecurse [make_wrapper -files $bd -top]
+## set_property top ualink_hifm_control_wrapper [current_fileset]
+## close_project
+## puts UALINK_HIFM_CONTROL_BD_VALIDATED_GENERATED_NOT_IMPLEMENTED
+UALINK_HIFM_CONTROL_BD_VALIDATED_GENERATED_NOT_IMPLEMENTED
+# set out $c30_out
+# set root $c30_root
+# set hifm $c30_hifm
+# open_project $out/base/project/ualink_hifm_control.xpr
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994.
+Utility IP Component Instances:
+ ualink_hifm_control_dma_const_1_1_0
+ualink_hifm_control_dma_const_1_0_0
+ualink_hifm_control_dma_const_3_0_0
+ualink_hifm_control_dma_const_12_0_0
+open_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 6693.695 ; gain = 0.000 ; free physical = 128691 ; free virtual = 177248
+# set old_bd [get_files */ualink_hifm_control.bd]
+# open_bd_design $old_bd
+Reading block design file </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd>...
+Adding component instance block -- xilinx.com:ip:versal_cips:3.4 - cips
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - cpm_noc
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c2
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c3
+Adding component instance block -- xilinx.com:ip:clk_wizard:1.0 - pl_clocks
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - pl_reset
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - host_reset
+Adding component instance block -- xilinx.com:module_ref:ualink_hifm_control_bd:1.0 - control
+Adding component instance block -- xilinx.com:ip:smartconnect:1.0 - host_access
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_1
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_3_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_12_0
+Successfully read diagram <ualink_hifm_control> from block design file </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_control/ualink_hifm_control.bd>
+open_bd_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 6869.746 ; gain = 176.051 ; free physical = 128271 ; free virtual = 176851
+# write_bd_tcl -force $out/exported_base_bd.tcl
+WARNING: [BD 41-2925] The design that will be created by this Tcl script contains the following module references: fc4_channel_init, fc4_channel_init, ualink_hifm_control_bd.
+Please add the sources of those modules before sourcing this Tcl script or use write_project_tcl.
+INFO: [BD 5-148] Tcl file written out </home/a7048/ualink-c30-20261202-r1/board-r7/exported_base_bd.tcl>.
+
+# set f [open $out/exported_base_bd.tcl]
+# set bd_text [read $f]
+# close $f
+# set needle {set design_name ualink_hifm_control}
+# if {[regexp -all -line {^set design_name ualink_hifm_control$} $bd_text]!=1} {error "unexpected exported C28 design name"}
+# set bd_text [string map [list $needle {set design_name ualink_hifm_optical}] $bd_text]
+# set f [open $out/renamed_base_bd.tcl w]
+# puts -nonewline $f $bd_text
+# close $f
+# close_bd_design [current_bd_design]
+# remove_files [get_files */hdl/ualink_hifm_control_wrapper.v]
+# remove_files $old_bd
+# source $out/renamed_base_bd.tcl
+## namespace eval _tcl {
+## proc get_script_folder {} {
+##    set script_path [file normalize [info script]]
+##    set script_folder [file dirname $script_path]
+##    return $script_folder
+## }
+## }
+## variable script_folder
+## set script_folder [_tcl::get_script_folder]
+## set scripts_vivado_version 2025.2
+## set current_vivado_version [version -short]
+## if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
+##    puts ""
+##    if { [string compare $scripts_vivado_version $current_vivado_version] > 0 } {
+##       catch {common::send_gid_msg -ssname BD::TCL -id 2042 -severity "ERROR" " This script was generated using Vivado <$scripts_vivado_version> and is being run in <$current_vivado_version> of Vivado. Sourcing the script failed since it was created with a future version of Vivado."}
+## 
+##    } else {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2041 -severity "ERROR" "This script was generated using Vivado <$scripts_vivado_version> and is being run in <$current_vivado_version> of Vivado. Please run the script in Vivado <$scripts_vivado_version> then open the design in Vivado <$current_vivado_version>. Upgrade the design by running \"Tools => Report => Report IP Status...\", then run write_bd_tcl to create an updated script."}
+## 
+##    }
+## 
+##    return 1
+## }
+## set list_projs [get_projects -quiet]
+## if { $list_projs eq "" } {
+##    create_project project_1 myproj -part xcvp1502-vsva2785-2MHP-e-S
+## }
+## variable design_name
+## set design_name ualink_hifm_optical
+## set errMsg ""
+## set nRet 0
+## set cur_design [current_bd_design -quiet]
+## set list_cells [get_bd_cells -quiet]
+## if { ${design_name} eq "" } {
+##    # USE CASES:
+##    #    1) Design_name not set
+## 
+##    set errMsg "Please set the variable <design_name> to a non-empty value."
+##    set nRet 1
+## 
+## } elseif { ${cur_design} ne "" && ${list_cells} eq "" } {
+##    # USE CASES:
+##    #    2): Current design opened AND is empty AND names same.
+##    #    3): Current design opened AND is empty AND names diff; design_name NOT in project.
+##    #    4): Current design opened AND is empty AND names diff; design_name exists in project.
+## 
+##    if { $cur_design ne $design_name } {
+##       common::send_gid_msg -ssname BD::TCL -id 2001 -severity "INFO" "Changing value of <design_name> from <$design_name> to <$cur_design> since current design is empty."
+##       set design_name [get_property NAME $cur_design]
+##    }
+##    common::send_gid_msg -ssname BD::TCL -id 2002 -severity "INFO" "Constructing design in IPI design <$cur_design>..."
+## 
+## } elseif { ${cur_design} ne "" && $list_cells ne "" && $cur_design eq $design_name } {
+##    # USE CASES:
+##    #    5) Current design opened AND has components AND same names.
+## 
+##    set errMsg "Design <$design_name> already exists in your project, please set the variable <design_name> to another value."
+##    set nRet 1
+## } elseif { [get_files -quiet ${design_name}.bd] ne "" } {
+##    # USE CASES: 
+##    #    6) Current opened design, has components, but diff names, design_name exists in project.
+##    #    7) No opened design, design_name exists in project.
+## 
+##    set errMsg "Design <$design_name> already exists in your project, please set the variable <design_name> to another value."
+##    set nRet 2
+## 
+## } else {
+##    # USE CASES:
+##    #    8) No opened design, design_name not in project.
+##    #    9) Current opened design, has components, but diff names, design_name not in project.
+## 
+##    common::send_gid_msg -ssname BD::TCL -id 2003 -severity "INFO" "Currently there is no design <$design_name> in project, so creating one..."
+## 
+##    create_bd_design $design_name
+## 
+##    common::send_gid_msg -ssname BD::TCL -id 2004 -severity "INFO" "Making design <$design_name> as current_bd_design."
+##    current_bd_design $design_name
+## 
+## }
+INFO: [BD::TCL 103-2003] Currently there is no design <ualink_hifm_optical> in project, so creating one...
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd> 
+INFO: [BD::TCL 103-2004] Making design <ualink_hifm_optical> as current_bd_design.
+## common::send_gid_msg -ssname BD::TCL -id 2005 -severity "INFO" "Currently the variable <design_name> is equal to \"$design_name\"."
+INFO: [BD::TCL 103-2005] Currently the variable <design_name> is equal to "ualink_hifm_optical".
+## if { $nRet != 0 } {
+##    catch {common::send_gid_msg -ssname BD::TCL -id 2006 -severity "ERROR" $errMsg}
+##    return $nRet
+## }
+## set bCheckIPsPassed 1
+## set bCheckIPs 1
+## if { $bCheckIPs == 1 } {
+##    set list_check_ips "\ 
+## xilinx.com:ip:versal_cips:3.4\
+## xilinx.com:ip:axi_noc:1.1\
+## xilinx.com:ip:clk_wizard:1.0\
+## xilinx.com:ip:smartconnect:1.0\
+## xilinx.com:ip:xlconstant:1.1\
+## "
+## 
+##    set list_ips_missing ""
+##    common::send_gid_msg -ssname BD::TCL -id 2011 -severity "INFO" "Checking if the following IPs exist in the project's IP catalog: $list_check_ips ."
+## 
+##    foreach ip_vlnv $list_check_ips {
+##       set ip_obj [get_ipdefs -all $ip_vlnv]
+##       if { $ip_obj eq "" } {
+##          lappend list_ips_missing $ip_vlnv
+##       }
+##    }
+## 
+##    if { $list_ips_missing ne "" } {
+##       catch {common::send_gid_msg -ssname BD::TCL -id 2012 -severity "ERROR" "The following IPs are not found in the IP Catalog:\n  $list_ips_missing\n\nResolution: Please add the repository containing the IP(s) to the project." }
+##       set bCheckIPsPassed 0
+##    }
+## 
+## }
+INFO: [BD::TCL 103-2011] Checking if the following IPs exist in the project's IP catalog:  
+xilinx.com:ip:versal_cips:3.4 xilinx.com:ip:axi_noc:1.1 xilinx.com:ip:clk_wizard:1.0 xilinx.com:ip:smartconnect:1.0 xilinx.com:ip:xlconstant:1.1  .
+## set bCheckModules 1
+## if { $bCheckModules == 1 } {
+##    set list_check_mods "\ 
+## fc4_channel_init\
+## fc4_channel_init\
+## ualink_hifm_control_bd\
+## "
+## 
+##    set list_mods_missing ""
+##    common::send_gid_msg -ssname BD::TCL -id 2020 -severity "INFO" "Checking if the following modules exist in the project's sources: $list_check_mods ."
+## 
+##    foreach mod_vlnv $list_check_mods {
+##       if { [can_resolve_reference $mod_vlnv] == 0 } {
+##          lappend list_mods_missing $mod_vlnv
+##       }
+##    }
+## 
+##    if { $list_mods_missing ne "" } {
+##       catch {common::send_gid_msg -ssname BD::TCL -id 2021 -severity "ERROR" "The following module(s) are not found in the project: $list_mods_missing" }
+##       common::send_gid_msg -ssname BD::TCL -id 2022 -severity "INFO" "Please add source files for the missing module(s) above."
+##       set bCheckIPsPassed 0
+##    }
+## }
+INFO: [BD::TCL 103-2020] Checking if the following modules exist in the project's sources:  
+fc4_channel_init fc4_channel_init ualink_hifm_control_bd  .
+## if { $bCheckIPsPassed != 1 } {
+##   common::send_gid_msg -ssname BD::TCL -id 2023 -severity "WARNING" "Will not continue with creation of design due to the error(s) above."
+##   return 3
+## }
+## proc create_root_design { parentCell } {
+## 
+##   variable script_folder
+##   variable design_name
+## 
+##   if { $parentCell eq "" } {
+##      set parentCell [get_bd_cells /]
+##   }
+## 
+##   # Get object for parentCell
+##   set parentObj [get_bd_cells $parentCell]
+##   if { $parentObj == "" } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2090 -severity "ERROR" "Unable to find parent cell <$parentCell>!"}
+##      return
+##   }
+## 
+##   # Make sure parentObj is hier blk
+##   set parentType [get_property TYPE $parentObj]
+##   if { $parentType ne "hier" } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2091 -severity "ERROR" "Parent <$parentObj> has TYPE = <$parentType>. Expected to be <hier>."}
+##      return
+##   }
+## 
+##   # Save current instance; Restore later
+##   set oldCurInst [current_bd_instance .]
+## 
+##   # Set parent object as current
+##   current_bd_instance $parentObj
+## 
+## 
+##   # Create interface ports
+##   set c2_ddr4 [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddr4_rtl:1.0 c2_ddr4 ]
+## 
+##   set c2_sys_clk [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 c2_sys_clk ]
+##   set_property -dict [ list \
+##    CONFIG.FREQ_HZ {300000000} \
+##    ] $c2_sys_clk
+## 
+##   set c3_ddr4 [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddr4_rtl:1.0 c3_ddr4 ]
+## 
+##   set c3_sys_clk [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 c3_sys_clk ]
+##   set_property -dict [ list \
+##    CONFIG.FREQ_HZ {300000000} \
+##    ] $c3_sys_clk
+## 
+##   set PCIE0_GT [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 PCIE0_GT ]
+## 
+##   set PCIE1_GT [ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:gt_rtl:1.0 PCIE1_GT ]
+## 
+##   set gt_refclk0 [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 gt_refclk0 ]
+## 
+##   set gt_refclk1 [ create_bd_intf_port -mode Slave -vlnv xilinx.com:interface:diff_clock_rtl:1.0 gt_refclk1 ]
+## 
+## 
+##   # Create ports
+## 
+##   # Create instance: cips, and set properties
+##   set cips [ create_bd_cell -type ip -vlnv xilinx.com:ip:versal_cips:3.4 cips ]
+##   set_property -dict [list \
+##     CONFIG.CPM_CONFIG { \
+##       CPM_DMA_IS_MM_ONLY {0} \
+##       CPM_PCIE0_BRIDGE_AXI_SLAVE_IF {0} \
+##       CPM_PCIE0_DMA_DATA_WIDTH {512bits} \
+##       CPM_PCIE0_DMA_INTF {AXI4} \
+##       CPM_PCIE0_DSC_BYPASS_RD {0} \
+##       CPM_PCIE0_DSC_BYPASS_WR {1} \
+##       CPM_PCIE0_FUNCTIONAL_MODE {QDMA} \
+##       CPM_PCIE0_MAX_LINK_SPEED {8.0_GT/s} \
+##       CPM_PCIE0_MODES {DMA} \
+##       CPM_PCIE0_MODE_SELECTION {Advanced} \
+##       CPM_PCIE0_PF0_BAR2_QDMA_ENABLED {1} \
+##       CPM_PCIE0_PF0_BAR2_QDMA_SCALE {Megabytes} \
+##       CPM_PCIE0_PF0_BAR2_QDMA_SIZE {1} \
+##       CPM_PCIE0_PF0_BAR2_QDMA_STEERING {CPM_PCIE_NOC_0} \
+##       CPM_PCIE0_PF0_BAR2_QDMA_TYPE {AXI_Bridge_Master} \
+##       CPM_PCIE0_PF0_PCIEBAR2AXIBAR_QDMA_2 {0x0000020100000000} \
+##       CPM_PCIE0_PL_LINK_CAP_MAX_LINK_WIDTH {X8} \
+##       CPM_PCIE0_PORT_TYPE {PCI_Express_Endpoint_device} \
+##       CPM_PCIE0_XDMA_AXILITE_SLAVE_IF {0} \
+##       CPM_PCIE1_BRIDGE_AXI_SLAVE_IF {0} \
+##       CPM_PCIE1_DMA_DATA_WIDTH {512bits} \
+##       CPM_PCIE1_DMA_INTF {AXI4} \
+##       CPM_PCIE1_DSC_BYPASS_RD {0} \
+##       CPM_PCIE1_DSC_BYPASS_WR {0} \
+##       CPM_PCIE1_FUNCTIONAL_MODE {QDMA} \
+##       CPM_PCIE1_MAX_LINK_SPEED {8.0_GT/s} \
+##       CPM_PCIE1_MODES {DMA} \
+##       CPM_PCIE1_MODE_SELECTION {Advanced} \
+##       CPM_PCIE1_PF0_BAR2_QDMA_ENABLED {1} \
+##       CPM_PCIE1_PF0_BAR2_QDMA_SCALE {Megabytes} \
+##       CPM_PCIE1_PF0_BAR2_QDMA_SIZE {1} \
+##       CPM_PCIE1_PF0_BAR2_QDMA_STEERING {CPM_PCIE_NOC_0} \
+##       CPM_PCIE1_PF0_BAR2_QDMA_TYPE {AXI_Bridge_Master} \
+##       CPM_PCIE1_PF0_PCIEBAR2AXIBAR_QDMA_2 {0x0000020100000000} \
+##       CPM_PCIE1_PL_LINK_CAP_MAX_LINK_WIDTH {X8} \
+##       CPM_PCIE1_PORT_TYPE {PCI_Express_Endpoint_device} \
+##       CPM_PCIE1_XDMA_AXILITE_SLAVE_IF {0} \
+##       CPM_PL_AXI0_EN {0} \
+##       CPM_PL_AXI1_EN {0} \
+##       CPM_PRESET {Custom} \
+##     } \
+##     CONFIG.PS_PMC_CONFIG { \
+##       DESIGN_MODE {1} \
+##       PCIE_APERTURES_DUAL_ENABLE {1} \
+##       PCIE_APERTURES_SINGLE_ENABLE {0} \
+##       PMC_CRP_PL0_REF_CTRL_FREQMHZ {100} \
+##       PMC_REF_CLK_FREQMHZ {33.333} \
+##       PS_BOARD_INTERFACE {Custom} \
+##       PS_NUM_FABRIC_RESETS {1} \
+##       PS_PCIE1_PERIPHERAL_ENABLE {1} \
+##       PS_PCIE2_PERIPHERAL_ENABLE {1} \
+##       PS_PCIE_EP_RESET1_IO {PMC_MIO 24} \
+##       PS_PCIE_EP_RESET2_IO {PMC_MIO 25} \
+##       PS_PCIE_RESET {ENABLE 1} \
+##       PS_USE_PMCPL_CLK0 {1} \
+##       SMON_ALARMS {Set_Alarms_On} \
+##       SMON_ENABLE_TEMP_AVERAGING {0} \
+##       SMON_TEMP_AVERAGING_SAMPLES {0} \
+##     } \
+##   ] $cips
+## 
+## 
+##   # Create instance: cpm_noc, and set properties
+##   set cpm_noc [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:1.1 cpm_noc ]
+##   set_property -dict [list \
+##     CONFIG.MC_SHARED_SEGMENTS {1} \
+##     CONFIG.NUM_CLKS {3} \
+##     CONFIG.NUM_MC {0} \
+##     CONFIG.NUM_MI {1} \
+##     CONFIG.NUM_NMI {4} \
+##     CONFIG.NUM_NSI {0} \
+##     CONFIG.NUM_SI {2} \
+##   ] $cpm_noc
+## 
+## 
+##   set_property -dict [ list \
+##    CONFIG.DATA_WIDTH {32} \
+##    CONFIG.APERTURES {{0x201_0000_0000 1G}} \
+##    CONFIG.CATEGORY {pl} \
+##  ] [get_bd_intf_pins $cpm_noc/M00_AXI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.DATA_WIDTH {128} \
+##    CONFIG.CONNECTIONS {M00_AXI {read_bw {100} write_bw {100}} M00_INI {read_bw {1000} write_bw {500}} M02_INI {read_bw {1000} write_bw {500}}} \
+##    CONFIG.DEST_IDS {M00_AXI:0x80} \
+##    CONFIG.REMAPS {M00_INI {{0x0 0x800000000 8G}} M02_INI {{0x200000000 0x50000000000 8G}}} \
+##    CONFIG.NOC_PARAMS {} \
+##    CONFIG.CATEGORY {ps_pcie} \
+##  ] [get_bd_intf_pins $cpm_noc/S00_AXI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.DATA_WIDTH {128} \
+##    CONFIG.CONNECTIONS {M00_AXI {read_bw {100} write_bw {100}} M01_INI {read_bw {1000} write_bw {500}} M03_INI {read_bw {1000} write_bw {500}}} \
+##    CONFIG.DEST_IDS {M00_AXI:0x80} \
+##    CONFIG.REMAPS {M01_INI {{0x0 0x800000000 8G}} M03_INI {{0x200000000 0x50000000000 8G}}} \
+##    CONFIG.NOC_PARAMS {} \
+##    CONFIG.CATEGORY {ps_pcie} \
+##  ] [get_bd_intf_pins $cpm_noc/S01_AXI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {S00_AXI} \
+##  ] [get_bd_pins $cpm_noc/aclk0]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {S01_AXI} \
+##  ] [get_bd_pins $cpm_noc/aclk1]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {M00_AXI} \
+##  ] [get_bd_pins $cpm_noc/aclk2]
+## 
+##   # Create instance: c2, and set properties
+##   set c2 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:1.1 c2 ]
+##   set_property -dict [list \
+##     CONFIG.MC_CASLATENCY {22} \
+##     CONFIG.MC_CASWRITELATENCY {16} \
+##     CONFIG.MC_CHAN_REGION0 {DDR_LOW1} \
+##     CONFIG.MC_COMPONENT_WIDTH {x16} \
+##     CONFIG.MC_DATAWIDTH {72} \
+##     CONFIG.MC_FREQ_SEL {SYS_CLK_FROM_MEMORY_CLK} \
+##     CONFIG.MC_INPUTCLK0_PERIOD {3333} \
+##     CONFIG.MC_INTERNAL_SYSCLK_EN {false} \
+##     CONFIG.MC_MEMORY_DEVICETYPE {Components} \
+##     CONFIG.MC_MEMORY_SPEEDGRADE {DDR4-3200AA(22-22-22)} \
+##     CONFIG.MC_MEMORY_TIMEPERIOD0 {625} \
+##     CONFIG.MC_NO_CHANNELS {Single} \
+##     CONFIG.MC_PARITY {true} \
+##     CONFIG.MC_RANK {1} \
+##     CONFIG.MC_READ_DBI {false} \
+##     CONFIG.MC_ROWADDRESSWIDTH {17} \
+##     CONFIG.MC_SHARED_SEGMENTS {1} \
+##     CONFIG.MC_STACKHEIGHT {1} \
+##     CONFIG.MC_SYSTEM_CLOCK {Differential} \
+##     CONFIG.MC_TCCD_L {8} \
+##     CONFIG.MC_TFAW {30000} \
+##     CONFIG.MC_TRAS {32000} \
+##     CONFIG.MC_TRC {45750} \
+##     CONFIG.MC_TRCD {13750} \
+##     CONFIG.MC_TREFI {7800000} \
+##     CONFIG.MC_TRFC {550000} \
+##     CONFIG.MC_TRP {13750} \
+##     CONFIG.MC_TRRD_L {11} \
+##     CONFIG.MC_TRRD_S {9} \
+##     CONFIG.MC_TRTP {7500} \
+##     CONFIG.MC_TWR {15000} \
+##     CONFIG.MC_TWTR_L {7500} \
+##     CONFIG.MC_TWTR_S {2500} \
+##     CONFIG.MC_TXPR {896} \
+##     CONFIG.MC_WRITE_DM_DBI {DM_NO_DBI} \
+##     CONFIG.NUM_CLKS {2} \
+##     CONFIG.NUM_MC {1} \
+##     CONFIG.NUM_MCP {4} \
+##     CONFIG.NUM_MI {0} \
+##     CONFIG.NUM_NMI {0} \
+##     CONFIG.NUM_NSI {2} \
+##     CONFIG.NUM_SI {1} \
+##   ] $c2
+## 
+## 
+##   set_property -dict [ list \
+##    CONFIG.DATA_WIDTH {512} \
+##    CONFIG.CONNECTIONS {MC_0 {read_bw {500} write_bw {0}}} \
+##    CONFIG.NOC_PARAMS {} \
+##    CONFIG.CATEGORY {pl} \
+##  ] [get_bd_intf_pins $c2/S00_AXI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.CONNECTIONS {MC_3 {read_bw {7000} write_bw {500}}} \
+##  ] [get_bd_intf_pins $c2/S00_INI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.CONNECTIONS {MC_2 {read_bw {7000} write_bw {500}}} \
+##  ] [get_bd_intf_pins $c2/S01_INI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {} \
+##  ] [get_bd_pins $c2/aclk0]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {S00_AXI} \
+##  ] [get_bd_pins $c2/aclk1]
+## 
+##   # Create instance: c3, and set properties
+##   set c3 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:1.1 c3 ]
+##   set_property -dict [list \
+##     CONFIG.MC_CASLATENCY {22} \
+##     CONFIG.MC_CASWRITELATENCY {16} \
+##     CONFIG.MC_CHAN_REGION0 {DDR_CH1} \
+##     CONFIG.MC_COMPONENT_WIDTH {x16} \
+##     CONFIG.MC_DATAWIDTH {72} \
+##     CONFIG.MC_FREQ_SEL {SYS_CLK_FROM_MEMORY_CLK} \
+##     CONFIG.MC_INPUTCLK0_PERIOD {3333} \
+##     CONFIG.MC_INTERNAL_SYSCLK_EN {false} \
+##     CONFIG.MC_MEMORY_DEVICETYPE {Components} \
+##     CONFIG.MC_MEMORY_SPEEDGRADE {DDR4-3200AA(22-22-22)} \
+##     CONFIG.MC_MEMORY_TIMEPERIOD0 {625} \
+##     CONFIG.MC_NO_CHANNELS {Single} \
+##     CONFIG.MC_PARITY {true} \
+##     CONFIG.MC_RANK {1} \
+##     CONFIG.MC_READ_DBI {false} \
+##     CONFIG.MC_ROWADDRESSWIDTH {17} \
+##     CONFIG.MC_SHARED_SEGMENTS {1} \
+##     CONFIG.MC_STACKHEIGHT {1} \
+##     CONFIG.MC_SYSTEM_CLOCK {Differential} \
+##     CONFIG.MC_TCCD_L {8} \
+##     CONFIG.MC_TFAW {30000} \
+##     CONFIG.MC_TRAS {32000} \
+##     CONFIG.MC_TRC {45750} \
+##     CONFIG.MC_TRCD {13750} \
+##     CONFIG.MC_TREFI {7800000} \
+##     CONFIG.MC_TRFC {550000} \
+##     CONFIG.MC_TRP {13750} \
+##     CONFIG.MC_TRRD_L {11} \
+##     CONFIG.MC_TRRD_S {9} \
+##     CONFIG.MC_TRTP {7500} \
+##     CONFIG.MC_TWR {15000} \
+##     CONFIG.MC_TWTR_L {7500} \
+##     CONFIG.MC_TWTR_S {2500} \
+##     CONFIG.MC_TXPR {896} \
+##     CONFIG.MC_WRITE_DM_DBI {DM_NO_DBI} \
+##     CONFIG.NUM_CLKS {1} \
+##     CONFIG.NUM_MC {1} \
+##     CONFIG.NUM_MCP {4} \
+##     CONFIG.NUM_MI {0} \
+##     CONFIG.NUM_NMI {0} \
+##     CONFIG.NUM_NSI {2} \
+##     CONFIG.NUM_SI {0} \
+##   ] $c3
+## 
+## 
+##   set_property -dict [ list \
+##    CONFIG.CONNECTIONS {MC_3 {read_bw {7000} write_bw {500}}} \
+##  ] [get_bd_intf_pins $c3/S00_INI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.CONNECTIONS {MC_2 {read_bw {7000} write_bw {500}}} \
+##  ] [get_bd_intf_pins $c3/S01_INI]
+## 
+##   set_property -dict [ list \
+##    CONFIG.ASSOCIATED_BUSIF {} \
+##  ] [get_bd_pins $c3/aclk0]
+## 
+##   # Create instance: pl_clocks, and set properties
+##   set pl_clocks [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:1.0 pl_clocks ]
+##   set_property -dict [list \
+##     CONFIG.CLKOUT_REQUESTED_OUT_FREQUENCY {300.000,100.000,100.000,100.000,100.000,100.000,100.000} \
+##     CONFIG.CLKOUT_REQUESTED_PHASE {0.000,0.000,0.000,0.000,0.000,0.000,0.000} \
+##     CONFIG.CLKOUT_USED {true,true,false,false,false,false,false} \
+##     CONFIG.PRIM_IN_FREQ {99.999001} \
+##     CONFIG.PRIM_SOURCE {No_buffer} \
+##     CONFIG.RESET_TYPE {ACTIVE_LOW} \
+##     CONFIG.USE_LOCKED {true} \
+##     CONFIG.USE_RESET {true} \
+##   ] $pl_clocks
+## 
+## 
+##   # Create instance: pl_reset, and set properties
+##   set block_name fc4_channel_init
+##   set block_cell_name pl_reset
+##   if { [catch {set pl_reset [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    } elseif { $pl_reset eq "" } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    }
+##   
+##   # Create instance: host_reset, and set properties
+##   set block_name fc4_channel_init
+##   set block_cell_name host_reset
+##   if { [catch {set host_reset [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    } elseif { $host_reset eq "" } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    }
+##   
+##   # Create instance: control, and set properties
+##   set block_name ualink_hifm_control_bd
+##   set block_cell_name control
+##   if { [catch {set control [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    } elseif { $control eq "" } {
+##      catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+##      return 1
+##    }
+##     set_property -dict [list \
+##     CONFIG.BUILD_ID_HI {3451729704} \
+##     CONFIG.BUILD_ID_LO {3246991499} \
+##   ] $control
+## 
+## 
+##   # Create instance: host_access, and set properties
+##   set host_access [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 host_access ]
+##   set_property -dict [list \
+##     CONFIG.NUM_MI {1} \
+##     CONFIG.NUM_SI {1} \
+##   ] $host_access
+## 
+## 
+##   # Create instance: dma_const_1_1, and set properties
+##   set dma_const_1_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 dma_const_1_1 ]
+##   set_property -dict [list \
+##     CONFIG.CONST_VAL {1} \
+##     CONFIG.CONST_WIDTH {1} \
+##   ] $dma_const_1_1
+## 
+## 
+##   # Create instance: dma_const_1_0, and set properties
+##   set dma_const_1_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 dma_const_1_0 ]
+##   set_property -dict [list \
+##     CONFIG.CONST_VAL {0} \
+##     CONFIG.CONST_WIDTH {1} \
+##   ] $dma_const_1_0
+## 
+## 
+##   # Create instance: dma_const_3_0, and set properties
+##   set dma_const_3_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 dma_const_3_0 ]
+##   set_property -dict [list \
+##     CONFIG.CONST_VAL {0} \
+##     CONFIG.CONST_WIDTH {3} \
+##   ] $dma_const_3_0
+## 
+## 
+##   # Create instance: dma_const_12_0, and set properties
+##   set dma_const_12_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 dma_const_12_0 ]
+##   set_property -dict [list \
+##     CONFIG.CONST_VAL {0} \
+##     CONFIG.CONST_WIDTH {12} \
+##   ] $dma_const_12_0
+## 
+## 
+##   # Create interface connections
+##   connect_bd_intf_net -intf_net c2_CH0_DDR4_0 [get_bd_intf_ports c2_ddr4] [get_bd_intf_pins c2/CH0_DDR4_0]
+##   connect_bd_intf_net -intf_net c3_CH0_DDR4_0 [get_bd_intf_ports c3_ddr4] [get_bd_intf_pins c3/CH0_DDR4_0]
+##   connect_bd_intf_net -intf_net cips_CPM_PCIE_NOC_0 [get_bd_intf_pins cips/CPM_PCIE_NOC_0] [get_bd_intf_pins cpm_noc/S00_AXI]
+##   connect_bd_intf_net -intf_net cips_CPM_PCIE_NOC_1 [get_bd_intf_pins cips/CPM_PCIE_NOC_1] [get_bd_intf_pins cpm_noc/S01_AXI]
+##   connect_bd_intf_net -intf_net cips_PCIE0_GT [get_bd_intf_ports PCIE0_GT] [get_bd_intf_pins cips/PCIE0_GT]
+##   connect_bd_intf_net -intf_net cips_PCIE1_GT [get_bd_intf_ports PCIE1_GT] [get_bd_intf_pins cips/PCIE1_GT]
+##   connect_bd_intf_net -intf_net control_mem [get_bd_intf_pins control/mem] [get_bd_intf_pins c2/S00_AXI]
+##   connect_bd_intf_net -intf_net cpm_noc_M00_AXI [get_bd_intf_pins cpm_noc/M00_AXI] [get_bd_intf_pins host_access/S00_AXI]
+##   connect_bd_intf_net -intf_net cpm_noc_M00_INI [get_bd_intf_pins cpm_noc/M00_INI] [get_bd_intf_pins c2/S00_INI]
+##   connect_bd_intf_net -intf_net cpm_noc_M01_INI [get_bd_intf_pins cpm_noc/M01_INI] [get_bd_intf_pins c2/S01_INI]
+##   connect_bd_intf_net -intf_net cpm_noc_M02_INI [get_bd_intf_pins cpm_noc/M02_INI] [get_bd_intf_pins c3/S00_INI]
+##   connect_bd_intf_net -intf_net cpm_noc_M03_INI [get_bd_intf_pins cpm_noc/M03_INI] [get_bd_intf_pins c3/S01_INI]
+##   connect_bd_intf_net -intf_net gt_refclk0_0_1 [get_bd_intf_ports gt_refclk0] [get_bd_intf_pins cips/gt_refclk0]
+##   connect_bd_intf_net -intf_net gt_refclk1_0_1 [get_bd_intf_ports gt_refclk1] [get_bd_intf_pins cips/gt_refclk1]
+##   connect_bd_intf_net -intf_net host_access_M00_AXI [get_bd_intf_pins host_access/M00_AXI] [get_bd_intf_pins control/csr]
+##   connect_bd_intf_net -intf_net sys_clk0_0_1 [get_bd_intf_ports c2_sys_clk] [get_bd_intf_pins c2/sys_clk0]
+##   connect_bd_intf_net -intf_net sys_clk0_0_2 [get_bd_intf_ports c3_sys_clk] [get_bd_intf_pins c3/sys_clk0]
+## 
+##   # Create port connections
+##   connect_bd_net -net cips_cpm_pcie_noc_axi0_clk  [get_bd_pins cips/cpm_pcie_noc_axi0_clk] \
+##   [get_bd_pins cpm_noc/aclk0]
+##   connect_bd_net -net cips_cpm_pcie_noc_axi1_clk  [get_bd_pins cips/cpm_pcie_noc_axi1_clk] \
+##   [get_bd_pins cpm_noc/aclk1]
+##   connect_bd_net -net cips_pl0_ref_clk  [get_bd_pins cips/pl0_ref_clk] \
+##   [get_bd_pins pl_clocks/clk_in1]
+##   connect_bd_net -net cips_pl0_resetn  [get_bd_pins cips/pl0_resetn] \
+##   [get_bd_pins pl_clocks/resetn] \
+##   [get_bd_pins pl_reset/card_reset_n] \
+##   [get_bd_pins host_reset/card_reset_n]
+##   connect_bd_net -net dma_const_12_0_dout  [get_bd_pins dma_const_12_0/dout] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_qid] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_func]
+##   connect_bd_net -net dma_const_1_0_dout  [get_bd_pins dma_const_1_0/dout] \
+##   [get_bd_pins cips/dma0_c2h_byp_out_ready] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_valid] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_1_valid] \
+##   [get_bd_pins cips/dma0_dsc_crdt_in_valid] \
+##   [get_bd_pins cips/dma1_dsc_crdt_in_valid] \
+##   [get_bd_pins cips/dma0_usr_irq_valid] \
+##   [get_bd_pins cips/dma1_usr_irq_valid] \
+##   [get_bd_pins cips/dma0_mgmt_req_vld] \
+##   [get_bd_pins cips/dma1_mgmt_req_vld] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_error] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_no_dma] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_mrkr_req] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_sdi]
+##   connect_bd_net -net dma_const_1_1_dout  [get_bd_pins dma_const_1_1/dout] \
+##   [get_bd_pins cips/dma0_qsts_out_rdy] \
+##   [get_bd_pins cips/dma1_qsts_out_rdy] \
+##   [get_bd_pins cips/dma0_tm_dsc_sts_rdy] \
+##   [get_bd_pins cips/dma1_tm_dsc_sts_rdy] \
+##   [get_bd_pins cips/dma0_mgmt_cpl_rdy] \
+##   [get_bd_pins cips/dma1_mgmt_cpl_rdy] \
+##   [get_bd_pins cips/dma0_st_rx_msg_tready] \
+##   [get_bd_pins cips/dma1_st_rx_msg_tready]
+##   connect_bd_net -net dma_const_3_0_dout  [get_bd_pins dma_const_3_0/dout] \
+##   [get_bd_pins cips/dma0_c2h_byp_in_mm_0_port_id]
+##   connect_bd_net -net host_reset_initialized  [get_bd_pins host_reset/initialized] \
+##   [get_bd_pins control/rst_n] \
+##   [get_bd_pins host_access/aresetn]
+##   connect_bd_net -net pl_clocks_clk_out1  [get_bd_pins pl_clocks/clk_out1] \
+##   [get_bd_pins c2/aclk0] \
+##   [get_bd_pins c3/aclk0] \
+##   [get_bd_pins pl_reset/clk] \
+##   [get_bd_pins cips/dma0_intrfc_clk] \
+##   [get_bd_pins cips/dma1_intrfc_clk]
+##   connect_bd_net -net pl_clocks_clk_out2  [get_bd_pins pl_clocks/clk_out2] \
+##   [get_bd_pins cpm_noc/aclk2] \
+##   [get_bd_pins host_reset/clk] \
+##   [get_bd_pins c2/aclk1] \
+##   [get_bd_pins control/clk] \
+##   [get_bd_pins host_access/aclk]
+##   connect_bd_net -net pl_clocks_locked  [get_bd_pins pl_clocks/locked] \
+##   [get_bd_pins pl_reset/locked] \
+##   [get_bd_pins host_reset/locked]
+##   connect_bd_net -net pl_reset_initialized  [get_bd_pins pl_reset/initialized] \
+##   [get_bd_pins cips/dma0_intrfc_resetn] \
+##   [get_bd_pins cips/dma1_intrfc_resetn]
+## 
+##   # Create address segments
+##   assign_bd_address -offset 0x00000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_0] [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+##   assign_bd_address -offset 0x000200000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_0] [get_bd_addr_segs c3/DDR_MC_PORTS/DDR_CH1] -force
+##   assign_bd_address -offset 0x020100004000 -range 0x00001000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_0] [get_bd_addr_segs control/csr/reg0] -force
+##   assign_bd_address -offset 0x00000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_1] [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+##   assign_bd_address -offset 0x000200000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_1] [get_bd_addr_segs c3/DDR_MC_PORTS/DDR_CH1] -force
+##   assign_bd_address -offset 0x020100004000 -range 0x00001000 -target_address_space [get_bd_addr_spaces cips/CPM_PCIE_NOC_1] [get_bd_addr_segs control/csr/reg0] -force
+##   assign_bd_address -offset 0x000800000000 -range 0x000200000000 -target_address_space [get_bd_addr_spaces control/mem] [get_bd_addr_segs c2/DDR_MC_PORTS/DDR_LOW1] -force
+## 
+## 
+##   # Restore current instance
+##   current_bd_instance $oldCurInst
+## 
+##   validate_bd_design
+##   save_bd_design
+## }
+## create_root_design ""
+create_bd_cell: Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 6869.746 ; gain = 0.000 ; free physical = 127435 ; free virtual = 176086
+create_bd_cell: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 7049.348 ; gain = 166.625 ; free physical = 126378 ; free virtual = 175103
+ print ce_sync_ext is false
+ print ce_sync_ext is false
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_qid> is being overridden by the user with net <dma_const_12_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_func> is being overridden by the user with net <dma_const_12_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_out_ready> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_1_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_1>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_dsc_crdt_in_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_dsc_crdt_in>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_dsc_crdt_in_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_dsc_crdt_in>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_usr_irq_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_usr_irq>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_usr_irq_valid> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_usr_irq>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_mgmt_req_vld> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_mgmt_req_vld> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma1_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_error> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_no_dma> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_mrkr_req> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_sdi> is being overridden by the user with net <dma_const_1_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_qsts_out_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_qsts_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_qsts_out_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_qsts_out>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_tm_dsc_sts_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_tm_dsc_sts>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_tm_dsc_sts_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_tm_dsc_sts>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_mgmt_cpl_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_mgmt_cpl_rdy> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_mgmt>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_st_rx_msg_tready> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma0_st_rx_msg>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma1_st_rx_msg_tready> is being overridden by the user with net <dma_const_1_1_dout>. This pin will not be connected as a part of interface connection <dma1_st_rx_msg>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </cips/dma0_c2h_byp_in_mm_0_port_id> is being overridden by the user with net <dma_const_3_0_dout>. This pin will not be connected as a part of interface connection <dma0_c2h_byp_in_mm_0>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x0_0000_0000 [ 8G ]>.
+Slave segment '/c3/DDR_MC_PORTS/DDR_CH1' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x2_0000_0000 [ 8G ]>.
+Slave segment '/control/csr/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x201_0000_4000 [ 4K ]>.
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x0_0000_0000 [ 8G ]>.
+Slave segment '/c3/DDR_MC_PORTS/DDR_CH1' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x2_0000_0000 [ 8G ]>.
+Slave segment '/control/csr/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x201_0000_4000 [ 4K ]>.
+Slave segment '/c2/DDR_MC_PORTS/DDR_LOW1' is being assigned into address space '/control/mem' at <0x8_0000_0000 [ 8G ]>.
+WARNING: [BD 41-3052] NOC Block /c2 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c2 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+WARNING: [BD 41-3052] NOC Block /c3 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c3 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+INFO: [BD 41-3097] Setting empty PL aperture on /cpm_noc/M00_AXI will be ignored. PL bucketting or assign operation will compute the aperture.
+Generating placement and routing for NoC components
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 6 insts (0 INI), 7 paths (0 INI). After Merge: 6 insts (0 INI), 7 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 6 insts (0 INI), 7 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 10 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+NoC TrafficSpec | Checksum: 18e8540
+NoC Constraints | Checksum: b950be5
+NoC Incremental Solution | Checksum: 1718652a
+INFO: [Ipconfig 75-92] Running NoC Placement
+INFO: [Ipconfig 75-122] Detailed placement phase
+INFO: [Ipconfig 75-133] Running NoC Routing
+NoC Compiler Finished Successfully
+NoC Solution | Checksum: 95e6a7d0
+INFO: [Ipconfig 75-108] Writing file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/common/nsln/NOC_Power.xpe.
+INFO: [BD 5-943] Reserving offset range <0x201_0000_4000 [ 4K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] ualink_hifm_optical_host_access_0: SmartConnect ualink_hifm_optical_host_access_0 is in Low-Area Mode.
+CRITICAL WARNING: [BD 41-1348] Reset pin /pl_reset/card_reset_n (associated clock /pl_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out1.
+CRITICAL WARNING: [BD 41-1348] Reset pin /host_reset/card_reset_n (associated clock /host_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+CRITICAL WARNING: [BD 41-1348] Reset pin /control/rst_n (associated clock /control/clk) is connected to asynchronous reset source /host_reset/initialized.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+validate_bd_design: Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 8338.387 ; gain = 139.070 ; free physical = 128255 ; free virtual = 177410
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd> 
+# set bd [get_files */ualink_hifm_optical.bd]
+# exec python3 $root/scripts/prepare_optical_phy.py $c30_vendor $out/generated_phy
+# set new_sources [list $out/generated_phy/ualink_mrmac_phy.sv $fw/src/rtl/vendor/verilog-axis/axis_fifo.v]
+# foreach f {ualink_frame_cdc.sv ualink_mrmac_keep_codec.sv ualink_mrmac_debug_datapath.sv ualink_optical_session.sv ualink_axil_fullword.sv ualink_optical_control.sv ualink_optical_platform.sv ualink_optical_platform_bd.v} {lappend new_sources $root/rtl/platform/$f}
+# foreach f $new_sources {if {[file extension $f] eq ".sv"} {read_verilog -sv $f} else {read_verilog $f}}
+# set original_xcis {}
+# foreach {name sha} {
+#  mrmac_100g_gtm 2ea123218af3c06fe10eac288eb32eaa757192a8d19658175eb8a91c16087b37
+#  mrmac_100g_gtm_gtwiz_versal 35282ab535dc15ed65503744b99984d4b9a8499188abc84836967320b27e3b6e
+#  mrmac_100g_gtm_axis_clk_wiz_0 b8a0cc865dbd04567ac8228a17760a02335feea8a86e37df47aa56475a12b3db
+# } {
+#  set donor $c30_ipdir/$name/$name.xci
+#  if {[lindex [exec sha256sum $donor] 0] ne $sha} {error "native donor fingerprint mismatch $name"}
+#  import_ip -files $donor
+#  if {[string first "${out}/" [file normalize [get_property IP_FILE [get_ips $name]]]]!=0} {error "native donor was not copied"}
+#  lappend original_xcis $donor
+# }
+# set_property CONFIG.USE_LOCKED true [get_ips mrmac_100g_gtm_axis_clk_wiz_0]
+ print ce_sync_ext is false
+# set f [open $out/optical_sources.sha256 w]
+# puts $f [exec cat $out/base/sources.sha256]
+# foreach p [concat $new_sources $original_xcis [list [info script] $root/scripts/prepare_mrmac_phy.py $root/scripts/prepare_optical_phy.py $out/renamed_base_bd.tcl]] {
+#  set key $p
+#  foreach {prefix label} [list $out BUILD $root UALink $hifm HIFM $c30_ipdir DONOR_IP] {if {[string first "${prefix}/" $p]==0} {set key $label/[string range $p [expr {[string length $prefix]+1}] end];break}}
+#  puts $f "[lindex [exec sha256sum $p] 0] $key"
+# }
+# close $f
+# set build [string range [lindex [exec sha256sum $out/optical_sources.sha256] 0] 0 15]
+# set ids [list CONFIG.BUILD_ID_HI [scan [string range $build 0 7] %x] CONFIG.BUILD_ID_LO [scan [string range $build 8 15] %x]]
+# create_bd_cell -type module -reference ualink_optical_platform_bd optical
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST_N' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST_N' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'uopt' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'uopt' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'mac' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'mac' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'gt' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'gt' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'app_tx' of definition 'xilinx.com:interface:axis:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'app_tx' of definition 'xilinx.com:interface:axis:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'app_rx' of definition 'xilinx.com:interface:axis:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'app_rx' of definition 'xilinx.com:interface:axis:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'fiber100_refclk' of definition 'xilinx.com:interface:diff_clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'fiber100_refclk' of definition 'xilinx.com:interface:diff_clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'Fiber_RST' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'uopt'.
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_RESET' with value 'rst_n'.
+INFO: [IP_Flow 19-4728] Bus Interface 'RST_N': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'uopt': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'uopt': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'uopt': Added interface parameter 'ADDR_WIDTH' with value '12'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mac': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mac': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'mac': Added interface parameter 'ADDR_WIDTH' with value '16'.
+INFO: [IP_Flow 19-4728] Bus Interface 'gt': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'gt': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'gt': Added interface parameter 'ADDR_WIDTH' with value '18'.
+INFO: [IP_Flow 19-4728] Bus Interface 'fiber100_refclk': Added interface parameter 'FREQ_HZ' with value '156250000'.
+WARNING: [IP_Flow 19-11770] Clock interface 'CLK' has no FREQ_HZ parameter.
+INFO: [IP_Flow 19-7067] Note that bus interface 'fiber100_refclk' has a fixed FREQ_HZ of '156250000'. This value will be respected whenever this IP is instantiated in IP Integrator.
+# set_property -dict $ids [get_bd_cells optical]
+# set_property -dict $ids [get_bd_cells control]
+# set_property CONFIG.NUM_MI 4 [get_bd_cells host_access]
+# foreach {from to} {host_access/M01_AXI optical/uopt host_access/M02_AXI optical/mac host_access/M03_AXI optical/gt} {connect_bd_intf_net [fc4_bd_one interface $from] [fc4_bd_one interface $to]}
+# connect_bd_net [fc4_bd_one pin pl_clocks/clk_out2] [fc4_bd_one pin optical/clk]
+# connect_bd_net [fc4_bd_one pin [dict get $clocks mgmt_reset_n]] [fc4_bd_one pin optical/rst_n]
+# foreach {name width pins} {
+#  optical_zero1 1 {app_tx_valid app_tx_last app_rx_ready}
+#  optical_zero384 384 {app_tx_data}
+#  optical_zero48 48 {app_tx_keep}
+# } {
+#  create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 $name
+#  set_property -dict [list CONFIG.CONST_WIDTH $width CONFIG.CONST_VAL 0] [get_bd_cells $name]
+#  foreach p $pins {connect_bd_net [fc4_bd_one pin $name/dout] [fc4_bd_one pin optical/$p]}
+# }
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </optical/app_tx_valid> is being overridden by the user with net <optical_zero1_dout>. This pin will not be connected as a part of interface connection <app_tx>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </optical/app_tx_last> is being overridden by the user with net </optical_zero1_dout>. This pin will not be connected as a part of interface connection <app_tx>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+WARNING: [BD 41-1306] The connection to interface pin </optical/app_rx_ready> is being overridden by the user with net </optical_zero1_dout>. This pin will not be connected as a part of interface connection <app_rx>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </optical/app_tx_data> is being overridden by the user with net <optical_zero384_dout>. This pin will not be connected as a part of interface connection <app_tx>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 will not be supported from release 2025.2. More information on inline hdl IP is available in UG994 
+WARNING: [BD 41-1306] The connection to interface pin </optical/app_tx_keep> is being overridden by the user with net <optical_zero48_dout>. This pin will not be connected as a part of interface connection <app_tx>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# fc4_external_interface optical/fiber100_refclk fiber100_refclk
+# foreach p {fiber100_rxp fiber100_rxn fiber100_txp fiber100_txn PRESENT LOS LPMODE Fiber_RST} {fc4_external_pin optical/$p $p}
+# foreach i {0 1} {
+#  set space [get_bd_addr_spaces cips/CPM_PCIE_NOC_$i]
+#  foreach {segment offset range} {optical/uopt/reg0 0x20100005000 4K optical/mac/reg0 0x20100010000 64K optical/gt/reg0 0x20100040000 256K} {
+#   assign_bd_address -offset $offset -range $range -target_address_space $space [get_bd_addr_segs $segment] -force
+#  }
+# }
+Slave segment '/optical/uopt/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x201_0000_5000 [ 4K ]>.
+Slave segment '/optical/mac/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x201_0001_0000 [ 64K ]>.
+Slave segment '/optical/gt/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_0' at <0x201_0004_0000 [ 256K ]>.
+Slave segment '/optical/uopt/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x201_0000_5000 [ 4K ]>.
+Slave segment '/optical/mac/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x201_0001_0000 [ 64K ]>.
+Slave segment '/optical/gt/reg0' is being assigned into address space '/cips/CPM_PCIE_NOC_1' at <0x201_0004_0000 [ 256K ]>.
+# save_bd_design
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd> 
+# validate_bd_design -force
+WARNING: [BD 41-3052] NOC Block /c2 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c2 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+WARNING: [BD 41-3052] NOC Block /c3 does not have shared segments on DDR and HBM. Shared segments allow full range access via NSU irrespective of multipath topology. Mutiple paths to DDR  across /c3 with current configuration may split assignment. Please use the following AR-000036160  to leverage shared segments for DDR/HBM.
+INFO: [BD 41-3097] Setting empty PL aperture on /cpm_noc/M00_AXI will be ignored. PL bucketting or assign operation will compute the aperture.
+Generating placement and routing for NoC components
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 6 insts (0 INI), 7 paths (0 INI). After Merge: 6 insts (0 INI), 7 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 6 insts (0 INI), 7 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 10 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+NoC TrafficSpec | Checksum: 18e8540
+NoC Constraints | Checksum: b950be5
+NoC Incremental Solution | Checksum: 1718652a
+INFO: [Ipconfig 75-92] Running NoC Placement
+INFO: [Ipconfig 75-122] Detailed placement phase
+INFO: [Ipconfig 75-133] Running NoC Routing
+NoC Compiler Finished Successfully
+NoC Solution | Checksum: 95e6a7d0
+INFO: [Ipconfig 75-108] Writing file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/common/nsln/NOC_Power.xpe.
+INFO: [BD 5-943] Reserving offset range <0x201_0000_4000 [ 4K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x201_0000_5000 [ 4K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M01_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x201_0001_0000 [ 64K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M02_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0x201_0004_0000 [ 256K ]> from slave interface '/host_access/S00_AXI' to master interface '/host_access/M03_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] ualink_hifm_optical_host_access_0: SmartConnect ualink_hifm_optical_host_access_0 is in Low-Area Mode.
+CRITICAL WARNING: [BD 41-1348] Reset pin /pl_reset/card_reset_n (associated clock /pl_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out1.
+CRITICAL WARNING: [BD 41-1348] Reset pin /host_reset/card_reset_n (associated clock /host_reset/clk) is connected to asynchronous reset source /cips/pl0_resetn.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+CRITICAL WARNING: [BD 41-1348] Reset pin /control/rst_n (associated clock /control/clk) is connected to asynchronous reset source /host_reset/initialized.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+CRITICAL WARNING: [BD 41-1348] Reset pin /optical/rst_n (associated clock /optical/clk) is connected to asynchronous reset source /host_reset/initialized.
+This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /pl_clocks/clk_out2.
+validate_bd_design: Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 8505.445 ; gain = 0.000 ; free physical = 128610 ; free virtual = 177852
+# set hz [get_property CONFIG.FREQ_HZ [get_bd_pins pl_clocks/clk_out2]]
+# foreach p {optical/clk control/clk c2/aclk1} {if {[get_property CONFIG.FREQ_HZ [get_bd_pins $p]]!=$hz} {error "optical/HIFM management frequency mismatch $p"}}
+# set f [open $out/binding.txt w]
+# puts $f "BUILD_ID=$build CLK_M_HZ=$hz"
+# puts $f "BAR2_BYTES=1048576 UDBG=0x4000 UOPT=0x5000 MAC=0x10000 GT=0x40000"
+# puts $f "NATIVE_PROFILE=100G_4x25_NRZ_FEC_OFF GT_LR0=25.78125 REF_MHZ=156.25 MRMAC_SITE=X0Y3 GT_TARGET=X0Y9"
+# foreach space [get_bd_addr_spaces] {foreach seg [get_bd_addr_segs -of_objects $space] {puts $f "$space $seg OFFSET=[get_property OFFSET $seg] RANGE=[get_property RANGE $seg]"}}
+# puts $f "SCOPE=HIFM_PLATFORM_PLUS_DIAGNOSTIC_AND_OPTICAL_CONTROL APP_QUIESCENT NOT_DDR_LOOP_OR_STANDARD_CORE SYNTH=NOT_RUN ROUTE=NOT_RUN"
+# close $f
+# set_property SYNTH_CHECKPOINT_MODE None $bd
+# generate_target all [get_ips {mrmac_100g_gtm mrmac_100g_gtm_gtwiz_versal mrmac_100g_gtm_axis_clk_wiz_0}]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'mrmac_100g_gtm_axis_clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'mrmac_100g_gtm_axis_clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'mrmac_100g_gtm_axis_clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'mrmac_100g_gtm_axis_clk_wiz_0'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'mrmac_100g_gtm_axis_clk_wiz_0'...
+# generate_target all $bd
+INFO: [BD 41-1662] The design 'ualink_hifm_optical.bd' is already validated. Therefore parameter propagation will not be re-run.
+Wrote  : </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd> 
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/synth/ualink_hifm_optical.v
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/sim/ualink_hifm_optical.v
+Verilog Output written to : /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/hdl/ualink_hifm_optical_wrapper.v
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'CPM_PCIE_NOC_0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'CPM_PCIE_NOC_1'. A default connection has been created.
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: XDC Generation
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: Time taken by generate_ps_data 2512 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: Time taken by XDC_generate is 2513 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: REG Generation
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: Time taken by generate_ps_data 2090 ms
+INFO: [xilinx.com:ip:pspmc:1.4-2] bd_2967_pspmc_0_0: Time taken by reg_generate is 2090 ms
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cips_0/bd_0/hw_handoff/ualink_hifm_optical_cips_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cips_0/bd_0/synth/ualink_hifm_optical_cips_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block cips .
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S00_AXI'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S01_AXI'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M00_AXI'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_ae03_S01_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_ae03_S01_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_ae03_S00_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_ae03_S00_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nsu:1.0-1] bd_ae03_M00_AXI_nsu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nsu:1.0-1] bd_ae03_M00_AXI_nsu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'MAXI4'. A default connection has been created.
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/hw_handoff/ualink_hifm_optical_cpm_noc_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_cpm_noc_0/bd_0/synth/ualink_hifm_optical_cpm_noc_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block cpm_noc .
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S00_AXI'. A default connection has been created.
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_4107_S00_AXI_nmu_0: device = xcvp1502
+INFO: [xilinx.com:ip:noc_nmu:1.0-1] bd_4107_S00_AXI_nmu_0: device = xcvp1502
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'SAXI4'. A default connection has been created.
+Calling reg_generate
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_c2_0/bd_0/hw_handoff/ualink_hifm_optical_c2_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_c2_0/bd_0/synth/ualink_hifm_optical_c2_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block c2 .
+Calling reg_generate
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_c3_0/bd_0/hw_handoff/ualink_hifm_optical_c3_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_c3_0/bd_0/synth/ualink_hifm_optical_c3_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block c3 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pl_clocks .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block pl_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block host_reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block control .
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_nodes/s00_ar_node/s_sc_payld'(196) to pin: '/s00_nodes/S_SC_AR_payld'(192) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_nodes/s00_aw_node/s_sc_payld'(196) to pin: '/s00_nodes/S_SC_AW_payld'(192) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_nodes/m00_r_node/s_sc_payld'(55) to pin: '/m00_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_nodes/m00_b_node/s_sc_payld'(9) to pin: '/m00_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_nodes/m01_r_node/s_sc_payld'(55) to pin: '/m01_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_nodes/m01_b_node/s_sc_payld'(9) to pin: '/m01_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_nodes/m02_r_node/s_sc_payld'(55) to pin: '/m02_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_nodes/m02_b_node/s_sc_payld'(9) to pin: '/m02_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_nodes/m03_r_node/s_sc_payld'(55) to pin: '/m03_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_nodes/m03_b_node/s_sc_payld'(9) to pin: '/m03_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_axi2sc/s_sc_r_payld'(53) to pin: '/s00_nodes/M_SC_R_payld'(55) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_axi2sc/s_sc_b_payld'(7) to pin: '/s00_nodes/M_SC_B_payld'(9) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_sc2axi/s_sc_ar_payld'(192) to pin: '/m00_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_sc2axi/s_sc_aw_payld'(192) to pin: '/m00_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_sc2axi/s_sc_ar_payld'(192) to pin: '/m01_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_sc2axi/s_sc_aw_payld'(192) to pin: '/m01_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_sc2axi/s_sc_ar_payld'(192) to pin: '/m02_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_sc2axi/s_sc_aw_payld'(192) to pin: '/m02_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_sc2axi/s_sc_ar_payld'(192) to pin: '/m03_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_sc2axi/s_sc_aw_payld'(192) to pin: '/m03_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_nodes/s00_ar_node/s_sc_payld'(196) to pin: '/s00_nodes/S_SC_AR_payld'(192) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_nodes/s00_aw_node/s_sc_payld'(196) to pin: '/s00_nodes/S_SC_AW_payld'(192) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_nodes/m00_r_node/s_sc_payld'(55) to pin: '/m00_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_nodes/m00_b_node/s_sc_payld'(9) to pin: '/m00_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_nodes/m01_r_node/s_sc_payld'(55) to pin: '/m01_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_nodes/m01_b_node/s_sc_payld'(9) to pin: '/m01_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_nodes/m02_r_node/s_sc_payld'(55) to pin: '/m02_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_nodes/m02_b_node/s_sc_payld'(9) to pin: '/m02_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_nodes/m03_r_node/s_sc_payld'(55) to pin: '/m03_nodes/S_SC_R_payld'(53) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_nodes/m03_b_node/s_sc_payld'(9) to pin: '/m03_nodes/S_SC_B_payld'(7) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_axi2sc/s_sc_r_payld'(53) to pin: '/s00_nodes/M_SC_R_payld'(55) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/s00_axi2sc/s_sc_b_payld'(7) to pin: '/s00_nodes/M_SC_B_payld'(9) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_sc2axi/s_sc_ar_payld'(192) to pin: '/m00_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m00_sc2axi/s_sc_aw_payld'(192) to pin: '/m00_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_sc2axi/s_sc_ar_payld'(192) to pin: '/m01_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m01_sc2axi/s_sc_aw_payld'(192) to pin: '/m01_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_sc2axi/s_sc_ar_payld'(192) to pin: '/m02_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m02_sc2axi/s_sc_aw_payld'(192) to pin: '/m02_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_sc2axi/s_sc_ar_payld'(192) to pin: '/m03_nodes/M_SC_AR_payld'(196) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/m03_sc2axi/s_sc_aw_payld'(192) to pin: '/m03_nodes/M_SC_AW_payld'(196) - Only lower order bits will be connected.
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_host_access_0/bd_0/hw_handoff/ualink_hifm_optical_host_access_0.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ip/ualink_hifm_optical_host_access_0/bd_0/synth/ualink_hifm_optical_host_access_0.hwdef
+INFO: [BD 41-1029] Generation completed for the IP Integrator block host_access .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_1_1 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_1_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_3_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma_const_12_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block optical .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block optical_zero1 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block optical_zero384 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block optical_zero48 .
+Exporting to file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/hw_handoff/ualink_hifm_optical.hwh
+Generated Hardware Definition File /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/synth/ualink_hifm_optical.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.gen/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical_sv.sveo
+generate_target: Time (s): cpu = 00:01:41 ; elapsed = 00:01:51 . Memory (MB): peak = 8822.664 ; gain = 317.219 ; free physical = 130985 ; free virtual = 180762
+# set wrappers [make_wrapper -files $bd -top]
+# add_files -norecurse $wrappers
+# set_property top ualink_hifm_optical_wrapper [current_fileset]
+# update_compile_order -fileset sources_1
+# close_project
+# puts OPTICAL_PLATFORM_ACTUAL_HIFM_BD_GENERATED_NOT_IMPLEMENTED
+OPTICAL_PLATFORM_ACTUAL_HIFM_BD_GENERATED_NOT_IMPLEMENTED
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 01:05:43 2026...

@@ -1,0 +1,19 @@
+{
+  "base_commit": "699276a8818b51762299f526a3975bf3f9b65556",
+  "freeze": "C30 OP13 candidate before native-r4/board-r4 verification; original target was absent at base",
+  "sources": {
+    "rtl/platform/ualink_optical_control.sv": "0ca697c099f04bed4cc383044b12c2129e146462644250f9090e6366890077b7",
+    "rtl/platform/ualink_optical_platform.sv": "f2992a47d266801cc124cd8662d0496bae547c26440fc79979f58898d18b3a61",
+    "rtl/platform/ualink_optical_platform_bd.v": "53bf69236d616e18ce811e2630f93f574830e3960cedbb0d258f344e1d18fa1d",
+    "verification/tb/ualink_optical_control_tb.sv": "d448a4ed3971fd1c0c26353b3d184285b4a3a94ce270c860b60a9c8e5bb0ec0a",
+    "verification/tb/ualink_optical_platform_tb.sv": "df7698eb0bf7c02d4d82094f13812e56344cd025e840b5dde1af530632ff4464",
+    "verification/tests/test_optical_control_rtl.py": "f5066142b2260d9c912b7f5a56825a7a467c332bb536d018ca70c0fbd54e6196",
+    "scripts/prepare_optical_phy.py": "57f7008a1551ab1d883a685df2a3820b94a2b6031c39bc5edc135e2a1854c335",
+    "scripts/ma_x3_optical_platform_sim.tcl": "2ce5219abcff81002aa27563dd2f9333f76fa0a84f5dd61f793823128113ad7a",
+    "scripts/ma_x3_optical_platform_bd.tcl": "3eff6c2cfac2bd7bb62e55456f53ab60e9bc734cf22c88166d4d5a2c96257bed",
+    "scripts/check_optical_bd.py": "6db9c400bfc5b5c1a4268f51d5473513a8d2b6d550e6c8e22507413de1c7883c",
+    "scripts/ma_x3_optical_platform_audit.tcl": "bb5050a0b69ce7f06e6ddbf89af6b7e1af0ba93c531a7060c91cefdf665b508b",
+    "scripts/ma_x3_optical_constraints.tcl": "ea78d5211480b7dbb9ce26165b9ea81aaeebaea7c3fa0666ba5cd3b924a6ae95",
+    "scripts/ma_x3_optical_platform_impl.tcl": "8552c53ca01ec9114638b2a92f9ff46c44e4e792842fe3db602da02b7e55fca4"
+  }
+}

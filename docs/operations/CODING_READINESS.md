@@ -72,3 +72,5 @@ C27按[光口会话/buffer合同](../interfaces/OPTICAL_SESSION_OWNERSHIP.md)开
 C28按[实际管理/DDR合同](../interfaces/HIFM_CONTROL_BINDING.md)开放独立diagnostic CSR、静态staged范围、真实HIFM服务和NoC读绑定；扩BAR仅限UALink构建配置。当前100MHz名义功能bringup并继承IP实际频率，XPM reset同步普通控制。该诊断身份不是完整job ABI，capture/光口/标准Core均未开放；host原始DMA入口保护由实际上层owner负责。
 
 C29开放[光口管理前置合同](../interfaces/OPTICAL_CONTROL_BINDING.md)：16/18bit原生整字桥、HIFM注册边界、默认65536管理周期的上游错误/原生引用保留隔离，以及真实Clocking Wizard最小核查。局部桥/clock模型通过不解除实际MAC/GTM/光口窗口和板卡绑定门禁；迟到原生写可能执行，quarantine不得自动清理。
+
+C30按[实际光口平台合同](../interfaces/OPTICAL_PLATFORM_BINDING.md)开放原生MAC/GTM管理、局部资格/一次性POR及C27会话组合、实际HIFM新增窗口/板级引脚绑定。只冻结100G四lane NRZ/FEC off控制增量；控制BD应用流显式空闲，DDR frame engine/捕获/host初始化runner和标准2.0 Core不因此完成。实际工具结果与失败过程见[C30报告](../../reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md)，不得用NoC内部编译替代FPGA布线。

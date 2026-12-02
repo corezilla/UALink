@@ -1,0 +1,89 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 01:07:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ma_x3_optical_platform_audit.tcl
+# if {$argc!=2} {error "usage: <project.xpr> <fresh-receipt>"}
+# lassign $argv project receipt
+# if {[file exists $receipt]} {error "fresh receipt required"}
+# open_project $project
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994.
+Utility IP Component Instances:
+ ualink_hifm_optical_dma_const_1_1_0
+ualink_hifm_optical_dma_const_1_0_0
+ualink_hifm_optical_dma_const_3_0_0
+ualink_hifm_optical_dma_const_12_0_0
+ualink_hifm_optical_optical_zero1_0
+ualink_hifm_optical_optical_zero384_0
+ualink_hifm_optical_optical_zero48_0
+open_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1597.656 ; gain = 64.059 ; free physical = 138644 ; free virtual = 188443
+# open_bd_design /home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd
+Reading block design file </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd>...
+Adding component instance block -- xilinx.com:ip:versal_cips:3.4 - cips
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - cpm_noc
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c2
+Adding component instance block -- xilinx.com:ip:axi_noc:1.1 - c3
+Adding component instance block -- xilinx.com:ip:clk_wizard:1.0 - pl_clocks
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - pl_reset
+Adding component instance block -- xilinx.com:module_ref:fc4_channel_init:1.0 - host_reset
+Adding component instance block -- xilinx.com:module_ref:ualink_hifm_control_bd:1.0 - control
+Adding component instance block -- xilinx.com:ip:smartconnect:1.0 - host_access
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_1
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_1_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_3_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - dma_const_12_0
+Adding component instance block -- xilinx.com:module_ref:ualink_optical_platform_bd:1.0 - optical
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - optical_zero1
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - optical_zero384
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - optical_zero48
+Successfully read diagram <ualink_hifm_optical> from block design file </home/a7048/ualink-c30-20261202-r1/board-r7/base/project/ualink_hifm_control.srcs/sources_1/bd/ualink_hifm_optical/ualink_hifm_optical.bd>
+open_bd_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1887.332 ; gain = 284.238 ; free physical = 138298 ; free virtual = 188100
+# proc op_one {objects what} {if {[llength $objects]!=1} {error "unique $what required"};return [lindex $objects 0]}
+# set clk [get_property CONFIG.FREQ_HZ [get_bd_pins pl_clocks/clk_out2]]
+# foreach p {control/clk optical/clk c2/aclk1 host_access/aclk} {if {[get_property CONFIG.FREQ_HZ [get_bd_pins $p]]!=$clk} {error "clock mismatch $p"}}
+# if {abs($clk-100000000)>10000} {error "unreviewed management frequency"}
+# set count 0
+# foreach {from to} {cpm_noc/M00_AXI host_access/S00_AXI host_access/M00_AXI control/csr host_access/M01_AXI optical/uopt host_access/M02_AXI optical/mac host_access/M03_AXI optical/gt control/mem c2/S00_AXI} {
+#  set n1 [op_one [get_bd_intf_nets -of_objects [get_bd_intf_pins $from]] $from]
+#  set n2 [op_one [get_bd_intf_nets -of_objects [get_bd_intf_pins $to]] $to]
+#  if {$n1 ne $n2} {error "disconnected interfaces $from $to"};incr count
+# }
+# set cpm [get_property CONFIG.CPM_CONFIG [get_bd_cells cips]]
+# foreach i {0 1} {
+#  foreach {key value} {PF0_BAR2_QDMA_SIZE 1 PF0_BAR2_QDMA_SCALE Megabytes PF0_PCIEBAR2AXIBAR_QDMA_2 0x0000020100000000} {if {[dict get $cpm CPM_PCIE${i}_$key] ne $value} {error "CPM BAR2 mismatch"}}
+# 
+# }
+# set hi [get_property CONFIG.BUILD_ID_HI [get_bd_cells optical]]
+# set lo [get_property CONFIG.BUILD_ID_LO [get_bd_cells optical]]
+# foreach key {BUILD_ID_HI BUILD_ID_LO} {if {[get_property CONFIG.$key [get_bd_cells optical]] != [get_property CONFIG.$key [get_bd_cells control]]} {error "image fingerprint mismatch"}}
+# if {$hi==0 && $lo==0} {error "zero image fingerprint"}
+# set mac [get_ips mrmac_100g_gtm]
+# foreach {p v} {CONFIG.MRMAC_PRESET_C0 {1x100GE CAUI-4 Narrow} CONFIG.GT_TYPE_C0 GTM CONFIG.GT_REF_CLK_FREQ_C0 156.25 CONFIG.MRMAC_DATA_PATH_INTERFACE_PORT0_C0 {Independent 384b Non-Segmented}} {if {[get_property $p $mac] ne $v} {error "unreviewed native MAC profile $p"}}
+# set axis [get_ips mrmac_100g_gtm_axis_clk_wiz_0]
+# if {![get_property CONFIG.USE_LOCKED $axis] || [get_property CONFIG.BANDWIDTH $axis] ne "LOW" || abs([get_property CONFIG.PRIM_IN_FREQ $axis]-100.0)>0.001 || abs([lindex [split [get_property CONFIG.CLKOUT_REQUESTED_OUT_FREQUENCY $axis] ,] 0]-390.625)>0.001} {error "unreviewed axis Clock Wizard configuration"}
+# foreach p {fiber100_rxp fiber100_rxn fiber100_txp fiber100_txn PRESENT LOS LPMODE Fiber_RST} {op_one [get_bd_ports -quiet $p] $p}
+# op_one [get_bd_intf_ports fiber100_refclk] fiber100_refclk
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set mapping [exec python3 $root/scripts/check_optical_bd.py [get_files */ualink_hifm_optical.bd]]
+# set f [open $receipt w]
+# puts $f $mapping
+# puts $f "ACTUAL_BD_OPTICAL_MANAGEMENT_AUDIT=PASS AXI_CONNECTIONS=$count CLK_M_HZ=$clk"
+# puts $f [format "BUILD_ID=%08x%08x" $hi $lo]
+# puts $f "BOTH_CPM_BAR2=1MiB UDBG=0x4000 UOPT=0x5000 MAC=0x10000 GT=0x40000"
+# puts $f "NATIVE=actual_MAC_GTM_ClockWizard APP=QUIESCENT NOT_DDR_LOOP_CORE_BOARD_OR_STA"
+# close $f
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 01:07:54 2026...

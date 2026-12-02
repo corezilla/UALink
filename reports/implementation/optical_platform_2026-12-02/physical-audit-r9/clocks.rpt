@@ -1,0 +1,529 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 02:41:45 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_clocks -file /home/a7048/ualink-c30-20261202-r1/physical-audit-r9/clocks.rpt
+| Design            : ualink_hifm_optical_wrapper
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                                                                    Period(ns)  Waveform(ns)   Attributes  Sources
+GT_REFCLK0                                                               10.000      {0.000 5.000}  P           {ualink_hifm_optical_i/cips/inst/cpm_0/inst/IBUFDS_GTE5_PCIeA0_inst/I}
+GT_REFCLK1                                                               10.000      {0.000 5.000}  P           {ualink_hifm_optical_i/cips/inst/cpm_0/inst/IBUFDS_GTE5_PCIeA1_inst/I}
+c2_sys_clk_clk_p[0]                                                      3.333       {0.000 1.666}  P           {c2_sys_clk_clk_p[0]}
+c3_sys_clk_clk_p[0]                                                      3.333       {0.000 1.666}  P           {c3_sys_clk_clk_p[0]}
+clk_pl_0                                                                 10.000      {0.000 5.000}  P           {ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]}
+fiber100_refclk                                                          6.400       {0.000 3.200}  P           {fiber100_refclk_clk_p}
+bank1_clkout0                                                            1.250       {0.000 0.625}  P,G,A       {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT0}
+bank1_clkout0_1                                                          1.250       {0.000 0.625}  P,G,A       {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT0}
+bank1_xpll0_fifo_rd_clk                                                  1.250       {0.000 0.625}  P,G,A       {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT2}
+bank1_xpll0_fifo_rd_clk_1                                                1.250       {0.000 0.625}  P,G,A       {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT2}
+ch0_rx_usr_clk                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/O1}
+ch0_rxoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXOUTCLK}
+ch0_rxoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXOUTCLK}
+ch0_rxoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXOUTCLK}
+ch0_rxoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXOUTCLK}
+ch0_rxoutclk_4                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXOUTCLK}
+ch0_tx_usr_clk                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1}
+ch0_txoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_TXOUTCLK}
+ch0_txoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_TXOUTCLK}
+ch0_txoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_TXOUTCLK}
+ch0_txoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_TXOUTCLK}
+ch0_txoutclk_4                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK}
+ch1_rx_usr_clk                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_1/O1}
+ch1_rxoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXOUTCLK}
+ch1_rxoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXOUTCLK}
+ch1_rxoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXOUTCLK}
+ch1_rxoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXOUTCLK}
+ch1_rxoutclk_4                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH1_RXOUTCLK}
+ch1_txoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_TXOUTCLK}
+ch1_txoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_TXOUTCLK}
+ch1_txoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_TXOUTCLK}
+ch1_txoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_TXOUTCLK}
+ch2_rx_usr_clk                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1}
+ch2_rxoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXOUTCLK}
+ch2_rxoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXOUTCLK}
+ch2_rxoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXOUTCLK}
+ch2_rxoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXOUTCLK}
+ch2_rxoutclk_4                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK}
+ch2_txoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_TXOUTCLK}
+ch2_txoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_TXOUTCLK}
+ch2_txoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_TXOUTCLK}
+ch2_txoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_TXOUTCLK}
+ch3_rx_usr_clk                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_3/O1}
+ch3_rxoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXOUTCLK}
+ch3_rxoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXOUTCLK}
+ch3_rxoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXOUTCLK}
+ch3_rxoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXOUTCLK}
+ch3_rxoutclk_4                                                           1.552       {0.000 0.776}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_RXOUTCLK}
+ch3_txoutclk                                                             2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_TXOUTCLK}
+ch3_txoutclk_1                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_TXOUTCLK}
+ch3_txoutclk_2                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_TXOUTCLK}
+ch3_txoutclk_3                                                           2.000       {0.000 1.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_TXOUTCLK}
+clkout1_primitive                                                        3.333       {0.000 1.667}  P,G,A       {ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0}
+clkout1_primitive_1                                                      2.560       {0.000 1.280}  P,G,A       {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0}
+clkout2_primitive                                                        10.000      {0.000 5.000}  P,G,A       {ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT1}
+mc_clk_xpll                                                              1.250       {0.000 0.625}  P,G,A,S     {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT1}
+mc_clk_xpll_1                                                            1.250       {0.000 0.625}  P,G,A,S     {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT1}
+pll_clk_xpll                                                             0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUTPHY}
+pll_clk_xpll_1                                                           0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUTPHY}
+pll_clktoxphy[0]                                                         0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKOUTPHY}
+pll_clktoxphy[0]_1                                                       0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKOUTPHY}
+pll_clktoxphy[2]                                                         0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKOUTPHY}
+pll_clktoxphy[2]_1                                                       0.312       {0.000 0.156}  P,G,A       {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKOUTPHY}
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_DIVOUT  4.000       {0.000 2.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_DIVOUT}
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_DIVOUT  4.000       {0.000 2.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_DIVOUT}
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK0INT0        4.000       {0.000 2.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK0INT0}
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK1INT0        4.000       {0.000 2.000}  P,G,A       {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK1INT0}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : bank1_clkout0
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c2_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT0}
+
+Generated Clock     : bank1_clkout0_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c3_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT0}
+
+Generated Clock     : bank1_xpll0_fifo_rd_clk
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c2_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT2}
+
+Generated Clock     : bank1_xpll0_fifo_rd_clk_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c3_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT2}
+
+Generated Clock     : ch0_rx_usr_clk
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/I
+Master Clock        : ch0_rxoutclk_4
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/O1}
+
+Generated Clock     : ch0_rxoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXOUTCLK}
+
+Generated Clock     : ch0_rxoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXOUTCLK}
+
+Generated Clock     : ch0_rxoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXOUTCLK}
+
+Generated Clock     : ch0_rxoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXOUTCLK}
+
+Generated Clock     : ch0_rxoutclk_4
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : fiber100_refclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -2.424 -4.848}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXOUTCLK}
+
+Generated Clock     : ch0_tx_usr_clk
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/I
+Master Clock        : ch0_txoutclk_4
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1}
+
+Generated Clock     : ch0_txoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_TXOUTCLK}
+
+Generated Clock     : ch0_txoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_TXOUTCLK}
+
+Generated Clock     : ch0_txoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_TXOUTCLK}
+
+Generated Clock     : ch0_txoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_TXOUTCLK}
+
+Generated Clock     : ch0_txoutclk_4
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : fiber100_refclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -2.424 -4.848}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK}
+
+Generated Clock     : ch1_rx_usr_clk
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_1/I
+Master Clock        : ch1_rxoutclk_4
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_1/O1}
+
+Generated Clock     : ch1_rxoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXOUTCLK}
+
+Generated Clock     : ch1_rxoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXOUTCLK}
+
+Generated Clock     : ch1_rxoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXOUTCLK}
+
+Generated Clock     : ch1_rxoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXOUTCLK}
+
+Generated Clock     : ch1_rxoutclk_4
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : fiber100_refclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -2.424 -4.848}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH1_RXOUTCLK}
+
+Generated Clock     : ch1_txoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_TXOUTCLK}
+
+Generated Clock     : ch1_txoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_TXOUTCLK}
+
+Generated Clock     : ch1_txoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_TXOUTCLK}
+
+Generated Clock     : ch1_txoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK0_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_TXOUTCLK}
+
+Generated Clock     : ch2_rx_usr_clk
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/I
+Master Clock        : ch2_rxoutclk_4
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1}
+
+Generated Clock     : ch2_rxoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXOUTCLK}
+
+Generated Clock     : ch2_rxoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXOUTCLK}
+
+Generated Clock     : ch2_rxoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXOUTCLK}
+
+Generated Clock     : ch2_rxoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXOUTCLK}
+
+Generated Clock     : ch2_rxoutclk_4
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : fiber100_refclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -2.424 -4.848}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK}
+
+Generated Clock     : ch2_txoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_TXOUTCLK}
+
+Generated Clock     : ch2_txoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_TXOUTCLK}
+
+Generated Clock     : ch2_txoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_TXOUTCLK}
+
+Generated Clock     : ch2_txoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_TXOUTCLK}
+
+Generated Clock     : ch3_rx_usr_clk
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_3/I
+Master Clock        : ch3_rxoutclk_4
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_3/O1}
+
+Generated Clock     : ch3_rxoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXOUTCLK}
+
+Generated Clock     : ch3_rxoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXOUTCLK}
+
+Generated Clock     : ch3_rxoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXOUTCLK}
+
+Generated Clock     : ch3_rxoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK1_LCPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXOUTCLK}
+
+Generated Clock     : ch3_rxoutclk_4
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/HSCLK0_LCPLLGTREFCLK0
+Master Clock        : fiber100_refclk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -2.424 -4.848}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_RXOUTCLK}
+
+Generated Clock     : ch3_txoutclk
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_TXOUTCLK}
+
+Generated Clock     : ch3_txoutclk_1
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK0
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_TXOUTCLK}
+
+Generated Clock     : ch3_txoutclk_2
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_TXOUTCLK}
+
+Generated Clock     : ch3_txoutclk_3
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/HSCLK1_RPLLGTREFCLK0
+Master Clock        : GT_REFCLK1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -4.000 -8.000}
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_TXOUTCLK}
+
+Generated Clock     : clkout1_primitive
+Master Source       : ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 3
+Generated Sources   : {ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0}
+
+Generated Clock     : clkout1_primitive_1
+Master Source       : ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/MMCME5_inst/CLKIN1
+Master Clock        : clkout2_primitive
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -3.720 -7.440}
+Generated Sources   : {ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0}
+
+Generated Clock     : clkout2_primitive
+Master Source       : ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 1
+Generated Sources   : {ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT1}
+
+Generated Clock     : mc_clk_xpll
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c2_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Pin Phase Shift(ns) : 0.82  (236 degrees)
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT1}
+
+Generated Clock     : mc_clk_xpll_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c3_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.042 -2.083}
+Pin Phase Shift(ns) : 0.82  (236 degrees)
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUT1}
+
+Generated Clock     : pll_clk_xpll
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c2_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.510 -3.021}
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUTPHY}
+
+Generated Clock     : pll_clk_xpll_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKIN
+Master Clock        : c3_sys_clk_clk_p[0]
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.510 -3.021}
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank1/CLKOUTPHY}
+
+Generated Clock     : pll_clktoxphy[0]
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKIN
+Master Clock        : bank1_clkout0
+Multiply By         : 4
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKOUTPHY}
+
+Generated Clock     : pll_clktoxphy[0]_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKIN
+Master Clock        : bank1_clkout0_1
+Multiply By         : 4
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank0/CLKOUTPHY}
+
+Generated Clock     : pll_clktoxphy[2]
+Master Source       : ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKIN
+Master Clock        : bank1_clkout0
+Multiply By         : 4
+Generated Sources   : {ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKOUTPHY}
+
+Generated Clock     : pll_clktoxphy[2]_1
+Master Source       : ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKIN
+Master Clock        : bank1_clkout0_1
+Multiply By         : 4
+Generated Sources   : {ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/u_xpll0_bank2/CLKOUTPHY}
+
+Generated Clock     : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_DIVOUT
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFBUFGTQ0CLKBUFGT[1]
+Master Clock        : ch0_txoutclk
+Divide By           : 2
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_DIVOUT}
+
+Generated Clock     : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_DIVOUT
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFBUFGTQ2CLKBUFGT[1]
+Master Clock        : ch0_txoutclk_2
+Divide By           : 2
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_DIVOUT}
+
+Generated Clock     : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK0INT0
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_CLKIN
+Master Clock        : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL0INT_DIVOUT
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK0INT0}
+
+Generated Clock     : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK1INT0
+Master Source       : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_CLKIN
+Master Clock        : ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5DPLL1INT_DIVOUT
+Divide By           : 1
+Generated Sources   : {ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/CPM5RCLK1INT0}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+From Clock         To Clock           Setup(ns)  Hold(ns)  Edges
+clkout1_primitive  clkout1_primitive  0.100      0.100     rf -> rf
+clkout2_primitive  clkout2_primitive  0.100      0.100     rf -> rf
+
+
+====================================================
+User Jitter
+====================================================
+
+

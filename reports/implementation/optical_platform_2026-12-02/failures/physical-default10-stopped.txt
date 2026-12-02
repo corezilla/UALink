@@ -1,0 +1,1 @@
+Optional comparison started from intermediate r9 estimate; stopped after final r9 actual setup/hold PASS. Not a PASS/failure evidence for r10. Frozen HIFM source unmodified.

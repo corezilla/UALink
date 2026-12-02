@@ -1,0 +1,7 @@
+{
+  "source_sha256": "caaf53944ee64863e9825134ddafffb160b9941ed38dce4c627eab260685b606",
+  "C26_base_sha256": "31c5479448118918d11ce57676c22486c5e2fe7d144639206d8533108d787d64",
+  "output_sha256": "2307816c245ab86cb4fd48a1cbe006d08e4998cf7aeaa900310d93ba3db3aaba",
+  "change": "actual axis Clock Wizard locked exported; C30 imported XCI USE_LOCKED=true required",
+  "scope": "real native ports plus clock lock, no extra CIPS or traffic/standard codec"
+}

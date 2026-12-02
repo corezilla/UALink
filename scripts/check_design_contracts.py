@@ -51,13 +51,13 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
     assert all(u['runtime_acceptance'] == 'NOT_RUN' for u in blocked)
     for u in ready:
-        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] == 'C26' else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
+        allowed = ('NOT_RUN', 'REAL_NATIVE_IP_FAST_SIM_PASS') if u['id'] in ('C26', 'C30') else ('NOT_RUN', 'REAL_XPM_SIM_PASS') if u['id'] in ('C11', 'C12', 'C27', 'C28', 'C29') else ('NOT_RUN', 'HOST_UNIT_PASS', 'RTL_UNIT_PASS')
         assert u['runtime_acceptance'] in allowed
         if u['runtime_acceptance'] != 'NOT_RUN':
             assert (ROOT / u['evidence']).exists()
@@ -122,6 +122,67 @@ def check():
                 assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
                 assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
                 assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
+            elif u['id'] == 'C30':
+                assert u['boundary'] == 'actual_optical_control_no_DDR_frame_engine_host_initializer_or_standard_Core'
+                assert (ROOT / u['contract']).exists()
+                tb = (ROOT / 'verification/tb/ualink_optical_platform_tb.sv').read_text()
+                bridge_path = 'EXDES.phy.i_mrmac_100g_gtm_gtwiz_versal.inst.intf_quad_map_inst.quad_top_inst.gt_quad_base_0_inst.inst.quad_inst.'
+                allowed_forces = set()
+                for lane in range(4):
+                    for pin in 'pn':
+                        var = f'gt_loopback_{pin}_{lane}'
+                        allowed_forces.add(f'force{var}={bridge_path}CH{lane}_GTMTX{pin.upper()}_integer;')
+                        allowed_forces.add(f'force{bridge_path}CH{lane}_GTMRX{pin.upper()}_integer={var};')
+                forces = [re.sub(r'\s+', '', line) for line in tb.splitlines() if re.match(r'\s*force\b', line)]
+                assert len(forces) == 16 and set(forces) == allowed_forces
+                profile = read('fpga/targets/ma_x3/optical_platform_binding.json')
+                assert profile['optical_id'] == 0x554f5054 and profile['capabilities'] == 15
+                assert profile['native_profile']['mode_register'] == 0x40000a24
+                assert profile['native_profile']['tx_register'] == 0x00400c03
+                assert profile['native_profile']['axis_clock_locked_output']
+                assert not profile['ddr_frame_engine_implemented'] and not profile['standard_core_implemented']
+                base = read(profile['base_binding'])
+                consumed = profile['consumes_base_reserved_windows']
+                for reserved in base['reserved_bar_regions']:
+                    if reserved['name'] in consumed:
+                        window = profile['windows'][consumed[reserved['name']]]
+                        assert (window['offset'], window['bytes']) == (reserved['offset'], reserved['bytes'])
+                assert set(consumed) == {'MRMAC_control', 'GTM_control'}
+                spans = [(r['offset'], r['offset'] + r['bytes']) for r in base['reserved_bar_regions'] if r['name'] not in consumed]
+                spans.append((base['diagnostic_offset'], base['diagnostic_offset'] + base['diagnostic_bytes']))
+                spans += [(r['offset'], r['offset'] + r['bytes']) for r in profile['windows'].values()]
+                spans.sort()
+                assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:])) and spans[-1][1] <= base['bar2_bytes']
+                if u['runtime_acceptance'] != 'NOT_RUN':
+                    confirmation = read(u['runtime_evidence'])
+                    assert confirmation['runtime_acceptance'] == 'REAL_NATIVE_IP_FAST_SIM_PASS'
+                    assert confirmation['physical_acceptance'] == u['physical_acceptance']
+                    for path, sha in confirmation['source_sha256'].items():
+                        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                    assert confirmation['source_sha256'] == confirmation['remote_source_sha256']
+                    for path, sha in confirmation['artifact_sha256'].items():
+                        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                    native = (ROOT / confirmation['native_log']).read_text()
+                    assert not re.search(r'Fatal:|Error:|ERROR:|Input port \'wr_en\' has unknown', native)
+                    assert 'PASS OPTICAL_PLATFORM real_MAC_GTM' in native
+                    assert 'checked_bytes=60 C27_warmup_resync=1 held_RX backpressure partial_buffer_retained_on_real_MAC_reset' in native
+                    bank = (ROOT / confirmation['bank_log']).read_text()
+                    assert 'PASS OPTICAL_CONTROL real_XPM_HIFM hold400' in bank
+                    assert bank.count('MUTATION DETECTED OPTICAL_CONTROL') == 4
+                    audit = (ROOT / confirmation['board_audit']).read_text()
+                    assert 'SAVED_BD_SLAVE_TARGET_MAPPING=PASS' in audit
+                    assert 'ACTUAL_BD_OPTICAL_MANAGEMENT_AUDIT=PASS AXI_CONNECTIONS=6 CLK_M_HZ=99999001' in audit
+                    assert u['physical_acceptance'] in ('NOT_RUN', 'WHOLE_CONTROL_SETUP_HOLD_PASS_NOT_ACTIVE_DDR_BOARD')
+                    if u['physical_acceptance'] != 'NOT_RUN':
+                        assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                        result = (ROOT / confirmation['physical_result']).read_text()
+                        for field, key in [('SETUP', 'setup_slack_ns'), ('HOLD', 'hold_slack_ns')]:
+                            assert float(re.search(r'\b'+field+r'=([-0-9.]+)', result)[1]) == confirmation[key]
+                        assert 'TIMING_ACCEPTANCE=SETUP_HOLD_PASS_NOT_FULL_SIGNOFF' in result
+                        assert 'CAPTURE_ASSIGNMENTS_VERIFIED=2961 FULLY_ROUTED=1 OPTICAL_PACKAGE_PINS_VERIFIED=26' in result
+                        assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
+                        timing = (ROOT / confirmation['physical_timing']).read_text()
+                        assert 'All user specified timing constraints are met.' in timing
             elif u['id'] == 'C29':
                 assert u['boundary'] == 'fullword_guard_and_clock_diagnostic_not_native_platform_binding'
                 assert (ROOT / u['contract']).exists()

@@ -1,0 +1,15 @@
+Time resolution is 1 fs
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_320  Scope: ualink_optical_platform_tb.EXDES.session.path.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_422  Scope: ualink_optical_platform_tb.EXDES.session.path.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_320  Scope: ualink_optical_platform_tb.EXDES.session.path.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_422  Scope: ualink_optical_platform_tb.EXDES.session.path.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance ualink_optical_platform_tb.EXDES.phy.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst 
+C30 actual GT done t=32665000000
+Fatal: bus1 read 00000 resp=2
+Time: 36916 ns  Iteration: 0  Process: /ualink_optical_platform_tb/rd  Scope: ualink_optical_platform_tb.rd  File: /home/a7048/ualink-c30-20261202-r1/verification/tb/ualink_optical_platform_tb.sv Line: 149
+$finish called at time : 36916 ns
+INFO: xsimkernel Simulation Memory Usage: 848804 KB (Peak: 900200 KB), Simulation CPU Usage: 64810 ms

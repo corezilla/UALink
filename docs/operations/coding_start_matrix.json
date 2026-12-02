@@ -300,6 +300,19 @@
       "evidence": "reports/implementation/C29_OPTICAL_CONTROL_GUARD_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_control_2026-12-02/confirmation.json",
       "physical_evidence": "reports/implementation/optical_control_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C30",
+      "name": "Actual HIFM optical control and native MAC/GTM session platform",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "NATIVE_PLATFORM_CONTROL_FAST_SIM_AND_QUIESCENT_WHOLE_CONTROL_SETUP_HOLD_PASS",
+      "runtime_acceptance": "REAL_NATIVE_IP_FAST_SIM_PASS",
+      "physical_acceptance": "WHOLE_CONTROL_SETUP_HOLD_PASS_NOT_ACTIVE_DDR_BOARD",
+      "boundary": "actual_optical_control_no_DDR_frame_engine_host_initializer_or_standard_Core",
+      "contract": "docs/interfaces/OPTICAL_PLATFORM_BINDING.md",
+      "evidence": "reports/implementation/C30_OPTICAL_PLATFORM_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_platform_2026-12-02/confirmation.json"
     }
   ]
 }

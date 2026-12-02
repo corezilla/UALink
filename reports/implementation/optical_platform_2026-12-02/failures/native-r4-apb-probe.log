@@ -1,0 +1,38 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 00:38:23 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/ualink_optical_platform_tb_behav/xsim_script.tcl
+# xsim {ualink_optical_platform_tb_behav} -autoloadwcfg -tclbatch {/home/a7048/ualink-c30-20261202-r1/native_probe.tcl}
+Time resolution is 1 fs
+source /home/a7048/ualink-c30-20261202-r1/native_probe.tcl
+## open_vcd /home/a7048/ualink-c30-20261202-r1/native-r4/probe.vcd
+## log_vcd [get_objects /ualink_optical_platform_tb/EXDES/m_mac*]
+## log_vcd [get_objects /ualink_optical_platform_tb/EXDES/phy/i_mrmac_100g_gtm_DUT/inst/*apb*]
+## log_vcd [get_objects /ualink_optical_platform_tb/EXDES/*reset*]
+## log_vcd [get_objects /ualink_optical_platform_tb/EXDES/*locked*]
+## run 40 us
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_331  Scope: ualink_optical_platform_tb.EXDES.session.path.tx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_433  Scope: ualink_optical_platform_tb.EXDES.session.path.tx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_331  Scope: ualink_optical_platform_tb.EXDES.session.path.rx_frames.descriptors.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: SIM_ASSERT_CHK (1) specifies simulation message reporting, messages related to potential misuse will be reported.
+Time: 1 ps  Iteration: 0  Process: /ualink_optical_platform_tb/EXDES/session/path/rx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/Initial1559_433  Scope: ualink_optical_platform_tb.EXDES.session.path.rx_frames.releases.gnuram_async_fifo.xpm_fifo_base_inst  File: /home/a7048/tools/amd/2025.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv Line: 1566
+Warning: [Unisim MMCME5-25] Illegal BANDWIDTH setting for fractional mode at time                 1000. Instance ualink_optical_platform_tb.EXDES.phy.i_mrmac_100g_gtm_axis_clk_wiz_0.inst.clock_primitive_inst.MMCME5_inst 
+C30 actual GT done t=32665000000
+Fatal: bus1 read 00000 resp=2
+Time: 37046 ns  Iteration: 0  Process: /ualink_optical_platform_tb/rd  Scope: ualink_optical_platform_tb.rd  File: /home/a7048/ualink-c30-20261202-r1/verification/tb/ualink_optical_platform_tb.sv Line: 149
+$finish called at time : 37046 ns
+run: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:57 . Memory (MB): peak = 1442.016 ; gain = 0.000 ; free physical = 144294 ; free virtual = 191264
+## flush_vcd
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 848824 KB (Peak: 900220 KB), Simulation CPU Usage: 60250 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 00:39:25 2026...

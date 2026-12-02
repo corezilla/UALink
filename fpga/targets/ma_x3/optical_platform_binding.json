@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "base_binding": "fpga/targets/ma_x3/hifm_control_binding.json",
+  "scope": "actual_optical_control_no_DDR_frame_engine_or_standard_Core",
+  "optical_id": 1431261268,
+  "optical_version": 1,
+  "capabilities": 15,
+  "windows": {
+    "local_control": {
+      "offset": 20480,
+      "bytes": 4096
+    },
+    "native_mac": {
+      "offset": 65536,
+      "bytes": 65536
+    },
+    "native_gt": {
+      "offset": 262144,
+      "bytes": 262144
+    }
+  },
+  "native_profile": {
+    "mode_register": 1073744420,
+    "tx_register": 4197379,
+    "rx_register": 51,
+    "fec_register": 0,
+    "gt_line_rate": 0,
+    "gt_rate_Gbps": "25.78125",
+    "gt_lanes": 4,
+    "refclk_Hz": 156250000,
+    "gt_site": "GTM_QUAD_X0Y9",
+    "refclk_site": "GTM_REFCLK_X0Y18",
+    "mac_site": "MRMAC_X0Y3",
+    "tx_maincursor": 77,
+    "tx_precursor": 0,
+    "tx_postcursor": 0,
+    "loopback": 0,
+    "axis_clock_locked_output": true
+  },
+  "post_gt_qualified_management_cycles": 400,
+  "gt_reset_min_management_cycles": 400,
+  "module_lpmode": 0,
+  "module_reset_outputs": 3,
+  "present_los_polarity": "NOT_ASSUMED_RAW_ONLY",
+  "board_refclk_measured": false,
+  "native_gt_valid_register_access_tested": false,
+  "host_initializer_implemented": false,
+  "ddr_frame_engine_implemented": false,
+  "standard_core_implemented": false,
+  "initial_phy_por_after_axis_lock_cycles": 400,
+  "consumes_base_reserved_windows": {
+    "MRMAC_control": "native_mac",
+    "GTM_control": "native_gt"
+  },
+  "minimum_mmio_map_bytes": 524288,
+  "initial_mac_reset_after_gt_done_qualified_cycles": 400,
+  "initial_mac_reset_width_management_cycles": 400,
+  "native_composite_frame_lengths_tested": [
+    60
+  ],
+  "native_composite_full_AM_verified": false,
+  "board_interop_verified": false
+}

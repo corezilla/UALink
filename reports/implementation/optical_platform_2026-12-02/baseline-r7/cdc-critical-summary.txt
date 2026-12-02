@@ -1,0 +1,17 @@
+Read-only extraction of real routed report; no waiver or full signoff. All 16 critical rows belong to reused C27 session/reset/FIFO-status paths; APP streams quiescent may prune other paths.
+1 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | OPT/session/fault_reg/C | OPT/session/fault_to_rx/syncstages_ff_reg[0]/D
+2 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | OPT/session/fault_reg/C | OPT/session/fault_to_tx/syncstages_ff_reg[0]/D
+3 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/path/rx_boundary_reset/arststages_ff_reg[0]/PRE
+5 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/path/rx_frames/fifo_wr_reset_sync/syncstages_ff_reg[0]/D
+11 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/path/rx_frames/wr_reset/arststages_ff_reg[0]/PRE
+33 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/path/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[0]/D
+34 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/path/tx_frames/rd_reset/arststages_ff_reg[0]/PRE
+36 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/rx_reset/arststages_ff_reg[0]/PRE
+37 | CDC-10 | Critical | Combinational logic detected before a synchronizer | 6 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/rx_watch/arststages_ff_reg[0]/PRE
+38 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | OPT/session/requested_reg/C | OPT/session/start_rx/syncstages_ff_reg[0]/D
+39 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | OPT/session/requested_reg/C | OPT/session/start_tx/syncstages_ff_reg[0]/D
+40 | CDC-10 | Critical | Combinational logic detected before a synchronizer | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/tx_axis_watch/arststages_ff_reg[0]/PRE
+41 | CDC-11 | Critical | Fan-out from launch flop to destination clock | 3 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/tx_reset/arststages_ff_reg[0]/PRE
+42 | CDC-10 | Critical | Combinational logic detected before a synchronizer | 6 | False Path | TOP/host_reset/inst/initialized_reg/C | OPT/session/tx_watch/arststages_ff_reg[0]/PRE
+32 | CDC-10 | Critical | Combinational logic detected before a synchronizer | 3 | False Path | OPT/session/path/rx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.wr_rst_busy_ic_reg/C | OPT/session/status_rx/syncstages_ff_reg[0][2]/D
+36 | CDC-10 | Critical | Combinational logic detected before a synchronizer | 3 | False Path | OPT/session/path/tx_frames/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg/C | OPT/session/status_tx/syncstages_ff_reg[0][2]/D
