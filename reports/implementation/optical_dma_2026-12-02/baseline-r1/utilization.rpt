@@ -1,0 +1,48 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec  3 05:13:09 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : ualink_optical_dma_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|           Instance           |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| ualink_optical_dma_probe     |                 (top) |       7178 |       6806 |     372 |    0 | 10470 |     12 |      3 |    0 |          0 |
+|   (ualink_optical_dma_probe) |                 (top) |          1 |          1 |       0 |    0 |  2234 |      0 |      0 |    0 |          0 |
+|   dut                        |    ualink_optical_dma |       7177 |       6805 |     372 |    0 |  8236 |     12 |      3 |    0 |          0 |
+|     (dut)                    |    ualink_optical_dma |        160 |        160 |       0 |    0 |   332 |      0 |      0 |    0 |          0 |
+|     boundary                 |         axil_register |        367 |        367 |       0 |    0 |   205 |      0 |      0 |    0 |          0 |
+|       axil_register_rd_inst  |      axil_register_rd |        259 |        259 |       0 |    0 |    96 |      0 |      0 |    0 |          0 |
+|       axil_register_wr_inst  |      axil_register_wr |        108 |        108 |       0 |    0 |   109 |      0 |      0 |    0 |          0 |
+|     rx_engine                | ualink_optical_ddr_rx |       2619 |       2619 |       0 |    0 |  5171 |      5 |      1 |    0 |          0 |
+|       (rx_engine)            | ualink_optical_ddr_rx |        706 |        706 |       0 |    0 |   313 |      5 |      1 |    0 |          0 |
+|       fence                  |         fc4_axi_fence |          9 |          9 |       0 |    0 |    69 |      0 |      0 |    0 |          0 |
+|       writer                 |        fc4_fcp_writer |       1907 |       1907 |       0 |    0 |  4789 |      0 |      0 |    0 |          0 |
+|         (writer)             |        fc4_fcp_writer |       1687 |       1687 |       0 |    0 |  4499 |      0 |      0 |    0 |          0 |
+|         reader               |        fc4_ram_stream |        221 |        221 |       0 |    0 |   290 |      0 |      0 |    0 |          0 |
+|           (reader)           |        fc4_ram_stream |         39 |         39 |       0 |    0 |    67 |      0 |      0 |    0 |          0 |
+|           queue              |        fc4_read_queue |        184 |        184 |       0 |    0 |   223 |      0 |      0 |    0 |          0 |
+|     tx_engine                | ualink_optical_ddr_tx |       4031 |       3659 |     372 |    0 |  2528 |      7 |      2 |    0 |          0 |
+|       (tx_engine)            | ualink_optical_ddr_tx |        369 |        369 |       0 |    0 |   902 |      0 |      0 |    0 |          0 |
+|       prefetch               |  ualink_hifm_prefetch |       3663 |       3291 |     372 |    0 |  1626 |      7 |      2 |    0 |          0 |
+|         (prefetch)           |  ualink_hifm_prefetch |       1172 |        840 |     332 |    0 |   752 |      0 |      0 |    0 |          0 |
+|         reader               |            axi_dma_rd |       2496 |       2456 |      40 |    0 |   874 |      7 |      2 |    0 |          0 |
++------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

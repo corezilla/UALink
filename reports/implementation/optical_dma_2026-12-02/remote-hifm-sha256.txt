@@ -1,0 +1,8 @@
+b58a923af874e3600727f214897cee868591487d8c00317603e5f232d9f2fa07  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register.v
+ae1a35af8be25b3fa0f2245ce0ca33287f566279ea5bcf04d822d417ffa5f463  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_rd.v
+af7fd3bc697c3e2d8e921105bf33fab62199a211e4aca031ba28bf08054b6563  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_wr.v
+8e3aa3b58d8a9d92bb1ce701064ed0faa1871fe31ac035221b152b1875098958  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v
+e7b0f1030f82cd1ee6e95087adadfeaa1f5c335430428f6b2ed94a15cb4e51df  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_fcp_writer.sv
+c39d539a58606d2048bf6a79b91e44049a7e1654107fd00d74b5a648dbf0514f  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_ram_stream.sv
+7695c0431fbf0c79168ff66d8f967acf244c015407de01f1d4a0a34a02fa96f8  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_read_queue.sv
+56e7b2027cceb5ab908383cf271f2258614bc1462448c49aa25bcb32357237a8  /home/a7048/ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_axi_fence.sv

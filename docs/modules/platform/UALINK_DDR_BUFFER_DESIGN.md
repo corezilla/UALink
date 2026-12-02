@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_DDR_BUFFER_DESIGN |
-| Document Version | 0.1.0-draft.7 |
+| Document Version | 0.1.0-draft.8 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -122,3 +122,5 @@ C28功能bringup的具体分配见[机器资源表](../../../fpga/targets/ma_x3/
 C31按[DDR工程帧发送器合同](../../interfaces/OPTICAL_DDR_TX_ENGINE.md)复用C25真实读DMA，以96B固定整理buffer连接384b光口app口，完整帧范围先核验、块尾与帧尾分离，实际帧尾握手后仅报告QUEUED；晚故障保留partial/held-offer及未知引用。60—1514B为工程pre-FCS帧，按256B分块，不改变Core每事务256B边界。该独立模块尚未接入C30 NoC控制BD，capture/target写者及正式Core仍未开放；结果与有限物理范围见[C31报告](../../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)。
 
 C32实现[工程帧捕获与HIFM写回合同](../../interfaces/OPTICAL_DDR_RX_ENGINE.md)：新建完整帧scratch及32bit固定回调，原HIFM写者/fence仅引用复用，物理padding授权与零填充、实际响应/引用保持详见合同。完整帧冻结后与源PHY解耦，本地VISIBLE不是链路成功；[有限验证](../../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)不代表实际NoC/光口/host绑定或标准Core。
+
+C33新增[TX/RX调试管理银行](../../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)，组合C31/C32、逐引擎配置冻结、真实helper GO握手、结果/UNKNOWN所有权和APP帧尾计数。复用原HIFM AXI-Lite/DMA/writer/fence，不新增payload缓存或驱动；尚未接入实际NoC/光口顶层，独立APP环回模型不能充当原生光口/真板证据。

@@ -29,3 +29,5 @@ paired-r9 routed DCP（远端保存，非release）：`72367556a9111f5a704f107b1
 OP21基于中间setup估计启动了原HIFM Default物理优化比较；r9最终通过后已停止此自有候选，r10不作PASS/失败证据、不纳入交付物理结果，避免继续无必要重跑。
 
 修改后fullreview：26根板脚/电平与厂家记录、三组原生XCI fingerprint、双CPM地址和真实管理时钟已逐项核对；源快照27文件在Mac/A7048一致。功能测试/4种变异、正常native快仿与隔离负向、完整控制候选setup/hold和只读审计均在上述范围通过。CDC-10/11、112 constant-clock端点、4个原始异步GPIO、COMMON-BRAM DRC均保留具体报告，没有据此宣称全系统签核；HIFM原模块和历史C26—29源文件保持不变。下一批为DDR帧引擎/捕获写者及host初始化，不以本批的静态流代替。
+
+C33期间补充收到先前持续运行的`native-r6`结果：[标准AM间隔原始记录](optical_dma_2026-12-02/c30-full-followup/receipt.json)。执行的是清除SIM_SPEED_UP的原始三参数full-only脚本（命令在原始console中），并非当前fast/full选择器字节版本；功能源码/hash完成后与当前核对一致。1531530ns仿真完成、XSim CPU 14778510ms，60B payload及真实MAC计数、反压/reset隔离PASS；仍不含C33/DDR/NoC或真板。此补充不改写原C30已封存confirmation和fast证据，不扩大其物理签核范围。

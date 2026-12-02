@@ -1,0 +1,1158 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 05:15:02 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type min -max_paths 20 -nworst 1 -file /home/a7048/ualink-c33-20261202-r1/hold-census-r1/hold.rpt
+| Design            : ualink_optical_dma_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_98_111/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[111]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.077ns
+    Source Clock Delay      (SCD):    2.553ns
+    Clock Pessimism Removal (CPR):    0.467ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.465ns (routing 1.285ns, distribution 1.180ns)
+  Clock Net Delay (Destination): 2.960ns (routing 1.575ns, distribution 1.385ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.465     2.553    dut/tx_engine/prefetch/payload_reg_0_3_98_111/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y605       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_98_111/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y605       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.663 r  dut/tx_engine/prefetch/payload_reg_0_3_98_111/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.680    dut/tx_engine/prefetch/payload_reg_0_3_98_111_n_12
+    SLICE_X203Y605       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[111]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.960     3.077    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y605       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[111]/C
+                         clock pessimism             -0.467     2.610    
+                         clock uncertainty            0.100     2.710    
+    SLICE_X203Y605       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.745    dut/tx_engine/prefetch/read_word_reg[111]
+  -------------------------------------------------------------------
+                         required time                         -2.745    
+                         arrival time                           2.680    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_112_125/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[125]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.072ns
+    Source Clock Delay      (SCD):    2.552ns
+    Clock Pessimism Removal (CPR):    0.463ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.464ns (routing 1.285ns, distribution 1.179ns)
+  Clock Net Delay (Destination): 2.955ns (routing 1.575ns, distribution 1.381ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.464     2.552    dut/tx_engine/prefetch/payload_reg_0_3_112_125/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X201Y604       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_112_125/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X201Y604       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.662 r  dut/tx_engine/prefetch/payload_reg_0_3_112_125/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.679    dut/tx_engine/prefetch/payload_reg_0_3_112_125_n_12
+    SLICE_X201Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[125]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.955     3.072    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X201Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[125]/C
+                         clock pessimism             -0.463     2.609    
+                         clock uncertainty            0.100     2.709    
+    SLICE_X201Y604       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.744    dut/tx_engine/prefetch/read_word_reg[125]
+  -------------------------------------------------------------------
+                         required time                         -2.744    
+                         arrival time                           2.679    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_126_139/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[139]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.073ns
+    Source Clock Delay      (SCD):    2.551ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.463ns (routing 1.285ns, distribution 1.178ns)
+  Clock Net Delay (Destination): 2.956ns (routing 1.575ns, distribution 1.381ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.463     2.551    dut/tx_engine/prefetch/payload_reg_0_3_126_139/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y603       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_126_139/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y603       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.661 r  dut/tx_engine/prefetch/payload_reg_0_3_126_139/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.678    dut/tx_engine/prefetch/payload_reg_0_3_126_139_n_12
+    SLICE_X203Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[139]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.956     3.073    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[139]/C
+                         clock pessimism             -0.465     2.608    
+                         clock uncertainty            0.100     2.708    
+    SLICE_X203Y603       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.743    dut/tx_engine/prefetch/read_word_reg[139]
+  -------------------------------------------------------------------
+                         required time                         -2.743    
+                         arrival time                           2.678    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_0_13/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.080ns
+    Source Clock Delay      (SCD):    2.554ns
+    Clock Pessimism Removal (CPR):    0.469ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.466ns (routing 1.285ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 2.963ns (routing 1.575ns, distribution 1.388ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.466     2.554    dut/tx_engine/prefetch/payload_reg_0_3_0_13/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y598       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_0_13/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y598       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.664 r  dut/tx_engine/prefetch/payload_reg_0_3_0_13/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.681    dut/tx_engine/prefetch/payload_reg_0_3_0_13_n_12
+    SLICE_X203Y598       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.963     3.080    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y598       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[13]/C
+                         clock pessimism             -0.469     2.611    
+                         clock uncertainty            0.100     2.711    
+    SLICE_X203Y598       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.746    dut/tx_engine/prefetch/read_word_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -2.746    
+                         arrival time                           2.681    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_140_153/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[153]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.070ns
+    Source Clock Delay      (SCD):    2.548ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.460ns (routing 1.285ns, distribution 1.175ns)
+  Clock Net Delay (Destination): 2.953ns (routing 1.575ns, distribution 1.378ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.460     2.548    dut/tx_engine/prefetch/payload_reg_0_3_140_153/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y599       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_140_153/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y599       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.658 r  dut/tx_engine/prefetch/payload_reg_0_3_140_153/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.675    dut/tx_engine/prefetch/payload_reg_0_3_140_153_n_12
+    SLICE_X203Y599       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[153]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.953     3.070    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y599       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[153]/C
+                         clock pessimism             -0.465     2.605    
+                         clock uncertainty            0.100     2.705    
+    SLICE_X203Y599       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.740    dut/tx_engine/prefetch/read_word_reg[153]
+  -------------------------------------------------------------------
+                         required time                         -2.740    
+                         arrival time                           2.675    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_154_167/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[167]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.861ns
+    Source Clock Delay      (SCD):    2.352ns
+    Clock Pessimism Removal (CPR):    0.453ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.264ns (routing 1.284ns, distribution 0.979ns)
+  Clock Net Delay (Destination): 2.744ns (routing 1.575ns, distribution 1.169ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.264     2.352    dut/tx_engine/prefetch/payload_reg_0_3_154_167/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X207Y600       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_154_167/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X207Y600       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.462 r  dut/tx_engine/prefetch/payload_reg_0_3_154_167/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.479    dut/tx_engine/prefetch/payload_reg_0_3_154_167_n_12
+    SLICE_X207Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[167]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.744     2.861    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X207Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[167]/C
+                         clock pessimism             -0.453     2.409    
+                         clock uncertainty            0.100     2.509    
+    SLICE_X207Y600       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.544    dut/tx_engine/prefetch/read_word_reg[167]
+  -------------------------------------------------------------------
+                         required time                         -2.544    
+                         arrival time                           2.479    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_168_181/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[181]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.865ns
+    Source Clock Delay      (SCD):    2.354ns
+    Clock Pessimism Removal (CPR):    0.454ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.266ns (routing 1.284ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 2.748ns (routing 1.575ns, distribution 1.173ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.266     2.354    dut/tx_engine/prefetch/payload_reg_0_3_168_181/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X207Y601       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_168_181/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X207Y601       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.464 r  dut/tx_engine/prefetch/payload_reg_0_3_168_181/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.481    dut/tx_engine/prefetch/payload_reg_0_3_168_181_n_12
+    SLICE_X207Y601       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[181]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.748     2.865    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X207Y601       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[181]/C
+                         clock pessimism             -0.454     2.411    
+                         clock uncertainty            0.100     2.511    
+    SLICE_X207Y601       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.546    dut/tx_engine/prefetch/read_word_reg[181]
+  -------------------------------------------------------------------
+                         required time                         -2.546    
+                         arrival time                           2.481    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_182_195/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[195]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.863ns
+    Source Clock Delay      (SCD):    2.353ns
+    Clock Pessimism Removal (CPR):    0.453ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.265ns (routing 1.284ns, distribution 0.980ns)
+  Clock Net Delay (Destination): 2.746ns (routing 1.575ns, distribution 1.171ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.265     2.353    dut/tx_engine/prefetch/payload_reg_0_3_182_195/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X205Y602       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_182_195/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y602       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.463 r  dut/tx_engine/prefetch/payload_reg_0_3_182_195/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.480    dut/tx_engine/prefetch/payload_reg_0_3_182_195_n_12
+    SLICE_X205Y602       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[195]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.746     2.863    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y602       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[195]/C
+                         clock pessimism             -0.453     2.410    
+                         clock uncertainty            0.100     2.510    
+    SLICE_X205Y602       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.545    dut/tx_engine/prefetch/read_word_reg[195]
+  -------------------------------------------------------------------
+                         required time                         -2.545    
+                         arrival time                           2.480    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_196_209/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[209]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.861ns
+    Source Clock Delay      (SCD):    2.352ns
+    Clock Pessimism Removal (CPR):    0.452ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.264ns (routing 1.284ns, distribution 0.979ns)
+  Clock Net Delay (Destination): 2.744ns (routing 1.575ns, distribution 1.169ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.264     2.352    dut/tx_engine/prefetch/payload_reg_0_3_196_209/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X205Y603       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_196_209/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y603       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.462 r  dut/tx_engine/prefetch/payload_reg_0_3_196_209/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.479    dut/tx_engine/prefetch/payload_reg_0_3_196_209_n_12
+    SLICE_X205Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[209]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.744     2.861    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[209]/C
+                         clock pessimism             -0.452     2.409    
+                         clock uncertainty            0.100     2.509    
+    SLICE_X205Y603       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.544    dut/tx_engine/prefetch/read_word_reg[209]
+  -------------------------------------------------------------------
+                         required time                         -2.544    
+                         arrival time                           2.479    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_210_223/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[223]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.068ns
+    Source Clock Delay      (SCD):    2.550ns
+    Clock Pessimism Removal (CPR):    0.461ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.462ns (routing 1.285ns, distribution 1.177ns)
+  Clock Net Delay (Destination): 2.951ns (routing 1.575ns, distribution 1.376ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.462     2.550    dut/tx_engine/prefetch/payload_reg_0_3_210_223/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y607       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_210_223/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y607       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.660 r  dut/tx_engine/prefetch/payload_reg_0_3_210_223/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.677    dut/tx_engine/prefetch/payload_reg_0_3_210_223_n_12
+    SLICE_X203Y607       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[223]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.951     3.068    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y607       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[223]/C
+                         clock pessimism             -0.461     2.607    
+                         clock uncertainty            0.100     2.707    
+    SLICE_X203Y607       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.742    dut/tx_engine/prefetch/read_word_reg[223]
+  -------------------------------------------------------------------
+                         required time                         -2.742    
+                         arrival time                           2.677    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_224_237/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[237]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.073ns
+    Source Clock Delay      (SCD):    2.553ns
+    Clock Pessimism Removal (CPR):    0.463ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.465ns (routing 1.285ns, distribution 1.180ns)
+  Clock Net Delay (Destination): 2.956ns (routing 1.575ns, distribution 1.382ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.465     2.553    dut/tx_engine/prefetch/payload_reg_0_3_224_237/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y604       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_224_237/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y604       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.663 r  dut/tx_engine/prefetch/payload_reg_0_3_224_237/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.680    dut/tx_engine/prefetch/payload_reg_0_3_224_237_n_12
+    SLICE_X203Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[237]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.956     3.073    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[237]/C
+                         clock pessimism             -0.463     2.610    
+                         clock uncertainty            0.100     2.710    
+    SLICE_X203Y604       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.745    dut/tx_engine/prefetch/read_word_reg[237]
+  -------------------------------------------------------------------
+                         required time                         -2.745    
+                         arrival time                           2.680    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_238_251/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[251]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.072ns
+    Source Clock Delay      (SCD):    2.550ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.462ns (routing 1.285ns, distribution 1.177ns)
+  Clock Net Delay (Destination): 2.955ns (routing 1.575ns, distribution 1.380ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.462     2.550    dut/tx_engine/prefetch/payload_reg_0_3_238_251/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X201Y603       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_238_251/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X201Y603       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.660 r  dut/tx_engine/prefetch/payload_reg_0_3_238_251/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.677    dut/tx_engine/prefetch/payload_reg_0_3_238_251_n_12
+    SLICE_X201Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[251]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.955     3.072    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X201Y603       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[251]/C
+                         clock pessimism             -0.465     2.607    
+                         clock uncertainty            0.100     2.707    
+    SLICE_X201Y603       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.742    dut/tx_engine/prefetch/read_word_reg[251]
+  -------------------------------------------------------------------
+                         required time                         -2.742    
+                         arrival time                           2.677    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_266_279/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[279]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.071ns
+    Source Clock Delay      (SCD):    2.549ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.461ns (routing 1.285ns, distribution 1.176ns)
+  Clock Net Delay (Destination): 2.954ns (routing 1.575ns, distribution 1.379ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.461     2.549    dut/tx_engine/prefetch/payload_reg_0_3_266_279/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X201Y600       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_266_279/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X201Y600       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.659 r  dut/tx_engine/prefetch/payload_reg_0_3_266_279/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.676    dut/tx_engine/prefetch/payload_reg_0_3_266_279_n_12
+    SLICE_X201Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[279]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.954     3.071    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X201Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[279]/C
+                         clock pessimism             -0.465     2.606    
+                         clock uncertainty            0.100     2.706    
+    SLICE_X201Y600       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.741    dut/tx_engine/prefetch/read_word_reg[279]
+  -------------------------------------------------------------------
+                         required time                         -2.741    
+                         arrival time                           2.676    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_14_27/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.072ns
+    Source Clock Delay      (SCD):    2.548ns
+    Clock Pessimism Removal (CPR):    0.467ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.460ns (routing 1.285ns, distribution 1.175ns)
+  Clock Net Delay (Destination): 2.955ns (routing 1.575ns, distribution 1.380ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.460     2.548    dut/tx_engine/prefetch/payload_reg_0_3_14_27/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y596       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_14_27/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y596       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.658 r  dut/tx_engine/prefetch/payload_reg_0_3_14_27/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.675    dut/tx_engine/prefetch/payload_reg_0_3_14_27_n_12
+    SLICE_X203Y596       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.955     3.072    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y596       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[27]/C
+                         clock pessimism             -0.467     2.605    
+                         clock uncertainty            0.100     2.705    
+    SLICE_X203Y596       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.740    dut/tx_engine/prefetch/read_word_reg[27]
+  -------------------------------------------------------------------
+                         required time                         -2.740    
+                         arrival time                           2.675    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_280_293/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[293]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.860ns
+    Source Clock Delay      (SCD):    2.351ns
+    Clock Pessimism Removal (CPR):    0.453ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.263ns (routing 1.284ns, distribution 0.978ns)
+  Clock Net Delay (Destination): 2.743ns (routing 1.575ns, distribution 1.168ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.263     2.351    dut/tx_engine/prefetch/payload_reg_0_3_280_293/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X205Y600       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_280_293/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y600       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.461 r  dut/tx_engine/prefetch/payload_reg_0_3_280_293/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.478    dut/tx_engine/prefetch/payload_reg_0_3_280_293_n_12
+    SLICE_X205Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[293]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.743     2.860    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[293]/C
+                         clock pessimism             -0.453     2.408    
+                         clock uncertainty            0.100     2.508    
+    SLICE_X205Y600       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.543    dut/tx_engine/prefetch/read_word_reg[293]
+  -------------------------------------------------------------------
+                         required time                         -2.543    
+                         arrival time                           2.478    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_294_307/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[307]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.863ns
+    Source Clock Delay      (SCD):    2.355ns
+    Clock Pessimism Removal (CPR):    0.451ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.267ns (routing 1.285ns, distribution 0.982ns)
+  Clock Net Delay (Destination): 2.746ns (routing 1.575ns, distribution 1.171ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.267     2.355    dut/tx_engine/prefetch/payload_reg_0_3_294_307/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X207Y604       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_294_307/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X207Y604       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.465 r  dut/tx_engine/prefetch/payload_reg_0_3_294_307/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.482    dut/tx_engine/prefetch/payload_reg_0_3_294_307_n_12
+    SLICE_X207Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[307]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.746     2.863    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X207Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[307]/C
+                         clock pessimism             -0.451     2.412    
+                         clock uncertainty            0.100     2.512    
+    SLICE_X207Y604       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.547    dut/tx_engine/prefetch/read_word_reg[307]
+  -------------------------------------------------------------------
+                         required time                         -2.547    
+                         arrival time                           2.482    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_308_321/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[321]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.862ns
+    Source Clock Delay      (SCD):    2.354ns
+    Clock Pessimism Removal (CPR):    0.451ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.266ns (routing 1.285ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 2.745ns (routing 1.575ns, distribution 1.170ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.266     2.354    dut/tx_engine/prefetch/payload_reg_0_3_308_321/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X205Y604       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_308_321/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y604       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.464 r  dut/tx_engine/prefetch/payload_reg_0_3_308_321/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.481    dut/tx_engine/prefetch/payload_reg_0_3_308_321_n_12
+    SLICE_X205Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[321]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.745     2.862    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y604       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[321]/C
+                         clock pessimism             -0.451     2.411    
+                         clock uncertainty            0.100     2.511    
+    SLICE_X205Y604       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.546    dut/tx_engine/prefetch/read_word_reg[321]
+  -------------------------------------------------------------------
+                         required time                         -2.546    
+                         arrival time                           2.481    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_322_335/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[335]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.863ns
+    Source Clock Delay      (SCD):    2.354ns
+    Clock Pessimism Removal (CPR):    0.452ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.266ns (routing 1.285ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 2.746ns (routing 1.575ns, distribution 1.171ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.266     2.354    dut/tx_engine/prefetch/payload_reg_0_3_322_335/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X205Y606       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_322_335/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y606       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.464 r  dut/tx_engine/prefetch/payload_reg_0_3_322_335/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.481    dut/tx_engine/prefetch/payload_reg_0_3_322_335_n_12
+    SLICE_X205Y606       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[335]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.746     2.863    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y606       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[335]/C
+                         clock pessimism             -0.452     2.411    
+                         clock uncertainty            0.100     2.511    
+    SLICE_X205Y606       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.546    dut/tx_engine/prefetch/read_word_reg[335]
+  -------------------------------------------------------------------
+                         required time                         -2.546    
+                         arrival time                           2.481    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_350_363/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[363]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.075ns
+    Source Clock Delay      (SCD):    2.553ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.465ns (routing 1.285ns, distribution 1.180ns)
+  Clock Net Delay (Destination): 2.958ns (routing 1.575ns, distribution 1.383ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.465     2.553    dut/tx_engine/prefetch/payload_reg_0_3_350_363/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y606       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_350_363/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y606       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.663 r  dut/tx_engine/prefetch/payload_reg_0_3_350_363/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.680    dut/tx_engine/prefetch/payload_reg_0_3_350_363_n_12
+    SLICE_X203Y606       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[363]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.958     3.075    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y606       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[363]/C
+                         clock pessimism             -0.465     2.610    
+                         clock uncertainty            0.100     2.710    
+    SLICE_X203Y606       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.745    dut/tx_engine/prefetch/read_word_reg[363]
+  -------------------------------------------------------------------
+                         required time                         -2.745    
+                         arrival time                           2.680    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 dut/tx_engine/prefetch/payload_reg_0_3_378_391/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/prefetch/read_word_reg[391]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (app rise@0.000ns - app rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.072ns
+    Source Clock Delay      (SCD):    2.550ns
+    Clock Pessimism Removal (CPR):    0.465ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.462ns (routing 1.285ns, distribution 1.177ns)
+  Clock Net Delay (Destination): 2.955ns (routing 1.575ns, distribution 1.380ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.043     0.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     0.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.462     2.550    dut/tx_engine/prefetch/payload_reg_0_3_378_391/WCLK
+    SLR Crossing[0->1]   
+    SLICE_X203Y600       RAMD32                                       r  dut/tx_engine/prefetch/payload_reg_0_3_378_391/RAMG_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X203Y600       RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.660 r  dut/tx_engine/prefetch/payload_reg_0_3_378_391/RAMG_D1/O
+                         net (fo=1, routed)           0.017     2.677    dut/tx_engine/prefetch/payload_reg_0_3_378_391_n_12
+    SLICE_X203Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[391]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.955     3.072    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X203Y600       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[391]/C
+                         clock pessimism             -0.465     2.607    
+                         clock uncertainty            0.100     2.707    
+    SLICE_X203Y600       FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.742    dut/tx_engine/prefetch/read_word_reg[391]
+  -------------------------------------------------------------------
+                         required time                         -2.742    
+                         arrival time                           2.677    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+
+
+

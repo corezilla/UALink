@@ -1,0 +1,104 @@
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:278:98: Operator SUB expects 32 or 10 bits on the RHS, but RHS's VARREF 'offset_reg' generates 6 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  278 | wire [AXI_DATA_WIDTH-1:0] shift_axi_rdata = {m_axi_rdata, save_axi_rdata_reg} >> ((AXI_STRB_WIDTH-offset_reg)*AXI_WORD_SIZE);
+      |                                                                                                  ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:278:43: Operator ASSIGNW expects 512 bits on the Assign RHS, but Assign RHS's SHIFTR generates 1024 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  278 | wire [AXI_DATA_WIDTH-1:0] shift_axi_rdata = {m_axi_rdata, save_axi_rdata_reg} >> ((AXI_STRB_WIDTH-offset_reg)*AXI_WORD_SIZE);
+      |                                           ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:299:21: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'AXI_BURST_SIZE' generates 32 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  299 | assign m_axi_arsize = AXI_BURST_SIZE;
+      |                     ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:339:42: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's COND generates 64 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  339 |                     axis_cmd_offset_next = AXI_STRB_WIDTH > 1 ? AXI_STRB_WIDTH - (s_axis_read_desc_addr & OFFSET_MASK) : 0;
+      |                                          ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:341:53: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's AND generates 32 or 16 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  341 |                     axis_cmd_last_cycle_offset_next = s_axis_read_desc_len & OFFSET_MASK;
+      |                                                     ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:346:53: Operator ASSIGN expects 6 bits on the Assign RHS, but Assign RHS's AND generates 32 or 16 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  346 |                     axis_cmd_last_cycle_offset_next = s_axis_read_desc_len & OFFSET_MASK;
+      |                                                     ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:356:75: Operator ADD expects 64 bits on the LHS, but LHS's VARREF 'op_word_count_next' generates 16 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  356 |                     axis_cmd_input_cycle_count_next = (op_word_count_next + (s_axis_read_desc_addr & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                                           ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:356:53: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 64 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  356 |                     axis_cmd_input_cycle_count_next = (op_word_count_next + (s_axis_read_desc_addr & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                     ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:358:53: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  358 |                     axis_cmd_input_cycle_count_next = (op_word_count_next - 1) >> AXI_BURST_SIZE;
+      |                                                     ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:360:50: Operator ASSIGN expects 11 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  360 |                 axis_cmd_output_cycle_count_next = (op_word_count_next - 1) >> AXI_BURST_SIZE;
+      |                                                  ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:386:36: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'page_bytes_reg' generates 13 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  386 |                 tr_word_count_next = page_bytes_reg;
+      |                                    ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:388:36: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  388 |                 tr_word_count_next = burst_limit_reg;
+      |                                    ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:397:55: Operator ADD expects 64 bits on the LHS, but LHS's VARREF 'tr_word_count_reg' generates 16 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  397 |                 m_axi_arlen_next = (tr_word_count_reg + (addr_reg & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                                       ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:397:34: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 64 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  397 |                 m_axi_arlen_next = (tr_word_count_reg + (addr_reg & OFFSET_MASK) - 1) >> AXI_BURST_SIZE;
+      |                                  ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:399:34: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 or 16 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  399 |                 m_axi_arlen_next = (tr_word_count_reg - 1) >> AXI_BURST_SIZE;
+      |                                  ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:403:34: Operator ADD expects 64 bits on the RHS, but RHS's VARREF 'tr_word_count_reg' generates 16 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  403 |             addr_next = addr_reg + tr_word_count_reg;
+      |                                  ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:420:25: Operator ASSIGNDLY expects 10 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  420 |         burst_limit_reg <= AXI_MAX_BURST_SIZE - (addr_reg & OFFSET_MASK);
+      |                         ^~
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:36: Operator SUB expects 64 bits on the LHS, but LHS's CONST '13'h1000' generates 13 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                                    ^
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:48: Operator AND expects 64 bits on the RHS, but RHS's CONST '12'hfff' generates 12 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                                                ^
+%Warning-WIDTHTRUNC: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:421:24: Operator ASSIGNDLY expects 13 bits on the Assign RHS, but Assign RHS's SUB generates 64 bits.
+                                                                                                                   : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  421 |         page_bytes_reg <= 13'h1000 - (addr_reg & 12'hfff);
+      |                        ^~
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:424:48: Operator LTE expects 16 bits on the RHS, but RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  424 |         op_fits_burst_reg <= op_word_count_reg <= burst_limit_reg;
+      |                                                ^~
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:425:47: Operator LTE expects 16 bits on the RHS, but RHS's VARREF 'page_bytes_reg' generates 13 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  425 |         op_fits_page_reg <= op_word_count_reg <= page_bytes_reg;
+      |                                               ^~
+%Warning-WIDTHEXPAND: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:426:49: Operator LTE expects 13 bits on the RHS, but RHS's VARREF 'burst_limit_reg' generates 10 bits.
+                                                                                                                    : ... note: In instance 'ualink_optical_dma.tx_engine.prefetch.reader'
+  426 |         page_before_limit_reg <= page_bytes_reg <= burst_limit_reg;
+      |                                                 ^~
+%Warning-CASEINCOMPLETE: ../HIFM/DATA/hifm-system-main/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v:331:5: Case values incompletely covered (example pattern 0x5)
+  331 |     case (axi_state_reg)
+      |     ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.054
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
+- Verilator: Built from 0.862 MB sources in 14 modules, into 0.619 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.025, bld=0.000); cpu 0.047 s on 1 threads; allocated 25.172 MB

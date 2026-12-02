@@ -1,0 +1,11 @@
+0ac2b23b0b2289d1f26eefb7ca8b4d747dfcef679493c3f3846f4a2b57070a80  /home/a7048/ualink-c33-20261202-r1/rtl/platform/ualink_optical_dma.sv
+b9b7c2a9d1bbdfba51f812685d3bac5ead545ad5704136aa1e380b1c5cbdb0fe  /home/a7048/ualink-c33-20261202-r1/rtl/platform/ualink_optical_ddr_tx.sv
+585e1dabe9509a73214fd553f6bf670d0cb65257bdb5835bd31c67e93b309d4e  /home/a7048/ualink-c33-20261202-r1/rtl/platform/ualink_optical_ddr_rx.sv
+d471599c99d8d118a448b49be5043c02d82ea2cab18608c6e7dd50b77ca4e974  /home/a7048/ualink-c33-20261202-r1/rtl/platform/ualink_hifm_prefetch.sv
+0cd6099cbb8fff033175246765852ad7cbbf765dc6c31c71d51cf1b7da6b7feb  /home/a7048/ualink-c33-20261202-r1/verification/tb/ualink_optical_dma_tb.sv
+02a8d22a25466e81ec20c24d784478e42edabb0cff15d21da1ba1abff201bd2d  /home/a7048/ualink-c33-20261202-r1/verification/tests/test_optical_dma.py
+c9ac7995b96d5a9fdfc9f78793790a595bd3fcb1a8e329d6d5b647f4ff1a8287  /home/a7048/ualink-c33-20261202-r1/verification/physical/optical_dma_probe.sv
+4c328669a97d88e6fec332c0ed72ee8c011d7a89eb9e21e68e15c6f176a82d48  /home/a7048/ualink-c33-20261202-r1/scripts/ma_x3_optical_dma_ooc.tcl
+4365a9e168dc74a00764f530cabdd28235ee5fc6e4137dafa9e8f2b89f2c79f6  /home/a7048/ualink-c33-20261202-r1/scripts/ma_x3_optical_dma_hold_audit.tcl
+f46a3fa67bc835e974e0d83258cb0075443dc78f3a2b6c74a33457edc2eaee96  /home/a7048/ualink-c33-20261202-r1/scripts/ma_x3_optical_dma_hold_pair.tcl
+aa428c487068fb63bc8662c5655b0e38b87087b5bd6c782da203da7752a4d1e0  /home/a7048/ualink-c33-20261202-r1/scripts/ma_x3_cpm_hold_audit.tcl

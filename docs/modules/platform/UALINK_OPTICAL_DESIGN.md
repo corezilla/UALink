@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.12 |
+| Document Version | 0.1.0-draft.13 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -125,3 +125,5 @@ MA-X3 100G 4×25G NRZ与400G 8×56G级PAM4是板级接口模式，不能据总�
 C30完成[实际光口控制平台](../../interfaces/OPTICAL_PLATFORM_BINDING.md)，复用C27会话/C29管理桥，新增真实PHY一次性POR与HIFM管理窗口，100G NRZ/FEC off、GTM9/ref18/MRMAC3板脚物理候选及真实快仿已有证据。控制BD应用流仍显式空闲，全CDC/RDC、full AM和真板不因此通过。C31 [DDR工程帧发送器](../../interfaces/OPTICAL_DDR_TX_ENGINE.md)已实现512b到384b单帧整理，尚未替换静态流；RX捕获与host初始化继续实现，工程Ethernet帧不是标准UALink DL/PL码流。
 
 C32实现[工程帧捕获与HIFM写回合同](../../interfaces/OPTICAL_DDR_RX_ENGINE.md)：新建完整帧scratch及32bit固定回调，原HIFM写者/fence仅引用复用，物理padding授权与零填充、实际响应/引用保持详见合同。完整帧冻结后与源PHY解耦，本地VISIBLE不是链路成功；[有限验证](../../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)不代表实际NoC/光口/host绑定或标准Core。
+
+C33新增[TX/RX调试管理银行](../../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)，组合C31/C32、逐引擎配置冻结、真实helper GO握手、结果/UNKNOWN所有权和APP帧尾计数。复用原HIFM AXI-Lite/DMA/writer/fence，不新增payload缓存或驱动；尚未接入实际NoC/光口顶层，独立APP环回模型不能充当原生光口/真板证据。

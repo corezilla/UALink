@@ -1,0 +1,39 @@
+test_management_and_bidirectional_buffers (test_optical_dma.OpticalDmaTests.test_management_and_bidirectional_buffers) ... ok
+test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) ... 
+  test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) (change=('a_wdata>2047', 'a_wdata>4095')) ... FAIL
+  test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) (change=('a_wdata>255', 'a_wdata>511')) ... FAIL
+
+======================================================================
+FAIL: test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) (change=('a_wdata>2047', 'a_wdata>4095'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_dma.py", line 40, in test_reject_lifecycle_and_CSR_mutants
+    run=self.run_rtl(change);self.assertNotEqual(run.returncode,0,run.stdout+run.stderr)
+  File "/Users/ben/work/UALink/verification/tests/test_optical_dma.py", line 22, in run_rtl
+    old,new=change;self.assertEqual(text.count(old),1);text=text.replace(old,new)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) (change=('a_wdata>255', 'a_wdata>511'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_dma.py", line 40, in test_reject_lifecycle_and_CSR_mutants
+    run=self.run_rtl(change);self.assertNotEqual(run.returncode,0,run.stdout+run.stderr)
+  File "/Users/ben/work/UALink/verification/tests/test_optical_dma.py", line 22, in run_rtl
+    old,new=change;self.assertEqual(text.count(old),1);text=text.replace(old,new)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.404s
+
+FAILED (failures=2)
+PASS OPTICAL_DMA actual_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+/Users/ben/work/UALink/verification/tb/ualink_optical_dma_tb.sv:249: $finish called at 20126000 (1ps)
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA posted rejection not observable
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA RX independent byte/padding mismatch

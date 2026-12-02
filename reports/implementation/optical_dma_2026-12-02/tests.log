@@ -1,0 +1,19 @@
+test_management_and_bidirectional_buffers (test_optical_dma.OpticalDmaTests.test_management_and_bidirectional_buffers) ... ok
+test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.658s
+
+OK
+PASS OPTICAL_DMA actual_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+/Users/ben/work/UALink/verification/tb/ualink_optical_dma_tb.sv:262: $finish called at 25666000 (1ps)
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA posted rejection not observable
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA RX independent byte/padding mismatch

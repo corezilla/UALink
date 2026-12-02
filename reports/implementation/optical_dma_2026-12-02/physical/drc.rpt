@@ -1,0 +1,55 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec  3 05:21:20 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_drc -file drc.rpt
+| Design       : ualink_optical_dma_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: checkpoint_placed
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 3
++------------+----------+-------------------+--------+
+| Rule       | Severity | Description       | Checks |
++------------+----------+-------------------+--------+
+| AVALXA-268 | Warning  | CLK_DOM_COM_WF    | 2      |
+| RTSTAT-10  | Warning  | No routable loads | 1      |
++------------+----------+-------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+AVALXA-268#1 Warning
+CLK_DOM_COM_WF  
+Cell dut/tx_engine/prefetch/reader/out_fifo_tdata_reg_bram_7: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+AVALXA-268#2 Warning
+CLK_DOM_COM_WF  
+Cell dut/tx_engine/prefetch/reader/out_fifo_tlast_reg_bram_0: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+1192 net(s) have no routable loads. The problem bus(es) and/or net(s) are app_rx_ready, app_tx_data[383:0], app_tx_keep[47:0], app_tx_last,
+app_tx_valid, csr_arready, csr_awready, csr_bresp[1:0], csr_bvalid,
+csr_rdata[31:0], csr_rresp[1], csr_rvalid, csr_wready, rxmem_araddr[63:0],
+rxmem_arvalid (the first 15 of 27 listed nets/buses).
+Related violations: <none>
+
+

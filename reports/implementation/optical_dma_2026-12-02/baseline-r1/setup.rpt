@@ -1,0 +1,885 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 05:13:07 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 10 -file setup.rpt
+| Design            : ualink_optical_dma_probe
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.986ns  (required time - arrival time)
+  Source:                 dut/tx_engine/prefetch/read_word_reg[82]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/reservoir_reg[82]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.994ns  (logic 0.139ns (2.319%)  route 5.855ns (97.681%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.123ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.811ns = ( 13.811 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.962ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.816ns (routing 2.184ns, distribution 1.632ns)
+  Clock Net Delay (Destination): 3.691ns (routing 1.925ns, distribution 1.765ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.816     3.962    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y607       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[82]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y607       FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.091     4.053 r  dut/tx_engine/prefetch/read_word_reg[82]/Q
+                         net (fo=3, routed)           5.786     9.839    dut/tx_engine/prefetch/pre_data[82]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X202Y609       LUT3 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.048     9.887 r  dut/tx_engine/prefetch/reservoir[82]_i_1/O
+                         net (fo=1, routed)           0.069     9.956    dut/tx_engine/reservoir[82]
+    SLICE_X202Y609       FDRE                                         r  dut/tx_engine/reservoir_reg[82]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.691    13.811    dut/tx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y609       FDRE                                         r  dut/tx_engine/reservoir_reg[82]/C
+                         clock pessimism              0.274    14.085    
+                         clock uncertainty           -0.152    13.933    
+    SLICE_X202Y609       FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.008    13.941    dut/tx_engine/reservoir_reg[82]
+  -------------------------------------------------------------------
+                         required time                         13.941    
+                         arrival time                          -9.956    
+  -------------------------------------------------------------------
+                         slack                                  3.986    
+
+Slack (MET) :             3.998ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_offset_reg[18]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.663ns  (logic 1.478ns (26.100%)  route 4.185ns (73.900%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=2 LUT4=3 LUT5=3 LUT6=5 LUTCY1=1)
+  Clock Path Skew:        -0.099ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.498ns = ( 13.498 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.378ns (routing 1.925ns, distribution 1.453ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.199     8.856    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X217Y594       LUT3 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.141     8.997 r  dut/boundary/axil_register_wr_inst/tx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.632     9.630    dut/boundary_n_47
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[18]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.378    13.498    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[18]/C
+                         clock pessimism              0.370    13.868    
+                         clock uncertainty           -0.152    13.716    
+    SLICE_X224Y602       FDRE (Setup_DFF_SLICEL_C_CE)
+                                                     -0.089    13.627    dut/tx_offset_reg[18]
+  -------------------------------------------------------------------
+                         required time                         13.627    
+                         arrival time                          -9.630    
+  -------------------------------------------------------------------
+                         slack                                  3.998    
+
+Slack (MET) :             3.998ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_offset_reg[23]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.663ns  (logic 1.478ns (26.100%)  route 4.185ns (73.900%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=2 LUT4=3 LUT5=3 LUT6=5 LUTCY1=1)
+  Clock Path Skew:        -0.099ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.498ns = ( 13.498 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.378ns (routing 1.925ns, distribution 1.453ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.199     8.856    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X217Y594       LUT3 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.141     8.997 r  dut/boundary/axil_register_wr_inst/tx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.632     9.630    dut/boundary_n_47
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[23]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.378    13.498    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[23]/C
+                         clock pessimism              0.370    13.868    
+                         clock uncertainty           -0.152    13.716    
+    SLICE_X224Y602       FDRE (Setup_CFF_SLICEL_C_CE)
+                                                     -0.089    13.627    dut/tx_offset_reg[23]
+  -------------------------------------------------------------------
+                         required time                         13.627    
+                         arrival time                          -9.630    
+  -------------------------------------------------------------------
+                         slack                                  3.998    
+
+Slack (MET) :             3.998ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_offset_reg[31]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.663ns  (logic 1.478ns (26.100%)  route 4.185ns (73.900%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=2 LUT4=3 LUT5=3 LUT6=5 LUTCY1=1)
+  Clock Path Skew:        -0.099ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.498ns = ( 13.498 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.378ns (routing 1.925ns, distribution 1.453ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.199     8.856    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X217Y594       LUT3 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.141     8.997 r  dut/boundary/axil_register_wr_inst/tx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.632     9.630    dut/boundary_n_47
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.378    13.498    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X224Y602       FDRE                                         r  dut/tx_offset_reg[31]/C
+                         clock pessimism              0.370    13.868    
+                         clock uncertainty           -0.152    13.716    
+    SLICE_X224Y602       FDRE (Setup_CFF2_SLICEL_C_CE)
+                                                     -0.089    13.627    dut/tx_offset_reg[31]
+  -------------------------------------------------------------------
+                         required time                         13.627    
+                         arrival time                          -9.630    
+  -------------------------------------------------------------------
+                         slack                                  3.998    
+
+Slack (MET) :             4.005ns  (required time - arrival time)
+  Source:                 dut/tx_engine/prefetch/read_word_reg[407]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/reservoir_reg[535]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Fast Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.874ns  (logic 0.114ns (1.941%)  route 5.760ns (98.059%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.581ns = ( 12.581 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.859ns
+    Clock Pessimism Removal (CPR):    0.303ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.742ns (routing 1.575ns, distribution 1.167ns)
+  Clock Net Delay (Destination): 2.493ns (routing 1.285ns, distribution 1.208ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.742     2.859    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y597       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[407]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y597       FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.065     2.924 r  dut/tx_engine/prefetch/read_word_reg[407]/Q
+                         net (fo=3, routed)           5.703     8.627    dut/tx_engine/prefetch/read_word_reg[511]_0[663]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X202Y595       LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.049     8.676 r  dut/tx_engine/prefetch/reservoir[535]_i_1/O
+                         net (fo=1, routed)           0.057     8.733    dut/tx_engine/reservoir[535]
+    SLICE_X202Y595       FDRE                                         r  dut/tx_engine/reservoir_reg[535]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.043    10.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045    10.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.493    12.581    dut/tx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y595       FDRE                                         r  dut/tx_engine/reservoir_reg[535]/C
+                         clock pessimism              0.303    12.884    
+                         clock uncertainty           -0.152    12.732    
+    SLICE_X202Y595       FDRE (Setup_AFF2_SLICEL_C_D)
+                                                      0.006    12.738    dut/tx_engine/reservoir_reg[535]
+  -------------------------------------------------------------------
+                         required time                         12.738    
+                         arrival time                          -8.733    
+  -------------------------------------------------------------------
+                         slack                                  4.005    
+
+Slack (MET) :             4.027ns  (required time - arrival time)
+  Source:                 dut/tx_engine/prefetch/read_word_reg[406]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/reservoir_reg[662]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.940ns  (logic 0.090ns (1.515%)  route 5.850ns (98.485%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.112ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.793ns = ( 13.793 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.955ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.809ns (routing 2.184ns, distribution 1.625ns)
+  Clock Net Delay (Destination): 3.673ns (routing 1.925ns, distribution 1.748ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.809     3.955    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y597       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[406]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y597       FDRE (Prop_AFF_SLICEM_C_Q)
+                                                      0.090     4.045 r  dut/tx_engine/prefetch/read_word_reg[406]/Q
+                         net (fo=3, routed)           5.850     9.895    dut/tx_engine/pre_data[406]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X200Y596       FDRE                                         r  dut/tx_engine/reservoir_reg[662]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.673    13.793    dut/tx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X200Y596       FDRE                                         r  dut/tx_engine/reservoir_reg[662]/C
+                         clock pessimism              0.274    14.067    
+                         clock uncertainty           -0.152    13.916    
+    SLICE_X200Y596       FDRE (Setup_GFF2_SLICEL_C_D)
+                                                      0.007    13.923    dut/tx_engine/reservoir_reg[662]
+  -------------------------------------------------------------------
+                         required time                         13.923    
+                         arrival time                          -9.895    
+  -------------------------------------------------------------------
+                         slack                                  4.027    
+
+Slack (MET) :             4.035ns  (required time - arrival time)
+  Source:                 dut/tx_engine/prefetch/read_word_reg[80]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/tx_engine/reservoir_reg[80]/D
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Fast Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.847ns  (logic 0.098ns (1.676%)  route 5.749ns (98.324%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.029ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.588ns = ( 12.588 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.862ns
+    Clock Pessimism Removal (CPR):    0.303ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      2.745ns (routing 1.575ns, distribution 1.170ns)
+  Clock Net Delay (Destination): 2.500ns (routing 1.285ns, distribution 1.215ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.056     0.056    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     0.117 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.745     2.862    dut/tx_engine/prefetch/bclk
+    SLR Crossing[0->1]   
+    SLICE_X205Y607       FDRE                                         r  dut/tx_engine/prefetch/read_word_reg[80]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X205Y607       FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.063     2.925 r  dut/tx_engine/prefetch/read_word_reg[80]/Q
+                         net (fo=3, routed)           5.696     8.621    dut/tx_engine/prefetch/pre_data[80]  (DELAYED_FOR_HOLD_FIX)
+    SLICE_X202Y608       LUT3 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.035     8.656 r  dut/tx_engine/prefetch/reservoir[80]_i_1/O
+                         net (fo=1, routed)           0.053     8.709    dut/tx_engine/reservoir[80]
+    SLICE_X202Y608       FDRE                                         r  dut/tx_engine/reservoir_reg[80]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.043    10.043    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045    10.088 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       2.500    12.588    dut/tx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X202Y608       FDRE                                         r  dut/tx_engine/reservoir_reg[80]/C
+                         clock pessimism              0.303    12.891    
+                         clock uncertainty           -0.152    12.740    
+    SLICE_X202Y608       FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.005    12.745    dut/tx_engine/reservoir_reg[80]
+  -------------------------------------------------------------------
+                         required time                         12.745    
+                         arrival time                          -8.709    
+  -------------------------------------------------------------------
+                         slack                                  4.035    
+
+Slack (MET) :             4.041ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/rx_offset_reg[31]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.606ns  (logic 1.385ns (24.704%)  route 4.221ns (75.296%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=1 LUT4=3 LUT5=3 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        -0.111ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.485ns = ( 13.485 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.365ns (routing 1.925ns, distribution 1.441ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.180     8.837    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X218Y593       LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.048     8.885 r  dut/boundary/axil_register_wr_inst/rx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.688     9.573    dut/boundary_n_45
+    SLICE_X225Y600       FDRE                                         r  dut/rx_offset_reg[31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.365    13.485    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X225Y600       FDRE                                         r  dut/rx_offset_reg[31]/C
+                         clock pessimism              0.370    13.855    
+                         clock uncertainty           -0.152    13.704    
+    SLICE_X225Y600       FDRE (Setup_EFF2_SLICEM_C_CE)
+                                                     -0.090    13.614    dut/rx_offset_reg[31]
+  -------------------------------------------------------------------
+                         required time                         13.614    
+                         arrival time                          -9.573    
+  -------------------------------------------------------------------
+                         slack                                  4.041    
+
+Slack (MET) :             4.047ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/rx_offset_reg[20]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.601ns  (logic 1.385ns (24.727%)  route 4.216ns (75.273%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=1 LUT4=3 LUT5=3 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        -0.111ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.485ns = ( 13.485 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.365ns (routing 1.925ns, distribution 1.441ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.180     8.837    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X218Y593       LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.048     8.885 r  dut/boundary/axil_register_wr_inst/rx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.683     9.568    dut/boundary_n_45
+    SLICE_X225Y600       FDRE                                         r  dut/rx_offset_reg[20]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.365    13.485    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X225Y600       FDRE                                         r  dut/rx_offset_reg[20]/C
+                         clock pessimism              0.370    13.855    
+                         clock uncertainty           -0.152    13.704    
+    SLICE_X225Y600       FDRE (Setup_CFF2_SLICEM_C_CE)
+                                                     -0.089    13.615    dut/rx_offset_reg[20]
+  -------------------------------------------------------------------
+                         required time                         13.615    
+                         arrival time                          -9.568    
+  -------------------------------------------------------------------
+                         slack                                  4.047    
+
+Slack (MET) :             4.050ns  (required time - arrival time)
+  Source:                 dut/rx_engine/remaining_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            dut/rx_offset_reg[23]/CE
+                            (rising edge-triggered cell FDRE clocked by app  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             app
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (app rise@10.000ns - app rise@0.000ns)
+  Data Path Delay:        5.594ns  (logic 1.385ns (24.760%)  route 4.209ns (75.240%))
+  Logic Levels:           16  (LOOKAHEAD8=2 LUT3=1 LUT4=3 LUT5=3 LUT6=6 LUTCY1=1)
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.482ns = ( 13.482 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.967ns
+    Clock Pessimism Removal (CPR):    0.370ns
+  Clock Uncertainty:      0.152ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.103ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      3.821ns (routing 2.184ns, distribution 1.637ns)
+  Clock Net Delay (Destination): 3.362ns (routing 1.925ns, distribution 1.438ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock app rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.068     0.068    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.078     0.146 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.821     3.967    dut/rx_engine/bclk
+    SLR Crossing[0->1]   
+    SLICE_X218Y591       FDRE                                         r  dut/rx_engine/remaining_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X218Y591       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.092     4.059 f  dut/rx_engine/remaining_reg[3]/Q
+                         net (fo=12, routed)          0.337     4.395    dut/rx_engine/writer/result_error[2]_i_56[3]
+    SLICE_X218Y586       LUT4 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.075     4.470 r  dut/rx_engine/writer/i___88__0_i_2/O
+                         net (fo=7, routed)           0.184     4.654    dut/rx_engine/writer_n_52
+    SLICE_X218Y586       LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.128     4.782 r  dut/rx_engine/i___88__1_i_1/O
+                         net (fo=15, routed)          0.221     5.003    dut/rx_engine/i___88__1_i_1_n_0
+    SLICE_X218Y586       LUT5 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.080     5.083 r  dut/rx_engine/i___104__5_i_1/O
+                         net (fo=7, routed)           0.368     5.451    dut/rx_engine/i___104__5_i_1_n_0
+    SLICE_X219Y586       LUT4 (Prop_E5LUT_SLICEM_I0_O)
+                                                      0.056     5.507 r  dut/rx_engine/result_error[2]_i_46/O
+                         net (fo=4, routed)           0.239     5.747    dut/rx_engine/result_error[2]_i_46_n_0
+    SLICE_X219Y586       LUT5 (Prop_A5LUT_SLICEM_I4_O)
+                                                      0.096     5.843 f  dut/rx_engine/result_error[2]_i_44/O
+                         net (fo=2, routed)           0.293     6.136    dut/rx_engine/result_error_reg[2]_i_20/I0
+    SLICE_X221Y586       LUTCY1 (Prop_F5LUT_SLICEM_I0_PROP)
+                                                      0.080     6.216 r  dut/rx_engine/result_error_reg[2]_i_20/LUTCY1_INST/PROP
+                         net (fo=1, routed)           0.000     6.216    dut/rx_engine/result_error_reg[2]_i_20_n_3
+    SLICE_X221Y586       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_PROPF_COUTH)
+                                                      0.135     6.351 f  dut/rx_engine/result_error_reg[2]_i_5/COUTH
+                         net (fo=3, routed)           0.002     6.353    dut/rx_engine/result_error_reg[2]_i_5_n_3
+    SLICE_X221Y587       LOOKAHEAD8 (Prop_LOOKAHEAD8_SLICEM_CIN_COUTH)
+                                                      0.040     6.393 f  dut/rx_engine/result_error_reg[2]_i_3/COUTH
+                         net (fo=2, routed)           0.356     6.748    dut/rx_engine/writer/metadata_bad11_in
+    SLICE_X218Y591       LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.119     6.867 r  dut/rx_engine/writer/i___9_i_6/O
+                         net (fo=2, routed)           0.149     7.016    dut/rx_engine/writer/reader/queue/result_error_reg[1]_2
+    SLICE_X218Y592       LUT6 (Prop_A6LUT_SLICEL_I5_O)
+                                                      0.085     7.101 f  dut/rx_engine/writer/reader/queue/i___9_i_1/O
+                         net (fo=47, routed)          0.298     7.399    dut/rx_engine/writer/reader/queue/state_reg[0]
+    SLICE_X218Y592       LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.029     7.428 r  dut/rx_engine/writer/reader/queue/rdata[17]_i_5/O
+                         net (fo=3, routed)           0.276     7.704    dut/boundary/axil_register_wr_inst/rx_ready
+    SLICE_X217Y595       LUT5 (Prop_E5LUT_SLICEM_I2_O)
+                                                      0.097     7.801 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13/O
+                         net (fo=1, routed)           0.257     8.058    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_13_n_0
+    SLICE_X217Y595       LUT4 (Prop_C5LUT_SLICEM_I0_O)
+                                                      0.057     8.115 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9/O
+                         net (fo=1, routed)           0.217     8.332    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_9_n_0
+    SLICE_X217Y594       LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.050     8.382 f  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6/O
+                         net (fo=1, routed)           0.157     8.539    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_6_n_0
+    SLICE_X216Y593       LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.118     8.657 r  dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2/O
+                         net (fo=7, routed)           0.180     8.837    dut/boundary/axil_register_wr_inst/tx_offset[63]_i_2_n_0
+    SLICE_X218Y593       LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.048     8.885 r  dut/boundary/axil_register_wr_inst/rx_offset[31]_i_1/O
+                         net (fo=32, routed)          0.676     9.560    dut/boundary_n_45
+    SLICE_X225Y599       FDRE                                         r  dut/rx_offset_reg[23]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock app rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.057    10.057    clk
+    BUFGCE_X3Y18         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.063    10.120 r  clock_buffer/O
+    X5Y7 (CLOCK_ROOT)    net (fo=11268, routed)       3.362    13.482    dut/bclk
+    SLR Crossing[0->1]   
+    SLICE_X225Y599       FDRE                                         r  dut/rx_offset_reg[23]/C
+                         clock pessimism              0.370    13.852    
+                         clock uncertainty           -0.152    13.701    
+    SLICE_X225Y599       FDRE (Setup_GFF2_SLICEM_C_CE)
+                                                     -0.090    13.611    dut/rx_offset_reg[23]
+  -------------------------------------------------------------------
+                         required time                         13.611    
+                         arrival time                          -9.560    
+  -------------------------------------------------------------------
+                         slack                                  4.050    
+
+
+
+

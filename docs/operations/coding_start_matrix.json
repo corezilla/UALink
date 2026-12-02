@@ -339,6 +339,19 @@
       "contract": "docs/interfaces/OPTICAL_DDR_RX_ENGINE.md",
       "evidence": "reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_ddr_rx_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C33",
+      "name": "Engineering optical TX RX DMA debug register bank",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "implementation": "STANDALONE_CSR_TX_RX_COMPOSITION_NOT_SYSTEM_BOUND",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "boundary": "actual_HIFM_CSR_DMA_writer_fence_APP_model_no_NoC_MAC_host_binding",
+      "contract": "docs/interfaces/OPTICAL_DMA_DEBUG_CONTROL.md",
+      "evidence": "reports/implementation/C33_OPTICAL_DMA_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_dma_2026-12-02/confirmation.json"
     }
   ]
 }

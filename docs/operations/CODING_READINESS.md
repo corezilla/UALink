@@ -78,3 +78,5 @@ C30按[实际光口平台合同](../interfaces/OPTICAL_PLATFORM_BINDING.md)开�
 C31按[DDR工程帧发送器合同](../interfaces/OPTICAL_DDR_TX_ENGINE.md)开放真实C25/HIFM读取到384b app口的单帧整理、源租用/held-offer保持及QUEUED结果。该模块尚未接入C30静态控制BD，不开放capture写者、host runner、正式Core或整机活动数据时序验收；局部RTL/物理结果见[C31报告](../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)。
 
 C32按[RX捕获合同](../interfaces/OPTICAL_DDR_RX_ENGINE.md)开放完整帧scratch/64B物理足迹、原HIFM写者和fence、响应ID路由及UNKNOWN引用保持。局部RTL/注册边界物理/映射原语功能通过不开放实际NoC/光口/host/完整Core及整机后仿；见[C32报告](../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)。
+
+C33按[调试银行合同](../interfaces/OPTICAL_DMA_DEBUG_CONTROL.md)开放C31/C32与原HIFM AXI-Lite register的同域组合，逐引擎冻结配置、保留UNKNOWN与饱和本地APP计数。实际NoC/光口/host尚未由本批绑定，不改变B01—B07。

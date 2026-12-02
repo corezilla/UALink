@@ -14,8 +14,8 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 |---|---|---|
 | 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：目标已固定Common2.0及配套DL/PL2.0；继续取得DL/PL2.0正文并形成逐字段条款表与独立向量，下载状态见规范清单；200G1.0仅历史比较；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
-| 光口 | 活动DDR帧引擎/捕获写者/host初始化、完整诊断、单板/双板闭环及正式Core承载 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；C30已实现实际MAC/GTM/C27控制组合、NoC管理窗口及真实板脚物理路由；参考时钟板上测量/实际模块与对端仍待验证，PRESENT/LOS按raw呈现，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
-| HIFM寄存器/DDR绑定 | 活动payload拆分/重组、capture写入及可见性、prefetch/target仲裁和完整job ABI；C28/C30已绑定诊断管理与静态DDR分区 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
+| 光口 | C31/C32帧引擎经C33调试银行后的实际NoC/光口绑定、host初始化、完整诊断、单板/双板闭环及正式Core承载 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；C30已实现实际MAC/GTM/C27控制组合、NoC管理窗口及真实板脚物理路由；参考时钟板上测量/实际模块与对端仍待验证，PRESENT/LOS按raw呈现，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
+| HIFM寄存器/DDR绑定 | C33组合后的实际顶层DDR访问与主机闭环、prefetch/target仲裁和完整job ABI；C28/C30已绑定诊断管理与静态DDR分区 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
 | 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
 | 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |
 | 全量验证与物理交付 | CLI→真实RTL→真实光口/DDR链路、生产参数映射/综合/STA/CDC/RDC/板卡/独立标准对端 | 同版本RTL/IP/XDC/工具/器件及交付证据；当前单元仿真不是这一层完成 |
@@ -71,3 +71,5 @@ C30完成[真实光口平台控制与静态整机物理](../../reports/implement
 C31新增[DDR工程帧发送器](../../reports/implementation/C31_OPTICAL_DDR_TX_2026-12-02.md)：真实HIFM读取、512b到384b固定整理、whole-range检查与held app/AR故障保持；独立叶子尚未接入C30控制BD，仍需RX捕获写者、主机初始化和整机活动数据闭环。
 
 C32实现[完整帧捕获/原HIFM写回与fence](../../reports/implementation/C32_OPTICAL_DDR_RX_2026-12-02.md)，RX scratch与padding、局部身份路由/结果保持和有限物理/实际映射原语功能通过。TX/RX仍为独立工程组件，下一批需管理控制/host初始化及实际顶层连通，未解除完整系统门禁。
+
+C33新增[TX/RX调试管理银行](../../reports/implementation/C33_OPTICAL_DMA_2026-12-02.md)，复用真实HIFM AXI-Lite/DMA/writer/fence并组合C31/C32。本批APP直接环回模型及独立物理不等于实际MAC/NoC/host访问；下一批需真实板级薄绑定和软件编排。

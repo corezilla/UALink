@@ -1,0 +1,32 @@
+{
+  "scope": "C30_native_MAC_GTM_C27_control_full_AM_60byte_only_not_C33_DDR_or_board",
+  "acceptance": "REAL_NATIVE_IP_FULL_AM_SIM_PASS",
+  "source_sha256": {
+    "rtl/platform/ualink_frame_cdc.sv": "6198d83080c0e5f4799484421d1d368e0580489094b8b64ecf12e78e083a60f2",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "rtl/platform/ualink_optical_session.sv": "b75c654c2bd26e14eda9be1d83e0b1a6153fad066415897ccf706492056889e5",
+    "rtl/platform/ualink_axil_fullword.sv": "7e9195388cc0d48a4e1987af088fa350d9cb72e79a3c9d499ca6481c297705f0",
+    "rtl/platform/ualink_optical_control.sv": "c99507f5eda95aee31dd91bc9b7b6c1a8760a2f1da6e4bb139a8e84971d69b6c",
+    "rtl/platform/ualink_optical_platform.sv": "d39c619d6897c831d7ae8dfe3f70e8ae734c5798afe09d3e24efbc48a0f15a8c",
+    "verification/tb/ualink_optical_platform_tb.sv": "5405ea0d53a9c679094bfbcbf0704ab1b01d50678841b920bb55f7e4ebc96163",
+    "scripts/prepare_optical_phy.py": "57f7008a1551ab1d883a685df2a3820b94a2b6031c39bc5edc135e2a1854c335",
+    "scripts/prepare_mrmac_phy.py": "b8766cef8e81d5b609004b4ad1fd3fc77364f87c85445fd2645276f231f14062"
+  },
+  "remote_source_sha256": {
+    "rtl/platform/ualink_frame_cdc.sv": "6198d83080c0e5f4799484421d1d368e0580489094b8b64ecf12e78e083a60f2",
+    "rtl/platform/ualink_mrmac_keep_codec.sv": "4d9ca0c4c6c5660725bd2a30542a200b5e174c810f1f5bbadd9d4ef4281d3ad3",
+    "rtl/platform/ualink_mrmac_debug_datapath.sv": "b7f15b993429e8f44280f44e18832f73dd7e960d6ea52e17ed34772352e48531",
+    "rtl/platform/ualink_optical_session.sv": "b75c654c2bd26e14eda9be1d83e0b1a6153fad066415897ccf706492056889e5",
+    "rtl/platform/ualink_axil_fullword.sv": "7e9195388cc0d48a4e1987af088fa350d9cb72e79a3c9d499ca6481c297705f0",
+    "rtl/platform/ualink_optical_control.sv": "c99507f5eda95aee31dd91bc9b7b6c1a8760a2f1da6e4bb139a8e84971d69b6c",
+    "rtl/platform/ualink_optical_platform.sv": "d39c619d6897c831d7ae8dfe3f70e8ae734c5798afe09d3e24efbc48a0f15a8c",
+    "verification/tb/ualink_optical_platform_tb.sv": "5405ea0d53a9c679094bfbcbf0704ab1b01d50678841b920bb55f7e4ebc96163",
+    "scripts/prepare_optical_phy.py": "57f7008a1551ab1d883a685df2a3820b94a2b6031c39bc5edc135e2a1854c335",
+    "scripts/prepare_mrmac_phy.py": "b8766cef8e81d5b609004b4ad1fd3fc77364f87c85445fd2645276f231f14062"
+  },
+  "finished_simulation_ns": 1531530,
+  "xsim_cpu_ms": 14778510,
+  "executed_tcl": "original_full_only_3_argument_revision_logged_verbatim_in_run_console_not_current_fast_full_selector",
+  "comment": "No SIM_SPEED_UP; executed Tcl clears inherited speedup defines. Source identity checked after completion; this is investigative evidence, not release-tag signoff."
+}
