@@ -1,0 +1,17 @@
+test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet (test_optical_host.OpticalHostTests.test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet) ... ok
+test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers (test_optical_host.OpticalHostTests.test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers) ... ok
+test_cli_cleanup_failure_after_success_retains_owner (test_optical_host.OpticalHostTests.test_cli_cleanup_failure_after_success_retains_owner) ... ok
+test_cli_keeps_primary_UNKNOWN_when_close_fails (test_optical_host.OpticalHostTests.test_cli_keeps_primary_UNKNOWN_when_close_fails) ... ok
+test_cli_parameter_error_before_open (test_optical_host.OpticalHostTests.test_cli_parameter_error_before_open) ... ok
+test_cli_read_only_and_actual_HIFM_file_DMA (test_optical_host.OpticalHostTests.test_cli_read_only_and_actual_HIFM_file_DMA) ... ok
+test_cold_read_only_local_status_never_touches_native_or_DMA (test_optical_host.OpticalHostTests.test_cold_read_only_local_status_never_touches_native_or_DMA) ... ok
+test_complete_parameters_fail_before_IO (test_optical_host.OpticalHostTests.test_complete_parameters_fail_before_IO) ... ok
+test_error_phases_preserve_RX_result_and_external_owner (test_optical_host.OpticalHostTests.test_error_phases_preserve_RX_result_and_external_owner) ... ok
+test_interrupt_after_GO_is_UNKNOWN_without_consumption (test_optical_host.OpticalHostTests.test_interrupt_after_GO_is_UNKNOWN_without_consumption) ... ok
+test_read_only_cli_with_real_HIFM_Mmio_helper_and_unchanged_file (test_optical_host.OpticalHostTests.test_read_only_cli_with_real_HIFM_Mmio_helper_and_unchanged_file) ... ok
+test_source_DMA_error_prevents_ARM_and_never_retries (test_optical_host.OpticalHostTests.test_source_DMA_error_prevents_ARM_and_never_retries) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.203s
+
+OK

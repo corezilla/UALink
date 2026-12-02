@@ -1,0 +1,240 @@
+test_high_capability_c (test_abi_generator.GeneratorTests.test_high_capability_c) ... ok
+test_high_capability_sv (test_abi_generator.GeneratorTests.test_high_capability_sv) ... ok
+test_invalid_source_rejected (test_abi_generator.GeneratorTests.test_invalid_source_rejected) ... ok
+test_old_value_set_and_unknown (test_add64_checker.Add64CheckerTests.test_old_value_set_and_unknown) ... ok
+test_request_collector (test_app_staging.AppStagingTests.test_request_collector) ... ok
+test_response_hold (test_app_staging.AppStagingTests.test_response_hold) ... ok
+test_actual_xpm_boundary_filters_and_independent_channels (test_axil_fullword.FullwordTests.test_actual_xpm_boundary_filters_and_independent_channels) ... skipped 'actual Vivado/XPM and frozen HIFM sources required'
+test_reject_zero_partial_alignment_and_hold_mutations (test_axil_fullword.FullwordTests.test_reject_zero_partial_alignment_and_hold_mutations) ... skipped 'actual Vivado/XPM and frozen HIFM sources required'
+test_all_offsets_lengths_and_granularities (test_byte_plan.ByteOracleTests.test_all_offsets_lengths_and_granularities) ... ok
+test_manual_five_word_and_zero_be (test_byte_plan.ByteOracleTests.test_manual_five_word_and_zero_be) ... ok
+test_native_read_rejects_partial_wrong_and_extra_words (test_byte_plan.ByteOracleTests.test_native_read_rejects_partial_wrong_and_extra_words) ... ok
+test_rejects_invalid_ranges_granularity_payload_and_enable (test_byte_plan.ByteOracleTests.test_rejects_invalid_ranges_granularity_payload_and_enable) ... ok
+test_invalid_rtl_parameters_fail (test_byte_plan.BytePlanRtlTests.test_invalid_rtl_parameters_fail) ... ok
+test_parameterized_native_plan (test_byte_plan.BytePlanRtlTests.test_parameterized_native_plan) ... ok
+test_actual_hifm_dma_and_one_owner_across_whole_operation (test_control_probe.ProbeTests.test_actual_hifm_dma_and_one_owner_across_whole_operation) ... ok
+test_busy_wrong_image_invalid_range_never_write_buffer (test_control_probe.ProbeTests.test_busy_wrong_image_invalid_range_never_write_buffer) ... ok
+test_cli_reads_with_actual_hifm_mmio_helper_and_no_file_writes (test_control_probe.ProbeTests.test_cli_reads_with_actual_hifm_mmio_helper_and_no_file_writes) ... ok
+test_cli_rejects_legacy_aperture_before_device_open (test_control_probe.ProbeTests.test_cli_rejects_legacy_aperture_before_device_open) ... range exceeds the assigned window
+ok
+test_dma_error_and_readback_mismatch_never_submit (test_control_probe.ProbeTests.test_dma_error_and_readback_mismatch_never_submit) ... ok
+test_status_geometry_and_mapping_rejected (test_control_probe.ProbeTests.test_status_geometry_and_mapping_rejected) ... ok
+test_timeout_bad_result_or_post_submit_error_retains_owner_no_retry (test_control_probe.ProbeTests.test_timeout_bad_result_or_post_submit_error_retains_owner_no_retry) ... ok
+test_real_xpm_frames_reset_congestion_and_clocks (test_frame_cdc_rtl.FrameCDCTests.test_real_xpm_frames_reset_congestion_and_clocks) ... skipped 'actual Vivado/XPM simulator unavailable'
+test_committed_version_and_modified_source_are_rejected (test_full_system_prepare.FreezeTests.test_committed_version_and_modified_source_are_rejected) ... ok
+test_dirty_worktrees_are_excluded_and_hashes_are_exact (test_full_system_prepare.FreezeTests.test_dirty_worktrees_are_excluded_and_hashes_are_exact) ... ok
+test_invalid_revision_creates_no_bundle (test_full_system_prepare.FreezeTests.test_invalid_revision_creates_no_bundle) ... fatal: Needed a single revision
+ok
+test_actual_hifm_dma_reserved_region_and_snapshot (test_hifm_binding.HifmServiceTests.test_actual_hifm_dma_reserved_region_and_snapshot) ... ok
+test_invalid_service_limits_and_short_write (test_hifm_binding.HifmServiceTests.test_invalid_service_limits_and_short_write) ... ok
+test_short_and_timed_out_service_is_not_retried (test_hifm_binding.HifmServiceTests.test_short_and_timed_out_service_is_not_retried) ... ok
+test_exception_after_start_is_uncertain_even_if_hardware_completes (test_hifm_binding.HifmWindowRTLTests.test_exception_after_start_is_uncertain_even_if_hardware_completes) ... ok
+test_preflight_rejects_before_shadow_or_command (test_hifm_binding.HifmWindowRTLTests.test_preflight_rejects_before_shadow_or_command) ... ok
+test_real_window_upper_half_multibeat_and_stale_done (test_hifm_binding.HifmWindowRTLTests.test_real_window_upper_half_multibeat_and_stale_done) ... ok
+test_rejection_and_short_count (test_hifm_binding.HifmWindowRTLTests.test_rejection_and_short_count) ... ok
+test_timeout_preserves_busy_and_refuses_retry (test_hifm_binding.HifmWindowRTLTests.test_timeout_preserves_busy_and_refuses_retry) ... ok
+test_two_callers_share_the_existing_guard (test_hifm_binding.HifmWindowRTLTests.test_two_callers_share_the_existing_guard) ... ok
+test_ualink_write_requires_verified_shell_identity (test_hifm_binding.HifmWindowRTLTests.test_ualink_write_requires_verified_shell_identity) ... ok
+test_digest_mismatch_and_mutation_after_verification (test_hifm_binding.SourcePinTests.test_digest_mismatch_and_mutation_after_verification) ... ok
+test_actual_hifm_csr_dma_and_ownership (test_hifm_control_rtl.ControlRTLTests.test_actual_hifm_csr_dma_and_ownership) ... skipped 'requires actual Vivado XPM simulator and frozen HIFM source'
+test_detect_address_owner_sum_and_early_result_mutations (test_hifm_control_rtl.ControlRTLTests.test_detect_address_owner_sum_and_early_result_mutations) ... skipped 'requires actual Vivado XPM simulator and frozen HIFM source'
+test_detect_withdrawal_of_stalled_axi_offer (test_hifm_prefetch.PrefetchTests.test_detect_withdrawal_of_stalled_axi_offer) ... ok
+test_real_dma_data_errors_and_buffer_ownership (test_hifm_prefetch.PrefetchTests.test_real_dma_data_errors_and_buffer_ownership) ... ok
+test_add64_fixed_address_and_no_wrap (test_job_validation.JobValidationTests.test_add64_fixed_address_and_no_wrap) ... ok
+test_context_types_limits_capabilities (test_job_validation.JobValidationTests.test_context_types_limits_capabilities) ... ok
+test_lengths_counts_concurrency_and_reserved_fields (test_job_validation.JobValidationTests.test_lengths_counts_concurrency_and_reserved_fields) ... ok
+test_literal_plan_and_input_snapshot (test_job_validation.JobValidationTests.test_literal_plan_and_input_snapshot) ... ok
+test_range_edges_and_staged_subregion (test_job_validation.JobValidationTests.test_range_edges_and_staged_subregion) ... ok
+test_rotating_address_alignment (test_job_validation.JobValidationTests.test_rotating_address_alignment) ... ok
+test_atomic_initial_is_explicit (test_job_validation.OfflineCliTests.test_atomic_initial_is_explicit) ... ok
+test_machine_output_is_offline_only (test_job_validation.OfflineCliTests.test_machine_output_is_offline_only) ... ok
+test_parameter_vs_unsupported_exit_codes (test_job_validation.OfflineCliTests.test_parameter_vs_unsupported_exit_codes) ... ok
+test_strict_json_and_unavailable_files (test_job_validation.OfflineCliTests.test_strict_json_and_unavailable_files) ... ok
+test_real_xpm_duplex_user_interface (test_mrmac_datapath_rtl.MrmacDatapathTests.test_real_xpm_duplex_user_interface) ... skipped 'actual Vivado/XPM simulator unavailable'
+test_explicit_native_ports_and_no_test_source_or_warning_downgrade (test_mrmac_phy_prepare.PhyPrepareTests.test_explicit_native_ports_and_no_test_source_or_warning_downgrade) ... ok
+test_native_testbench_ports_and_vendor_serial_bridge_only (test_mrmac_phy_prepare.PhyPrepareTests.test_native_testbench_ports_and_vendor_serial_bridge_only) ... ok
+test_original_preserved_existing_output_and_invalid_input_rejected (test_mrmac_phy_prepare.PhyPrepareTests.test_original_preserved_existing_output_and_invalid_input_rejected) ... ok
+test_shape_drift_or_duplicate_native_driver_is_rejected (test_mrmac_phy_prepare.PhyPrepareTests.test_shape_drift_or_duplicate_native_driver_is_rejected) ... ok
+test_native_success_requires_initialization_bytes_and_crc_evidence (test_native_mrmac_probe.NativeMrmacProbeTests.test_native_success_requires_initialization_bytes_and_crc_evidence) ... ok
+test_preparation_cli_records_original_and_modified_hash (test_native_mrmac_probe.NativeMrmacProbeTests.test_preparation_cli_records_original_and_modified_hash) ... ok
+test_prepare_requires_exact_generated_anchors (test_native_mrmac_probe.NativeMrmacProbeTests.test_prepare_requires_exact_generated_anchors) ... ok
+test_tcl_entry_is_complete (test_native_mrmac_probe.NativeMrmacProbeTests.test_tcl_entry_is_complete) ... ok
+test_actual_xpm_bank_and_session_admission (test_optical_control_rtl.OpticalControlTests.test_actual_xpm_bank_and_session_admission) ... skipped 'requires actual Vivado XPM simulator and frozen HIFM source'
+test_detect_early_reset_release_and_fake_ready (test_optical_control_rtl.OpticalControlTests.test_detect_early_reset_release_and_fake_ready) ... skipped 'requires actual Vivado XPM simulator and frozen HIFM source'
+test_detect_padding_early_visibility_ID_and_offer_lifetime_errors (test_optical_ddr_rx.OpticalDdrRxTests.test_detect_padding_early_visibility_ID_and_offer_lifetime_errors) ... ok
+test_real_writer_fence_capture_and_unknown_ownership (test_optical_ddr_rx.OpticalDdrRxTests.test_real_writer_fence_capture_and_unknown_ownership) ... ok
+test_detect_corrupt_packing_early_tail_and_fault_withdrawal (test_optical_ddr_tx.OpticalDdrTxTests.test_detect_corrupt_packing_early_tail_and_fault_withdrawal) ... ok
+test_real_dma_framing_and_unknown_ownership (test_optical_ddr_tx.OpticalDdrTxTests.test_real_dma_framing_and_unknown_ownership) ... ok
+test_management_and_bidirectional_buffers (test_optical_dma.OpticalDmaTests.test_management_and_bidirectional_buffers) ... ok
+test_reject_lifecycle_and_CSR_mutants (test_optical_dma.OpticalDmaTests.test_reject_lifecycle_and_CSR_mutants) ... ok
+test_actual_first_candidate_missing_DDR_mapping_is_rejected (test_optical_dma_binding.OpticalDmaBindingTests.test_actual_first_candidate_missing_DDR_mapping_is_rejected) ... ok
+test_actual_saved_BD_targets_and_connections (test_optical_dma_binding.OpticalDmaBindingTests.test_actual_saved_BD_targets_and_connections) ... ok
+test_detect_mapping_wiring_mode_and_identity_mutants (test_optical_dma_binding.OpticalDmaBindingTests.test_detect_mapping_wiring_mode_and_identity_mutants) ... ok
+test_full_physical_address_guards_reject_high_aliases (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_full_physical_address_guards_reject_high_aliases) ... ok
+test_negative_changes_only_RX_golden_reference (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_negative_changes_only_RX_golden_reference) ... ok
+test_only_original_sixteen_vendor_serial_forces (test_optical_dma_native.OpticalDmaNativeBoundaryTests.test_only_original_sixteen_vendor_serial_forces) ... ok
+test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet (test_optical_host.OpticalHostTests.test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet) ... ok
+test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers (test_optical_host.OpticalHostTests.test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers) ... ok
+test_cli_cleanup_failure_after_success_retains_owner (test_optical_host.OpticalHostTests.test_cli_cleanup_failure_after_success_retains_owner) ... ok
+test_cli_keeps_primary_UNKNOWN_when_close_fails (test_optical_host.OpticalHostTests.test_cli_keeps_primary_UNKNOWN_when_close_fails) ... ok
+test_cli_parameter_error_before_open (test_optical_host.OpticalHostTests.test_cli_parameter_error_before_open) ... ok
+test_cli_read_only_and_actual_HIFM_file_DMA (test_optical_host.OpticalHostTests.test_cli_read_only_and_actual_HIFM_file_DMA) ... ok
+test_cold_read_only_local_status_never_touches_native_or_DMA (test_optical_host.OpticalHostTests.test_cold_read_only_local_status_never_touches_native_or_DMA) ... ok
+test_complete_parameters_fail_before_IO (test_optical_host.OpticalHostTests.test_complete_parameters_fail_before_IO) ... ok
+test_error_phases_preserve_RX_result_and_external_owner (test_optical_host.OpticalHostTests.test_error_phases_preserve_RX_result_and_external_owner) ... ok
+test_interrupt_after_GO_is_UNKNOWN_without_consumption (test_optical_host.OpticalHostTests.test_interrupt_after_GO_is_UNKNOWN_without_consumption) ... ok
+test_source_DMA_error_prevents_ARM_and_never_retries (test_optical_host.OpticalHostTests.test_source_DMA_error_prevents_ARM_and_never_retries) ... ok
+test_configuration_readback_guard (test_optical_ip_probe.OpticalProbeTests.test_configuration_readback_guard) ... ok
+test_loopback_oracle_requires_complete_success (test_optical_ip_probe.OpticalProbeTests.test_loopback_oracle_requires_complete_success) ... ok
+test_scripts_are_complete_tcl (test_optical_ip_probe.OpticalProbeTests.test_scripts_are_complete_tcl) ... ok
+test_detect_wrong_reset_polarity_with_stopped_native_clock (test_optical_session_rtl.OpticalSessionTests.test_detect_wrong_reset_polarity_with_stopped_native_clock) ... skipped 'requires actual Vivado XPM simulator and HIFM FIFO source'
+test_real_xpm_buffers_and_stopped_clock_faults (test_optical_session_rtl.OpticalSessionTests.test_real_xpm_buffers_and_stopped_clock_faults) ... skipped 'requires actual Vivado XPM simulator and HIFM FIFO source'
+test_100g_two_microsecond_scenario (test_p1_budget.BudgetTests.test_100g_two_microsecond_scenario) ... ok
+test_invalid_inputs_rejected (test_p1_budget.BudgetTests.test_invalid_inputs_rejected) ... ok
+test_latency_and_rate_increase_storage_demand (test_p1_budget.BudgetTests.test_latency_and_rate_increase_storage_demand) ... ok
+test_completion_backpressure_holds_tag_and_response_storage (test_p1_model.P1ModelTests.test_completion_backpressure_holds_tag_and_response_storage) ... ok
+test_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic (test_p1_model.P1ModelTests.test_corruption_drop_duplicate_and_lost_ack_do_not_repeat_atomic) ... ok
+test_credit_units_64_byte_boundaries (test_p1_model.P1ModelTests.test_credit_units_64_byte_boundaries) ... ok
+test_double_credit_return_is_detected (test_p1_model.P1ModelTests.test_double_credit_return_is_detected) ... ok
+test_errors_do_not_modify_memory_or_leak_credit (test_p1_model.P1ModelTests.test_errors_do_not_modify_memory_or_leak_credit) ... ok
+test_gap_preserves_same_address_order (test_p1_model.P1ModelTests.test_gap_preserves_same_address_order) ... ok
+test_hand_written_vectors (test_p1_model.P1ModelTests.test_hand_written_vectors) ... ok
+test_invalid_config_and_mutable_payload_rejected (test_p1_model.P1ModelTests.test_invalid_config_and_mutable_payload_rejected) ... ok
+test_outstanding_and_replay_window_are_independent_limits (test_p1_model.P1ModelTests.test_outstanding_and_replay_window_are_independent_limits) ... ok
+test_randomized_transactions_with_independent_byte_scoreboard (test_p1_model.P1ModelTests.test_randomized_transactions_with_independent_byte_scoreboard) ... ok
+test_request_and_data_admission_is_atomic (test_p1_model.P1ModelTests.test_request_and_data_admission_is_atomic) ... ok
+test_reset_after_commit_does_not_claim_rollback (test_p1_model.P1ModelTests.test_reset_after_commit_does_not_claim_rollback) ... ok
+test_reset_before_remote_commit (test_p1_model.P1ModelTests.test_reset_before_remote_commit) ... ok
+test_response_budget_rollback (test_p1_model.P1ModelTests.test_response_budget_rollback) ... ok
+test_response_replay_delivers_one_completion (test_p1_model.P1ModelTests.test_response_replay_delivers_one_completion) ... ok
+test_retry_exhaustion_requires_explicit_reset (test_p1_model.P1ModelTests.test_retry_exhaustion_requires_explicit_reset) ... ok
+test_tag_reuse_after_completion_while_old_link_ack_is_pending (test_p1_model.P1ModelTests.test_tag_reuse_after_completion_while_old_link_ack_is_pending) ... ok
+test_two_directions_progress_with_independent_stalls (test_p1_model.P1ModelTests.test_two_directions_progress_with_independent_stalls) ... ok
+test_all_patterns_offsets_tails_and_carries (test_pattern_source.PatternSourceTests.test_all_patterns_offsets_tails_and_carries) ... ok
+test_unsigned_division_and_prepare (test_prepare_watchdog.PrepareWatchdogTests.test_unsigned_division_and_prepare) ... ok
+test_watchdog_boundaries (test_prepare_watchdog.PrepareWatchdogTests.test_watchdog_boundaries) ... ok
+test_read_checker (test_read_checker.ReadCheckerTests.test_read_checker) ... ok
+test_generated_sv_package (test_resource_ledger.LedgerRtlTests.test_generated_sv_package) ... ok
+test_parameterized_event_conservation (test_resource_ledger.LedgerRtlTests.test_parameterized_event_conservation) ... ok
+test_atomic_collection_does_not_prove_final_value (test_result_validation.ResultValidationTests.test_atomic_collection_does_not_prove_final_value) ... ok
+test_cli_consistent_fail_is_file_check_success (test_result_validation.ResultValidationTests.test_cli_consistent_fail_is_file_check_success) ... ok
+test_counts_and_false_pass (test_result_validation.ResultValidationTests.test_counts_and_false_pass) ... ok
+test_error_window_must_have_been_issued (test_result_validation.ResultValidationTests.test_error_window_must_have_been_issued) ... ok
+test_invalid_timing_and_zero_request (test_result_validation.ResultValidationTests.test_invalid_timing_and_zero_request) ... ok
+test_literal_pass_stays_limited_to_read_returns (test_result_validation.ResultValidationTests.test_literal_pass_stays_limited_to_read_returns) ... ok
+test_literal_short_error_window_and_padding (test_result_validation.ResultValidationTests.test_literal_short_error_window_and_padding) ... ok
+test_unknown_and_aborted_do_not_become_pass (test_result_validation.ResultValidationTests.test_unknown_and_aborted_do_not_become_pass) ... ok
+test_write_and_verify_off_cannot_claim_byte_comparison (test_result_validation.ResultValidationTests.test_write_and_verify_off_cannot_claim_byte_comparison) ... ok
+test_byte_buffers_and_exact_lengths (test_shell_abi.AbiTests.test_byte_buffers_and_exact_lengths) ... ok
+test_c_header_compiles (test_shell_abi.AbiTests.test_c_header_compiles) ... ok
+test_complete_fresh_descriptor_required (test_shell_abi.AbiTests.test_complete_fresh_descriptor_required) ... ok
+test_exact_identity (test_shell_abi.AbiTests.test_exact_identity) ... ok
+test_generated_products_match_source (test_shell_abi.AbiTests.test_generated_products_match_source) ... ok
+test_headers_flags_enums_and_reserved (test_shell_abi.AbiTests.test_headers_flags_enums_and_reserved) ... ok
+test_literal_descriptor_decode (test_shell_abi.AbiTests.test_literal_descriptor_decode) ... ok
+test_literal_descriptor_encode (test_shell_abi.AbiTests.test_literal_descriptor_encode) ... ok
+test_literal_result_decode (test_shell_abi.AbiTests.test_literal_result_decode) ... ok
+test_literal_result_encode (test_shell_abi.AbiTests.test_literal_result_encode) ... ok
+test_hand_specified_patterns (test_shell_arithmetic.ArithmeticTests.test_hand_specified_patterns) ... ok
+test_invalid_addresses_counts_and_indices (test_shell_arithmetic.ArithmeticTests.test_invalid_addresses_counts_and_indices) ... ok
+test_invalid_pattern_envelopes (test_shell_arithmetic.ArithmeticTests.test_invalid_pattern_envelopes) ... ok
+test_patterns_across_beat_and_byte_carry (test_shell_arithmetic.ArithmeticTests.test_patterns_across_beat_and_byte_carry) ... ok
+test_range_subtraction_and_limits (test_shell_arithmetic.ArithmeticTests.test_range_subtraction_and_limits) ... ok
+test_rotating_address_discards_partial_last_slot (test_shell_arithmetic.ArithmeticTests.test_rotating_address_discards_partial_last_slot) ... ok
+test_round_up_and_timer_wrap (test_shell_arithmetic.ArithmeticTests.test_round_up_and_timer_wrap) ... ok
+test_lifecycle_and_quarantine (test_tag_table.TagTableTests.test_lifecycle_and_quarantine) ... ok
+test_both_roles_independent_and_completer_wait (test_upli_connect.ConnectTests.test_both_roles_independent_and_completer_wait) ... ok
+test_detect_mutations (test_upli_connect.ConnectTests.test_detect_mutations) ... ok
+test_first_peer_credit_immediately_after_ack_is_not_lost (test_upli_connect.ConnectTests.test_first_peer_credit_immediately_after_ack_is_not_lost) ... ok
+test_two_real_roles_connect_without_deadlock (test_upli_connect.ConnectTests.test_two_real_roles_connect_without_deadlock) ... ok
+test_hand_calculated_initialization_and_faults (test_upli_tx_credit.CreditOracleTests.test_hand_calculated_initialization_and_faults) ... ok
+test_fault_injection_mutations_are_detected (test_upli_tx_credit.CreditRTLTests.test_fault_injection_mutations_are_detected) ... ok
+test_invalid_parameters_fail (test_upli_tx_credit.CreditRTLTests.test_invalid_parameters_fail) ... ok
+test_real_rtl_eight_envelopes_and_parallel_ports (test_upli_tx_credit.CreditRTLTests.test_real_rtl_eight_envelopes_and_parallel_ports) ... ok
+test_actual_connection_credit_buffer_and_burst (test_upli_write_tx.WriteTxTests.test_actual_connection_credit_buffer_and_burst) ... ok
+test_detect_control_and_buffer_mutations (test_upli_write_tx.WriteTxTests.test_detect_control_and_buffer_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 153 tests in 47.977s
+
+OK (skipped=10)
+MUTATION DETECTED stalled_AXI_offer_withdrawal
+PASS HIFM_PREFETCH completed=842 AXI_integrity_faults=3 lease_faults=5
+/Users/ben/work/UALink/verification/tb/ualink_hifm_prefetch_tb.sv:128: $finish called at 430286000 (1ps)
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX capture DDR byte/padding mismatch
+MUTATION DETECTED OPTICAL_DDR_RX premature or invalid VISIBLE result
+MUTATION DETECTED OPTICAL_DDR_RX wrong BID retired writer
+MUTATION DETECTED OPTICAL_DDR_RX wrong RID retired fence
+MUTATION DETECTED OPTICAL_DDR_RX late channel error rewrote VISIBLE
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held AW
+MUTATION DETECTED OPTICAL_DDR_RX fault withdrew held fence AR
+MUTATION DETECTED OPTICAL_DDR_RX result timeout
+MUTATION DETECTED OPTICAL_DDR_RX fault canceled promised RAM callback
+MUTATION DETECTED OPTICAL_DDR_RX orphan B accepted new capture request
+MUTATION DETECTED OPTICAL_DDR_RX frozen captured frame incorrectly depends on PHY
+PASS OPTICAL_DDR_RX real_HIFM_writer_fence frames=87 lengths14 offsets6 padding_sentinels IDs held_AW_W_AR visibility quarantine
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_rx_tb.sv:209: $finish called at 170476000 (1ps)
+MUTATION DETECTED OPTICAL_DDR_TX DDR byte mismatch
+MUTATION DETECTED OPTICAL_DDR_TX frame keep mismatch
+MUTATION DETECTED OPTICAL_DDR_TX QUEUED result incorrect
+MUTATION DETECTED OPTICAL_DDR_TX fault withdrew/changed held app offer
+MUTATION DETECTED OPTICAL_DDR_TX whole frame range not rejected before DDR
+MUTATION DETECTED OPTICAL_DDR_TX consume recovered quarantine
+MUTATION DETECTED OPTICAL_DDR_TX late source fault rewrote held QUEUED result
+MUTATION DETECTED OPTICAL_DDR_TX late source fault rewrote held QUEUED result
+DIAGNOSTIC_INJECTION C25_fault_after_QUEUED_and_IDLE_not_late_AXI_reproduction
+PASS OPTICAL_DDR_TX real_HIFM_DMA frames=199 lengths14 offsets14 held_app_AR late_error whole_range tail_handshake
+/Users/ben/work/UALink/verification/tb/ualink_optical_ddr_tx_tb.sv:139: $finish called at 166216000 (1ps)
+PASS OPTICAL_DMA actual_HIFM_register_DMA_writer_fence warmup_60_full_1514_unknown
+/Users/ben/work/UALink/verification/tb/ualink_optical_dma_tb.sv:262: $finish called at 25666000 (1ps)
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA posted rejection not observable
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA CSR B response
+MUTATION DETECTED OPTICAL_DMA CSR read
+MUTATION DETECTED OPTICAL_DMA RX independent byte/padding mismatch
+PASS REJECT_ACTUAL_FIRST_DMA_BD_MISSING_DDR_MAPPING
+PASS ACTUAL_SAVED_DMA_BD_AUDIT
+MUTATION DETECTED SAVED_DMA_BD mapping
+MUTATION DETECTED SAVED_DMA_BD ddr
+MUTATION DETECTED SAVED_DMA_BD app
+MUTATION DETECTED SAVED_DMA_BD mode
+MUTATION DETECTED SAVED_DMA_BD qualification
+MUTATION DETECTED SAVED_DMA_BD quiescent
+MUTATION DETECTED SAVED_DMA_BD identity
+MUTATION DETECTED SAVED_DMA_BD clock
+PASS VERIFICATION_MODEL_FULL_64BIT_ADDRESS_GUARDS
+/var/folders/tv/cdz04ykd6fl46_17l6d8lf6w0000gn/T/tmpnk81m7yv/guards.sv:22: $finish called at 6 (1s)
+MUTATION DETECTED early_reset_release
+MUTATION DETECTED originator_waits
+MUTATION DETECTED all_four_for_credit
+MUTATION DETECTED withdraw_request
+MUTATION DETECTED num_plus_one : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:48: pool mismatch cycle=4 port=0
+MUTATION DETECTED early_init_done : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=6 port=0
+MUTATION DETECTED new_return_bypass : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:43: old-credit admission cycle=13 port=0
+MUTATION DETECTED capacity_not_checked : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_tx_credit_tb.sv:47: init/fault mismatch cycle=13 port=0
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=7 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=32
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+PASS UPLI_WRITE_TX completed=271 MAX=255 REQUEST_W=128
+/Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:229: $finish called at 99527000 (1ps)
+MUTATION DETECTED skip_credit_initialization : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED multi_beat_atomic : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:214: illegal multi-beat Atomic accepted
+MUTATION DETECTED late_reservation_withdrawal : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:191: request still valid after response reservation revoked before first transfer
+MUTATION DETECTED ignore_response_reservation : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=1 seen=0 wanted=1
+MUTATION DETECTED drop_credit_after_local_fault : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:88: VC credit conservation bank=0
+MUTATION DETECTED partial_data_credit : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:125: unexpected progress while blocked
+MUTATION DETECTED missing_first_request : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:65: emission without full buffer/request
+MUTATION DETECTED enable_stalls_burst : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:135: drain failure fault=0 seen=1 wanted=2
+MUTATION DETECTED release_before_handoff : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:138: sent buffer reused before handoff
+MUTATION DETECTED stale_prefetch : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=1 job=17
+MUTATION DETECTED ignore_control_parity : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:202: BE corruption not quarantined before issue
+MUTATION DETECTED hide_data_poison : FATAL: /Users/ben/work/UALink/verification/tb/ualink_upli_write_tx_tb.sv:70: payload/BE/poison mismatch beat=0 job=506

@@ -1,0 +1,62 @@
+test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet (test_optical_host.OpticalHostTests.test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet) ... ok
+test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers (test_optical_host.OpticalHostTests.test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers) ... ok
+test_cold_read_only_local_status_never_touches_native_or_DMA (test_optical_host.OpticalHostTests.test_cold_read_only_local_status_never_touches_native_or_DMA) ... ok
+test_complete_parameters_fail_before_IO (test_optical_host.OpticalHostTests.test_complete_parameters_fail_before_IO) ... ok
+test_error_phases_preserve_RX_result_and_external_owner (test_optical_host.OpticalHostTests.test_error_phases_preserve_RX_result_and_external_owner) ... ok
+test_interrupt_after_GO_is_UNKNOWN_without_consumption (test_optical_host.OpticalHostTests.test_interrupt_after_GO_is_UNKNOWN_without_consumption) ... Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/main.py", line 104, in __init__
+    self.runTests()
+    ~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/main.py", line 270, in runTests
+    self.result = testRunner.run(self.test)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/runner.py", line 257, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 725, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 669, in run
+    self._callTestMethod(testMethod)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 615, in _callTestMethod
+    result = method()
+  File "/Users/ben/work/UALink/verification/tests/test_optical_host.py", line 158, in test_interrupt_after_GO_is_UNKNOWN_without_consumption
+    with self.assertRaises(BindingUncertain):self.owner.run(ethernet_test_frame(60))
+                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ben/work/UALink/sw/lib/ualtest/optical.py", line 218, in run
+    self._config(False,0,60,warm_tag);self._go(False,tx_go);tx_go+=1
+                                      ~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/ben/work/UALink/sw/lib/ualtest/optical.py", line 156, in _go
+    self._write(UDMA+command,1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ben/work/UALink/sw/lib/ualtest/optical.py", line 109, in _write
+    self.mmio.write32(address,value)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ben/work/UALink/verification/tests/test_optical_host.py", line 98, in write32
+    if self.mode=='post_go_interrupt':raise KeyboardInterrupt('GO side effect happened')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: GO side effect happened

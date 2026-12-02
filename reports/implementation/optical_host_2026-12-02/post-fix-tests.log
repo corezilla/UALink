@@ -1,0 +1,12 @@
+test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet (test_optical_host.OpticalHostTests.test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet) ... ok
+test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers (test_optical_host.OpticalHostTests.test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers) ... ok
+test_cold_read_only_local_status_never_touches_native_or_DMA (test_optical_host.OpticalHostTests.test_cold_read_only_local_status_never_touches_native_or_DMA) ... ok
+test_complete_parameters_fail_before_IO (test_optical_host.OpticalHostTests.test_complete_parameters_fail_before_IO) ... ok
+test_error_phases_preserve_RX_result_and_external_owner (test_optical_host.OpticalHostTests.test_error_phases_preserve_RX_result_and_external_owner) ... ok
+test_interrupt_after_GO_is_UNKNOWN_without_consumption (test_optical_host.OpticalHostTests.test_interrupt_after_GO_is_UNKNOWN_without_consumption) ... ok
+test_source_DMA_error_prevents_ARM_and_never_retries (test_optical_host.OpticalHostTests.test_source_DMA_error_prevents_ARM_and_never_retries) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.850s
+
+OK

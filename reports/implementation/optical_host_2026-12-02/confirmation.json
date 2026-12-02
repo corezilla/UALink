@@ -1,0 +1,23 @@
+{
+  "input_commit": "c9668e40d011fb44265c11c0356f961767f80bd6",
+  "scope": "software_CSR_fixture_actual_HIFM_file_DMA_not_device_NoC_STA_SDF_or_standard_Core",
+  "runtime_acceptance": "HOST_UNIT_PASS",
+  "physical_acceptance": "NOT_RUN",
+  "device_access": false,
+  "HIFM_tools_sha256": "2f8bf2dcaf6643f00aa85e909b40eb9e857529af39cb9de9b2d75911258d51c4",
+  "source_sha256": {
+    "sw/lib/ualtest/optical.py": "bd4826d24c9e97822f13c896dd3c7917f3374ee67b6231aba9ffb34132eb2611",
+    "sw/lib/ualtest/__main__.py": "2306b43fcffbcf435f72f355b658808e8109a6ab0cd22a962a69dc93cba00b93",
+    "verification/tests/test_optical_host.py": "9e2cdbaaddf11e7982c01430bfae1719819f2f313ceb2ef5b69764ea065ddf0f"
+  },
+  "artifact_sha256": {
+    "reports/implementation/optical_host_2026-12-02/regression.log": "8c9659d056fb59b8e502a8030ff4921d6942480b43ccd0fe47280c6cdfed08ae",
+    "reports/implementation/optical_host_2026-12-02/post-fix-tests.log": "bd2182ecb34c8ffdf790882460a6a62578539ae112706eb572732ae71a2b908a",
+    "reports/implementation/optical_host_2026-12-02/first-tests.log": "58ddf6952c82fe73e71b7053674a415653fb6a1b51dc86f36e609af5bf147f8d",
+    "reports/implementation/optical_host_2026-12-02/historical-c28-cli.py": "c170568517beecaae142c6727345874c3a7eef3043106e53586b3678aff0b9f9",
+    "reports/implementation/optical_host_2026-12-02/tests.log": "3ebb353d56b8b032ddcbe06257140d56e71c422ec5dc1960f06f39b4a5580bec",
+    "reports/implementation/optical_host_2026-12-02/failures/HC07-keyboard-interrupt.log": "58ddf6952c82fe73e71b7053674a415653fb6a1b51dc86f36e609af5bf147f8d",
+    "reports/implementation/optical_host_2026-12-02/failures/fixture-global-lock.log": "5d7320baf7745d51be84bbb4d1ef6b112750b02e34844d59403b1f8fb0166d77"
+  },
+  "test_log": "reports/implementation/optical_host_2026-12-02/tests.log"
+}

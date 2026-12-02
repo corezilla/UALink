@@ -23,3 +23,5 @@ PYTHONPATH=sw/lib python3 -c 'from ualtest import decode_descriptor'
 `ualtest/hifm_binding.py`为既有HIFM服务之上的GroupWindow/DdrRegion适配，入口和约束见[薄绑定合同](../../docs/interfaces/HIFM_DEBUG_THIN_BINDING.md)。需要实际构建资源与既有独占上下文；不产生新的设备访问实现或真板通过结论。
 
 C28在同一`hifm_binding.py`增加`control_status`和`ControlProbe`，直接访问当前诊断银行，复用HIFM Mmio/DMA及调用方owner。旧GroupWindow只适用于其冻结的旧portal协议，不能用于HIFM 0.1.4板级scanner访问新诊断银行。诊断与shell job ABI分开识别，详见[实际管理/DDR绑定](../../docs/interfaces/HIFM_CONTROL_BINDING.md)。`control-status`是显式设备只读CLI；bulk写入/probe API必须在上层持有真实owner时调用，异常后不自动重试/解占用。文件fixture上的实际HIFM服务测试不代表真板成功。
+
+C36 `optical.py`/`optical-status`/`optical-loopback`复用真实HIFM低层服务，提供C34新增银行的只读状态及限定工程自环编排；见[合同](../../docs/interfaces/OPTICAL_HOST_CONTROL.md)。仅进程锁不能提供真实全局owner，UNKNOWN不解除外部owner。

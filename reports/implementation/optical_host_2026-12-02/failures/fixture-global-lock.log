@@ -1,0 +1,58 @@
+test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet (test_optical_host.OpticalHostTests.test_actual_HIFM_DMA_fresh_warmup_and_second_epoch_packet) ... ok
+test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers (test_optical_host.OpticalHostTests.test_busy_wrong_identity_and_ambiguous_counters_do_not_touch_buffers) ... ok
+test_cli_cleanup_failure_after_success_retains_owner (test_optical_host.OpticalHostTests.test_cli_cleanup_failure_after_success_retains_owner) ... ERROR
+test_cli_keeps_primary_UNKNOWN_when_close_fails (test_optical_host.OpticalHostTests.test_cli_keeps_primary_UNKNOWN_when_close_fails) ... ERROR
+test_cli_parameter_error_before_open (test_optical_host.OpticalHostTests.test_cli_parameter_error_before_open) ... ok
+test_cli_read_only_and_actual_HIFM_file_DMA (test_optical_host.OpticalHostTests.test_cli_read_only_and_actual_HIFM_file_DMA) ... FAIL
+test_cold_read_only_local_status_never_touches_native_or_DMA (test_optical_host.OpticalHostTests.test_cold_read_only_local_status_never_touches_native_or_DMA) ... ok
+test_complete_parameters_fail_before_IO (test_optical_host.OpticalHostTests.test_complete_parameters_fail_before_IO) ... ok
+test_error_phases_preserve_RX_result_and_external_owner (test_optical_host.OpticalHostTests.test_error_phases_preserve_RX_result_and_external_owner) ... ok
+test_interrupt_after_GO_is_UNKNOWN_without_consumption (test_optical_host.OpticalHostTests.test_interrupt_after_GO_is_UNKNOWN_without_consumption) ... ok
+test_source_DMA_error_prevents_ARM_and_never_retries (test_optical_host.OpticalHostTests.test_source_DMA_error_prevents_ARM_and_never_retries) ... ok
+
+======================================================================
+ERROR: test_cli_cleanup_failure_after_success_retains_owner (test_optical_host.OpticalHostTests.test_cli_cleanup_failure_after_success_retains_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_host.py", line 192, in test_cli_cleanup_failure_after_success_retains_owner
+    self.assertEqual((rc,out,opened),(4,'',1));self.assertIn('cleanup',json.loads(err)['error'])
+                                                                       ~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 149)
+
+======================================================================
+ERROR: test_cli_keeps_primary_UNKNOWN_when_close_fails (test_optical_host.OpticalHostTests.test_cli_keeps_primary_UNKNOWN_when_close_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_host.py", line 186, in test_cli_keeps_primary_UNKNOWN_when_close_fails
+    result=json.loads(err)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 149)
+
+======================================================================
+FAIL: test_cli_read_only_and_actual_HIFM_file_DMA (test_optical_host.OpticalHostTests.test_cli_read_only_and_actual_HIFM_file_DMA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ben/work/UALink/verification/tests/test_optical_host.py", line 182, in test_cli_read_only_and_actual_HIFM_file_DMA
+    self.assertEqual((rc,err,opened),(0,'',1));self.assertEqual(json.loads(out)['physical_capture_bytes'],1536)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (4, '{"status": "UNKNOWN", "error": "HIFM [897 chars]', 1) != (0, '', 1)
+
+First differing element 0:
+4
+0
+
+Diff is 1070 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.934s
+
+FAILED (failures=1, errors=2)

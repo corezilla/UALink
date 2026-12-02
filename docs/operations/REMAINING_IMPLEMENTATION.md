@@ -77,3 +77,5 @@ C33新增[TX/RX调试管理银行](../../reports/implementation/C33_OPTICAL_DMA_
 C34完成[实际NoC/光口活动数据接线与生成](../../reports/implementation/C34_OPTICAL_DMA_BINDING_2026-12-02.md)：三源真实DDR映射、七个两PF slave目标、XPM reset及APP连通已由实际工具回读；修正了NoC带宽参数序列化导致的静默缺图路径。尚无原生MAC+DDR整体数据/host/新整机STA/CDC/RDC/SDF/板级结论，后续补软件与原生数据联仿，再完整构建。
 
 C35完成[真实MAC/GTM + HIFM DDR客户端组合快仿](../../reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md)：实际4个原生好帧、1634B独立校验与padding、RX写/fence阻塞及真实MAC reset UNKNOWN保持；DDR为明确模型。主机编排、实际NoC/设备、新整机物理/SDF和完整2.0 Core仍未完成。
+
+C36完成[主机状态/工程自环控制](../../reports/implementation/C36_OPTICAL_HOST_2026-12-02.md)：真实HIFM服务复用、按实际银行初始化/GO/结果/padding与原生计数校核、异常保留owner。软件fixture与文件服务已验证，真实设备/全局owner同步仍由实际平台提供，完整双端runner/正式Core尚未完成。下一步新整机活动DDR物理构建。

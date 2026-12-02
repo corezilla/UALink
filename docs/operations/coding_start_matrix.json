@@ -378,6 +378,18 @@
       "contract": "docs/interfaces/OPTICAL_DMA_NATIVE_COSIM.md",
       "evidence": "reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md",
       "runtime_evidence": "reports/implementation/optical_dma_native_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C36",
+      "name": "HIFM engineering optical host control",
+      "coding": "STARTABLE",
+      "scope": "engineering_leaf_only",
+      "boundary": "HIFM_services_with_software_CSR_fixture_file_DMA_not_device_or_Core",
+      "runtime_acceptance": "HOST_UNIT_PASS",
+      "physical_acceptance": "NOT_RUN",
+      "contract": "docs/interfaces/OPTICAL_HOST_CONTROL.md",
+      "evidence": "reports/implementation/C36_OPTICAL_HOST_2026-12-02.md",
+      "runtime_evidence": "reports/implementation/optical_host_2026-12-02/confirmation.json"
     }
   ]
 }

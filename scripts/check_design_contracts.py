@@ -52,7 +52,7 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33', 'C34', 'C35'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25', 'C26', 'C27', 'C28', 'C29', 'C30', 'C31', 'C32', 'C33', 'C34', 'C35', 'C36'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
@@ -184,6 +184,19 @@ def check():
                         assert 'GTM=X0Y9 REFCLK=X0Y18 MRMAC=X0Y3' in result
                         timing = (ROOT / confirmation['physical_timing']).read_text()
                         assert 'All user specified timing constraints are met.' in timing
+            elif u['id'] == 'C36':
+                assert u['boundary'] == 'HIFM_services_with_software_CSR_fixture_file_DMA_not_device_or_Core'
+                assert u['physical_acceptance'] == 'NOT_RUN'
+                confirmation = read(u['runtime_evidence'])
+                assert confirmation['runtime_acceptance'] == 'HOST_UNIT_PASS'
+                assert confirmation['device_access'] is False
+                assert set(confirmation['source_sha256']) == {'sw/lib/ualtest/optical.py', 'sw/lib/ualtest/__main__.py', 'verification/tests/test_optical_host.py'}
+                for group in ('source_sha256', 'artifact_sha256'):
+                    for path, sha in confirmation[group].items():
+                        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                tests = (ROOT / confirmation['test_log']).read_text()
+                assert 'Ran 12 tests' in tests and '\nOK\n' in tests
+                assert confirmation['HIFM_tools_sha256'] == '2f8bf2dcaf6643f00aa85e909b40eb9e857529af39cb9de9b2d75911258d51c4'
             elif u['id'] == 'C35':
                 assert u['boundary'] == 'actual_MAC_GTM_DDR_clients_with_memory_model_no_NoC_host_STA_board_or_Core'
                 assert u['physical_acceptance'] == 'NOT_RUN'
@@ -375,7 +388,9 @@ def check():
                 assert confirmation['runtime_acceptance'] == 'REAL_XPM_SIM_PASS'
                 assert confirmation['physical_acceptance'] == u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD'
                 for path, sha in confirmation['source_sha256'].items():
-                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                    # Only the old CLI is superseded by C36; keep its receipt immutable.
+                    source = 'reports/implementation/optical_host_2026-12-02/historical-c28-cli.py' if path == 'sw/lib/ualtest/__main__.py' else path
+                    assert hashlib.sha256((ROOT / source).read_bytes()).hexdigest() == sha
                 for path, sha in confirmation['remote_source_sha256'].items():
                     assert confirmation['source_sha256'][path] == sha
                 for path, sha in confirmation['artifact_sha256'].items():
