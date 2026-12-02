@@ -1,0 +1,46 @@
+{
+  "base_commit": "f475fba1317568f46712f29944c5ae64b554d28a",
+  "target_digests": {
+    "docs/architecture/UALINK_SYSTEM_DESIGN.md": "8b33d765ba6bf477cc63437ba627cf6f558e1ee83267a4322e25536d159096f5",
+    "docs/interfaces/UALINK_INTERFACE_CATALOG.json": "072194a4883f967bae9878c4a096405b0bfc2020f2caf353eabde60cd3f18a26",
+    "docs/interfaces/P1_INTERNAL_INTERFACES.md": "c5de05873d48acf9c521ee4cff27bd048a05308dc2a046eaca81ba83b2607bba",
+    "docs/interfaces/BUFFER_AND_OPTICAL_CONTRACT.md": "b352325d7923ca70e14a868d6052c6a73f26f26419551aec2848092aa8cad8f6",
+    "docs/modules/README.md": "28abe6f25ad67bd88668f64f31f4ab13c8c68ac63f9dea59ea16585c83259661",
+    "docs/modules/endpoint/UALINK_APP_ADMISSION_DESIGN.md": "2cc6686e0131ca7add13e110c1b71742f23ff1c9f6ad2c0e2d26d90732935beb",
+    "docs/modules/endpoint/UALINK_DL_REPLAY_DESIGN.md": "560570dc201f16a5f0c05684f742b258d121e5b00a6e3e055d2a3c0e4b7210d7",
+    "docs/modules/endpoint/UALINK_TL_DESIGN.md": "aba56b6589035f9ab5a56d97ac330d16612cf95c507bf333cbe6ccd9174c63d7",
+    "docs/modules/host/UALINK_HOST_TEST_DESIGN.md": "e369640a292bea884810a846c4ca049d0f1831eae5ea6eb02bae5ae43f93063a",
+    "docs/modules/platform/UALINK_DDR_BUFFER_DESIGN.md": "fca4cab1b11baaab369d6cf4244455c8bcc6492d9d44a507a75d0db6c641b466",
+    "docs/modules/platform/UALINK_MANAGEMENT_DESIGN.md": "c4dbca44d040fa23addb8dbc969b65af9a16c22d8ee0b8c705d21c436d0c50d3",
+    "docs/modules/platform/UALINK_OPTICAL_DESIGN.md": "d21a4dc434f93c37d0242c0f86055d91397c9dce284f358a7457ec43d01da224",
+    "docs/modules/test/UALINK_TEST_ENGINE_DESIGN.md": "e8a30d420083df53da8c4bf3e0949146dc776c7f3df46f5c66b68b73650dba15"
+  },
+  "normative_sources": [
+    {
+      "title": "UALink_200 Rev 1.0",
+      "local_path": "references/specs/local/UALink200_Specification_v1.0_Evaluation_Copy-v2.pdf",
+      "sha256": "84e5a5dc2230c8830221e029025fa5cf1396d940a3312bbc5af19ee9834ad3ac",
+      "pages": 253
+    },
+    {
+      "title": "UALink Common 2.0",
+      "local_path": "references/specs/local/UALink_Common_Specification_v2.0_Final_evaluationcopy-1.pdf",
+      "sha256": "d1431f080621c46b2df9b34bbeb2b7fe7bdc95b14785e717e17687fe37fcc8e6",
+      "pages": 249
+    },
+    {
+      "title": "UALink Chiplet 1.01",
+      "local_path": "references/specs/local/UALink-Chiplet-Specification_v1.01_Final_evaluationcopy-1.pdf",
+      "sha256": "8573bba0b5700cb57cf005fd79fe7cf07fc26e4946153d7b2cd7ede0b8f32086",
+      "pages": 51
+    },
+    {
+      "title": "UALink Manageability 1.0",
+      "local_path": "references/specs/local/UALink-Manageability-Specification-v1.0_Final_evaluationcopy.pdf",
+      "sha256": "deeaa73c2686f498e8c304c57a5990065ab97be780fa4aa9884c94469586c559",
+      "pages": 71
+    }
+  ],
+  "scope": "seven FPGA module designs, host design, system/interface/buffer/readiness; no conformance signoff",
+  "review_mode": "single-agent focused passes"
+}

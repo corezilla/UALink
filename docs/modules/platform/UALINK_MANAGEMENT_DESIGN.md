@@ -6,12 +6,12 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_MANAGEMENT_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -98,3 +98,7 @@ v0.4核心域计数在core时钟同一沿冻结；跨域快照只提供各域一
 
 
 编码补充：ABI§10定义watchdog换算/起点、FAULT中未撤出offer与结果发布门禁、ACK后旧引用隔离。JOB回IDLE不自动允许SUBMIT；RESOURCE拒绝需检查本地offer/UNKNOWN/旧引用。result发布后迟到事实不改128B结果；完整配置和描述符归档支持首错窗口解码。
+
+## C19规范正文复核修订（2026-12-02）
+
+私有8KiB ABI只承载本项目测试/诊断，不等同Manageability1.0的外部NMA/Pod接口。依其§2.5（PDFp19），NMA到加速器内部接口由实现定义，继续复用HIFM；Node/Pod的软件/固件负责外部标准数据模型和管理协议。FPGA提供真实链路/错误/能力及必要硬件隔离，不能把UPLI/链路reset当作已接受DDR访问取消。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

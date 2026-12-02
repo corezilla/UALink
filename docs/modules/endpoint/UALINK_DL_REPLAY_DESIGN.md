@@ -6,12 +6,12 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_DL_REPLAY_DESIGN |
-| Document Version | 0.1.0-draft.2 |
+| Document Version | 0.1.0-draft.3 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -90,3 +90,7 @@ replay_min_bytes=ceil(protected_byte_rate×ack_RTT×margin)，再按实际单元
 ## 12. 可编码性复核与交付
 
 拟编码 ualink_dl_tx_window、ualink_dl_rx_check、ualink_dl_control、ualink_dl_codec。OI-01/02/03 未关闭前不能实现正式位级映射。U3/U5 验收真实 CRC 黄金向量、坏帧、重复、ACK丢失/乱序/回绕、重放满、控制拥塞及 link-down；对象模型 ReplayChannel 不替代该验收。
+
+## C19规范正文复核修订（2026-12-02）
+
+已下载200G1.0 §6.3/7.1可供版本限定研究；640B DL包含头/segment/CRC，不能把十个64B TL直接拼入。Common2.0不替代尚未取得的200G DL/PL2.0，当前不冻结2.0线上DL/CRC/序号规则。MRMAC FCS不是DL CRC，开发帧buffer也不是标准replay副本；Core replay及控制关联须有独立数据/控制保护、poison/隔离与故障注入验收。DL ACK仍只回收其副本，不当成DDR或应用完成。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

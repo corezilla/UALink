@@ -14,7 +14,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 |---|---|---|
 | 正式UPLI/TL/DL | 正式端口/attrs/路由、VC/pool/信用初始化、codec/opcode/packing、CRC/序号/ACK/重放/训练/恢复 | OI-01/02：本地已下载200G1.0、Common2.0等完整正文；由本项目继续确定目标版本/实现范围、研读勘误并形成逐字段条款表与独立向量，200G DL/PL2.0正文获取状态见规范下载清单；不把对象序列化做成私有“UALink” |
 | 完整多tag admission/scoreboard | 将tag拥有权、header/data队列、N槽payload/response、READ/WRITE/ADD64校验与公平调度连成整体 | 正式UPLI/排序与实际进展资源；生产深度/端口/映射小样；单tag/慢控制单元不直接外推128并发或线速 |
-| 光口 | 真实MRMAC/GTM与C11帧buffer联接、MAC寄存器初始化、板级GT/时钟/模块控制、完整诊断与单板/双板闭环 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；仍缺模块/通道/pin/refclk/Si5341映射与正式Core承载；顶层直接复用HIFM，不能常量ready或自选隧道 |
+| 光口 | 真实MRMAC/GTM与C11帧buffer联接、MAC寄存器初始化、板级GT/时钟/模块控制、完整诊断与单板/双板闭环 | OI-03：MRMAC3.2、免费正式许可、384bit Non-Segmented及C11调试帧合同已有证据；厂家已提供三张局部图、上电LPMODE/RST和LVCMOS12/FEC原则；剩余封装pin/site/参考输入/极性核验与板级集成由本项目完成，正式Core承载仍需冻结；顶层直接复用HIFM，不能常量ready或自选隧道 |
 | HIFM寄存器/DDR绑定 | 新字段接真实管理分发、buffer分区/保护、payload硬件拆分/重组、prefetch/target仲裁、返回路由/真正可见性 | OI-04/05：从HIFM现有工程绑定版本/地址/保留ID、服务端口与保护/完成；AXI B/R返回不自行冒充全部可见性或取消 |
 | 私有壳管理/任务控制 | CSR字段/mailbox/owner应答、完整descriptor合法性、运行/排空/结果、target租用、首错/快照/有限注入 | 实际HIFM管理合同、持续计时域/各owner CDC与资源/保护事实；C10只提供算术与计时，不代表run_ctrl已完成 |
 | 软件控制库/CLI/双端runner | 真实设备资源发现、既有API绑定、全局同步、提交/状态/结果/恢复、测试编排/JSON报告 | HIFM可用API/设备同步/driver完成合同和已分配地址；不新增驱动/设备节点/PIO引擎，不用mock PASS替代设备结果 |
@@ -29,7 +29,7 @@ C11已增加独立384bit整帧buffer、真实XPM双向CDC和Non-Segmented keep�
 本项目继续落实的工作及必要平台输入：
 
 1. 本项目研读已下载的UALink200G1.0、Common2.0等正文，确定目标版本/实现范围并形成条款/向量依据；需2.0功能时继续按官方渠道取得对应正文，不要求余工提供协议规范。
-2. 光口增量连接（模块、通道、pin/refclk、Si5341、FEC/对端约束）；100G MRMAC配置/许可/用户口已有本地证据，MA-X3顶层/构建/基础约束直接复用HIFM。
+2. 本项目消费已归档的余工回复，核对完整光口pin/site/refclk/极性并集成上电控制；不再要求厂家例程或Si5341初始化程序。模块/对端互通留后续硬件验证，HIFM基座直接复用。
 3. 本项目在既有HIFM版本上落实UALink管理分组/DDR子区/端口与ID分配、消费可见性/同步API合同；不要求重复交付或验证HIFM基础工程。
 
 未得到这些输入时，以上对象保留OPEN/BLOCKED；没有占位实现、fake done、假定时钟或伪造互通/全部编码完成。纯工程子模块仍可独立演进，但不能因此关闭这些完整系统缺口。
@@ -45,3 +45,5 @@ C15已补C12双向组合的三时钟内部夹具物理结果（setup/hold通过�
 C17/C18已增加复用原HIFM Mmio、group-window协议与bounded_dma的主机薄绑定，见[报告](../../reports/implementation/C17_C18_HIFM_THIN_BINDING_2026-12-02.md)。真实HIFM窗口RTL/文件子区测试通过；新增CSR硬件endpoint、实际资源分配/设备访问/可见性与完整CLI仍OPEN。
 
 C16已完成真实AMD MRMAC/GTM串行环回与C12的显式fast联仿：52发、50好帧交付、5629字节独立校验、坏FCS隔离及恢复、真实MAC计数一致，见[C16报告](../../reports/implementation/C16_NATIVE_MRMAC_COSIM_2026-12-02.md)。标准AM间隔full模式、生产MAC控制器、板级光口和正式Core承载仍OPEN。
+
+C19已按已下载Common2.0/200G1.0等正文完成相关设计维度fullreview，修订版本隔离、UPLI信用/发射/自然字节lane、两种读响应、TL独立信用、Core数据/控制保护及管理角色，并统一staged每job一次预取。见[发现与修订](../reviews/normative-design-20261202/01-findings.md)。下一批先实现有独立条款依据的单port单通道UPLI发送信用叶子，不把全部Core停在“缺正文”。

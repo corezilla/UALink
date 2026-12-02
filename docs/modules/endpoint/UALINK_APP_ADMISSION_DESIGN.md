@@ -6,12 +6,12 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_APP_ADMISSION_DESIGN |
-| Document Version | 0.1.0-draft.5 |
+| Document Version | 0.1.0-draft.6 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -101,3 +101,7 @@ N=128时两个tag顺序FIFO共256 B逻辑存储。仅128槽×最大256B payload�
 编码补充：工程接口§9冻结畸形流的预定拍数丢弃、错tag通道隔离与rdata整响应tag锁定。不能在缺beat/关联丢失时声称已经一次错误退休；尚有offer/旧引用的回收门禁见ABI§10。本轮只允许收集/保持叶子独立编码，完整UPLI/路由外壳仍阻塞。
 
 C07已实现 [本地多tag拥有权表](../../../reports/implementation/C07_TAG_TABLE_2026-12-01.md)，尚未将其与多槽payload、响应调度及正式UPLI组装成完整admission。
+
+## C19规范正文复核修订（2026-12-02）
+
+私有IF-APP的紧凑字节、tag8和valid/ready只作为本地合同；真实UPLI须另适配57bit地址/11bit tag、DW长度与自然字节位置、256B区域约束。写/原子Req与首beat同周期、数据连续及全部必要信用预留；Single-Beat读响应须按tag/offset接收去交织，不能直接施加本地whole-response锁。UPLI连接与同步reset不替代本地HIFM迟到返回隔离。C04/C07仍保留工程叶子范围，不改私有ABI冒充标准。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

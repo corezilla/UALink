@@ -40,7 +40,7 @@ DDR 区域之间不重叠；peer-target 不能包含 staged/expected、CSR 或�
 
 必须存在两个使用既有 HIFM 业务侧 DDR 读写服务的客户端：
 
-- **本地发生器取数**：staged 模式在发出第一笔请求前，将 local_offset 的 transfer_bytes（当前最多 256 B）完整读入片内冻结块；READ 的期望数据及 ADD64 的初值同样先冻结。DDR 读出错或未完整返回则不发事务。首版每笔重复此块，符合 ABI v0.4，不偷偷变成遍历大型 DDR 流式数据源。
+- **本地发生器取数**：staged 模式每个job在ARM放行前，将 local_offset 的 transfer_bytes（当前最多 256 B）完整预取一次到片内冻结块；READ 的期望数据及 ADD64 的初值同样先冻结。DDR 读出错或未完整返回则不发事务。RUN的每笔事务重复引用同一冻结块，引用未尽/UNKNOWN未解除不回收；不按每笔重新预取，也不偷偷变成遍历大型 DDR 流式数据源。
 - **远端请求存储适配**：Completer 的 WRITE/READ/ADD64 转为 HIFM 业务侧存储请求。WRITE 收齐数据后提交；READ 先预留完整返回空间；响应需按关联返回正确事务。两个客户端共用原有仲裁服务，需避免其中一个长期饿死另一个。
 
 模式生成数据不需要从 DDR 预取。READ 返回先进入已预留的片内响应槽，由校验器在线处理；首版不保证所有 READ 数据落本地 DDR。要检查目标存储实际内容，可停止后由目标板管理通道读回 peer-target。未实现的完整 capture/连续大 buffer DMA 模式必须报告不支持，不能把 local_offset 当作隐式回存目的地。
@@ -112,3 +112,7 @@ buffer 生产参数的存储映射、BRAM 队首预取/转发、固定抽头链�
 ## Fullreview补充：工程字节、控制与测量范围
 
 应用拍采用紧凑字节规则，物理字拆分/BE/对齐足迹检查由新增DDR业务适配完成，见其模块§12补充。target OPEN/CLOSE和状态/pending由ABI v0.4明确；正常两端“先停源、再关闭target”与故障隔离分开。READ/ADD64的操作拍及错误终止见工程接口§7。跨域样本不是同一物理时刻；WRITE job成功响应不是完整payload验证。
+
+## C19标准边界与保护补充
+
+UPLI信用和TL信用独立，TL Data信用每个对应64B，BE侧存储必须另有保护和容量；流量不能跨层重复授信。Core payload/replay/控制关联需按Common2.0 §3.1保护及poison/隔离，MAC FCS/DL CRC不能代替片内保护。MRMAC debug RAM不直接当合规Core存储。字节lane、发射/响应规则和版本分界完整引用[标准边界合同](UPLI_STANDARD_BOUNDARY.md)。C19统一staged每job一次预取，target业务READ仍逐笔访问，二者预算不混用。

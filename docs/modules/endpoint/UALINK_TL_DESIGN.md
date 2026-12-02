@@ -6,12 +6,12 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TL_DESIGN |
-| Document Version | 0.1.0-draft.3 |
+| Document Version | 0.1.0-draft.4 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -98,3 +98,7 @@ RX 示意：n DL 完整上交可靠内容；n+1 局部捕获头/关联信息；�
 同拍准入采用保守旧值边界：grant_new+reserve_local<=old_free；arrival<=old_granted；commit_local+cancel_local<=old_local_reserved；release<=old_occupied。所有事件统一计算新账本，不由多个always块分别覆盖计数。新返容量默认下一拍可用；以后若做同拍旁路，须另证唯一授权，不能让授信和本地预留各自看到同一份空闲。
 
 C03资源账本叶子已编码，冻结端口/原子事件/同步reset与故障语义见 [RTL说明](../../../rtl/endpoint/README.md)，局部验证见 [首批报告](../../../reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md)。这不是完整ualink_tl_credit标准信用模块；其余TL对象仍未实现。
+
+## C19规范正文复核修订（2026-12-02）
+
+UPLI四通道信用与TL Request CMD/Response CMD/Request Data/Response Data信用是两套独立环路，后者Data信用对应64B，BE需另有受保护side storage；TL数据信用继承命令的VC/Pool。C03只实现本地接收资源账本，不能代替标准发送信用/初始化或TL Flow Control编码。标准TL的64B/32B半flit、field footprint、message与数据/BE序列和缓存配置按具体条款冻结。下一批仅开放单port单通道UPLI发送信用计账，合同另列，不冒充完整ualink_tl_credit。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

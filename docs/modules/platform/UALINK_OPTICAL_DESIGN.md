@@ -6,7 +6,7 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_OPTICAL_DESIGN |
-| Document Version | 0.1.0-draft.9 |
+| Document Version | 0.1.0-draft.10 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
@@ -117,3 +117,7 @@ C15对C12默认16槽的三时钟注册边界组合完成VP1502布局布线，内
 ## C16真实MRMAC联仿增量（2026-12-02）
 
 新增测试夹具接真实AMD MRMAC/GTM串行环回与已有C12，生产RTL不变；生成配置、错误注入、状态域及验收完整引用[联仿合同](../../interfaces/NATIVE_MRMAC_COSIM.md)。实际运行结论见[C16报告](../../../reports/implementation/C16_NATIVE_MRMAC_COSIM_2026-12-02.md)。联仿不代表板级光口、生产控制器、Core承载或STA通过。
+
+## C19规范正文复核修订（2026-12-02）
+
+MA-X3 100G 4×25G NRZ与400G 8×56G级PAM4是板级接口模式，不能据总带宽称为规范x1/x2/x4的106.25/212.5G串行native PHY。C16证实真实MRMAC/GTM开发帧路径，不等于标准DL CRC、TL packing或UALink PCS/FEC码字对齐。模块控制/FEC归此底层，对Core屏蔽；原生目标仍须取得适用DL/PL、核对实际暴露边界与独立向量。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

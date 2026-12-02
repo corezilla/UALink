@@ -6,12 +6,12 @@
 | 文档字段 | 值 |
 |---|---|
 | Document ID | UALINK_TEST_ENGINE_DESIGN |
-| Document Version | 0.1.0-draft.7 |
+| Document Version | 0.1.0-draft.8 |
 | Status | Draft |
 | Project / Authority | ualink / ualink |
 | Document Owner | UALink 项目设计维护者 |
 | Authors | corezilla, OpenAI Codex |
-| Created / Last Modified | 2026-12-01 / 2026-12-01 |
+| Created / Last Modified | 2026-12-01 / 2026-12-02 |
 | Template ID / Version | design.fpga.module / 0.1.0 |
 | Template Conformance | tailored |
 | Tailoring Reference | UALINK_DOCUMENT_TAILORING |
@@ -106,3 +106,7 @@ C08已实现 [ADD64旧值集合校验](../../../reports/implementation/C08_ADD64
 C09已实现 [三种模式硬件源](../../../reports/implementation/C09_PATTERN_SOURCE_2026-12-01.md)；尚未实现完整traffic_gen调度、staged预取、job管理或正式协议。
 
 C10已实现 [准备算术/watchdog事实](../../../reports/implementation/C10_PREPARE_WATCHDOG_2026-12-01.md)，未绑定真实计时域，不代替完整run_ctrl/CDC/命令owner或停止收束。
+
+## C19规范正文复核修订（2026-12-02）
+
+本地READ/WRITE/ADD64及ABI验证不构成标准opcode/完整mandatory覆盖。staged只在每job放行前预取一次并冻结，各事务重复引用；UPLI适配必须覆盖信用初始化、Req与首数据同拍、连续beat、自然字节lane和Single-Beat乱offset/交织返回。正式Core还须验证payload/control保护与poison，不以调试注入标志代替真实检错；每个测试结果继续保留实际scope。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

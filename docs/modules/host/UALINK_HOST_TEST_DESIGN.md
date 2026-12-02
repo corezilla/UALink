@@ -1,6 +1,6 @@
 # UALink 主机控制库、CLI 与测试编排设计
 
-Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.6；Status：Draft；日期：2026-12-02。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。ABI/算术/参数校验与离线命令叶子已实现，真实设备控制库/CLI/runner尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
+Document ID：UALINK_HOST_TEST_DESIGN；Version：0.1.0-draft.7；Status：Draft；日期：2026-12-02。参照HIFM软件模块“单元摘要—需求—操作面—边界—数据—流程—失败—性能—实现—验收”的十五章结构。ABI/算术/参数校验与离线命令叶子已实现，真实设备控制库/CLI/runner尚未实现；HIFM驱动/API只引用，不复制设计或新增替代实现。
 
 ## 1. 单元摘要：为什么存在
 
@@ -83,3 +83,7 @@ OI-03光口控制语义、OI-04真实HIFM API/同步与完成、OI-05资源范�
 ## C17/C18 HIFM调试访问薄绑定（2026-12-02）
 
 `hifm_binding.py`消费实际HIFM Mmio、fc4_bar_window与bounded_dma，完整接口/租约/身份/超时/可见性边界引用[薄绑定合同](../../interfaces/HIFM_DEBUG_THIN_BINDING.md)。没有新的BAR、驱动或DMA实现；当前仅提供实际既有服务之上的访问叶子，未接完整任务控制/资源分配或实卡CLI。真实窗口RTL和普通文件传输结果分列，见[实施报告](../../../reports/implementation/C17_C18_HIFM_THIN_BINDING_2026-12-02.md)。
+
+## C19规范正文复核修订（2026-12-02）
+
+Manageability1.0 §2.5（PDFp19）不规定NMA到加速器的内部接口，因此HIFM服务/私有CSR可作为基础，不要求新驱动；标准NMA/Pod外部接口与功能需由相应软件/固件另行集成，当前ualtest不宣称替代这些管理代理。固件/上层负责通用恢复，保留FPGA硬件事实和本地隔离。Core、光口工程调试和标准对端符合性的报告必须分开，MRMAC环回不能让runner输出native UALink通过。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。

@@ -1,9 +1,9 @@
 {
   "schema": 2,
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "status": "engineering_draft_not_standard_wire",
   "authority": "ualink",
-  "handshake": "fire=valid&&ready; producer holds valid and all fields until fire; no unsafely combinational ready loop",
+  "handshake": "private engineering IF-APP/IF-LINK only: fire=valid&&ready, stable until fire; not the standard UPLI credit interface",
   "clock_domains": {
     "core": {
       "hz": null,
@@ -181,5 +181,13 @@
       "commit_local + cancel_local <= old_local_reserved",
       "release <= old_occupied"
     ]
+  },
+  "standard_UPLI_boundary": {
+    "authority": "docs/interfaces/UPLI_STANDARD_BOUNDARY.md",
+    "normative_basis": "UALink Common 2.0 §§2.6,2.7,2.8,4,5.8",
+    "signals_not_implemented_as_full_interface": true,
+    "credit_loops": "UPLI port/channel/Pool/VC distinct from TL four-class credit",
+    "first_implementable_slice": "docs/interfaces/UPLI_TX_CREDIT_CONTRACT.md",
+    "app_to_UPLI_mapping": "identity/width/range/byte-lane/burst/order/deinterleave adaptation required; no direct wiring"
   }
 }

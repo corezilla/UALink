@@ -2,8 +2,8 @@
 
 | 文档字段 | 值 |
 |---|---|
-| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.3 |
-| Status / Date | Draft / 2026-12-01 |
+| Document ID / Version | UALINK_SYSTEM_DESIGN / 0.1.0-draft.4 |
+| Status / Date | Draft / 2026-12-02 |
 | Project / Authority | ualink / ualink |
 | Design Level | system |
 | Structure Reference | HIFM ACU-FPGA docs：总体设计、十二章模块、接口、验证、运维、评审、图稿 |
@@ -68,7 +68,7 @@ DDR是静态业务区：staged/expected、peer-target和可选预留区互不重
 
 | ID | 未决项 | 责任/依赖 | 阻塞范围 |
 |---|---|---|---|
-| OI-01 | Common/DLPL正文、勘误、mandatory/profile | 本项目规范研究 | 正式UPLI/TL/DL、符合性结论 |
+| OI-01 | Common2.0等四份正文已取得；200G DL/PL2.0尚只收到申请确认，mandatory/完整profile仍需本项目映射 | 本项目规范研究，见C19合同 | 完整标准codec/原生DLPL与符合性结论；不阻塞有独立条款的UPLI计账叶子 |
 | OI-02 | codec/opcode/CRC/序号/信用/VC规则、独立向量 | Core设计与目标规范 | 标准位级RTL、标准互通 |
 | OI-03 | 光口端口/模块、控制器IP/许可、暴露边界、速率/位宽/时钟/MTU | 本项目光口设计 | 光口RTL/IP、精确FIFO/CDC与承载选择 |
 | OI-04 | 已交付HIFM服务版本、端口/完成/保护/软件API签名 | 消费HIFM接口交付，本项目接线 | 真正绑定管理/DDR与主机，不重做基座设计 |
@@ -79,7 +79,7 @@ DDR是静态业务区：staged/expected、peer-target和可选预留区互不重
 
 ## 9. 验证与交付
 
-[设计验证矩阵](../verification/UALINK_DESIGN_VERIFICATION_MATRIX.md)映射UR/OI/模块/U阶段。既有21项仅为事务/预算模型；目前仅有 [首批工程叶子及C03局部RTL](../../reports/implementation/C01_C03_FIRST_CODE_2026-12-01.md)，尚无完整Core、壳或光口RTL/CLI/实际时序证据。静态文档检查单独记录，不冒充硬件通过。
+[设计验证矩阵](../verification/UALINK_DESIGN_VERIFICATION_MATRIX.md)映射UR/OI/模块/U阶段。既有21项仅为事务/预算模型；当前已有C01—18工程叶子、C11/C12真实XPM帧buffer、C15内部物理夹具、C16真实MRMAC/GTM加速联仿及C17/C18 HIFM访问薄绑定，详见[实现状态](../operations/REMAINING_IMPLEMENTATION.md)与各报告；这些不是完整Core/壳/实板光口或标准互通通过。静态文档检查单独记录，不冒充硬件通过。
 
 合入HIFM交付Core、光口子系统、业务/管理/测试适配、资源定义、IP生成配置/约束、软件命令/测试和同版本证据。原模块内部设计不随此文档改写。
 
@@ -92,3 +92,9 @@ Fullreview修订：工程操作/紧凑字节/tag见P1接口§7；ABI候选v0.4�
 
 
 第二轮编码准入见 [开工合同](../operations/CODING_READINESS.md)：6类工程叶子可先实现；完整Core/光口/HIFM绑定继续受OI门禁。畸形流/响应规则见工程接口§9，计时、UNKNOWN后隔离与结果定义见ABI§10。文档结构补齐与本轮静态检查均不代表U阶段或硬件通过。
+
+## C19规范正文复核（2026-12-02）
+
+Common2.0的相关UPLI/TL条款作为本轮研究及叶子实现依据；200G1.0的DL/PL仅版本限定研究，不与Common2.0直接拼接成完整2.0。私有valid/ready、紧凑字节、tag/length与标准UPLI之间存在信用、同拍/连续数据、自然字节lane/对齐、响应去交织和身份映射，不能直接接线。两级信用与Core存储保护详见[标准边界合同](../interfaces/UPLI_STANDARD_BOUNDARY.md)。模块/host/RAS角色分配在同一合同中统一，既有HIFM基座和上层恢复边界保持。
+
+本轮[fullreview](../reviews/normative-design-20261202/01-findings.md)修订设计，下一批只实现[单port单通道UPLI发送信用叶子](../interfaces/UPLI_TX_CREDIT_CONTRACT.md)，不等待厂家新资料；完整连接FSM、跨通道发射、codec、保护及DL/PL仍单独闭合。原图册为逻辑模块分解，不能把其线条当标准信号/时序图，本轮未新画或改变连线。
