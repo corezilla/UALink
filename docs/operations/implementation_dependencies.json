@@ -56,10 +56,9 @@
     "license_status": "MRMAC Purchased after no-charge key and regeneration; DCMAC historical Design_Linking deferred",
     "report": "reports/ma_x3/OPTICAL_IP_CONFIRMATION_2026-12-01.md",
     "open": [
-      "complete reviewed GT/site/refclk/polarity and sideband binding; partial schematic excerpts received",
-      "module LPMODE/RST port assignment, active level and timing; tested FEC/module/cable configuration",
+      "project-owned complete GT/site/refclk/polarity and sideband pin binding validation",
       "selected bearer and normative UALink PHY compatibility",
-      "hardware image generation and board tests"
+      "hardware image generation and board tests; future module/peer/FEC interoperability"
     ],
     "first_stage": {
       "selection": "100G MRMAC standalone optical bringup, user confirmed",
@@ -98,8 +97,19 @@
           "400G": "8x56G PAM4 class"
         },
         "Si5341_module_register_initialization": "not_required_per_forwarded_vendor_reply",
-        "module_controls": "LPMODE and RST; polarity, port assignment and timing pending",
-        "vendor_example": "not_requested_to_avoid_new_vendor_release; use_existing_AMD_example_and_C16_cosim"
+        "module_controls": "both ports power-up LPMODE=0, Fiber_RST=1; eight sideband IO LVCMOS12; physical mapping validation owned by this project",
+        "vendor_example": "not_requested_to_avoid_new_vendor_release; use_existing_AMD_example_and_C16_cosim",
+        "second_reply_received": "2026-12-02",
+        "sideband_iostandard_fragment": "references/vendors/MA-X3/yu_reply_2026-12-02/vendor_sideband_iostandard.xdc",
+        "mandatory_vendor_followups": [],
+        "powerup_outputs": {
+          "LPMODE[1:0]": "00",
+          "Fiber_RST[1:0]": "11"
+        },
+        "FEC_vendor_reply": {
+          "100G_4x25G": "vendor disabled; configure to match peer when connected",
+          "400G_8x56G": "required enabled; verify chosen IP profile default/actual configuration"
+        }
       }
     }
   },

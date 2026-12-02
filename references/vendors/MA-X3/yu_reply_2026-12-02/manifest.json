@@ -24,5 +24,12 @@
       "transform": "none"
     }
   ],
-  "scope": "schematic excerpts and forwarded text; not a complete schematic, XDC or verified board binding"
+  "scope": "schematic excerpts and forwarded text; not a complete schematic, XDC or verified board binding",
+  "second_reply_date": "2026-12-02",
+  "normalized_constraint": {
+    "file": "vendor_sideband_iostandard.xdc",
+    "sha256": "688e8f78d5975342b65f5050814939b3f60ac6de94bff7556d0daea96780373b",
+    "transform": "one standalone command per line; original forwarding text in REPLIES.md",
+    "automatically_loaded": false
+  }
 }
