@@ -1,0 +1,10 @@
+test_detect_withdrawal_of_stalled_axi_offer (verification.tests.test_hifm_prefetch.PrefetchTests.test_detect_withdrawal_of_stalled_axi_offer) ... ok
+test_real_dma_data_errors_and_buffer_ownership (verification.tests.test_hifm_prefetch.PrefetchTests.test_real_dma_data_errors_and_buffer_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.089s
+
+OK
+MUTATION DETECTED stalled_AXI_offer_withdrawal
+PASS HIFM_PREFETCH completed=842 AXI_integrity_faults=3 lease_faults=5
+/Users/ben/work/UALink/verification/tb/ualink_hifm_prefetch_tb.sv:128: $finish called at 430286000 (1ps)

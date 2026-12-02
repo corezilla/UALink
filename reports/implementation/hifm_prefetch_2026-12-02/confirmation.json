@@ -1,0 +1,45 @@
+{
+  "base_commit": "8689b407b5162b459e1b51fd1a0517c73c02e0de",
+  "HIFM_commit": "8b2ec9da8801435eccd9b38c3e7f55c7a84bebf4",
+  "HIFM_VERSION": "0.1.4",
+  "HIFM_dma_sha256": "8e3aa3b58d8a9d92bb1ce701064ed0faa1871fe31ac035221b152b1875098958",
+  "source_sha256": {
+    "rtl/platform/ualink_hifm_prefetch.sv": "d471599c99d8d118a448b49be5043c02d82ea2cab18608c6e7dd50b77ca4e974",
+    "verification/tb/ualink_hifm_prefetch_tb.sv": "a7d7833b7151e57871401f444cac651224a6888d022145e7e00cb1e21d5229c4",
+    "verification/physical/hifm_prefetch_probe.sv": "d4001ee86d656c82c10240acd8bd4868014d0d6eebee924541d2ffcae2430da7",
+    "verification/tests/test_hifm_prefetch.py": "fd357c5db1ff48f69c4e0d936d482b7ff91cb83e0f5015f958dd82f35417bbed",
+    "scripts/ma_x3_hifm_prefetch_ooc.tcl": "bdd57a583469818b590034cd310696d2bf33e6673f55b78319aa876055a1001e"
+  },
+  "scope": "DDR read DMA prefetch leaf; not HIFM full-system binding or UALink wire codec",
+  "physical_run": "/home/a7048/ualink-c25-20261202-r3/physical",
+  "physical_state": "OOC_INTERNAL_SETUP_HOLD_PASS_NOT_BOARD",
+  "RTL_cases": 842,
+  "AXI_integrity_fault_cases": 3,
+  "lease_fault_cases": 5,
+  "mutation_detection": "stalled AR offer withdrawal",
+  "full_board_synth_route_postsim": "NOT_RUN",
+  "setup_slack_ns": 0.5,
+  "hold_slack_ns": 0.035,
+  "routed_dcp_sha256": "de506d0819e503fd557a9bccedbed2651e9bd232505bac48f8576d71103320ec",
+  "report_normalization": "trailing whitespace removed; raw reports retained on A7048",
+  "drc_warnings": [
+    "2 CLK_DOM_COM_WF",
+    "1 No routable loads"
+  ],
+  "timing": "reports/implementation/hifm_prefetch_2026-12-02/timing.rpt",
+  "result": "reports/implementation/hifm_prefetch_2026-12-02/result.txt",
+  "physical_source_remote_sha256": {
+    "rtl/platform/ualink_hifm_prefetch.sv": "d471599c99d8d118a448b49be5043c02d82ea2cab18608c6e7dd50b77ca4e974",
+    "scripts/ma_x3_hifm_prefetch_ooc.tcl": "bdd57a583469818b590034cd310696d2bf33e6673f55b78319aa876055a1001e",
+    "verification/physical/hifm_prefetch_probe.sv": "d4001ee86d656c82c10240acd8bd4868014d0d6eebee924541d2ffcae2430da7"
+  },
+  "artifact_sha256": {
+    "reports/implementation/hifm_prefetch_2026-12-02/timing.rpt": "00a37a0f2398d97ea03879b293190990ff295f14bb91151be62152f137e3ccc6",
+    "reports/implementation/hifm_prefetch_2026-12-02/utilization.rpt": "33f4484b88643eb2a7476b913f832b7953b63e596340e29d308b4111561abc08",
+    "reports/implementation/hifm_prefetch_2026-12-02/result.txt": "e94d7c38f73fb4fbe4917a72abb0a5cff30cab3add741f403d91256743a039e8",
+    "reports/implementation/hifm_prefetch_2026-12-02/lint_summary.txt": "cfff827518c30bdabc31f969ef9234e957ffb95e7f80be2889772bfa476ac819",
+    "reports/implementation/hifm_prefetch_2026-12-02/regression.txt": "4f80c6dc00abaed6ac80e5bf13581365146187f73c7143885c05c6305b97253b",
+    "reports/implementation/hifm_prefetch_2026-12-02/drc.rpt": "e9ae40e4e08407e6e865bff71ab869d3d9a4493a4256cc8608ff5c27624016ac",
+    "reports/implementation/hifm_prefetch_2026-12-02/route.rpt": "fbf4316442a6faf6633201df89976426d0ec710783ecff818bc89467efe35399"
+  }
+}

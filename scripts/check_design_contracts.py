@@ -51,7 +51,7 @@ def check():
     assert len({u['id'] for u in matrix['units']}) == len(matrix['units'])
     ready = [u for u in matrix['units'] if u['coding'] == 'STARTABLE']
     blocked = [u for u in matrix['units'] if u['coding'] == 'BLOCKED']
-    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22'}
+    assert {u['id'] for u in ready} == {'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C11', 'C12', 'C20', 'C21', 'C22', 'C25'}
     assert {u['id'] for u in blocked} == {f'B{i:02d}' for i in range(1, 8)}
     assert all(u['scope'] == 'engineering_leaf_only' for u in ready)
     assert all(u.get('dependencies') for u in blocked)
@@ -102,6 +102,26 @@ def check():
                     assert 'INTERNAL_SETUP_HOLD=PASS' in result
                     assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == physical['setup_slack_ns']
                     assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == physical['hold_slack_ns']
+            elif u['id'] == 'C25':
+                assert u['boundary'] == 'read_only_prefetch_not_full_lease_enforcement_target_UPLI_lane_codec_or_board'
+                assert (ROOT / u['contract']).exists()
+                assert u['physical_acceptance'] == 'OOC_INTERNAL_TIMING_PASS_NOT_BOARD'
+                confirmation = read(u['physical_evidence'])
+                assert confirmation['physical_state'] == 'OOC_INTERNAL_SETUP_HOLD_PASS_NOT_BOARD'
+                assert confirmation['setup_slack_ns'] >= 0 and confirmation['hold_slack_ns'] >= 0
+                for path, sha in confirmation['source_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                for path, sha in confirmation['physical_source_remote_sha256'].items():
+                    assert sha == confirmation['source_sha256'][path]
+                for path, sha in confirmation['artifact_sha256'].items():
+                    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == sha
+                timing = (ROOT / confirmation['timing']).read_text()
+                assert 'checking no_clock (0)' in timing
+                assert 'checking unconstrained_internal_endpoints (0)' in timing
+                result = (ROOT / confirmation['result']).read_text()
+                assert 'CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board' in result
+                assert float(re.search(r'^max SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['setup_slack_ns']
+                assert float(re.search(r'^min SLACK=([-0-9.]+)$', result, re.M)[1]) == confirmation['hold_slack_ns']
             elif u['id'] == 'C12':
                 assert u['boundary'] == 'standalone_MRMAC_user_interface_no_MAC_GT_Core_or_HIFM_binding'
                 assert (ROOT / u['contract']).exists()

@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec  2 19:47:56 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -file utilization.rpt
+| Design       : ualink_hifm_prefetch_probe
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|            Instance            |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| ualink_hifm_prefetch_probe     |                (top) |       3147 |       2775 |     372 |    0 | 3233 |      7 |      2 |    0 |          0 |
+|   (ualink_hifm_prefetch_probe) |                (top) |          0 |          0 |       0 |    0 | 1398 |      0 |      0 |    0 |          0 |
+|   dut                          | ualink_hifm_prefetch |       3147 |       2775 |     372 |    0 | 1835 |      7 |      2 |    0 |          0 |
+|     (dut)                      | ualink_hifm_prefetch |        744 |        412 |     332 |    0 |  917 |      0 |      0 |    0 |          0 |
+|     reader                     |           axi_dma_rd |       2404 |       2364 |      40 |    0 |  918 |      7 |      2 |    0 |          0 |
++--------------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

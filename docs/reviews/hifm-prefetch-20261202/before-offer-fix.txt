@@ -1,0 +1,2 @@
+FATAL: verification/tb/ualink_hifm_prefetch_tb.sv:119: fault withdrew stalled AXI offer
+       Time: 428146000  Scope: ualink_hifm_prefetch_tb

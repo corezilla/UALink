@@ -15,3 +15,5 @@ fragment_valid/ready逐个交付：tag8、word_address64、logical_offset16、wo
 WORD_BYTES=64时RTL声明的状态/地址/足迹/片段寄存合计约348bit，不含组合逻辑；没有payload RAM。该数不是综合后FF/LUT或时序结果，实际优化/映射另取证。
 
 C11整帧buffer/真实XPM与C12双向MRMAC调试用户口组合见[帧合同](../../docs/interfaces/FRAME_CDC_DEBUG_PROFILE.md)及[数据通路合同](../../docs/interfaces/MRMAC_DEBUG_DATAPATH.md)。不包含MAC/GT或Core封装，诊断端口分域且不是管理快照。
+
+`ualink_hifm_prefetch`复用HIFM现有`axi_dma_rd`，按[冻结合同](../../docs/interfaces/HIFM_DDR_PREFETCH.md)完整预取并持有1..256B紧凑payload。HIFM依赖文件不复制入本仓库；源码版本/SHA和真实DDR oracle在C25测试中核验。必须完整冻结、消费DMA终态后才发布，不能把它当标准UPLI自然lane或远端完成。

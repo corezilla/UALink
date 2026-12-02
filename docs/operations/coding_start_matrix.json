@@ -228,6 +228,19 @@
       "evidence": "reports/implementation/C22_UPLI_WRITE_TX_2026-12-02.md",
       "boundary": "single_port_prepared_write_atomic_no_full_codec_TDM_or_board",
       "physical_evidence": "reports/implementation/upli_write_2026-12-02/confirmation.json"
+    },
+    {
+      "id": "C25",
+      "name": "Whole-block HIFM read DMA prefetch",
+      "coding": "STARTABLE",
+      "implementation": "RTL_HIFM_DMA_READ_LEASE_HELD_WHOLE_BLOCK_PREFETCH",
+      "runtime_acceptance": "RTL_UNIT_PASS",
+      "scope": "engineering_leaf_only",
+      "physical_acceptance": "OOC_INTERNAL_TIMING_PASS_NOT_BOARD",
+      "contract": "docs/interfaces/HIFM_DDR_PREFETCH.md",
+      "evidence": "reports/implementation/C25_HIFM_DDR_PREFETCH_2026-12-02.md",
+      "boundary": "read_only_prefetch_not_full_lease_enforcement_target_UPLI_lane_codec_or_board",
+      "physical_evidence": "reports/implementation/hifm_prefetch_2026-12-02/confirmation.json"
     }
   ]
 }

@@ -1,0 +1,3 @@
+TOOL=2025.2 CLOCK_NS=4.000 SCOPE=registered_DMA_prefetch_leaf_not_full_board
+max SLACK=0.500
+min SLACK=0.035

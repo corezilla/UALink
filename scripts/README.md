@@ -25,3 +25,5 @@
 `ma_x3_upli_connect_ooc.tcl <fresh-output-directory>`：C21 Originator注册边界、250MHz单域VP1502综合/place/route与内部setup/hold，不是板级/外部IO签核。
 
 `ma_x3_upli_write_ooc.tcl <fresh-output-directory>`：C22默认128bit旁带、4×586bit、MAX255，实际C20+C21+C22组合；注册全部接口（包括两ready）、显式BUFG、250MHz VP1502物理小样。检查实际RAM映射与内部setup/hold，非板级签核。
+
+`ma_x3_hifm_prefetch_ooc.tcl <HIFM-root> <fresh-output-directory>`：真实HIFM读DMA与C25预取适配的250MHz注册边界物理检查；不是完整NoC/DDR/板卡签核，实际顶层须消费自身generated clock重新验证。

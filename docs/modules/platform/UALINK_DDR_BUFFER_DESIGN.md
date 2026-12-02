@@ -114,3 +114,5 @@ C06已实现 [对齐字节访问规划RTL与scatter/gather oracle](../../../repo
 ## C19规范正文复核修订（2026-12-02）
 
 每job在ARM前通过既有HIFM业务口完整预取/冻结一次staged块，RUN逐事务重复引用；引用/未知搬运未清不能释放。target READ仍每笔真实访问，二者不得混算带宽。UPLI侧自然64B字节lane、DW/256B约束与本地紧凑字节拆分分层，不能直接接线或扩大访问权限。未来Core payload/control驻留与搬运的保护按Common2.0 §3.1落实；本模块沿用HIFM完成/保护，不新建DDR控制器。 完整条款及边界引用[标准UPLI/工程适配合同](../../interfaces/UPLI_STANDARD_BOUNDARY.md)，发现与建议复核见[本轮评审](../../reviews/normative-design-20261202/01-findings.md)。
+
+C25落实[HIFM DDR预取同域薄适配](../../interfaces/HIFM_DDR_PREFETCH.md)：真实复用0.1.4读DMA，完整冻结后发布、逐burst ID/last检查和lease引用保持。该输出是紧凑逻辑字节；后续到UPLI自然字节lane仍需标准适配，不可直接接线声称完整WRITE。尚未实现target写/原子、管理入口保护或整板绑定。
