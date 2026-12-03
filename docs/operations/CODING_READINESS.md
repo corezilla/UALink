@@ -86,3 +86,5 @@ C34按[实际NoC/光口数据薄绑定](../interfaces/OPTICAL_DMA_SYSTEM_BINDING
 C35按[原生MAC/GTM与DDR组合合同](../interfaces/OPTICAL_DMA_NATIVE_COSIM.md)完成显式fast联仿：真实IP/客户端、明确DDR模型及独立黄金参考/反压/故障检查，不改变功能RTL；不关闭实际NoC/host/新整机物理与正式Core门禁。
 
 C36按[主机工程闭环合同](../interfaces/OPTICAL_HOST_CONTROL.md)实现既有HIFM服务上的只读本地状态、受限外部自环编排与UNKNOWN保持。软件fixture/真实服务文件测试通过；不解除实际设备、完整系统STA/SDF或标准Core门禁。
+
+C44/C45按[光口PL时序结果](../../reports/implementation/C45_OPTICAL_REMAPPED_TIMING_2026-12-03.md)完成六个新增状态FF的HIFM方法作用域适配、完整工程重新布线及DMA父级PL两角定向回放。仅更新该工程profile的证据，不解除正式Core、C27/CDC/RDC、未约束项、真实硬核事务或实板门禁。生产RTL、原HIFM模块、寄存器/DDR空间和时钟约束不改。

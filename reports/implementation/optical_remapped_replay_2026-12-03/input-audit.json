@@ -1,0 +1,27 @@
+{
+  "scope": "FILE_CONTENT_PRESERVATION_NOT_MEASURED_RUNTIME_ANNOTATION_HITS",
+  "corners": {
+    "fast": {
+      "raw_sha256": "3d951ae5ba281482fcf9de3131f0498ce4822477c5b15b62190dd210c0998d00",
+      "adapted_sha256": "5a6384e5f65a38ea89c0a0920ad74df38c987716159c2b3b041d02e370e47648",
+      "identical_primitive_timing_blocks": 18768,
+      "iopath_records": 60913,
+      "timingcheck_instances": 9000,
+      "clock_wire_records": 9039,
+      "exact_selected_interconnect_records": 73268,
+      "wire_delay_ps_min": 2318.4,
+      "wire_delay_ps_max": 2963.1
+    },
+    "slow": {
+      "raw_sha256": "948261aab16a13628894f4b6c7e273e687f7bd9dbb426a0aec67c76944c83681",
+      "adapted_sha256": "3f1be1a999534add9b5693934f439c12be68cb98ee444478dd35b507cc3c354a",
+      "identical_primitive_timing_blocks": 18768,
+      "iopath_records": 60913,
+      "timingcheck_instances": 9000,
+      "clock_wire_records": 9039,
+      "exact_selected_interconnect_records": 73268,
+      "wire_delay_ps_min": 3388.6,
+      "wire_delay_ps_max": 4184.6
+    }
+  }
+}

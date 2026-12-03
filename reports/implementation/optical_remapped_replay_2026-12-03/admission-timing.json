@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-03T08:40:23.940591+00:00",
+  "MemAvailable_bytes": 126379651072,
+  "parallel_corners": 2,
+  "per_job_MemoryMax_bytes": 25769803776,
+  "MemorySwapMax": 0,
+  "CPUQuota": "400%",
+  "host_reserve_bytes": 34359738368,
+  "admitted": true
+}

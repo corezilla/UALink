@@ -69,3 +69,5 @@ STA 负路径逐项关联 T01—T08 和真实模块，D 与 CE/EN、setup 与 ho
 ## 8. 逐级开放实施
 
 实际采用 [U0—U6 逐级开放合同](../../../HIFM/firmware/acu-fpga/docs/operations/timing-closure/INCREMENTAL_TIMING_BRINGUP.md)，从已交付 HIFM 基座开始，每次仅增加一组可归因逻辑，真实实现通过后再接下一组。大量复制前先验证生产位宽/深度的 RAM/浅队列/固定抽头链映射；不能只增加流水或调整工具策略。
+
+新增同步控制还须检查综合后状态译码重汇聚到R脚的窄脉冲；D/CE/EN的STA不能替代原语R脚脉宽回放。C43/C44案例和[通过证据](../../reports/implementation/C45_OPTICAL_REMAPPED_TIMING_2026-12-03.md)直接引用原[HIFM RESET重映射方法](../../../HIFM/DATA/hifm-system-main/firmware/acu-fpga/tools/vivado/fc4_acc_alignment_opt.tcl)，本项目只冻结新增六FF作用域，不复制方法或豁免检查。其他实例须按其实际映射另行验证。

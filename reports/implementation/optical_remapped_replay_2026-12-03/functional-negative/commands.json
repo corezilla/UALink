@@ -1,0 +1,27 @@
+[
+  [
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/xvlog",
+    "--sv",
+    "dut.v",
+    "tb.sv",
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/../data/verilog/src/glbl.v"
+  ],
+  [
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/xelab",
+    "-mt",
+    "4",
+    "-L",
+    "unisims_ver",
+    "-L",
+    "secureip",
+    "work.ualink_optical_dma_timed_tb",
+    "work.glbl",
+    "-s",
+    "replay"
+  ],
+  [
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/xsim",
+    "replay",
+    "--runall"
+  ]
+]

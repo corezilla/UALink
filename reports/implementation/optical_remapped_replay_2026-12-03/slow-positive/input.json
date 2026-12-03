@@ -1,0 +1,21 @@
+{
+  "commit": "2c432aa971f4322f839f6a45ee73f32d48495809",
+  "tag": "ualink-optical-remapped-c45-20261203",
+  "DCP_sha256": "ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668",
+  "mode": "slow",
+  "variant": "positive",
+  "netlist_sha256": "d2a8104d04abe81e7f769acc8e7eef4e840f45ac285e199ced21719523623c61",
+  "fixture_sha256": "3545460729e0abebe0395444b893071d9c754ad7a0376269b11d1c991ead35d7",
+  "scope": "FINAL_PARENT_PL_EXPLICIT_DDR_APP_MODELS_NOT_NOC_PCIE_DDRMC_NATIVE_MAC_BOARD_CORE",
+  "raw_SDF_sha256": "948261aab16a13628894f4b6c7e273e687f7bd9dbb426a0aec67c76944c83681",
+  "adapted_SDF_sha256": "3f1be1a999534add9b5693934f439c12be68cb98ee444478dd35b507cc3c354a",
+  "boundary_counts": {
+    "primitive_cells": 18768,
+    "root_cells": 1,
+    "external_input": 3245,
+    "internal": 64229,
+    "external_output": 1205,
+    "clock": 9039
+  },
+  "clock_destination_count": 9039
+}

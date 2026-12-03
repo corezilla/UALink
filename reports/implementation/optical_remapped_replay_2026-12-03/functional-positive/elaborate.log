@@ -1,0 +1,58 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt 4 -L unisims_ver -L secureip work.ualink_optical_dma_timed_tb work.glbl -s replay 
+Using 4 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.LUT4
+Compiling module unisims_ver.LUT6
+Compiling module unisims_ver.FDRE_default
+Compiling module unisims_ver.LUT5
+Compiling module unisims_ver.x_lut3_mux8
+Compiling module unisims_ver.LUT3
+Compiling module unisims_ver.x_lut2_mux4
+Compiling module unisims_ver.LUT2
+Compiling module work.axil_register_rd
+Compiling module work.axil_register_wr
+Compiling module work.axil_register
+Compiling module unisims_ver.FDSE_default
+Compiling module unisims_ver.LUT6CY
+Compiling module unisims_ver.LOOKAHEAD8(LOOKD="TRUE",LOOKF="T...
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.LUT6_2
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
+Compiling module unisims_ver.FDCE_default
+Compiling module work.fc4_axi_fence
+Compiling module unisims_ver.RAMB36E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module unisims_ver.RAMB18E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module unisims_ver.FDPE_default
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE")
+Compiling module unisims_ver.LOOKAHEAD8(LOOKD="TRUE",LOOKF="T...
+Compiling module work.fc4_read_queue
+Compiling module work.fc4_ram_stream
+Compiling module work.fc4_fcp_writer
+Compiling module work.ualink_optical_ddr_rx
+Compiling module unisims_ver.RAM32M16
+Compiling module unisims_ver.RAM32M
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.RAMB18E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module work.axi_dma_rd
+Compiling module work.ualink_hifm_prefetch
+Compiling module work.ualink_optical_ddr_tx
+Compiling module work.ualink_optical_dma
+Compiling module work.xpm_cdc_sync_rst
+Compiling module work.ualink_optical_dma_bd
+Compiling module work.rx_engine_mod
+Compiling module work.ualink_optical_dma_routed
+Compiling module work.ualink_optical_dma_timed_tb
+Compiling module work.glbl
+Built simulation snapshot replay

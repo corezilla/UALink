@@ -1,0 +1,10 @@
+{
+  "commit": "2c432aa971f4322f839f6a45ee73f32d48495809",
+  "tag": "ualink-optical-remapped-c45-20261203",
+  "DCP_sha256": "ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668",
+  "mode": "functional",
+  "variant": "positive",
+  "netlist_sha256": "22602463beb1743cd10b553ef1dec2ed3acbb8d45c626d99f524620ce7f796d1",
+  "fixture_sha256": "3545460729e0abebe0395444b893071d9c754ad7a0376269b11d1c991ead35d7",
+  "scope": "FINAL_PARENT_PL_EXPLICIT_DDR_APP_MODELS_NOT_NOC_PCIE_DDRMC_NATIVE_MAC_BOARD_CORE"
+}

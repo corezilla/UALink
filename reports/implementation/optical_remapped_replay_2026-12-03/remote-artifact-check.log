@@ -1,0 +1,4 @@
+functional-positive all original result artifact hashes verified
+functional-negative all original result artifact hashes verified
+fast-positive all original result artifact hashes verified
+slow-positive all original result artifact hashes verified
