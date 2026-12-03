@@ -13,3 +13,7 @@ HR03 P1：使用缓存placed DCP必须可追溯。接受方法先提交main/push
 ## 执行前修改后复核
 
 4项纯Tcl专项PASS：真实4468/324全图、重复/缺行/非法BEL、队列layer/bit越界/未知prefix拒绝；完整Tcl语法、只调用原HIFM方法/仅两处门禁适配，未引入新false-path/uncertainty。旧C30板脚/IP核验数据原样复用到当前whole design；actual chosen需4468全部保留，bus-skew补全。当前仅工具门禁通过，实际修复/STA尚未执行；先提交push和候选tag后开始硬件工具验证。
+
+## 实际修改后复核
+
+HR01—03本批物理目标通过：实际108561 nets全部路由；所有4468 chosen保留固定LOC/BEL；setup0.000/hold0.010、8项bus skew最差1.550、26板脚及三硬IP位置正确。41/51输入等价记录及两tag/DCP hash归属保留。当前源/方法未在运行后改写，4项工具专项已通过，静态合同和17原图hash复核；未修/未关闭项明确为CDC/RDC、SDF功能/时序、实际设备和正式Core，不把它们记为已通过。clock probe首次按RTL端口找不到对象，保留原日志；R2以实际保留时钟引脚解析APP10ns、TX/RX共用2.560ns，避免伪造后仿接口。

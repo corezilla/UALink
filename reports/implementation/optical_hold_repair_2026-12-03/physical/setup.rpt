@@ -1,0 +1,1138 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 09:06:14 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type max -max_paths 20 -file /home/a7048/ualink-c39-20261203-r1/physical/setup.rpt
+| Design            : ualink_hifm_optical_wrapper
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.000ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[23]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.595ns  (logic 0.621ns (38.934%)  route 0.974ns (61.066%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[23])
+                                                      0.621     2.938 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[23]
+                         net (fo=1, routed)           0.974     3.912    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[23]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[23]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[23])
+                                                      0.289     3.912    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.912    
+                         arrival time                          -3.912    
+  -------------------------------------------------------------------
+                         slack                                  0.000    
+
+Slack (MET) :             0.001ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[35]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.588ns  (logic 0.638ns (40.176%)  route 0.950ns (59.824%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[35])
+                                                      0.638     2.955 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[35]
+                         net (fo=1, routed)           0.950     3.905    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[35]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[35]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[35])
+                                                      0.283     3.906    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.906    
+                         arrival time                          -3.905    
+  -------------------------------------------------------------------
+                         slack                                  0.001    
+
+Slack (MET) :             0.011ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[21]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.592ns  (logic 0.646ns (40.578%)  route 0.946ns (59.422%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[21])
+                                                      0.646     2.963 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[21]
+                         net (fo=1, routed)           0.946     3.909    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[21]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[21]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[21])
+                                                      0.297     3.920    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.920    
+                         arrival time                          -3.909    
+  -------------------------------------------------------------------
+                         slack                                  0.011    
+
+Slack (MET) :             0.015ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[36]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.400ns  (logic 0.471ns (33.643%)  route 0.929ns (66.357%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.206ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.285ns = ( 3.836 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.636ns (routing 0.341ns, distribution 1.295ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA0[36])
+                                                      0.471     2.838 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA0[36]
+                         net (fo=1, routed)           0.929     3.767    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txdata[36]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[36]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.636     3.836    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXUSRCLK
+                         clock pessimism              0.288     4.124    
+                         clock uncertainty           -0.054     4.070    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH0_TXUSRCLK_CH0_TXDATA[36])
+                                                     -0.288     3.782    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.782    
+                         arrival time                          -3.767    
+  -------------------------------------------------------------------
+                         slack                                  0.015    
+
+Slack (MET) :             0.016ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[27]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.493ns  (logic 0.465ns (31.145%)  route 1.028ns (68.855%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.288ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.366ns = ( 3.918 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.718ns (routing 0.341ns, distribution 1.377ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA2[27])
+                                                      0.465     2.832 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA2[27]
+                         net (fo=1, routed)           1.028     3.860    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txdata[27]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[27]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.718     3.918    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXUSRCLK
+                         clock pessimism              0.288     4.206    
+                         clock uncertainty           -0.054     4.152    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH2_TXUSRCLK_CH2_TXDATA[27])
+                                                     -0.276     3.876    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.876    
+                         arrival time                          -3.860    
+  -------------------------------------------------------------------
+                         slack                                  0.016    
+
+Slack (MET) :             0.016ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA0[33]
+                            (rising edge-triggered cell MRMAC clocked by ch0_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_rx_usr_clk rise@1.552ns - ch0_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.490ns  (logic 0.662ns (44.430%)  route 0.828ns (55.570%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.212ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.963ns = ( 3.514 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.472ns
+    Clock Pessimism Removal (CPR):    0.297ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.592ns (routing 0.389ns, distribution 1.203ns)
+  Clock Net Delay (Destination): 1.318ns (routing 0.341ns, distribution 0.977ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXOUTCLK
+                         net (fo=2, routed)           0.665     0.665    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_rxoutclk
+    BUFG_GT_X0Y150       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.880 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.592     2.472    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH0_RXUSRCLK_CH0_RXDATA[33])
+                                                      0.662     3.134 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXDATA[33]
+                         net (fo=1, routed)           0.828     3.962    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data0[33]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA0[33]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_RXOUTCLK
+                         net (fo=2, routed)           0.481     2.033    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_rxoutclk
+    BUFG_GT_X0Y150       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.197 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.318     3.514    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[0]
+                         clock pessimism              0.297     3.811    
+                         clock uncertainty           -0.054     3.757    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[0]_RX_SERDES_DATA0[33])
+                                                      0.221     3.978    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.978    
+                         arrival time                          -3.962    
+  -------------------------------------------------------------------
+                         slack                                  0.016    
+
+Slack (MET) :             0.018ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[8]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.406ns  (logic 0.472ns (33.570%)  route 0.934ns (66.430%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.206ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.285ns = ( 3.836 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.636ns (routing 0.341ns, distribution 1.295ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA0[8])
+                                                      0.472     2.839 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA0[8]
+                         net (fo=1, routed)           0.934     3.773    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txdata[8]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.636     3.836    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXUSRCLK
+                         clock pessimism              0.288     4.124    
+                         clock uncertainty           -0.054     4.070    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH0_TXUSRCLK_CH0_TXDATA[8])
+                                                     -0.279     3.791    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.791    
+                         arrival time                          -3.773    
+  -------------------------------------------------------------------
+                         slack                                  0.018    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[24]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.588ns  (logic 0.488ns (30.730%)  route 1.100ns (69.270%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.390ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.469ns = ( 4.021 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.821ns (routing 0.341ns, distribution 1.480ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA3[24])
+                                                      0.488     2.855 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA3[24]
+                         net (fo=1, routed)           1.100     3.955    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txdata[24]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[24]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.821     4.021    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXUSRCLK
+                         clock pessimism              0.288     4.309    
+                         clock uncertainty           -0.054     4.254    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH3_TXUSRCLK_CH3_TXDATA[24])
+                                                     -0.278     3.976    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.976    
+                         arrival time                          -3.955    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.024ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[16]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.580ns  (logic 0.644ns (40.759%)  route 0.936ns (59.241%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[16])
+                                                      0.644     2.961 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[16]
+                         net (fo=1, routed)           0.936     3.897    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[16]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[16])
+                                                      0.298     3.921    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.921    
+                         arrival time                          -3.897    
+  -------------------------------------------------------------------
+                         slack                                  0.024    
+
+Slack (MET) :             0.024ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[37]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.556ns  (logic 0.649ns (41.710%)  route 0.907ns (58.290%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[37])
+                                                      0.649     2.966 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[37]
+                         net (fo=1, routed)           0.907     3.873    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[37]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[37]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[37])
+                                                      0.274     3.897    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.897    
+                         arrival time                          -3.873    
+  -------------------------------------------------------------------
+                         slack                                  0.024    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[9]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.385ns  (logic 0.440ns (31.769%)  route 0.945ns (68.231%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.206ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.285ns = ( 3.836 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.636ns (routing 0.341ns, distribution 1.295ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA0[9])
+                                                      0.440     2.807 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA0[9]
+                         net (fo=1, routed)           0.945     3.752    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txdata[9]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.636     3.836    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXUSRCLK
+                         clock pessimism              0.288     4.124    
+                         clock uncertainty           -0.054     4.070    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH0_TXUSRCLK_CH0_TXDATA[9])
+                                                     -0.292     3.778    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.778    
+                         arrival time                          -3.752    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.028ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[39]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.570ns  (logic 0.646ns (41.146%)  route 0.924ns (58.854%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[39])
+                                                      0.646     2.963 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[39]
+                         net (fo=1, routed)           0.924     3.887    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[39]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[39]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[39])
+                                                      0.292     3.915    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.915    
+                         arrival time                          -3.887    
+  -------------------------------------------------------------------
+                         slack                                  0.028    
+
+Slack (MET) :             0.031ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[5]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.480ns  (logic 0.465ns (31.419%)  route 1.015ns (68.581%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.288ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.366ns = ( 3.918 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.718ns (routing 0.341ns, distribution 1.377ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA2[5])
+                                                      0.465     2.832 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA2[5]
+                         net (fo=1, routed)           1.015     3.847    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txdata[5]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.718     3.918    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXUSRCLK
+                         clock pessimism              0.288     4.206    
+                         clock uncertainty           -0.054     4.152    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH2_TXUSRCLK_CH2_TXDATA[5])
+                                                     -0.274     3.878    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.878    
+                         arrival time                          -3.847    
+  -------------------------------------------------------------------
+                         slack                                  0.031    
+
+Slack (MET) :             0.035ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[35]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.397ns  (logic 0.468ns (33.500%)  route 0.929ns (66.500%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.206ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.285ns = ( 3.836 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.636ns (routing 0.341ns, distribution 1.295ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA0[35])
+                                                      0.468     2.835 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA0[35]
+                         net (fo=1, routed)           0.929     3.764    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txdata[35]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXDATA[35]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.636     3.836    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch0_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXUSRCLK
+                         clock pessimism              0.288     4.124    
+                         clock uncertainty           -0.054     4.070    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH0_TXUSRCLK_CH0_TXDATA[35])
+                                                     -0.271     3.799    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.799    
+                         arrival time                          -3.764    
+  -------------------------------------------------------------------
+                         slack                                  0.035    
+
+Slack (MET) :             0.035ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[26]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.550ns  (logic 0.616ns (39.742%)  route 0.934ns (60.258%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[26])
+                                                      0.616     2.933 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[26]
+                         net (fo=1, routed)           0.934     3.867    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[26]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[26]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[26])
+                                                      0.279     3.902    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.902    
+                         arrival time                          -3.867    
+  -------------------------------------------------------------------
+                         slack                                  0.035    
+
+Slack (MET) :             0.035ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[15]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.590ns  (logic 0.488ns (30.692%)  route 1.102ns (69.308%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.390ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.469ns = ( 4.021 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.821ns (routing 0.341ns, distribution 1.480ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA3[15])
+                                                      0.488     2.855 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA3[15]
+                         net (fo=1, routed)           1.102     3.957    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txdata[15]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.821     4.021    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXUSRCLK
+                         clock pessimism              0.288     4.309    
+                         clock uncertainty           -0.054     4.254    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH3_TXUSRCLK_CH3_TXDATA[15])
+                                                     -0.262     3.992    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.992    
+                         arrival time                          -3.957    
+  -------------------------------------------------------------------
+                         slack                                  0.035    
+
+Slack (MET) :             0.036ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[32]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.469ns  (logic 0.464ns (31.586%)  route 1.005ns (68.414%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.288ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.366ns = ( 3.918 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.718ns (routing 0.341ns, distribution 1.377ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA2[32])
+                                                      0.464     2.831 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA2[32]
+                         net (fo=1, routed)           1.005     3.836    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txdata[32]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXDATA[32]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.718     3.918    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_TXUSRCLK
+                         clock pessimism              0.288     4.206    
+                         clock uncertainty           -0.054     4.152    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH2_TXUSRCLK_CH2_TXDATA[32])
+                                                     -0.280     3.872    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.872    
+                         arrival time                          -3.836    
+  -------------------------------------------------------------------
+                         slack                                  0.036    
+
+Slack (MET) :             0.037ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH1_TXDATA[15]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.483ns  (logic 0.486ns (32.771%)  route 0.997ns (67.229%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.291ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.370ns = ( 3.921 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.721ns (routing 0.341ns, distribution 1.380ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA1[15])
+                                                      0.486     2.853 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA1[15]
+                         net (fo=1, routed)           0.997     3.850    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch1_txdata[15]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH1_TXDATA[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.721     3.921    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch1_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH1_TXUSRCLK
+                         clock pessimism              0.288     4.209    
+                         clock uncertainty           -0.054     4.155    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH1_TXUSRCLK_CH1_TXDATA[15])
+                                                     -0.268     3.887    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.887    
+                         arrival time                          -3.850    
+  -------------------------------------------------------------------
+                         slack                                  0.037    
+
+Slack (MET) :             0.037ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[14]
+                            (rising edge-triggered cell MRMAC clocked by ch2_rx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch2_rx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch2_rx_usr_clk rise@1.552ns - ch2_rx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.568ns  (logic 0.655ns (41.773%)  route 0.913ns (58.227%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.857ns = ( 3.409 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.317ns
+    Clock Pessimism Removal (CPR):    0.269ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.570ns (routing 0.389ns, distribution 1.181ns)
+  Clock Net Delay (Destination): 1.317ns (routing 0.341ns, distribution 0.976ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.532     0.532    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.747 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.570     2.317    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch2_rxusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXUSRCLK
+  -------------------------------------------------------------------    -------------------
+    GTM_QUAD_X0Y9        GTME5_QUAD (Prop_GTM_QUAD_CH2_RXUSRCLK_CH2_RXDATA[14])
+                                                      0.655     2.972 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXDATA[14]
+                         net (fo=1, routed)           0.913     3.885    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_data2[14]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_DATA2[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch2_rx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH2_RXOUTCLK
+                         net (fo=2, routed)           0.377     1.928    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch2_rxoutclk
+    BUFG_GT_X0Y149       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.092 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=3, routed)           1.317     3.409    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/rx_serdes_clk[2]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/RX_SERDES_CLK[2]
+                         clock pessimism              0.269     3.678    
+                         clock uncertainty           -0.054     3.623    
+    MRMAC_X0Y3           MRMAC (Setup_MRMAC_RX_SERDES_CLK[2]_RX_SERDES_DATA2[14])
+                                                      0.299     3.922    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet
+  -------------------------------------------------------------------
+                         required time                          3.922    
+                         arrival time                          -3.885    
+  -------------------------------------------------------------------
+                         slack                                  0.037    
+
+Slack (MET) :             0.037ns  (required time - arrival time)
+  Source:                 ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+                            (rising edge-triggered cell MRMAC clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Destination:            ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[23]
+                            (rising edge-triggered cell GTME5_QUAD clocked by ch0_tx_usr_clk  {rise@0.000ns fall@0.776ns period=1.552ns})
+  Path Group:             ch0_tx_usr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.552ns  (ch0_tx_usr_clk rise@1.552ns - ch0_tx_usr_clk rise@0.000ns)
+  Data Path Delay:        1.571ns  (logic 0.487ns (30.999%)  route 1.084ns (69.001%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.390ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.469ns = ( 4.021 - 1.552 ) 
+    Source Clock Delay      (SCD):    2.367ns
+    Clock Pessimism Removal (CPR):    0.288ns
+  Clock Uncertainty:      0.054ns  (CJ)/2 + PE + PJ
+    Clock Jitter             (CJ):    0.109ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+  Clock Net Delay (Source):      1.485ns (routing 0.389ns, distribution 1.097ns)
+  Clock Net Delay (Destination): 1.821ns (routing 0.341ns, distribution 1.480ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      0.000     0.000 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     0.000 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.666     0.666    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.215     0.881 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.485     2.367    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_core_clk[0]
+    MRMAC_X0Y3           MRMAC                                        r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_CORE_CLK[0]
+  -------------------------------------------------------------------    -------------------
+    MRMAC_X0Y3           MRMAC (Prop_MRMAC_TX_CORE_CLK[0]_TX_SERDES_DATA3[23])
+                                                      0.487     2.854 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/obsfgejqac5cbvet/TX_SERDES_DATA3[23]
+                         net (fo=1, routed)           1.084     3.938    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txdata[23]
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXDATA[23]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ch0_tx_usr_clk rise edge)
+                                                      1.552     1.552 r  
+    GTM_QUAD_X0Y9        GTME5_QUAD                   0.000     1.552 r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH0_TXOUTCLK
+                         net (fo=2, routed)           0.484     2.036    ualink_hifm_optical_i/optical/inst/platform/phy/gt_quad_base_ch0_txoutclk
+    BUFG_GT_X0Y156       MBUFG_GT (Prop_BUFG_GT_I_O1)
+                                                      0.164     2.200 r  ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/O1
+    X0Y6 (CLOCK_ROOT)    net (fo=8, routed)           1.821     4.021    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/ch3_txusrclk
+    GTM_QUAD_X0Y9        GTME5_QUAD                                   r  ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst/CH3_TXUSRCLK
+                         clock pessimism              0.288     4.309    
+                         clock uncertainty           -0.054     4.254    
+    GTM_QUAD_X0Y9        GTME5_QUAD (Setup_GTM_QUAD_CH3_TXUSRCLK_CH3_TXDATA[23])
+                                                     -0.279     3.975    ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst
+  -------------------------------------------------------------------
+                         required time                          3.975    
+                         arrival time                          -3.938    
+  -------------------------------------------------------------------
+                         slack                                  0.037    
+
+
+
+
