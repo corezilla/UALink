@@ -1,0 +1,15 @@
+test_invalid_build_and_Tcl_structure (test_optical_mapped_fixture.MappedFixtureTests.test_invalid_build_and_Tcl_structure) ... ok
+test_log_gate_rejects_unexpected_error_with_expected_negative (test_optical_mapped_fixture.MappedFixtureTests.test_log_gate_rejects_unexpected_error_with_expected_negative) ... ok
+test_negative_only_changes_independent_RX_expectation (test_optical_mapped_fixture.MappedFixtureTests.test_negative_only_changes_independent_RX_expectation) ... ok
+test_only_whitelisted_Z_restored_X_and_wrong_values_preserved (test_optical_mapped_fixture.MappedFixtureTests.test_only_whitelisted_Z_restored_X_and_wrong_values_preserved) ... ok
+test_port_only_no_deposits_actual_profile_and_wrap (test_optical_mapped_fixture.MappedFixtureTests.test_port_only_no_deposits_actual_profile_and_wrap) ... ok
+test_classification_preserves_delays_and_only_real_clock (test_optical_timed_fixture.TimedFixtureTests.test_classification_preserves_delays_and_only_real_clock) ... ok
+test_log_gate_rejects_timing_and_annotation_warnings_even_with_PASS (test_optical_timed_fixture.TimedFixtureTests.test_log_gate_rejects_timing_and_annotation_warnings_even_with_PASS) ... ok
+test_missing_root_must_skip_annotation_without_unrelated_failures (test_optical_timed_fixture.TimedFixtureTests.test_missing_root_must_skip_annotation_without_unrelated_failures) ... ok
+test_negative_only_changes_independent_golden_bytes (test_optical_timed_fixture.TimedFixtureTests.test_negative_only_changes_independent_golden_bytes) ... ok
+test_phase_BFMs_with_actual_HIFM_clients_and_golden_negative (test_optical_timed_fixture.TimedFixtureTests.test_phase_BFMs_with_actual_HIFM_clients_and_golden_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.527s
+
+OK

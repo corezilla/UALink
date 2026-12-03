@@ -24,7 +24,7 @@ def derive(build_id, negative=False, hifm_root=None):
 
     change('module ualink_optical_dma_mapped_tb;', 'module ualink_optical_dma_timed_tb;')
     change('PASS OPTICAL_MAPPED_FUNCTIONAL real_C39_parent_netlist_HIFM_clients explicit_DDR_model 6116_checked_bytes NOT_SDF',
-           'PASS OPTICAL_PHASED real_C39_parent_netlist explicit_DDR_APP_models 6116_checked_bytes 92_padding_bytes')
+           'PASS OPTICAL_PHASED actual_routed_parent_netlist explicit_DDR_APP_models 6116_checked_bytes 92_padding_bytes')
     for name in ('app_tx_ready', 'app_rx_valid', 'app_rx_data', 'app_rx_keep', 'app_rx_last',
                  'txmem_arready', 'rxmem_awready', 'rxmem_wready', 'rxmem_arready'):
         s, n = re.subn(r' wire (\[[^\n]+?\] )? '+name+r';',

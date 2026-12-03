@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen C39 PL replay with C43 clock cut/BFMs, not whole hard-IP simulation."""
+"""Frozen C44 PL replay with unchanged C43 BFMs, not whole hard-IP simulation."""
 import argparse
 import hashlib
 import json
@@ -14,10 +14,10 @@ from prepare_optical_timing_sdf import adapt
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPORT_HASHES = {
-    'functional.v':'16c49913be1bbb87cd43eed667cb9659e4d7eed50e74c37c54fc6155ed31ead7',
-    'timing.v':'ca3cf40ce254ca1254a7deb1c7108ecdb0f9744474b1dd8f605f0ce6aca2b746',
+    'functional.v':'22602463beb1743cd10b553ef1dec2ed3acbb8d45c626d99f524620ce7f796d1',
+    'timing.v':'d2a8104d04abe81e7f769acc8e7eef4e840f45ac285e199ced21719523623c61',
 }
-DCP_SHA = '8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8'
+DCP_SHA = 'ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668'
 
 
 def baseline_warnings():
@@ -86,7 +86,7 @@ def main():
     if 'DCP_SHA256='+DCP_SHA not in identity or f'BENCH_TAG={a.tag} BENCH_COMMIT={commit}' not in identity:
         raise ValueError('export identity changed')
     for name,sha in EXPORT_HASHES.items():
-        if hashlib.sha256((ex/name).read_bytes()).hexdigest()!=sha:raise ValueError('C40 netlist changed')
+        if hashlib.sha256((ex/name).read_bytes()).hexdigest()!=sha:raise ValueError('C44 netlist changed')
     if a.variant=='bad-root' and a.mode=='functional':raise ValueError('bad root requires timing mode')
     out.mkdir(parents=True)
     netlist='functional.v' if a.mode=='functional' else 'timing.v'

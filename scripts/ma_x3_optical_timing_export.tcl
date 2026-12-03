@@ -1,10 +1,10 @@
-# Read-only C43 full-DCP export. Timing method remains owned by HIFM;
+# Read-only C44 full-DCP export. Timing method remains owned by HIFM;
 # this file freezes only the actual optical PL cut and its clock source.
-if {$argc!=3} {error "usage: <final-C39-DCP> <candidate-tag> <fresh-output>"}
+if {$argc!=3} {error "usage: <final-C44-DCP> <candidate-tag> <fresh-output>"}
 lassign $argv dcp tag out
 set root [file normalize [file join [file dirname [info script]] ..]]
 set out [file normalize $out]
-set sha 8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8
+set sha ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668
 if {[file exists $out] || [lindex [exec sha256sum $dcp] 0] ne $sha} {error "fresh output and exact final DCP required"}
 set commit [exec python3 -c {import sys;sys.path.insert(0,sys.argv[1]);from check_optical_build_inputs import verify_release;print(verify_release(sys.argv[2],sys.argv[3]))} $root/scripts $root $tag]
 file mkdir $out

@@ -1,0 +1,32 @@
+{
+  "scope": "portable static/spec examples, no DUT execution",
+  "abi_layout": "PASS",
+  "module_structure": "7x12 FPGA + 1x15 host",
+  "metadata_basic_consistency": 9,
+  "metadata_external_STD_schema": "NOT_CHECKED_BY_THIS_SCRIPT",
+  "literal_arithmetic_examples": 17,
+  "repository_links": 707,
+  "external_reference_targets_not_validated": [
+    "/Users/ben/work/HIFM/DATA/hifm-system-main/docs/90_decisions/ADR-0003-fc4-post-route-timing-regression.md",
+    "/Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/docs/verification/FC4_PL_POST_IMPLEMENTATION_SIMULATION_PLAN_20261110.md",
+    "/Users/ben/work/HIFM/DATA/hifm-system-main/firmware/acu-fpga/tools/vivado/fc4_acc_alignment_opt.tcl",
+    "/Users/ben/work/HIFM/docs/90_decisions/ADR-0003-fc4-post-route-timing-regression.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/architecture/ACU_FPGA_DESIGN_FC4.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/ACU_FPGA_REGISTER_INTERFACE.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_BOARD_CONNECTION_PLAN_20261109.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/interfaces/FC4_PLATFORM_BINDING_V0_1.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_IO_CP_DESIGN.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/modules/fc4/FC4_REGBANK_DESIGN.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/FC4_TIMING_LESSONS_2026-12-01.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/INCREMENTAL_TIMING_BRINGUP.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/docs/operations/timing-closure/README.md",
+    "/Users/ben/work/HIFM/firmware/acu-fpga/tools/board_debug/README.md"
+  ],
+  "native_canvases_and_export_hashes": 17,
+  "coding_units": {
+    "STARTABLE_leaf_only": 23,
+    "BLOCKED": 7
+  },
+  "RTL_CDC_STA_board": "NOT_RUN_BY_THIS_STATIC_SCRIPT",
+  "font_fit_and_native_app_export": "NOT_RUN_BY_THIS_SCRIPT"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact C43 optical cut adaptation; preserve raw delays and inventory exclusions.
+"""C44 physical profile, same C43 cut adaptation and unchanged raw delays.
 
 Not a generic SDF parser or a timing signoff tool. Accept only the reviewed
 single-line Vivado 2025.2 records and this frozen hierarchy/count profile.
@@ -14,7 +14,7 @@ import re
 CUT = 'ualink_hifm_optical_i/optical_dma/'
 CLOCK = 'ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout2_inst/O'
 TOP = 'ualink_optical_dma_routed'
-COUNTS = {'internal':64213, 'clock':9039, 'external_input':3245, 'external_output':1205}
+COUNTS = {'internal':64229, 'clock':9039, 'external_input':3245, 'external_output':1205}
 
 
 def adapt(text, strict=True):
@@ -69,9 +69,9 @@ def adapt(text, strict=True):
     if strict:
         if any(counts[k] != v for k,v in COUNTS.items()):
             raise ValueError('boundary counts changed: '+str(counts))
-        if counts['primitive_cells'] != 18758 or counts['root_cells'] != 1:
+        if counts['primitive_cells'] != 18768 or counts['root_cells'] != 1:
             raise ValueError('CELL coverage changed')
-        if text.count('(IOPATH ') != 60891 or text.count('(TIMINGCHECK') != 9000:
+        if text.count('(IOPATH ') != 60913 or text.count('(TIMINGCHECK') != 9000:
             raise ValueError('primitive delay/check coverage changed')
     result = ''.join(lines)
     if CUT in result or CLOCK in result or result.count('(INTERCONNECT ') != counts['internal']+counts['clock']:
