@@ -20,15 +20,23 @@ EXPORT_HASHES = {
 DCP_SHA = '8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8'
 
 
+def baseline_warnings():
+    path=ROOT/'reports/implementation/optical_mapped_functional_2026-12-03/positive/simulation.log'
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!='de51916a43c77b7b5fe92d23af68311b8945ca511c33392f2d333ac61ca654d9':
+        raise ValueError('C40 warning baseline changed')
+    return {line.replace('ualink_optical_dma_mapped_tb','ualink_optical_dma_timed_tb')
+            for line in raw.decode().splitlines() if line.startswith('Warning: [Unisim RAMB')}
+
+
 def check_logs(elaboration, simulation, mode, variant):
     combined = elaboration+'\n'+simulation
     if re.search(r'error:|error!|timing\s+violation', combined, re.I):
         raise ValueError('unexpected model/annotation/timing error')
-    allowed=[]
+    allowed=[]; known=baseline_warnings()
     for line in combined.splitlines():
         if re.match(r'\s*warning:', line, re.I):
-            if ('[XSIM 43-3431]' in line or
-                re.match(r'Warning: \[Unisim RAMB(?:18|36)E5_INT-(?:126|130)\]',line)):
+            if '[XSIM 43-3431]' in line or line in known:
                 allowed.append(line)
             else:
                 raise ValueError('unreviewed warning: '+line)

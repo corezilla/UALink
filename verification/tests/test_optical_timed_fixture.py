@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
 from prepare_optical_timed_tb import derive
 from prepare_optical_timing_sdf import adapt, CUT, CLOCK
-from run_optical_timed_replay import check_logs
+from run_optical_timed_replay import check_logs, baseline_warnings
 from test_optical_dma import SOURCES
 
 
@@ -18,6 +18,10 @@ class TimedFixtureTests(unittest.TestCase):
         passed='PASS OPTICAL_PHASED 6116_checked_bytes 92_padding_bytes'
         annotation='SDF backannotation was successful'
         self.assertEqual(check_logs(annotation,passed,'fast','positive'),[])
+        warning=sorted(baseline_warnings())[0]
+        self.assertEqual(check_logs(annotation,passed+'\n'+warning,'fast','positive'),[warning])
+        with self.assertRaises(ValueError):
+            check_logs(annotation,passed+'\n'+warning+' changed','fast','positive')
         for message in ('Warning: timing violation in scope FDRE',
                         'WARNING: SDF instance not found', 'ERROR: primitive error',
                         'Fatal: unrelated error'):
