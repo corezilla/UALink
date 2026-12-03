@@ -1,0 +1,9 @@
+test_real_4468_capture_map (test_optical_full_hold_pair.PhysicalMapTests.test_real_4468_capture_map) ... ok
+test_reject_duplicate_missing_and_bad_BEL (test_optical_full_hold_pair.PhysicalMapTests.test_reject_duplicate_missing_and_bad_BEL) ... ok
+test_reject_queue_wrong_layer_and_out_of_range (test_optical_full_hold_pair.PhysicalMapTests.test_reject_queue_wrong_layer_and_out_of_range) ... ok
+test_script_complete_and_only_HIFM_gate_adaptations (test_optical_full_hold_pair.PhysicalMapTests.test_script_complete_and_only_HIFM_gate_adaptations) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.851s
+
+OK
