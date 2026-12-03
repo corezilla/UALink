@@ -1,0 +1,1 @@
+routed_sha256 a8f2f088a42c3f0101b7650b8305d30c073633fc44db0b699b6b4a66cc778d3c failed_endpoints 4469 eligible 3602 rejected 867 groups 262 classes {CPM 2320 CONTROL_PAYLOAD 577 CONTROL_KEEP 64 OPTICAL_DMA_PAYLOAD 577 OPTICAL_DMA_KEEP 64} types {RAMD32->FDRE/D 4468 SRL16E->FDRE/D 1} target_input_setup 0.836 target_output_setup 0.990

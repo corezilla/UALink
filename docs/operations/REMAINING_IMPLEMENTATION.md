@@ -79,3 +79,5 @@ C34完成[实际NoC/光口活动数据接线与生成](../../reports/implementat
 C35完成[真实MAC/GTM + HIFM DDR客户端组合快仿](../../reports/implementation/C35_OPTICAL_DMA_NATIVE_2026-12-02.md)：实际4个原生好帧、1634B独立校验与padding、RX写/fence阻塞及真实MAC reset UNKNOWN保持；DDR为明确模型。主机编排、实际NoC/设备、新整机物理/SDF和完整2.0 Core仍未完成。
 
 C36完成[主机状态/工程自环控制](../../reports/implementation/C36_OPTICAL_HOST_2026-12-02.md)：真实HIFM服务复用、按实际银行初始化/GO/结果/padding与原生计数校核、异常保留owner。软件fixture与文件服务已验证，真实设备/全局owner同步仍由实际平台提供，完整双端runner/正式Core尚未完成。下一步新整机活动DDR物理构建。
+
+C38[完整活动工程首轮物理基线](../../reports/implementation/C38_WHOLE_OPTICAL_BASELINE_2026-12-03.md)已完成真实综合/place/route：106982 nets全部布线，setup +0.006ns、hold -0.065ns（4469端点），仍未收敛。新census4468 captures/324组与1条SRL已分类，下一批用HIFM既有方法修复；导出的PL网表/两角SDF尚未运行仿真，不构成完整系统或标准Core通过。

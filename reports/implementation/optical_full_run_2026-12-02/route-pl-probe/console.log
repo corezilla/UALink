@@ -1,0 +1,177 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 08:20:58 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source probes/ma_x3_optical_pl_export_probe.tcl
+# if {$argc!=4} {error "usage: <whole-DCP> <expected-sha256> <synth|route> <fresh-output>"}
+# lassign $argv input_dcp input_sha stage out
+# set input_dcp [file normalize $input_dcp]
+# set out [file normalize $out]
+# if {![regexp {^[a-f0-9]{64}$} $input_sha] || [lindex [exec sha256sum $input_dcp] 0] ne $input_sha} {error "DCP identity mismatch"}
+# if {$stage ni {synth route} || [file exists $out]} {error "explicit stage and fresh output required"}
+# file mkdir $out
+# set_param general.maxThreads 4
+# open_checkpoint $input_dcp
+Command: open_checkpoint /home/a7048/ualink-c37-20261202-r1/build/physical/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 1469.035 ; gain = 0.000 ; free physical = 41478 ; free virtual = 108791
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3091.703 ; gain = 0.000 ; free physical = 38202 ; free virtual = 105518
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.13 . Memory (MB): peak = 3474.180 ; gain = 0.000 ; free physical = 37480 ; free virtual = 104796
+Reading Traffic File '/home/a7048/ualink-c37-20261202-r1/build/physical/routed/ualink_hifm_optical_wrapper.nts'
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 8 insts (0 INI), 9 paths (0 INI). After Merge: 8 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+Reading NOC Solution File '/home/a7048/ualink-c37-20261202-r1/build/physical/routed/ualink_hifm_optical_wrapper.ncr'
+INFO: [Constraints 18-5158] Loading Memory Image Database: /home/a7048/ualink-c37-20261202-r1/build/physical/routed/ualink_hifm_optical_wrapper_mem_image.db
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.15 . Memory (MB): peak = 4691.742 ; gain = 10.562 ; free physical = 50788 ; free virtual = 118056
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.35 . Memory (MB): peak = 4809.766 ; gain = 118.023 ; free physical = 50671 ; free virtual = 117939
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4809.766 ; gain = 0.000 ; free physical = 50671 ; free virtual = 117939
+Read placeStorage: Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 4898.086 ; gain = 88.320 ; free physical = 50339 ; free virtual = 117608
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4898.086 ; gain = 0.000 ; free physical = 50339 ; free virtual = 117608
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:27 ; elapsed = 00:00:26 . Memory (MB): peak = 5952.438 ; gain = 1054.352 ; free physical = 48417 ; free virtual = 115687
+Read Physdb Files: Time (s): cpu = 00:00:47 ; elapsed = 00:00:46 . Memory (MB): peak = 5952.438 ; gain = 1271.258 ; free physical = 48417 ; free virtual = 115687
+Restored from archive | CPU: 48.880000 secs | Memory: 894.508904 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:48 ; elapsed = 00:00:46 . Memory (MB): peak = 5952.438 ; gain = 1274.227 ; free physical = 48431 ; free virtual = 115701
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 8 insts (0 INI), 9 paths (0 INI). After Merge: 8 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 8 insts (0 INI), 9 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 12 insts (0 INI), 11 paths (0 INI). Noc Frequency: 1000 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5952.438 ; gain = 0.000 ; free physical = 47548 ; free virtual = 114819
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:01:58 ; elapsed = 00:01:59 . Memory (MB): peak = 5952.473 ; gain = 4483.438 ; free physical = 46979 ; free virtual = 114250
+# set name ualink_hifm_optical_i/optical_dma/inst
+# set cell [get_cells -quiet [list $name]]
+# if {[llength $cell]!=1} {error "unique actual optical_dma PL boundary missing"}
+# set primitive_types {}
+# set inside [get_cells -hier -filter "NAME =~ ${name}/*"]
+# set count 0
+# foreach c $inside {
+#  if {[get_property IS_BLACKBOX $c]} {error "unresolved blackbox inside candidate PL cut: $c"}
+#  if {[get_property IS_PRIMITIVE $c]} {
+#   set ref [get_property REF_NAME $c]
+#   if {[regexp {^(NOC_|DDRMC|CPM|PS|MRMAC|GTM|GTP|GTY|AIE)} $ref]} {error "hard IP unexpectedly inside candidate cut: $ref"}
+#   dict incr primitive_types $ref;incr count
+#  }
+# }
+# if {$count==0} {error "empty candidate cut"}
+# set f [open $out/ports.tsv w]
+# foreach pin [lsort [get_pins -of_objects $cell]] {puts $f "$pin\t[get_property DIRECTION $pin]"}
+# close $f
+# set f [open $out/scope.txt w]
+# puts $f "SOURCE_DCP=$input_dcp SHA256=$input_sha STAGE=$stage TOOL=[version -short]"
+# puts $f "CUT=$name PRIMITIVE_COUNT=$count TYPES=$primitive_types"
+# puts $f "SCOPE=ACTUAL_WHOLE_DESIGN_PL_SUBTREE_NOT_NOC_DDRMC_PCIE_NATIVE_MAC_OR_BOARD"
+# puts $f "FUNCTIONAL_SIMULATION=NOT_RUN TIMING_SIMULATION=NOT_RUN NO_TIMING_CHECKS_DISABLED=1"
+# close $f
+# write_verilog -cell $cell -mode funcsim -rename_top ualink_optical_dma_routed $out/functional.v
+# if {$stage eq "route"} {
+#  if {![report_route_status -boolean_check ROUTED_FULLY]} {error "complete fully-routed parent required for routed export"}
+#  write_verilog -cell $cell -mode timesim -sdf_anno false -rename_top ualink_optical_dma_routed $out/timing.v
+#  foreach corner {fast slow} {
+#   write_sdf -cell $cell -rename_top ualink_optical_dma_routed -process_corner $corner -mode timesim $out/$corner.sdf
+#  }
+# }
+report_route_status: Time (s): cpu = 00:00:21 ; elapsed = 00:00:09 . Memory (MB): peak = 7943.438 ; gain = 1990.965 ; free physical = 44801 ; free virtual = 112078
+write_sdf: Time (s): cpu = 00:01:18 ; elapsed = 00:00:42 . Memory (MB): peak = 7951.438 ; gain = 8.000 ; free physical = 44869 ; free virtual = 112179
+# set f [open $out/artifacts.sha256 w]
+# foreach p [lsort [glob -nocomplain $out/*.v $out/*.sdf]] {puts $f "[lindex [exec sha256sum $p] 0] [file tail $p]"}
+# close $f
+# close_design
+# puts "PL_EXPORT_PROBE_COMPLETE stage=$stage SIMULATION_NOT_RUN"
+PL_EXPORT_PROBE_COMPLETE stage=route SIMULATION_NOT_RUN
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 08:24:04 2026...

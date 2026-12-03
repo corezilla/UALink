@@ -1,0 +1,39 @@
+GIT_VERSION = 2.47.2
+    * new build flags
+    GEN hook-list.h
+    * new prefix flags
+    GEN config-list.h
+    CC builtin/hook.o
+    * new link flags
+    CC builtin/index-pack.o
+    CC builtin/init-db.o
+    CC builtin/interpret-trailers.o
+In file included from ./builtin.h:4,
+                 from builtin/index-pack.c:2:
+./git-compat-util.h:1551:10: fatal error: zlib.h: No such file or directory
+ 1551 | #include <zlib.h>
+      |          ^~~~~~~~
+In file included from ./builtin.h:4,
+                 from builtin/init-db.c:7:
+./git-compat-util.h:1551:10: fatal error: zlib.h: No such file or directory
+ 1551 | #include <zlib.h>
+      |          ^~~~~~~~
+In file included from ./builtin.h:4,
+                 from builtin/hook.c:2:
+./git-compat-util.h:1551:10: fatal error: zlib.h: No such file or directory
+ 1551 | #include <zlib.h>
+      |          ^~~~~~~~
+compilation terminated.
+compilation terminated.
+In file included from ./builtin.h:4,
+                 from builtin/interpret-trailers.c:8:
+./git-compat-util.h:1551:10: fatal error: zlib.h: No such file or directory
+ 1551 | #include <zlib.h>
+      |          ^~~~~~~~
+compilation terminated.
+compilation terminated.
+make: *** [Makefile:2795: builtin/hook.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Makefile:2795: builtin/init-db.o] Error 1
+make: *** [Makefile:2795: builtin/index-pack.o] Error 1
+make: *** [Makefile:2795: builtin/interpret-trailers.o] Error 1

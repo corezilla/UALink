@@ -1,0 +1,44 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 08:31:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source probe-negative.tcl
+# set probe /home/a7048/ualink-c37-20261202-r1/probes/ma_x3_optical_pl_export_probe.tcl
+# set dcp /home/a7048/ualink-c37-20261202-r1/build/physical/routed.dcp
+# set output /home/a7048/ualink-c37-20261202-r1/negative-must-not-exist
+# set argc 4
+# set argv [list $dcp [string repeat 0 64] route $output]
+# if {![catch {source $probe} message] || $message ne "DCP identity mismatch" || [file exists $output]} {error "bad SHA gate did not reject"}
+## if {$argc!=4} {error "usage: <whole-DCP> <expected-sha256> <synth|route> <fresh-output>"}
+## lassign $argv input_dcp input_sha stage out
+## set input_dcp [file normalize $input_dcp]
+## set out [file normalize $out]
+## if {![regexp {^[a-f0-9]{64}$} $input_sha] || [lindex [exec sha256sum $input_dcp] 0] ne $input_sha} {error "DCP identity mismatch"}
+# puts PASS_WRONG_DCP_SHA_REJECTED_BEFORE_OUTPUT
+PASS_WRONG_DCP_SHA_REJECTED_BEFORE_OUTPUT
+# set argv [list $dcp a8f2f088a42c3f0101b7650b8305d30c073633fc44db0b699b6b4a66cc778d3c invalid $output]
+# if {![catch {source $probe} message] || ![string match {*explicit stage*} $message] || [file exists $output]} {error "bad stage gate did not reject"}
+## if {$argc!=4} {error "usage: <whole-DCP> <expected-sha256> <synth|route> <fresh-output>"}
+## lassign $argv input_dcp input_sha stage out
+## set input_dcp [file normalize $input_dcp]
+## set out [file normalize $out]
+## if {![regexp {^[a-f0-9]{64}$} $input_sha] || [lindex [exec sha256sum $input_dcp] 0] ne $input_sha} {error "DCP identity mismatch"}
+## if {$stage ni {synth route} || [file exists $out]} {error "explicit stage and fresh output required"}
+# puts PASS_INVALID_STAGE_REJECTED_BEFORE_OUTPUT
+PASS_INVALID_STAGE_REJECTED_BEFORE_OUTPUT
+# set argc 2
+# set argv [list $dcp /home/a7048/ualink-c37-20261202-r1/hold-census-r2]
+# if {![catch {source /home/a7048/ualink-c37-20261202-r1/probes/ma_x3_optical_full_hold_audit_r2.tcl} message] || $message ne "fresh output required"} {error "audit overwrote existing output"}
+## if {$argc!=2} {error "usage: <fully-routed.dcp> <fresh-output>"}
+## lassign $argv dcp out
+## set out [file normalize $out]
+## if {[file exists $out]} {error "fresh output required"}
+# puts PASS_EXISTING_AUDIT_OUTPUT_REJECTED
+PASS_EXISTING_AUDIT_OUTPUT_REJECTED
+# exit
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 08:31:14 2026...

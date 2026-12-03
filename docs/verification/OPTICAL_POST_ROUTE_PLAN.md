@@ -1,0 +1,18 @@
+# 光口增量的布线后验证
+
+通用流程、两角/标签/产物身份及Versal硬核限制直接引用[HIFM ADR](../../../HIFM/DATA/hifm-system-main/docs/90_decisions/ADR-0003-fc4-post-route-timing-regression.md)和[HIFM PL后仿计划](../../../HIFM/DATA/hifm-system-main/firmware/acu-fpga/docs/verification/FC4_PL_POST_IMPLEMENTATION_SIMULATION_PLAN_20261110.md)。本文件只列UALink新增工程模块的候选边界与观察迁移，不重写HIFM原方案。当前无实际导出或SDF通过结论。
+
+完整物理构建使用[完整光口构建合同](../interfaces/WHOLE_OPTICAL_BUILD.md)的CPM/NoC/双DDR/MRMAC/GTM/活动DDR引擎镜像。物理输入先锁定已push注释tag、HIFM VERSION/commit及RTL/IP/XDC；后仿只归对应DCP。正式标准2.0 Core仍未完成，不能在报告中把工程自环改名为UALink标准互通。
+
+| 新增候选边界 | 对应已有场景 | 后仿移植内容 | 当前状态/不能替代 |
+|---|---|---|---|
+| optical_dma的实际PL层次，含C33和原HIFM register/read-DMA/writer/fence | C33/C34暖场60B、1514B跨页/多chunk、padding、writer/fence阻塞、held AR/APP、UNKNOWN | 先从完整最终DCP核唯一实际层次/端口、原语/blackbox与路由，合法导出网表及fast/min、slow/max SDF；端口驱动/CSR核对与独立DDR oracle | NOT_RUN；不含真实NoC/DDRMC/PCIe事务与外部MAC/CDC |
+| C27会话的实际双时钟PL层次 | C27/C35 buffer保持、首尾resync、RX写者阻塞后的下一帧保持、PHY loss | 检查可合法导出的完整源→目的跨域边界；真实外部时钟关系，slot/引用仅通过有效端口及已有诊断观察 | NOT_RUN；不能用单个FIFO后仿代替跨域组合，也不能把CDC静态警告视为自动关闭 |
+| 原生MAC/GTM与DDR客户端组合 | C35真实4帧、1634B逐字节/全部padding、真实MAC reset及已知结果 | 原生模型与PL网表必须分层标注；DDR仍明确协议模型，16条原厂integer serial bridge force仅在原生行为层 | 已有fast行为联仿；该组合SDF/标准AM新增结果另记，非真实NoC或板级 |
+| 实物CPM/DDR/光模块及host服务 | C36控制流程、读取build/profile、源与目标全足迹oracle | 原HIFM实际独占owner及驱动，限定quiet外部自环后按tag/结果/计数交接；UNKNOWN不重试或解占 | NOT_RUN；不能由文件DMA或软件CSR fixture关闭 |
+
+原TB的内部hierarchy、counter deposit和posedge输入更新不直接进入SDF测试。新增激励必须在安全非采样相位驱动输入，稳定valid/ready握手记账；C33 counter-saturation deposit保留RTL范围，不force网表。reset/GSR、clk插入延迟及init未知值依据实际导出/厂商库冻结；不能放宽uncertainty、关闭timing checks/notifier或关闭XPM检查来换PASS。
+
+通过条件：合法导出且无未知blackbox；网表/两角SDF与DCP身份闭环；SDF标注实例/延迟/timing checks命中，缺失/错绑定被负例拒绝；所选端口级用例及独立oracle通过且无未解释时序/X错误。若某边界不受支持，保留工具原错误并记录BLOCKED，不删硬核后仍称完整系统后仿。
+
+PL切分会排除边界之外的NoC/SmartConnect等硬核/布线，不能由BFM补造其实际时钟或延迟后宣称接口后仿通过。完整设计STA负责保留并核对这些源→目的路径；PL用例只归所导出子树及明确协议模型边界。

@@ -1,0 +1,1398 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 08:29:13 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -delay_type min -max_paths 20 -nworst 1 -file /home/a7048/ualink-c37-20261202-r1/hold-census-r2/hold.rpt
+| Design            : ualink_hifm_optical_wrapper
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.514ns
+    Source Clock Delay      (SCD):    2.768ns
+    Clock Pessimism Removal (CPR):    0.689ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.554ns (routing 0.489ns, distribution 1.065ns)
+  Clock Net Delay (Destination): 1.905ns (routing 0.618ns, distribution 1.287ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.554     2.768    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X53Y133        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y133        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.878 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.895    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y133        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.905     3.514    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y133        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.689     2.825    
+                         clock uncertainty            0.100     2.925    
+    SLICE_X53Y133        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.960    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.960    
+                         arrival time                           2.895    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.515ns
+    Source Clock Delay      (SCD):    2.769ns
+    Clock Pessimism Removal (CPR):    0.689ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.555ns (routing 0.489ns, distribution 1.066ns)
+  Clock Net Delay (Destination): 1.906ns (routing 0.618ns, distribution 1.288ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.555     2.769    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X67Y134        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y134        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.879 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.896    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X67Y134        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.906     3.515    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X67Y134        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.689     2.826    
+                         clock uncertainty            0.100     2.926    
+    SLICE_X67Y134        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.961    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.961    
+                         arrival time                           2.896    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.510ns
+    Source Clock Delay      (SCD):    2.769ns
+    Clock Pessimism Removal (CPR):    0.685ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.554ns (routing 0.489ns, distribution 1.066ns)
+  Clock Net Delay (Destination): 1.901ns (routing 0.618ns, distribution 1.283ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.554     2.769    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X79Y119        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X79Y119        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.879 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.896    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X79Y119        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.901     3.510    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X79Y119        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.685     2.826    
+                         clock uncertainty            0.100     2.926    
+    SLICE_X79Y119        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.961    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.961    
+                         arrival time                           2.896    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.530ns
+    Source Clock Delay      (SCD):    2.779ns
+    Clock Pessimism Removal (CPR):    0.695ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.564ns (routing 0.489ns, distribution 1.076ns)
+  Clock Net Delay (Destination): 1.921ns (routing 0.618ns, distribution 1.303ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.564     2.779    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X61Y253        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y253        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.889 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.906    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X61Y253        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.921     3.530    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X61Y253        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                         clock pessimism             -0.695     2.836    
+                         clock uncertainty            0.100     2.936    
+    SLICE_X61Y253        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.971    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.971    
+                         arrival time                           2.906    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.517ns
+    Source Clock Delay      (SCD):    2.769ns
+    Clock Pessimism Removal (CPR):    0.691ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.555ns (routing 0.489ns, distribution 1.066ns)
+  Clock Net Delay (Destination): 1.908ns (routing 0.618ns, distribution 1.290ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.555     2.769    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X53Y241        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y241        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.879 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.896    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X53Y241        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.908     3.517    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X53Y241        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                         clock pessimism             -0.691     2.826    
+                         clock uncertainty            0.100     2.926    
+    SLICE_X53Y241        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.961    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.961    
+                         arrival time                           2.896    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.546ns
+    Source Clock Delay      (SCD):    2.794ns
+    Clock Pessimism Removal (CPR):    0.695ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.580ns (routing 0.489ns, distribution 1.091ns)
+  Clock Net Delay (Destination): 1.937ns (routing 0.618ns, distribution 1.319ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.580     2.794    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X59Y269        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y269        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.904 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.921    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X59Y269        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.937     3.546    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X59Y269        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                         clock pessimism             -0.695     2.851    
+                         clock uncertainty            0.100     2.951    
+    SLICE_X59Y269        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.986    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.986    
+                         arrival time                           2.921    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.534ns
+    Source Clock Delay      (SCD):    2.784ns
+    Clock Pessimism Removal (CPR):    0.693ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.570ns (routing 0.489ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.925ns (routing 0.618ns, distribution 1.307ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.570     2.784    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X55Y251        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y251        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.894 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.911    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X55Y251        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.925     3.534    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+    SLICE_X55Y251        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+                         clock pessimism             -0.693     2.841    
+                         clock uncertainty            0.100     2.941    
+    SLICE_X55Y251        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.976    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.976    
+                         arrival time                           2.911    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.521ns
+    Source Clock Delay      (SCD):    2.770ns
+    Clock Pessimism Removal (CPR):    0.694ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.555ns (routing 0.489ns, distribution 1.067ns)
+  Clock Net Delay (Destination): 1.912ns (routing 0.618ns, distribution 1.293ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.555     2.770    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y243        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y243        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.880 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.897    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y243        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.912     3.521    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y243        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.694     2.827    
+                         clock uncertainty            0.100     2.927    
+    SLICE_X83Y243        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.962    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.962    
+                         arrival time                           2.897    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.539ns
+    Source Clock Delay      (SCD):    2.789ns
+    Clock Pessimism Removal (CPR):    0.694ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.574ns (routing 0.489ns, distribution 1.086ns)
+  Clock Net Delay (Destination): 1.930ns (routing 0.618ns, distribution 1.312ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.574     2.789    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y271        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y271        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.899 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.916    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y271        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.930     3.539    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X83Y271        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.694     2.846    
+                         clock uncertainty            0.100     2.946    
+    SLICE_X83Y271        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.981    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.981    
+                         arrival time                           2.916    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.535ns
+    Source Clock Delay      (SCD):    2.789ns
+    Clock Pessimism Removal (CPR):    0.690ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.574ns (routing 0.489ns, distribution 1.086ns)
+  Clock Net Delay (Destination): 1.926ns (routing 0.618ns, distribution 1.308ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.574     2.789    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y270        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y270        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.899 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.916    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y270        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.926     3.535    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y270        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+                         clock pessimism             -0.690     2.846    
+                         clock uncertainty            0.100     2.946    
+    SLICE_X75Y270        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.981    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper_84/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.981    
+                         arrival time                           2.916    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.505ns
+    Source Clock Delay      (SCD):    2.761ns
+    Clock Pessimism Removal (CPR):    0.687ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.547ns (routing 0.489ns, distribution 1.058ns)
+  Clock Net Delay (Destination): 1.896ns (routing 0.618ns, distribution 1.277ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.547     2.761    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X51Y142        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y142        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.871 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.888    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X51Y142        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.896     3.505    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X51Y142        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.687     2.818    
+                         clock uncertainty            0.100     2.918    
+    SLICE_X51Y142        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.953    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.953    
+                         arrival time                           2.888    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.510ns
+    Source Clock Delay      (SCD):    2.765ns
+    Clock Pessimism Removal (CPR):    0.688ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.551ns (routing 0.489ns, distribution 1.062ns)
+  Clock Net Delay (Destination): 1.901ns (routing 0.618ns, distribution 1.283ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.551     2.765    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X55Y137        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y137        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.875 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.892    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X55Y137        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.901     3.510    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X55Y137        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.688     2.822    
+                         clock uncertainty            0.100     2.922    
+    SLICE_X55Y137        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.957    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.957    
+                         arrival time                           2.892    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.509ns
+    Source Clock Delay      (SCD):    2.764ns
+    Clock Pessimism Removal (CPR):    0.688ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.550ns (routing 0.489ns, distribution 1.061ns)
+  Clock Net Delay (Destination): 1.900ns (routing 0.618ns, distribution 1.282ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.550     2.764    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X53Y137        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y137        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.874 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.891    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y137        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.900     3.509    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y137        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.688     2.821    
+                         clock uncertainty            0.100     2.921    
+    SLICE_X53Y137        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.956    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.956    
+                         arrival time                           2.891    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.518ns
+    Source Clock Delay      (SCD):    2.769ns
+    Clock Pessimism Removal (CPR):    0.693ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.554ns (routing 0.489ns, distribution 1.066ns)
+  Clock Net Delay (Destination): 1.909ns (routing 0.618ns, distribution 1.291ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.554     2.769    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X61Y144        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y144        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.879 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.896    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X61Y144        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.909     3.518    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X61Y144        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.693     2.826    
+                         clock uncertainty            0.100     2.926    
+    SLICE_X61Y144        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.961    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.961    
+                         arrival time                           2.896    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.511ns
+    Source Clock Delay      (SCD):    2.765ns
+    Clock Pessimism Removal (CPR):    0.689ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.551ns (routing 0.489ns, distribution 1.062ns)
+  Clock Net Delay (Destination): 1.902ns (routing 0.618ns, distribution 1.284ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.551     2.765    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X55Y136        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y136        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.875 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.892    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X55Y136        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.902     3.511    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X55Y136        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.689     2.822    
+                         clock uncertainty            0.100     2.922    
+    SLICE_X55Y136        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.957    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.957    
+                         arrival time                           2.892    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.516ns
+    Source Clock Delay      (SCD):    2.770ns
+    Clock Pessimism Removal (CPR):    0.689ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.556ns (routing 0.489ns, distribution 1.067ns)
+  Clock Net Delay (Destination): 1.907ns (routing 0.618ns, distribution 1.289ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.556     2.770    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X67Y135        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y135        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.880 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.897    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X67Y135        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.907     3.516    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X67Y135        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.689     2.827    
+                         clock uncertainty            0.100     2.927    
+    SLICE_X67Y135        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.962    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.962    
+                         arrival time                           2.897    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.517ns
+    Source Clock Delay      (SCD):    2.770ns
+    Clock Pessimism Removal (CPR):    0.689ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.556ns (routing 0.489ns, distribution 1.068ns)
+  Clock Net Delay (Destination): 1.908ns (routing 0.618ns, distribution 1.289ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.556     2.770    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X57Y131        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X57Y131        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.880 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.897    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X57Y131        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.908     3.517    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X57Y131        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.689     2.827    
+                         clock uncertainty            0.100     2.927    
+    SLICE_X57Y131        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.962    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.962    
+                         arrival time                           2.897    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.510ns
+    Source Clock Delay      (SCD):    2.767ns
+    Clock Pessimism Removal (CPR):    0.686ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.553ns (routing 0.489ns, distribution 1.065ns)
+  Clock Net Delay (Destination): 1.901ns (routing 0.618ns, distribution 1.283ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.553     2.767    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X61Y130        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y130        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.877 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.894    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X61Y130        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.901     3.510    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X61Y130        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.686     2.824    
+                         clock uncertainty            0.100     2.924    
+    SLICE_X61Y130        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.959    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.959    
+                         arrival time                           2.894    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.509ns
+    Source Clock Delay      (SCD):    2.762ns
+    Clock Pessimism Removal (CPR):    0.690ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.548ns (routing 0.489ns, distribution 1.060ns)
+  Clock Net Delay (Destination): 1.900ns (routing 0.618ns, distribution 1.281ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.548     2.762    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X63Y136        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y136        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.872 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.889    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X63Y136        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.900     3.509    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X63Y136        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.690     2.819    
+                         clock uncertainty            0.100     2.919    
+    SLICE_X63Y136        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.954    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.954    
+                         arrival time                           2.889    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+Slack (VIOLATED) :        -0.065ns  (arrival time - required time)
+  Source:                 ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell RAMD32 clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clkout1_primitive  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clkout1_primitive
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clkout1_primitive rise@0.000ns - clkout1_primitive rise@0.000ns)
+  Data Path Delay:        0.127ns  (logic 0.110ns (86.614%)  route 0.017ns (13.386%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.057ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.521ns
+    Source Clock Delay      (SCD):    2.771ns
+    Clock Pessimism Removal (CPR):    0.692ns
+  Clock Uncertainty:      0.100ns  (CJ)/2 + PE + PJ + UU
+    Clock Jitter             (CJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    Phase Jitter             (PJ):    0.000ns
+    User Uncertainty         (UU):    0.100ns
+  Clock Net Delay (Source):      1.557ns (routing 0.489ns, distribution 1.069ns)
+  Clock Net Delay (Destination): 1.911ns (routing 0.618ns, distribution 1.293ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.043     0.043 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.926     0.969    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.034     0.935 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.234     1.169    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.045     1.214 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.557     2.772    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X53Y144        RAMD32                                       r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y144        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.110     2.882 r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.017     2.898    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y144        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clkout1_primitive rise edge)
+                                                      0.000     0.000 r  
+    PS9_X0Y0             PS9                          0.000     0.000 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/PS9_inst/PMCRCLKCLK[0]
+                         net (fo=1, routed)           0.000     0.000    ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pmc_pl_ref_clk[0]
+    BUFG_PS_X0Y6         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.082     0.082 r  ualink_hifm_optical_i/cips/inst/pspmc_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.137     1.219    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_in1
+    MMCM_X6Y0            MMCME5 (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.029     1.248 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/MMCME5_inst/CLKOUT0
+                         net (fo=1, routed)           0.300     1.548    ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clkout1_primitive
+    BUFGCE_X6Y22         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.061     1.609 r  ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout1_inst/O
+    X1Y2 (CLOCK_ROOT)    net (fo=30160, routed)       1.911     3.521    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+    SLICE_X53Y144        FDRE                                         r  ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+                         clock pessimism             -0.692     2.829    
+                         clock uncertainty            0.100     2.929    
+    SLICE_X53Y144        FDRE (Hold_GFF2_SLICEM_C_D)
+                                                      0.035     2.964    ualink_hifm_optical_wrapper/ualink_hifm_optical/ualink_hifm_optical_cips_0/bd_2967/bd_2967_cpm_0_0/bd_2967_cpm_0_0_core_top/cpm5_v1_0_20_qdma_wrapper/<hidden>/<hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.964    
+                         arrival time                           2.898    
+  -------------------------------------------------------------------
+                         slack                                 -0.065    
+
+
+
+

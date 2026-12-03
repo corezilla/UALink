@@ -1,0 +1,7 @@
+{
+  "constant_clock_endpoints": 112,
+  "same_as_C30": true,
+  "added": [],
+  "removed": [],
+  "scope": "identity_comparison_not_vendor_aux_clock_signoff"
+}
