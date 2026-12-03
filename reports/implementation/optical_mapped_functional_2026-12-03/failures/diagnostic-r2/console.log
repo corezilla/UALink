@@ -1,0 +1,291 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 09:38:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source diagnostic-r2/run.tcl
+# create_project diagnostic /home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project -part xcvp1502-vsva2785-2MHP-e-S
+# read_verilog /home/a7048/ualink-c40-20261203-r1/export-r1/functional.v
+# add_files -fileset sim_1 /home/a7048/ualink-c40-20261203-r1/diagnostic-r2/tb.sv
+# set_property top ualink_optical_dma_mapped_tb [get_filesets sim_1]
+# set_property xsim.elaborate.mt_level 4 [get_filesets sim_1]
+# set_property xsim.simulate.runtime {1 ms} [get_filesets sim_1]
+# launch_simulation -mode behavioral
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host a7048-Super-Server (64) - Ubuntu 24.04.4 LTS
+INFO: [Vivado 12-28535] Process started - Thu Dec  3 09:38:26 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'ualink_optical_dma_mapped_tb'
+INFO: [Vivado 12-13303] Checking logical NoC and simulation wrapper generation status...
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/a7048/tools/amd/2025.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'ualink_optical_dma_mapped_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj ualink_optical_dma_mapped_tb_vlog.prj
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c40-20261203-r1/export-r1/functional.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axi_dma_rd
+INFO: [VRFC 10-311] analyzing module axil_register
+INFO: [VRFC 10-311] analyzing module axil_register_rd
+INFO: [VRFC 10-311] analyzing module axil_register_wr
+INFO: [VRFC 10-311] analyzing module fc4_axi_fence
+INFO: [VRFC 10-311] analyzing module fc4_fcp_writer
+INFO: [VRFC 10-311] analyzing module fc4_ram_stream
+INFO: [VRFC 10-311] analyzing module fc4_read_queue
+INFO: [VRFC 10-311] analyzing module rx_engine_mod
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_routed
+INFO: [VRFC 10-311] analyzing module ualink_hifm_prefetch
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_tx
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_bd
+INFO: [VRFC 10-311] analyzing module xpm_cdc_sync_rst
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_mapped_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+WARNING: [VRFC 10-3609] overwriting previous definition of module 'glbl' [/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim/glbl.v:6]
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '3' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n --snapshot ualink_optical_dma_mapped_tb_behav xil_defaultlib.ualink_optical_dma_mapped_tb xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/a7048/tools/amd/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L unisims_ver -L secureip -L hnicx -L cpm5n --snapshot ualink_optical_dma_mapped_tb_behav xil_defaultlib.ualink_optical_dma_mapped_tb xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.LUT4
+Compiling module unisims_ver.LUT6
+Compiling module unisims_ver.FDRE_default
+Compiling module unisims_ver.LUT5
+Compiling module unisims_ver.x_lut3_mux8
+Compiling module unisims_ver.LUT3
+Compiling module unisims_ver.x_lut2_mux4
+Compiling module unisims_ver.LUT2
+Compiling module xil_defaultlib.axil_register_rd
+Compiling module xil_defaultlib.axil_register_wr
+Compiling module xil_defaultlib.axil_register
+Compiling module unisims_ver.FDSE_default
+Compiling module unisims_ver.LUT6CY
+Compiling module unisims_ver.LOOKAHEAD8(LOOKD="TRUE",LOOKF="T...
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.LUT6_2
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
+Compiling module unisims_ver.FDCE_default
+Compiling module xil_defaultlib.fc4_axi_fence
+Compiling module unisims_ver.RAMB36E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module unisims_ver.RAMB18E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module unisims_ver.FDPE_default
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE")
+Compiling module unisims_ver.LOOKAHEAD8(LOOKD="TRUE",LOOKF="T...
+Compiling module xil_defaultlib.fc4_read_queue
+Compiling module xil_defaultlib.fc4_ram_stream
+Compiling module xil_defaultlib.fc4_fcp_writer
+Compiling module xil_defaultlib.ualink_optical_ddr_rx
+Compiling module unisims_ver.RAM32M16
+Compiling module unisims_ver.RAM32M
+Compiling module unisims_ver.LOOKAHEAD8(LOOKB="TRUE",LOOKD="T...
+Compiling module unisims_ver.RAMB18E5_INT(CLOCK_DOMAINS="COMM...
+Compiling module xil_defaultlib.axi_dma_rd
+Compiling module xil_defaultlib.ualink_hifm_prefetch
+Compiling module xil_defaultlib.ualink_optical_ddr_tx
+Compiling module xil_defaultlib.ualink_optical_dma
+Compiling module xil_defaultlib.xpm_cdc_sync_rst
+Compiling module xil_defaultlib.ualink_optical_dma_bd
+Compiling module xil_defaultlib.rx_engine_mod
+Compiling module xil_defaultlib.ualink_optical_dma_routed
+Compiling module xil_defaultlib.ualink_optical_dma_mapped_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot ualink_optical_dma_mapped_tb_behav
+execute_script: Time (s): cpu = 00:01:39 ; elapsed = 00:00:37 . Memory (MB): peak = 1532.574 ; gain = 0.000 ; free physical = 53707 ; free virtual = 121777
+INFO: [USF-XSim-69] 'elaborate' step finished in '37' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/a7048/ualink-c40-20261203-r1/diagnostic-r2/project/diagnostic.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ualink_optical_dma_mapped_tb_behav -key {Behavioral:sim_1:Functional:ualink_optical_dma_mapped_tb} -tclbatch {ualink_optical_dma_mapped_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source ualink_optical_dma_mapped_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/ualink_optical_dma_mapped_tb/memory" to the wave window because it has 131072 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run 1 ms
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_4
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.rx_engine.scratch_reg_bram_5
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_0
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_1
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_2
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_3
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_4
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_5
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_AU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_a_zero
+Warning: [Unisim RAMB36E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASDOMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BL signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-130] CASOREGIMUXEN_BU signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6.is_cas_b_zero
+Warning: [Unisim RAMB36E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_6
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tdata_reg_bram_7
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_A signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0.is_cas_a_zero
+Warning: [Unisim RAMB18E5_INT-126] CASCADE_ORDER_A attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0
+Warning: [Unisim RAMB18E5_INT-130] CASDOMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-130] CASOREGIMUXEN_B signal is not tied low in CASCADE mode (  NONE) Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0.is_cas_b_zero
+Warning: [Unisim RAMB18E5_INT-127] CASCADE_ORDER_B attribute is set to   NONE and some or all of the CASCADE signals are not tied low. Simulation behavior may not match hardware under these circumstances. Please check that all CASCADE signals are properly tied off. Instance: ualink_optical_dma_mapped_tb.dut.inst.engine.tx_engine.prefetch.reader.out_fifo_tlast_reg_bram_0
+Fatal: mapped full TX address guard addr=00000009fc0000Zz len=00 id=z size=z
+Time: 6535 ns  Iteration: 0  Process: /ualink_optical_dma_mapped_tb/Always109_43592  Scope: ualink_optical_dma_mapped_tb  File: /home/a7048/ualink-c40-20261203-r1/diagnostic-r2/tb.sv Line: 121
+$finish called at time : 6535 ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ualink_optical_dma_mapped_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1 ms
+launch_simulation: Time (s): cpu = 00:01:48 ; elapsed = 00:00:50 . Memory (MB): peak = 1532.574 ; gain = 0.000 ; free physical = 53452 ; free virtual = 121524
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 358936 KB (Peak: 417120 KB), Simulation CPU Usage: 2740 ms
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+# puts DIAGNOSTIC_ONLY_NOT_ACCEPTANCE
+DIAGNOSTIC_ONLY_NOT_ACCEPTANCE
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 09:39:16 2026...

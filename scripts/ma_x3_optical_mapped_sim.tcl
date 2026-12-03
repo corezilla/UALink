@@ -1,6 +1,16 @@
+# BEGIN_LOG_CHECK
+proc mapped_log_check {data variant} {
+ if {[regexp {Error:|ERROR:|Error!|Timing Violation} $data]} {error "unexpected simulation error"}
+ if {$variant eq "positive"} {
+  if {[regexp {Fatal:} $data] || ![string match {*PASS OPTICAL_MAPPED_FUNCTIONAL*6116_checked_bytes NOT_SDF*} $data]} {error "mapped functional test failed"}
+ } elseif {$variant eq "negative"} {
+  if {[regexp -all {Fatal:} $data]!=1 || ![string match {*Fatal: RX independent byte/padding mismatch*} $data] || [string match {*PASS OPTICAL_MAPPED_FUNCTIONAL*} $data]} {error "golden-reference negative did not fail exactly as expected"}
+ } else {error "invalid variant"}
+}
+# END_LOG_CHECK
 # Final complete-design parent PL functional simulation; explicitly no SDF.
-if {$argc!=6} {error "usage: <final-DCP> <expected-sha> <export-dir> <fresh-output> <candidate-tag> <positive|negative>"}
-lassign $argv dcp sha export_dir out tag variant
+if {$argc!=7} {error "usage: <final-DCP> <expected-sha> <export-dir> <frozen-HIFM> <fresh-output> <candidate-tag> <positive|negative>"}
+lassign $argv dcp sha export_dir hifm out tag variant
 set dcp [file normalize $dcp];set out [file normalize $out]
 set root [file normalize [file join [file dirname [info script]] ..]]
 if {$variant ni {positive negative} || [file exists $out]} {error "explicit variant and fresh output required"}
@@ -25,7 +35,7 @@ file mkdir $out
 file copy $export_dir/functional.v $out/functional.v
 file copy $export_dir/scope.txt $out/source-scope.txt
 file copy $export_dir/artifacts.sha256 $out/source-artifacts.sha256
-set args [list python3 $root/scripts/prepare_optical_mapped_tb.py $out/tb.sv --build-id 88a641249468923e]
+set args [list python3 $root/scripts/prepare_optical_mapped_tb.py $out/tb.sv --build-id 88a641249468923e --hifm-root $hifm]
 if {$variant eq "negative"} {lappend args --negative}
 set derived [exec {*}$args]
 set f [open $out/fixture.json w];puts $f $derived;close $f
@@ -41,11 +51,7 @@ set logs [glob $out/project/*.sim/sim_1/behav/xsim/simulate.log]
 if {[llength $logs]!=1} {error "unique XSim log required"}
 file copy [lindex $logs 0] $out/simulation.log
 set f [open $out/simulation.log];set data [read $f];close $f
-if {$variant eq "positive"} {
- if {[regexp {Fatal:|Error:|ERROR:|Error!|Timing Violation} $data] || ![string match {*PASS OPTICAL_MAPPED_FUNCTIONAL*6116_checked_bytes NOT_SDF*} $data]} {error "mapped functional test failed"}
-} else {
- if {[regexp -all {Fatal:} $data]!=1 || ![string match {*Fatal: RX independent byte/padding mismatch*} $data] || [string match {*PASS OPTICAL_MAPPED_FUNCTIONAL*} $data]} {error "golden-reference negative did not fail exactly as expected"}
-}
+mapped_log_check $data $variant
 set f [open $out/result.txt w]
 puts $f "SOURCE_DCP_SHA256=$sha SOURCE_METHOD_TAG=ualink-optical-hold-c39-20261203 BENCH_TAG=$tag BENCH_COMMIT=$identity"
 puts $f "NETLIST_SHA256=$netlist_sha VARIANT=$variant FUNCTIONAL_ACCEPTANCE=EXPECTED_RESULT_OBSERVED SDF_ANNOTATION=NOT_RUN"

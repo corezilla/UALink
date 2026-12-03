@@ -1,0 +1,10 @@
+test_invalid_build_and_Tcl_structure (test_optical_mapped_fixture.MappedFixtureTests.test_invalid_build_and_Tcl_structure) ... ok
+test_log_gate_rejects_unexpected_error_with_expected_negative (test_optical_mapped_fixture.MappedFixtureTests.test_log_gate_rejects_unexpected_error_with_expected_negative) ... ok
+test_negative_only_changes_independent_RX_expectation (test_optical_mapped_fixture.MappedFixtureTests.test_negative_only_changes_independent_RX_expectation) ... ok
+test_only_whitelisted_Z_restored_X_and_wrong_values_preserved (test_optical_mapped_fixture.MappedFixtureTests.test_only_whitelisted_Z_restored_X_and_wrong_values_preserved) ... ok
+test_port_only_no_deposits_actual_profile_and_wrap (test_optical_mapped_fixture.MappedFixtureTests.test_port_only_no_deposits_actual_profile_and_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.140s
+
+OK
