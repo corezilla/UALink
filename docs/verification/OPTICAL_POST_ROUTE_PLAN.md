@@ -6,7 +6,7 @@
 
 | 新增候选边界 | 对应已有场景 | 后仿移植内容 | 当前状态/不能替代 |
 |---|---|---|---|
-| optical_dma的实际PL层次，含C33和原HIFM register/read-DMA/writer/fence | C33/C34暖场60B、1514B跨页/多chunk、padding、writer/fence阻塞、held AR/APP、UNKNOWN | 先从完整最终DCP核唯一实际层次/端口、原语/blackbox与路由，合法导出网表及fast/min、slow/max SDF；端口驱动/CSR核对与独立DDR oracle | C40 F_impl PASS；两角 SDF NOT_RUN，不含真实NoC/DDRMC/PCIe事务与外部MAC/CDC |
+| optical_dma的实际PL层次，含C33和原HIFM register/read-DMA/writer/fence | C33/C34暖场60B、1514B跨页/多chunk、padding、writer/fence阻塞、held AR/APP、UNKNOWN | 先从完整最终DCP核唯一实际层次/端口、原语/blackbox与路由，合法导出网表及fast/min、slow/max SDF；端口驱动/CSR核对与独立DDR oracle | C40/C43 F_impl PASS；C43 两角 SDF 已运行，均因同步R脉宽失败；不含真实NoC/DDRMC/PCIe事务与外部MAC/CDC |
 | C27会话的实际双时钟PL层次 | C27/C35 buffer保持、首尾resync、RX写者阻塞后的下一帧保持、PHY loss | 检查可合法导出的完整源→目的跨域边界；真实外部时钟关系，slot/引用仅通过有效端口及已有诊断观察 | NOT_RUN；不能用单个FIFO后仿代替跨域组合，也不能把CDC静态警告视为自动关闭 |
 | 原生MAC/GTM与DDR客户端组合 | C35真实4帧、1634B逐字节/全部padding、真实MAC reset及已知结果 | 原生模型与PL网表必须分层标注；DDR仍明确协议模型，16条原厂integer serial bridge force仅在原生行为层 | fast 与标准 AM 行为联仿均 PASS（见 C35 补充报告）；该组合 SDF NOT_RUN，非真实NoC或板级 |
 | 实物CPM/DDR/光模块及host服务 | C36控制流程、读取build/profile、源与目标全足迹oracle | 原HIFM实际独占owner及驱动，限定quiet外部自环后按tag/结果/计数交接；UNKNOWN不重试或解占 | NOT_RUN；不能由文件DMA或软件CSR fixture关闭 |
@@ -18,3 +18,5 @@
 PL切分会排除边界之外的NoC/SmartConnect等硬核/布线，不能由BFM补造其实际时钟或延迟后宣称接口后仿通过。完整设计STA负责保留并核对这些源→目的路径；PL用例只归所导出子树及明确协议模型边界。
 
 2026-12-03 库前置检查：[C42 单 FDRE 探针](../../reports/implementation/C42_TIMING_LIBRARY_2026-12-03.md)确认本机 `unisims_ver` 为该原语的功能模型，`simprims_ver` 可执行 SDF setup/hold 检查。后续时序 fixture 应核实际全部原语绑定时序库；必须独立拒绝违规日志，不能假定违规必令 Q 变 X。本探针不关闭 DUT 时序门禁。
+
+C43 已完成真实 fast/min 与 slow/max，分别有161/77条同步R脉宽违规，数据 oracle 正确也不计时序通过，见[完整结果](../../reports/implementation/C43_OPTICAL_PL_TIMED_2026-12-03.md)。C44 按 HIFM 原有 RESET 重映射方法修正六个新增状态 FF，新布线及其后仿结论单列，不能沿用旧 DCP 结果。

@@ -41,3 +41,5 @@ TR06 修改后验证：完整 bad-root 展开日志仅有环境提示及两项�
 r2 fast/min 原始回放结束：6116 字节及92字节 padding oracle PASS，50.676 us；161条 FDRE R 引脚 $width 违规，分布为 C25 prefetch state[0] 72条、state[1] 69条、C31 TX state[2] 20条。没有以数据正确豁免时序，runner exit1正确。参考 C42，FDRE 不保证将违规注入 Q，因此 PASS 与时序失败同时出现是必须保留的证据。
 
 实际DCP端点核对：TX state[0..2] 共享 LUT5/AAAAFFFB 驱动 R；prefetch state[0..2] 共享 LUT2/E 驱动 R；两组state[3]由协调 reset FF 驱动，保持不动。HIFM 已有同类 CONTROL_SET_REMAP RESET→D 的处理及 GND 核对（fc4_acc_alignment_opt.tcl）；接受另开 C44 只适配这六个新增状态FF，保留原 HIFM 方法/源码，完成新完整布线和重新两角，禁止屏蔽 $width 或修改 SDF。此时 slow/max 仍在运行；C39 STA 通过不等于此版时序后仿通过。
+
+C43 结束复核：slow/max 完整结束，6116字节+92 padding PASS，77条$width（prefetch state[0/1] 30/27、TX state[2]20），与快角为相同三个端点；两角均50.676us，exit1，其他种类timing事件0，不豁免。所有归档文件hash与每角输入身份已核；数据/时序/未运行的硬核事务及CDC/RDC范围分列。C44另开真实物理修正，C43结论固定为时序FAIL。

@@ -1,0 +1,21 @@
+{
+  "commit": "7f3becc3b3f6b9896e0a1395020f6ee24e35a0e0",
+  "tag": "ualink-optical-timed-c43-r2-20261203",
+  "DCP_sha256": "8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8",
+  "mode": "slow",
+  "variant": "positive",
+  "netlist_sha256": "ca3cf40ce254ca1254a7deb1c7108ecdb0f9744474b1dd8f605f0ce6aca2b746",
+  "fixture_sha256": "178c551dc34c1014547f54e62f16cfa883bc13f468766a386621fe454073d120",
+  "scope": "FINAL_PARENT_PL_EXPLICIT_DDR_APP_MODELS_NOT_NOC_PCIE_DDRMC_NATIVE_MAC_BOARD_CORE",
+  "raw_SDF_sha256": "9ba8e156543625b8c2eb0155ab25f9846083a5322714d7b72a6c2ebe808d71ca",
+  "adapted_SDF_sha256": "420eb2478a1d3db33fa79e97a2e08b1f1660ef8fc2ab3f43d763d9e46c7bf625",
+  "boundary_counts": {
+    "primitive_cells": 18758,
+    "root_cells": 1,
+    "external_input": 3245,
+    "internal": 64213,
+    "external_output": 1205,
+    "clock": 9039
+  },
+  "clock_destination_count": 9039
+}
