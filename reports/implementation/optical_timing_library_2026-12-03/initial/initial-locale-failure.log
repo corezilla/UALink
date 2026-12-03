@@ -1,0 +1,5 @@
+/home/a7048/tools/amd/2025.2/Vivado/bin/rdiArgs.sh: line 37: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  locale::facet::_S_create_c_locale name not valid
+/home/a7048/tools/amd/2025.2/Vivado/bin/rdiArgs.sh: line 57: 2694861 Aborted                 (core dumped) "$RDI_PROG" "$@"

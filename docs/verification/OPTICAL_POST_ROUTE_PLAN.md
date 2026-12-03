@@ -16,3 +16,5 @@
 通过条件：合法导出且无未知blackbox；网表/两角SDF与DCP身份闭环；SDF标注实例/延迟/timing checks命中，缺失/错绑定被负例拒绝；所选端口级用例及独立oracle通过且无未解释时序/X错误。若某边界不受支持，保留工具原错误并记录BLOCKED，不删硬核后仍称完整系统后仿。
 
 PL切分会排除边界之外的NoC/SmartConnect等硬核/布线，不能由BFM补造其实际时钟或延迟后宣称接口后仿通过。完整设计STA负责保留并核对这些源→目的路径；PL用例只归所导出子树及明确协议模型边界。
+
+2026-12-03 库前置检查：[C42 单 FDRE 探针](../../reports/implementation/C42_TIMING_LIBRARY_2026-12-03.md)确认本机 `unisims_ver` 为该原语的功能模型，`simprims_ver` 可执行 SDF setup/hold 检查。后续时序 fixture 应核实际全部原语绑定时序库；必须独立拒绝违规日志，不能假定违规必令 Q 变 X。本探针不关闭 DUT 时序门禁。

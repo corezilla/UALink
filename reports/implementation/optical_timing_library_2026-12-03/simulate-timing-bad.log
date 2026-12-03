@@ -1,0 +1,20 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 11:31:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/timing-bad/xsim_script.tcl
+# xsim {timing-bad} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WARNING: "/home/a7048/tools/amd/2025.2/data/verilog/src/unisims/FDRE.v" Line 153: Timing violation in scope /timing_library_probe/dut/TChk153_36 at time 205 ns $setuphold (posedge C,posedge D,(0:0:0),(0:0:0),notifier,in_clk_enable_p,in_clk_enable_p,C_dly,D_dly)  $setup violation detected. Time: 205000 ps, Data Event Time Stamp: 204900 ps, Ref Event Time Stamp: 205000 ps, Limit: 1000 ps
+WARNING: "/home/a7048/tools/amd/2025.2/data/verilog/src/unisims/FDRE.v" Line 150: Timing violation in scope /timing_library_probe/dut/TChk150_33 at time 205100 ps $setuphold (posedge C,negedge D,(0:0:0),(0:0:0),notifier,in_clk_enable_p,in_clk_enable_p,C_dly,D_dly)  $hold violation detected. Time: 205100 ps, Ref Event Time Stamp: 205000 ps, Data Event Time Stamp: 205100 ps, Limit: 1000 ps
+TIMING_LIBRARY_PROBE_FINISHED q=0
+$finish called at time : 225100 ps : File "/home/a7048/ualink-c42-20261203-r3/probe.sv" Line 21
+exit
+INFO: xsimkernel Simulation Memory Usage: 270024 KB (Peak: 335040 KB), Simulation CPU Usage: 1710 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 11:31:29 2026...

@@ -1,0 +1,29 @@
+{
+  "input_commit": "19887e8fda1b386d23452b601a175fc1bbf67262",
+  "scope": "SINGLE_FDRE_LIBRARY_DIAGNOSTIC_NOT_DUT",
+  "runtime_acceptance": "FDRE_TIMING_LIBRARY_DIAGNOSTIC_PASS",
+  "DUT_timing_acceptance": "NOT_RUN",
+  "timing_library": "simprims_ver",
+  "safe_timing_violations": 0,
+  "negative_timing_violations": 2,
+  "negative_Q_X": "NOT_OBSERVED_NOT_REQUIRED_BY_VENDOR_MODEL",
+  "artificial_SDF": "TEST_FIXTURE_ONLY_NEVER_DUT",
+  "remote": "/home/a7048/ualink-c42-20261203-r3",
+  "artifact_sha256": {
+    "reports/implementation/optical_timing_library_2026-12-03/checker.log": "61a53617f9d40bead27a4e6c29380c43e306a27402cf1abdf0df530097b1c214",
+    "reports/implementation/optical_timing_library_2026-12-03/compile-bad.log": "ecc5c0073f361afe241dc2b62722a3a04fb8a69b7b55fc82510df453e0899eaa",
+    "reports/implementation/optical_timing_library_2026-12-03/compile-safe.log": "4b73e0b1d63c71533a0ca51c51d240dd7c4872f16514f5cbb4b8f12d7ba9945e",
+    "reports/implementation/optical_timing_library_2026-12-03/elaborate-timing-bad.log": "d4b35823976548db8de6b0b06044a0d5f1783c982fa884e5c69da892eaf546a5",
+    "reports/implementation/optical_timing_library_2026-12-03/elaborate-timing-safe.log": "06435e548667c9d96a4b50154c5ba516935e40ba2f18b30f20b05e4cee4eaa81",
+    "reports/implementation/optical_timing_library_2026-12-03/initial/elaborate-safe.log": "e4a7caef836a62039287a461346d25161782a22a7bec31e6c8870a2676d4b7d0",
+    "reports/implementation/optical_timing_library_2026-12-03/initial/initial-locale-failure.log": "141c7782e881df46422dea8eb4244d7e8a6334e7f9391ec31e03040901b11837",
+    "reports/implementation/optical_timing_library_2026-12-03/initial/no-q-x.log": "13d56be564b3fad5d9152f88058d30f86a1f3dbf7f0696e8d264e5a42e9c512b",
+    "reports/implementation/optical_timing_library_2026-12-03/probe.sdf": "b5b1aa9dabd8138afb5bfd99420aa74fd7f929d94b9e2913980f15b2bc3c05cb",
+    "reports/implementation/optical_timing_library_2026-12-03/probe.sv": "40b616e5aaa73e9477942df352dc2f89182468327a28e345d3343e73ea8652da",
+    "reports/implementation/optical_timing_library_2026-12-03/run-probe.sh": "49fff4fd83d0068867d79333ab2715ff9c28d1bb3c862da6b2b2fe650e28b795",
+    "reports/implementation/optical_timing_library_2026-12-03/simulate-timing-bad.log": "eb2f0e6c8eadfac01f2548c44dc0e56ee1c2254790cbe735800215f74007cd2c",
+    "reports/implementation/optical_timing_library_2026-12-03/simulate-timing-safe.log": "32f588fe7cc78fe7eb39d0a44b330047a13fe564044b0059846c4544b45d8ede",
+    "reports/implementation/optical_timing_library_2026-12-03/vendor-library.sha256": "944d2c2e90b46fab7a217bade7f65b5b6cf6997802a6179601a998098b74585e",
+    "reports/implementation/optical_timing_library_2026-12-03/vendor-source.sha256": "0f16430cfaf68d15ca50aad140195d352c01287438fd57461c2fd9b95b9c9eda"
+  }
+}

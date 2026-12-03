@@ -1,0 +1,16 @@
+(DELAYFILE
+ (SDFVERSION "3.0")
+ (DESIGN "timing_library_probe")
+ (VENDOR "UALink test fixture, artificial delays, never DUT evidence")
+ (DIVIDER /)
+ (TIMESCALE 1ps)
+ (CELL
+  (CELLTYPE "FDRE")
+  (INSTANCE dut)
+  (DELAY (ABSOLUTE (IOPATH C Q (100:100:100) (100:100:100))))
+  (TIMINGCHECK
+   (SETUPHOLD (posedge D) (posedge C) (1000:1000:1000) (1000:1000:1000))
+   (SETUPHOLD (negedge D) (posedge C) (1000:1000:1000) (1000:1000:1000))
+  )
+ )
+)
