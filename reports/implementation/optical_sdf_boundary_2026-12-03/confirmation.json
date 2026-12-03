@@ -1,0 +1,12 @@
+{
+  "dcp_sha256": "8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8",
+  "probe_exit": 0,
+  "scope": "READ_ONLY_EXPORT_AUDIT_NOT_TIMING_SIMULATION",
+  "artifacts": {
+    "reports/implementation/optical_sdf_boundary_2026-12-03/inventory.json": "5394afd45a4faf7d40890d44fb1eba8ead6b5492bb74ce887f3869ed79f0ca8c",
+    "reports/implementation/optical_sdf_boundary_2026-12-03/inventory.py": "9505090f0cf73e782d684349b63ad65ac3ee1f8807954ad8357efb3e8b5e63d7",
+    "reports/implementation/optical_sdf_boundary_2026-12-03/sdf-options.log": "222232e0b9ce9aebb6e2a8c4fe02f57beeea1579241e83a4d4f4f16b284c2a7f",
+    "reports/implementation/optical_sdf_boundary_2026-12-03/sdf-options.tcl": "c4ed3c94ffed8bb24e5e8fa3344158f3444af09ed81575750af9f1ae27f48ef5",
+    "reports/implementation/optical_sdf_boundary_2026-12-03/xelab-help.log": "c0af8511f83c2759ef764e8f5d0c2f8e7b8d8dbfdc3cf53345b618c84aa252d4"
+  }
+}

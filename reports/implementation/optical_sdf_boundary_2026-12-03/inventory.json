@@ -1,0 +1,59 @@
+{
+  "scope": "EXPORT_BOUNDARY_AUDIT_ONLY_NOT_SDF_SIMULATION",
+  "files": {
+    "cell": {
+      "path": "/home/a7048/ualink-c40-20261203-r1/export-r1/fast.sdf",
+      "sha256": "6246f51ec98bc231b230f2332e3670dd6c18752bb1cd7c322c7d2e24f435a688",
+      "bytes": 26189331,
+      "interconnect_records": 65418,
+      "cell_records": 18759,
+      "iopath_records": 60891,
+      "timingcheck_blocks": 9000,
+      "external_APP_clock_to_cut_records": 0,
+      "external_APP_clock_to_other_records": 0,
+      "clock_sample": []
+    },
+    "both": {
+      "path": "/home/a7048/ualink-c41-20261203-r1/both.sdf",
+      "sha256": "0e0c87ed86fc0c14d92ddc3fd963ef0631df39093147525dbaca88bcd04cd2ec",
+      "bytes": 26189331,
+      "interconnect_records": 65418,
+      "cell_records": 18759,
+      "iopath_records": 60891,
+      "timingcheck_blocks": 9000,
+      "external_APP_clock_to_cut_records": 0,
+      "external_APP_clock_to_other_records": 0,
+      "clock_sample": []
+    },
+    "filter": {
+      "path": "/home/a7048/ualink-c41-20261203-r1/filter.sdf",
+      "sha256": "258d6542c473aa9dfc5c23e41e62ef2af4097a086e8928033c564dd3d09746e5",
+      "bytes": 34254069,
+      "interconnect_records": 77702,
+      "cell_records": 18759,
+      "iopath_records": 60891,
+      "timingcheck_blocks": 9000,
+      "external_APP_clock_to_cut_records": 9039,
+      "external_APP_clock_to_other_records": 0,
+      "clock_sample": [
+        [
+          "ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout2_inst/O",
+          "ualink_hifm_optical_i/optical_dma/inst/reset_boundary/syncstages_ff_reg\\[2\\]/C",
+          "( 2433.2:2847.4:2847.4) ( 2433.2:2847.4:2847.4)"
+        ],
+        [
+          "ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout2_inst/O",
+          "ualink_hifm_optical_i/optical_dma/inst/reset_boundary/syncstages_ff_reg\\[1\\]/C",
+          "( 2433.2:2847.4:2847.4) ( 2433.2:2847.4:2847.4)"
+        ],
+        [
+          "ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/BUFG_clkout2_inst/O",
+          "ualink_hifm_optical_i/optical_dma/inst/reset_boundary/syncstages_ff_reg\\[0\\]/C",
+          "( 2433.2:2847.4:2847.4) ( 2433.2:2847.4:2847.4)"
+        ]
+      ]
+    }
+  },
+  "both_and_cell_same_line_multiset_except_date": true,
+  "timing_acceptance": "NOT_RUN"
+}
