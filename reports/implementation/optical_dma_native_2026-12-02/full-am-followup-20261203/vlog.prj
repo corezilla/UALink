@@ -1,0 +1,62 @@
+# compile verilog/system verilog design source files
+verilog gt_quad_base_v1_1_20  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_axi_lite_to_apb3_inst.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0_inst.v" \
+
+verilog xil_defaultlib  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0/sim/mrmac_100g_gtm_gtwiz_versal_gt_quad_base_0.v" \
+
+verilog gtwiz_versal_v1_0_5  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_powergood_logic.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_reset_ip.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_quad_top.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_intf_quad_map.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_pos_edge_detector.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_progdivresetdone_delay.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/mrmac_100g_gtm_gtwiz_versal_inst.v" \
+
+verilog xil_defaultlib  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/sim/mrmac_100g_gtm_gtwiz_versal.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm/mrmac_v3_2_0/mrmac_100g_gtm_wrapper.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm/mrmac_100g_gtm.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_structure.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_MBUFGCE_CE_DLY.v" \
+
+sv xil_defaultlib  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_cmt_dpll_fd_cal.sv" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clocking_Synchronizer3.sv" \
+
+verilog xil_defaultlib  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/mrmac_100g_gtm_axis_clk_wiz_0_clk_wiz_top.v" \
+"../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_axis_clk_wiz_0/sim/mrmac_100g_gtm_axis_clk_wiz_0.v" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register.v" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_rd.v" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_wr.v" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/vendor/verilog-axis/axis_fifo.v" \
+"../../../../../../rtl/platform/ualink_optical_dma_bd.v" \
+
+sv xil_defaultlib  --include "../../../../../../../tools/amd/2025.2/data/rsb/busdef" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f0b6/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/00fe/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/ec67/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/f9c1/hdl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/078a/ttcl" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/21e1/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/bd/mrmac_100g_gtm_cips/ipshared/060f/hdl/verilog" --include "../../../../optical_dma_native_sim.gen/sources_1/ip/mrmac_100g_gtm_gtwiz_versal/ip_0" --include "/home/a7048/tools/amd/2025.2/data/xilinx_vip/include" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_axi_fence.sv" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_fcp_writer.sv" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_ram_stream.sv" \
+"../../../../../../../ualink-full-system-20261202-c23-r4/HIFM/firmware/acu-fpga/src/rtl/fc4/fc4_read_queue.sv" \
+"../../../../../../rtl/platform/ualink_axil_fullword.sv" \
+"../../../../../../rtl/platform/ualink_frame_cdc.sv" \
+"../../../../../../rtl/platform/ualink_hifm_prefetch.sv" \
+"../../../../../../rtl/platform/ualink_mrmac_debug_datapath.sv" \
+"../../../../../../rtl/platform/ualink_mrmac_keep_codec.sv" \
+"../../../../../generated_phy/ualink_mrmac_phy.sv" \
+"../../../../../../rtl/platform/ualink_optical_control.sv" \
+"../../../../../../rtl/platform/ualink_optical_ddr_rx.sv" \
+"../../../../../../rtl/platform/ualink_optical_ddr_tx.sv" \
+"../../../../../../rtl/platform/ualink_optical_dma.sv" \
+"../../../../../../rtl/platform/ualink_optical_platform.sv" \
+"../../../../../../rtl/platform/ualink_optical_session.sv" \
+"../../../../../../verification/tb/ualink_optical_dma_native_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

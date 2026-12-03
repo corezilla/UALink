@@ -9,3 +9,5 @@
 先RX arm，再发送warmup/实际帧；随后受控测试RX写者被AW/W反压时TX可提交另一帧，C27必须保持下一帧，先前RX scratch不能被覆盖，解除反压及fence后逐个回收。此处只产生有界少量帧，不作为持续100G能力。最后用真实MAC soft-reset触发PHY loss，检查C31/C32 UNKNOWN、C27未发布部分帧、held offer以及消费后仍不可重新准入，不能局部reset/自动重放。
 
 本批出口为真实原生IP组合仿真、独立字节/计数/错误检查、变异/静态与必要回归、来源/hash与fullreview记录；整机NoC活动事务、host设备、CDC/RDC/STA/SDF和正式Core仍独立门禁。
+
+2026-12-03 补充：原 full（无 SIM_SPEED_UP）任务已完成并通过，4 个 native good 帧、1634 字节独立检查；[结果及边界](../../reports/implementation/C35_FULL_AM_FOLLOWUP_2026-12-03.md)。这项行为级结果不关闭 SDF 或整机硬核事务门禁。

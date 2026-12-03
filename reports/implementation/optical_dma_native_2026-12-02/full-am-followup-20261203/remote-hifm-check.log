@@ -1,0 +1,15 @@
+firmware/acu-fpga/src/rtl/platform/vp1502/fc4_channel_init.v: OK
+firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register.v: OK
+firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_rd.v: OK
+firmware/acu-fpga/src/rtl/vendor/verilog-axi/axil_register_wr.v: OK
+firmware/acu-fpga/src/rtl/vendor/verilog-axi/axi_dma_rd.v: OK
+firmware/acu-fpga/tools/vivado/fc4_clock_noc.tcl: OK
+firmware/acu-fpga/tools/vivado/fc4_ddr_noc.tcl: OK
+firmware/acu-fpga/tools/vivado/fc4_cips_noc.tcl: OK
+firmware/acu-fpga/tools/vivado/fc4_core_noc.tcl: OK
+firmware/acu-fpga/constraints/fc4/ma_x3_provisional.tcl: OK
+firmware/acu-fpga/src/rtl/vendor/verilog-axis/axis_fifo.v: OK
+firmware/acu-fpga/src/rtl/fc4/fc4_fcp_writer.sv: OK
+firmware/acu-fpga/src/rtl/fc4/fc4_ram_stream.sv: OK
+firmware/acu-fpga/src/rtl/fc4/fc4_read_queue.sv: OK
+firmware/acu-fpga/src/rtl/fc4/fc4_axi_fence.sv: OK
