@@ -34,3 +34,10 @@ r2 fast 标注成功；同一实际 DUT 的 bad-root 收到 XSim 43-5654（Unabl
 
 
 TR06 修改后验证：完整 bad-root 展开日志仅有环境提示及两项预期未标注警告，没有其他错误、没有 SDF 标注成功；新严格检查函数复核通过。原 r2 runner exit=1 保留，post-review 单列确认，不伪造旧 result.json。10 项专项通过，包含重复诊断、错误根变化、同时出现 Error/Fatal/未知警告或成功标注的拒绝。此补丁仅改 bad-root 核验，正例/黄金负例路径和全部 DUT 输入不变；fast/slow 继续从原 r2 tag 运行，结果不归给后续核验器提交。导出与 F_impl 正负例证据一并追加，时序正例尚运行，不提前写 PASS。
+
+
+## TR07 快角真实脉宽失败
+
+r2 fast/min 原始回放结束：6116 字节及92字节 padding oracle PASS，50.676 us；161条 FDRE R 引脚 $width 违规，分布为 C25 prefetch state[0] 72条、state[1] 69条、C31 TX state[2] 20条。没有以数据正确豁免时序，runner exit1正确。参考 C42，FDRE 不保证将违规注入 Q，因此 PASS 与时序失败同时出现是必须保留的证据。
+
+实际DCP端点核对：TX state[0..2] 共享 LUT5/AAAAFFFB 驱动 R；prefetch state[0..2] 共享 LUT2/E 驱动 R；两组state[3]由协调 reset FF 驱动，保持不动。HIFM 已有同类 CONTROL_SET_REMAP RESET→D 的处理及 GND 核对（fc4_acc_alignment_opt.tcl）；接受另开 C44 只适配这六个新增状态FF，保留原 HIFM 方法/源码，完成新完整布线和重新两角，禁止屏蔽 $width 或修改 SDF。此时 slow/max 仍在运行；C39 STA 通过不等于此版时序后仿通过。

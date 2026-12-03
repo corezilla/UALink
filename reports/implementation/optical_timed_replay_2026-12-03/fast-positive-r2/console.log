@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/a7048/ualink-c43-20261203-r1/source-r2/scripts/run_optical_timed_replay.py", line 122, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/a7048/ualink-c43-20261203-r1/source-r2/scripts/run_optical_timed_replay.py", line 115, in main
+    receipt['allowed_warnings']=check_logs(elaboration,(out/'simulation.log').read_text(),a.mode,a.variant)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a7048/ualink-c43-20261203-r1/source-r2/scripts/run_optical_timed_replay.py", line 35, in check_logs
+    raise ValueError('unexpected model/annotation/timing error')
+ValueError: unexpected model/annotation/timing error

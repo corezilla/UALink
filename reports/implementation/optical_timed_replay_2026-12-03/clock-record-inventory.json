@@ -1,0 +1,51 @@
+{
+  "scope": "FILE_RECORD_INVENTORY_NOT_MEASURED_ANNOTATION_HIT_COUNTS",
+  "corners": {
+    "fast": {
+      "raw_sha256": "196ef550c5fc58792bca7d4eaf4bbc7bfb6e00e40a7eb1fc7f7a92277e28360c",
+      "clock_sink_types": {
+        "FDRE/C": 7891,
+        "RAMS32/CLK": 94,
+        "RAMD32/CLK": 650,
+        "RAMB36E5_INT/CLKBWRCLKU": 12,
+        "RAMB36E5_INT/CLKBWRCLKL": 12,
+        "RAMB18E5_INT/CLKBWRCLK": 3,
+        "RAMB36E5_INT/CLKARDCLKU": 12,
+        "RAMB36E5_INT/CLKARDCLKL": 12,
+        "RAMB18E5_INT/CLKARDCLK": 3,
+        "FDSE/C": 12,
+        "FDCE/C": 331,
+        "FDPE/C": 7
+      },
+      "wire_delay_ps_min": 2325.3,
+      "wire_delay_ps_max": 2961.2,
+      "clock_record_count": 9039,
+      "clock_sink_instance_count": 9000,
+      "timingcheck_instance_count": 9000,
+      "timingcheck_instances_missing_clock_records": 0
+    },
+    "slow": {
+      "raw_sha256": "9ba8e156543625b8c2eb0155ab25f9846083a5322714d7b72a6c2ebe808d71ca",
+      "clock_sink_types": {
+        "FDRE/C": 7891,
+        "RAMS32/CLK": 94,
+        "RAMD32/CLK": 650,
+        "RAMB36E5_INT/CLKBWRCLKU": 12,
+        "RAMB36E5_INT/CLKBWRCLKL": 12,
+        "RAMB18E5_INT/CLKBWRCLK": 3,
+        "RAMB36E5_INT/CLKARDCLKU": 12,
+        "RAMB36E5_INT/CLKARDCLKL": 12,
+        "RAMB18E5_INT/CLKARDCLK": 3,
+        "FDSE/C": 12,
+        "FDCE/C": 331,
+        "FDPE/C": 7
+      },
+      "wire_delay_ps_min": 3388.6,
+      "wire_delay_ps_max": 4183.7,
+      "clock_record_count": 9039,
+      "clock_sink_instance_count": 9000,
+      "timingcheck_instance_count": 9000,
+      "timingcheck_instances_missing_clock_records": 0
+    }
+  }
+}
