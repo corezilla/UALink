@@ -1,0 +1,148 @@
+{
+  "method_tag": "ualink-optical-reset-c44-20261203",
+  "method_commit": "b09557bdb37a5b1d7b1c1bc7dc44f5056767bcb7",
+  "input_DCP_sha256": "8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8",
+  "routed_DCP_sha256": "ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668",
+  "scope": "WHOLE_HIFM_PCIE_NOC_DUAL_DDR_MRMAC_GTM_ACTIVE_ENGINEERING_DMA_PHYSICAL_NOT_STANDARD_CORE",
+  "R_GND_verified": 6,
+  "capture_LOC_BEL_verified": 4468,
+  "setup_ns": 0.003,
+  "hold_ns": 0.01,
+  "bus_skew_reports_MET": 8,
+  "bus_skew_min_ns": 1.665,
+  "original_DRC_warning_counts": [
+    [
+      "AVALXA-268",
+      "4"
+    ],
+    [
+      "PDCNXA-2",
+      "29"
+    ],
+    [
+      "RTSTAT-10",
+      "1"
+    ]
+  ],
+  "check_timing_categories_unchanged": [
+    [
+      "no_clock",
+      "0"
+    ],
+    [
+      "constant_clock",
+      "0"
+    ],
+    [
+      "pulse_width_clock",
+      "5"
+    ],
+    [
+      "unconstrained_internal_endpoints",
+      "112"
+    ],
+    [
+      "no_input_delay",
+      "4"
+    ],
+    [
+      "no_output_delay",
+      "0"
+    ],
+    [
+      "multiple_clock",
+      "0"
+    ],
+    [
+      "generated_clocks",
+      "0"
+    ],
+    [
+      "loops",
+      "0"
+    ],
+    [
+      "partial_input_delay",
+      "0"
+    ],
+    [
+      "partial_output_delay",
+      "0"
+    ],
+    [
+      "latch_loops",
+      "0"
+    ],
+    [
+      "no_clock",
+      "0"
+    ],
+    [
+      "constant_clock",
+      "0"
+    ],
+    [
+      "pulse_width_clock",
+      "5"
+    ],
+    [
+      "unconstrained_internal_endpoints",
+      "112"
+    ],
+    [
+      "no_input_delay",
+      "4"
+    ],
+    [
+      "no_output_delay",
+      "0"
+    ],
+    [
+      "multiple_clock",
+      "0"
+    ],
+    [
+      "generated_clocks",
+      "0"
+    ],
+    [
+      "loops",
+      "0"
+    ],
+    [
+      "partial_input_delay",
+      "0"
+    ],
+    [
+      "partial_output_delay",
+      "0"
+    ],
+    [
+      "latch_loops",
+      "0"
+    ]
+  ],
+  "cgroup_memory_peak_bytes": 9946443776,
+  "SDF_acceptance": "NOT_RUN_ON_NEW_DCP",
+  "CDC_RDC_BOARD_ACCEPTANCE": "OPEN",
+  "artifact_sha256": {
+    "reports/implementation/optical_reset_remap_2026-12-03/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+    "reports/implementation/optical_reset_remap_2026-12-03/cgroup-memory-peak-bytes.txt": "7702fb2771f59a5c7ad57181f76ef527611ed9b42b9e2e50a1d781cb2103c4dc",
+    "reports/implementation/optical_reset_remap_2026-12-03/launch.sh": "67f39af91c6e47575e5bc657620fdf2f08d2398b71a714f34e92bd43f41cc2bf",
+    "reports/implementation/optical_reset_remap_2026-12-03/method-tests.log": "bf45f761cfbda86685bb24bcfd45741d5d1d05b6bcf1d3199d42b229a7d88174",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/bus_skew.rpt": "a2bc30d559eb23aa5043a2bb30b1042ac0dbe31919be711ffba0f59c96e8938c",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/cdc.rpt": "31659ad415d6d57cba86826bdb5a1a31f04dd36e9a6f811b599bba658ac019eb",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/check_timing.rpt": "7cc4fbb2835a9ddf2d82167bc49c93795255663473cbafc756312090cfeb391b",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/console.log": "40b59c14dde5d6706df97edbf43a2edf6e81c7329385634595314eee8c700319",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/drc.rpt": "83f6073721eed279eb568431ca5d147d07c891ef982eed6d215edf9e771cd974",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/hold.rpt": "5be258b1a200414b999d45969ddbf526b678b320b6ab35b9db98ac3bbe7b4f0c",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/method.txt": "aa2c0b0a5a59295a7e3047c3cecaebad6273eb428ce9972e754b65bb3232198e",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/result.txt": "ab1943e43fae082165916e84bb56de63506d673a2276f186d06fe739f8ea55d1",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/route_status.rpt": "064ef40725f7ca697976e79208dfb1647dd94adc47a58ae393ccbfc04306dc7a",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/setup.rpt": "2a240b0f4ca87dbf0ecb5952f256788b9a1ca0162ce738123e1b5a205a7563c3",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/source-equivalence.json": "c0c6ffa17a499b81f15c2622c99275d60739153ddf88752672dc88d77f47c06f",
+    "reports/implementation/optical_reset_remap_2026-12-03/physical/timing.rpt": "31cdfbd92687834a24e8e988b542de565aa12753caef450676887c5e0b9bbbb8",
+    "reports/implementation/optical_reset_remap_2026-12-03/process-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reports/implementation/optical_reset_remap_2026-12-03/static.log": "2c89ba45e2182519d19395a6b95a71054aa3ab8459e3114de830c7327c39ae1d"
+  }
+}

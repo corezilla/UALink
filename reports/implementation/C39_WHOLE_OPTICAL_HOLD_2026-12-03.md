@@ -10,7 +10,7 @@
 
 已从远端注释tag ualink-optical-hold-c39-20261203（261f945d4db99fc8f3dd86d96a5e122b78b2b8eb）执行。41行缓存构建收据/51份HIFM文件均一致；原DCP源仍归C37 tag。HIFM原工具将1条静态SRL转成16个FF，无业务累加器改写；按324组移动4468个捕获寄存器，最终位置全部保持。
 
-完整设计108561/108561可布线nets完成，0 routing errors。setup=0.000ns、hold=+0.010ns、TNS/THS及失败端点均0；setup余量很小，结论限当前冻结约束。8项bus skew均MET，最小余量1.550ns。26板脚/LVCMOS12、GTM X0Y9、REFCLK X0Y18、MRMAC X0Y3核验通过。112常量时钟端点与首轮逐项相同，无no_clock寄存器；CDC仍5项CDC-10、11项CDC-11及48项CDC-15，未关闭CDC/RDC。
+完整设计108561/108561可布线nets完成，0 routing errors。setup=0.000ns、hold=+0.010ns、TNS/THS及失败端点均0；setup余量很小，结论限当前冻结约束。8项bus skew均MET，最小余量1.550ns。26板脚/LVCMOS12、GTM X0Y9、REFCLK X0Y18、MRMAC X0Y3核验通过。112既有未约束内部端点与首轮逐项相同（原始check_timing中constant_clock=0，见C44复核更正），无no_clock寄存器；CDC仍5项CDC-10、11项CDC-11及48项CDC-15，未关闭CDC/RDC。
 
 最终DCP SHA256：8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8。已从此DCP重新导出PL子树functional/timing网表和fast/slow SDF；原失败基线的SDF不沿用。导出仍不算仿真通过，后续须端口级功能与SDF验证。CSR build ID仍是原缓存源的88a641249468923e；具体物理版本由上述tag/DCP hash归属。
 

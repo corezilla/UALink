@@ -1,0 +1,223 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 16:19:18 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : check_timing -verbose -file /home/a7048/ualink-c44-20261203-r1/physical/check_timing.rpt
+| Design            : ualink_hifm_optical_wrapper
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (5)
+4. checking unconstrained_internal_endpoints (112)
+5. checking no_input_delay (4)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (5)
+---------------------------------
+ There are 5 register/latch pins which need pulse_width check. (LOW)
+
+ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0/CLR
+ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1/CLR
+ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_1/CLR
+ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2/CLR
+ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_3/CLR
+
+
+4. checking unconstrained_internal_endpoints (112)
+--------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 112 pins that are not constrained for maximum delay due to constant clock. (MEDIUM)
+
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH0_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH1_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH2_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst0/inst/quad_inst/CH3_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH0_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH1_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH2_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst1/inst/quad_inst/CH3_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH0_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH1_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH2_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst2/inst/quad_inst/CH3_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH0_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH1_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH2_RXPHSHIFT180
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_PHYESMADAPTSAVE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXDLYALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXMLDCHAINDONE
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXMLDCHAINREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXPHALIGNREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXPHSETINITREQ
+ualink_hifm_optical_i/cips/inst/cpm_0/inst/gt_quad_inst3/inst/quad_inst/CH3_RXPHSHIFT180
+
+
+5. checking no_input_delay (4)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 4 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+LOS[0]
+LOS[1]
+PRESENT[0]
+PRESENT[1]
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+

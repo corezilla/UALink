@@ -1,0 +1,1625 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Dec  3 16:01:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/a7048/ualink-c44-20261203-r1/source/scripts/ma_x3_optical_reset_remap.tcl
+# if {$argc!=7} {error "usage: <HIFM> <C39-final-DCP> <C39-chosen.tsv> <C37-board> <native-IP> <fresh-output> <candidate-tag>"}
+# lassign $argv hifm dcp chosen board donor out tag
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set out [file normalize $out]
+# if {[file exists $out]} {error "fresh output required"}
+# foreach {path sha} [list $dcp 8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8 $chosen c407ff44de87e9477c925aa2b09707c14ec7c5b9eead2c6656003bea7f28977e] {
+#  if {[lindex [exec sha256sum $path] 0] ne $sha} {error "physical input changed $path"}
+# }
+# set commit [exec python3 -c {import sys;sys.path.insert(0,sys.argv[1]);from check_optical_build_inputs import verify_release,verify_hifm;from pathlib import Path;print(verify_release(sys.argv[2],sys.argv[3]));verify_hifm(Path(sys.argv[4]),Path(sys.argv[2])/'fpga/targets/ma_x3/hifm_optical_sources.sha256')} $root/scripts $root $tag $hifm]
+# set method_file $hifm/firmware/acu-fpga/tools/vivado/fc4_acc_alignment_opt.tcl
+# set body [exec python3 $root/scripts/optical_reset_method.py $method_file]
+# set equivalence [exec python3 $root/scripts/check_optical_build_inputs.py --hifm $hifm --tag $tag --board $board --native-ip $donor]
+# file mkdir $out
+# set f [open $out/source-equivalence.json w]
+# puts $f $equivalence
+# close $f
+# set_param general.maxThreads 8
+# open_checkpoint $dcp
+Command: open_checkpoint /home/a7048/ualink-c39-20261203-r1/physical/route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 1534.562 ; gain = 0.000 ; free physical = 56377 ; free virtual = 126394
+INFO: [Device 21-403] Loading part xcvp1502-vsva2785-2MHP-e-S
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3094.590 ; gain = 0.000 ; free physical = 54647 ; free virtual = 124665
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/a7048/tools/amd/2025.2/data/ip'.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Constraints 18-5720] The default GCLK Deskew mode is Off.
+INFO: [Device 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [Constraints 18-13227] Created floorplan with Advanced Flow Feature Set
+INFO: [Project 1-570] Preparing netlist for logic optimization
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c2/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST0/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[6].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST1/IO_VREF[7].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[0].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[1].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[2].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[3].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[4].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+WARNING: [Constraints 18-549] Could not create 'VOH' constraint because cell 'ualink_hifm_optical_i/c3/inst/MC0_ddrc/inst/noc_ddr4_phy/inst/BANK_WRAPPER_INST2/IO_VREF[5].I_VREF' is not directly connected to top level port. 'VOH' is ignored by Vivado but preserved inside the database.
+Resolution: It is recommended to apply the I/O constraint directly to the top level port instead of applying the constraint to the cell connected to the port.
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 3473.543 ; gain = 0.000 ; free physical = 54344 ; free virtual = 124362
+Reading Traffic File '/home/a7048/ualink-c39-20261203-r1/physical/route/ualink_hifm_optical_wrapper.nts'
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 8 insts (0 INI), 9 paths (0 INI). After Merge: 8 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+Reading NOC Solution File '/home/a7048/ualink-c39-20261203-r1/physical/route/ualink_hifm_optical_wrapper.ncr'
+INFO: [Constraints 18-5158] Loading Memory Image Database: /home/a7048/ualink-c39-20261203-r1/physical/route/ualink_hifm_optical_wrapper_mem_image.db
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.12 . Memory (MB): peak = 4695.043 ; gain = 11.562 ; free physical = 53209 ; free virtual = 123227
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.32 . Memory (MB): peak = 4813.066 ; gain = 118.023 ; free physical = 53108 ; free virtual = 123126
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4813.066 ; gain = 0.000 ; free physical = 53108 ; free virtual = 123126
+Read placeStorage: Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 4908.387 ; gain = 95.320 ; free physical = 53023 ; free virtual = 123041
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4908.387 ; gain = 0.000 ; free physical = 53023 ; free virtual = 123041
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:27 ; elapsed = 00:00:24 . Memory (MB): peak = 5966.512 ; gain = 1058.125 ; free physical = 51868 ; free virtual = 121886
+Read Physdb Files: Time (s): cpu = 00:00:45 ; elapsed = 00:00:43 . Memory (MB): peak = 5966.512 ; gain = 1283.031 ; free physical = 51868 ; free virtual = 121886
+Restored from archive | CPU: 47.250000 secs | Memory: 904.321083 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:46 ; elapsed = 00:00:43 . Memory (MB): peak = 5966.512 ; gain = 1286.000 ; free physical = 51852 ; free virtual = 121870
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 8 insts (0 INI), 9 paths (0 INI). After Merge: 8 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 8 insts (0 INI), 9 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 12 insts (0 INI), 11 paths (0 INI). Noc Frequency: 1000 0 error slaves
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5966.512 ; gain = 0.000 ; free physical = 51904 ; free virtual = 121923
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:01:51 ; elapsed = 00:01:50 . Memory (MB): peak = 5966.547 ; gain = 4431.984 ; free physical = 51887 ; free virtual = 121905
+# proc optical_capture_check {path} {
+#  set f [open $path];set seen {}
+#  while {[gets $f row]>=0} {
+#   lassign [split $row \t] name expected
+#   set c [get_cells -quiet [list $name]]
+#   if {[llength [split $row \t]]!=2 || [dict exists $seen $name] || [llength $c]!=1 ||
+#       ![get_property IS_LOC_FIXED $c] || ![get_property IS_BEL_FIXED $c] ||
+#       "[get_property LOC $c]/[lindex [split [get_property BEL $c] .] end]" ne $expected} {error "capture assignment changed $name"}
+#   dict set seen $name 1
+#  }
+#  close $f
+#  if {[dict size $seen]!=4468} {error "capture census changed"}
+# }
+# proc optical_boundary_snapshot {} {
+#  set rows {}
+#  foreach p [lsort [get_ports]] {lappend rows [list $p [get_property PACKAGE_PIN $p] [get_property IOSTANDARD $p]]}
+#  foreach c [lsort [get_clocks]] {lappend rows [list CLOCK $c [get_property PERIOD $c] [get_property WAVEFORM $c]]}
+#  foreach c [lsort [get_cells -hier -filter {REF_NAME == MRMAC || REF_NAME == GTM_QUAD || REF_NAME == IBUFDS_GTE5 || REF_NAME == CPM5}]] {
+#   lappend rows [list HARD_IP $c [get_property LOC $c]]
+#  }
+#  return $rows
+# }
+# proc optical_native_sites {} {
+#  foreach {pattern expected} {
+#   */phy/i_mrmac_100g_gtm_gtwiz_versal/inst/intf_quad_map_inst/quad_top_inst/gt_quad_base_0_inst/inst/quad_inst GTM_QUAD_X0Y9
+#   */phy/mrmac_100g_gtm_IBUFDS_GTE5_REFCLK0 GTM_REFCLK_X0Y18
+#  } {
+#   set c [get_cells -hier -filter "NAME =~ $pattern"]
+#   if {[llength $c]!=1 || [get_property LOC $c] ne $expected} {error "native GT/refclk site changed"}
+#  }
+#  set c [get_cells -hier -filter {REF_NAME == MRMAC}]
+#  if {[llength $c]!=1 || [get_property LOC $c] ne "MRMAC_X0Y3"} {error "native MRMAC site changed"}
+# }
+# optical_capture_check $chosen
+# optical_native_sites
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+get_clocks: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 6515.496 ; gain = 548.949 ; free physical = 51378 ; free virtual = 121397
+# set boundary [optical_boundary_snapshot]
+# set targets {}
+# foreach {prefix driver kind init} {
+#  ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine/prefetch/reader/state[2]_i_1__0/O LUT5 32'hAAAAFFFB
+#  ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine/prefetch ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine/prefetch/reader/state[2]_i_1/O LUT2 4'hE
+# } {
+#  for {set bit 0} {$bit<3} {incr bit} {
+#   set name [format {%s/state_reg[%d]} $prefix $bit]
+#   set c [get_cells -quiet [list $name]]
+#   if {[llength $c]!=1 || [get_property REF_NAME $c] ne "FDRE"} {error "reset target changed $name"}
+#   set d [get_pins -leaf -of_objects [get_nets -segments -of_objects [get_pins [list $name/R]]] -filter {DIRECTION == OUT}]
+#   set dc [get_cells -of_objects $d]
+#   if {[llength $d]!=1 || "$d" ne $driver || [get_property REF_NAME $dc] ne $kind || [get_property INIT $dc] ne $init} {error "reset driver differs $name $d"}
+#   lappend targets $c
+#  }
+# }
+# if {[llength $targets]!=6} {error "exact six new UALink FFs required"}
+# set f [open $out/method.txt w]
+# puts $f "TAG=$tag COMMIT=$commit INPUT_DCP_SHA256=8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8"
+# puts $f "METHOD=$method_file SHA256=cbfa2edfbab1e2bbb2d46efc679af13d843768f3210ac5ac018b4897a3088e74"
+# puts $f "TARGETS=$targets ORIGINAL_ALGORITHM_LOADED_FROM_HIFM=1 NO_RTL_CLOCK_OR_UNCERTAINTY_CHANGE=1"
+# close $f
+# route_design -unroute
+Command: route_design -unroute
+INFO: [Vivado_Tcl 4-2300] Running route_design with the Advanced Flow feature set.
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+Updating clock trees with placer guidance...
+INFO: [Route 72-43] In Rubik flow, clock trees will not be updated automatically. Please use update_clock_routing command explicitly.
+INFO: [Route 35-163] All nets in the design were unrouted.
+INFO: [Common 17-83] Releasing license: Implementation
+5 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+# place_design -unplace
+Command: place_design -unplace
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-83] Releasing license: Implementation
+2 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51354 ; free virtual = 121373
+# namespace eval ::ualink_optical_reset [list set fc4_reset_cells $targets]
+# namespace eval ::ualink_optical_reset $body
+Command: opt_design -property_opt_only
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:01 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51358 ; free virtual = 121377
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+INFO: [Mig 66-82] Memory netlist is in sync with memory I/O ports assignments.
+Phase 1.1 Core Generation And Design Setup | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51398 ; free virtual = 121417
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51398 ; free virtual = 121417
+Phase 1 Initialization | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51398 ; free virtual = 121417
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51382 ; free virtual = 121402
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51382 ; free virtual = 121402
+Phase 2 Timer Update And Timing Data Collection | Checksum: 22a4123b3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51382 ; free virtual = 121402
+
+Phase 3 Control Set Reduction
+Phase 3 Control Set Reduction | Checksum: 27171e8e1
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51384 ; free virtual = 121403
+Control Set Reduction | Checksum: 27171e8e1
+INFO: [Opt 31-389] Phase Control Set Reduction created 700 cells and removed 690 cells
+INFO: [Opt 31-1021] In phase Control Set Reduction, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Post Processing Netlist
+Phase 4 Post Processing Netlist | Checksum: 1f68ccb8c
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 6515.496 ; gain = 0.000 ; free physical = 51394 ; free virtual = 121413
+Post Processing Netlist | Checksum: 1f68ccb8c
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 54 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 207 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Finalization
+
+Phase 5.1 Finalizing Design Cores and Updating Shapes
+Phase 5.1 Finalizing Design Cores and Updating Shapes | Checksum: 1f2486c39
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 6571.523 ; gain = 56.027 ; free physical = 51378 ; free virtual = 121397
+
+Phase 5.2 Verifying Netlist Connectivity
+Phase 5.2 Verifying Netlist Connectivity | Checksum: 1f2486c39
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 6571.523 ; gain = 56.027 ; free physical = 51378 ; free virtual = 121397
+Phase 5 Finalization | Checksum: 1f2486c39
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 6571.523 ; gain = 56.027 ; free physical = 51378 ; free virtual = 121397
+Opt_design Change Summary
+=========================
+
+
+---------------------------------------------------------------------------------------------------------------------
+|  Phase                    |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+---------------------------------------------------------------------------------------------------------------------
+|  Control Set Reduction    |             700  |             690  |                                              1  |
+|  Post Processing Netlist  |               0  |              54  |                                            207  |
+---------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1f2486c39
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 6571.523 ; gain = 56.027 ; free physical = 51378 ; free virtual = 121397
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.04 . Memory (MB): peak = 6571.523 ; gain = 0.000 ; free physical = 51371 ; free virtual = 121391
+INFO: [Common 17-83] Releasing license: Implementation
+10 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:11 . Memory (MB): peak = 6571.523 ; gain = 56.027 ; free physical = 51371 ; free virtual = 121391
+# optical_capture_check $chosen
+# place_design
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors, 4 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+INFO: [Place 46-575] Running place_design with the Advanced Flow feature set.
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Mandatory Logic Optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 7267.863 ; gain = 0.000 ; free physical = 51397 ; free virtual = 121416
+Phase 1.1 Mandatory Logic Optimization | Checksum: 25a8b7c4a
+----- Checksum: PlaceDB: 60caad15 ShapeSum: 7324f9ca Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 7267.863 ; gain = 64.031 ; free physical = 51403 ; free virtual = 121422
+
+Phase 1.2 Add Constraints
+
+Phase 1.2.1 Add User PBlocks
+Phase 1.2.1 Add User PBlocks | Checksum: 25a8b7c4a
+----- Checksum: PlaceDB: 60caad15 ShapeSum: 7324f9ca Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 7267.863 ; gain = 64.031 ; free physical = 51403 ; free virtual = 121422
+Phase 1.2 Add Constraints | Checksum: 25a8b7c4a
+----- Checksum: PlaceDB: 60caad15 ShapeSum: 7324f9ca Design: 99e08a16 Context: ecbb4b55 
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 7267.863 ; gain = 64.031 ; free physical = 51403 ; free virtual = 121422
+
+Phase 1.3 Build Placer Infrastructure/IO Clock Placement
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 1.3.1 Build Netlist
+Phase 1.3.1 Build Netlist | Checksum: 227bbab68
+----- Checksum: PlaceDB: a88fe8ae ShapeSum: 93702abe Design: 5379e510 Context: 9841b2ec 
+
+Time (s): cpu = 00:02:08 ; elapsed = 00:00:41 . Memory (MB): peak = 7877.531 ; gain = 673.699 ; free physical = 50870 ; free virtual = 120889
+
+Phase 1.3.2 Build PBlock Handler
+Phase 1.3.2 Build PBlock Handler | Checksum: 1fe9f7a17
+----- Checksum: PlaceDB: a88fe8ae ShapeSum: 93702abe Design: 2a5db3bf Context: 9841b2ec 
+
+Time (s): cpu = 00:02:08 ; elapsed = 00:00:42 . Memory (MB): peak = 7880.914 ; gain = 677.082 ; free physical = 50870 ; free virtual = 120889
+
+Phase 1.3.3 Commit IO Placement
+Phase 1.3.3 Commit IO Placement | Checksum: 1e921aa1f
+----- Checksum: PlaceDB: 701d319f ShapeSum: 93702abe Design: c3747140 Context: 221fdc82 
+
+Time (s): cpu = 00:02:15 ; elapsed = 00:00:44 . Memory (MB): peak = 7890.297 ; gain = 686.465 ; free physical = 50863 ; free virtual = 120883
+Phase 1.3 Build Placer Infrastructure/IO Clock Placement | Checksum: 1d4f3f262
+----- Checksum: PlaceDB: 701d319f ShapeSum: 5813a5aa Design: c3747140 Context: 494ea9d9 
+
+Time (s): cpu = 00:02:51 ; elapsed = 00:00:55 . Memory (MB): peak = 8064.008 ; gain = 860.176 ; free physical = 50705 ; free virtual = 120724
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_rx_usr_clk is set to mrmac[1]_tgCDG.
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net ualink_hifm_optical_i/optical/inst/platform/phy/ch1_rx_usr_clk is set to mrmac[1]_tgCDG.
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net ualink_hifm_optical_i/optical/inst/platform/phy/ch2_rx_usr_clk is set to mrmac[1]_tgCDG.
+INFO: [Place 30-8403] TOOL_CLOCK_DELAY_GROUP property on net ualink_hifm_optical_i/optical/inst/platform/phy/ch3_rx_usr_clk is set to mrmac[1]_tgCDG.
+Phase 1 Placer Initialization | Checksum: 1ee582ff7
+----- Checksum: PlaceDB: 701d319f ShapeSum: 5813a5aa Design: c3747140 Context: 62b2e76e 
+
+Time (s): cpu = 00:03:00 ; elapsed = 00:01:04 . Memory (MB): peak = 8064.008 ; gain = 860.176 ; free physical = 50754 ; free virtual = 120774
+
+Phase 2 Floorplanning
+
+Phase 2.1 Initial Placement
+Phase 2.1 Initial Placement | Checksum: 1a6db539e
+----- Checksum: Design: c3747140 Context: e366e25e 
+
+Time (s): cpu = 00:03:31 ; elapsed = 00:01:13 . Memory (MB): peak = 8117.090 ; gain = 913.258 ; free physical = 50756 ; free virtual = 120775
+
+Phase 2.2 Build Partitions
+Phase 2.2 Build Partitions | Checksum: 187810795
+----- Checksum: Design: c3747140 Context: c40c9655 
+
+Time (s): cpu = 00:03:48 ; elapsed = 00:01:16 . Memory (MB): peak = 8221.137 ; gain = 1017.305 ; free physical = 50707 ; free virtual = 120726
+
+Phase 2.3 Coarse Floorplanning
+Phase 2.3 Coarse Floorplanning | Checksum: 160b83c3b
+----- Checksum: Design: c3747140 Context: 9d43cafb 
+
+Time (s): cpu = 00:04:10 ; elapsed = 00:01:24 . Memory (MB): peak = 8221.137 ; gain = 1017.305 ; free physical = 50695 ; free virtual = 120715
+
+Phase 2.4 Core Floorplanning
+Phase 2.4 Core Floorplanning | Checksum: cc5dae96
+----- Checksum: Design: c3747140 Context: 08e93d56 
+
+Time (s): cpu = 00:05:18 ; elapsed = 00:01:36 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50501 ; free virtual = 120520
+
+Phase 2.5 Partitioning Refinement
+Phase 2.5 Partitioning Refinement | Checksum: 165d589a5
+----- Checksum: Design: c3747140 Context: a2611865 
+
+Time (s): cpu = 00:05:20 ; elapsed = 00:01:36 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50502 ; free virtual = 120521
+
+Phase 2.6 BUFG_FABRIC replication
+INFO: [Implflow 47-2934] No BUFG Replication candidates found
+Phase 2.6 BUFG_FABRIC replication | Checksum: 165d589a5
+----- Checksum: Design: c3747140 Context: a2611865 
+
+Time (s): cpu = 00:05:22 ; elapsed = 00:01:36 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50502 ; free virtual = 120522
+
+Phase 2.7 NOC Placement
+Generating placement and routing for NoC components
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 0 insts (0 INI), 0 paths (0 INI). Read In: 8 insts (0 INI), 9 paths (0 INI). After Merge: 8 insts (0 INI), 9 paths (0 INI). Noc Frequency: 1000 0 error slaves
+INFO: [Ipconfig 75-709] Read and Merge Traffic Stats:  Before Read: 8 insts (0 INI), 9 paths (0 INI). Read In: 4 insts (0 INI), 2 paths (0 INI). After Merge: 12 insts (0 INI), 11 paths (0 INI). Noc Frequency: 1000 0 error slaves
+NoC TrafficSpec | Checksum: 90eba2f9
+NoC Constraints | Checksum: 2f10e50a
+NoC Incremental Solution | Checksum: 37e864cd
+INFO: [Ipconfig 75-133] Running NoC Routing
+NoC Compiler Finished Successfully
+NoC Solution | Checksum: 37e864cd
+Phase 2.7 NOC Placement | Checksum: 156741c96
+----- Checksum: Design: c3747140 Context: 92ffab56 
+
+Time (s): cpu = 00:05:25 ; elapsed = 00:01:39 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50485 ; free virtual = 120504
+
+Phase 2.8 Physical Synthesis After Partition
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8391.770 ; gain = 0.000 ; free physical = 50489 ; free virtual = 120509
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+---------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                 |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+---------------------------------------------------------------------------------------------------------------------------------------
+|  Shift Register to Pipeline   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                        |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+---------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.8 Physical Synthesis After Partition | Checksum: 156741c96
+----- Checksum: Design: c3747140 Context: 92ffab56 
+
+Time (s): cpu = 00:05:29 ; elapsed = 00:01:41 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50481 ; free virtual = 120501
+
+Phase 2.9 Clock Region Placement
+Phase 2.9 Clock Region Placement | Checksum: 1f11e608a
+----- Checksum: Design: f9911f9b Context: f78d40ef 
+
+Time (s): cpu = 00:05:35 ; elapsed = 00:01:43 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50481 ; free virtual = 120500
+
+Phase 2.10 Commit Global Clocks
+Phase 2.10 Commit Global Clocks | Checksum: 15ddd3598
+----- Checksum: Design: f9911f9b Context: 644c15fd 
+
+Time (s): cpu = 00:05:36 ; elapsed = 00:01:43 . Memory (MB): peak = 8391.770 ; gain = 1187.938 ; free physical = 50473 ; free virtual = 120493
+
+Phase 2.11 Deposit Clock Trees to estimator
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-9882] Loading clock Vtree routing template for device xcvp1502.
+INFO: [Constraints 18-11903] Loading Contained Vtree config file : ClockVTree_smaxContained.cfg with revision : 2025.10.08
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y0.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y1.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y2.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y3.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y4.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y5.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y6.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y1_Y7.LOAD_Y7.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y6 with EXTENT_Y5_Y7.LOAD_Y5.TRACK_19 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y6 with EXTENT_Y5_Y7.LOAD_Y6.TRACK_19 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y6 with EXTENT_Y5_Y7.LOAD_Y7.TRACK_19 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch3_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_10 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch3_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_10 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch2_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch2_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch1_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_9 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch1_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_9 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_tx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_12 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_tx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_12 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+Phase 2.11 Deposit Clock Trees to estimator | Checksum: 15ddd3598
+----- Checksum: Design: f9911f9b Context: 644c15fd 
+
+Time (s): cpu = 00:05:39 ; elapsed = 00:01:46 . Memory (MB): peak = 8503.645 ; gain = 1299.812 ; free physical = 50388 ; free virtual = 120407
+
+Phase 2.12 Physical Synthesis After Floorplan
+
+Starting Post FP PSIP Lite Task
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50391 ; free virtual = 120410
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50411 ; free virtual = 120430
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50389 ; free virtual = 120408
+INFO: [Physopt 32-1030] Pass 1. Identified 99 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 69 nets.  Re-placed 519 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 69 nets or cells. Created 80 new cells, deleted 83 existing cells and moved 519 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.29 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50373 ; free virtual = 120392
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50373 ; free virtual = 120392
+INFO: [Physopt 32-1359] No control set reduced for control set optimization
+INFO: [Physopt 32-1360] Optimized 0 flops during control set optimization
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[32]_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[2] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[4]_fret_n_0_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[35]_fret__1_n_0_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[18]_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[19]_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[17]_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[41] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[3]_fret_n_0_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-697] Replication is not feasible on the instance ualink_hifm_optical_i/optical/inst/platform/session/sync_txwatch/syncstages_ff_reg[2] as it has constraints that cannot be copied
+INFO: [Physopt 32-697] Replication is not feasible on the instance ualink_hifm_optical_i/optical/inst/platform/session/fault_to_tx/syncstages_ff_reg[2] as it has constraints that cannot be copied
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/tx_frames/releases/gnuram_async_fifo.xpm_fifo_base_inst/rst_d1_inst/rst_d1 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[13] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[7] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[6] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[8]_repN_2 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[34] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[0]_15[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[3]_18[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[19] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/sram_radr_reg_n_0_[0][1]_repN_6 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[35]_fret__0_n_0_repN has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[12] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[3]_fret_n_0 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[35]_fret__1_n_0 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[43] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[14] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[45] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[5] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[15] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff[3]_repN_2 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[4] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[5]_20[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff[2]_repN_1 has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[2]_17[0] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[4]_19[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[1]_16[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[2]_17[1] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[1]_16[0] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-697] Replication is not feasible on the instance ualink_hifm_optical_i/optical/inst/platform/session/path/tx_frames/fifo_rd_reset_sync/syncstages_ff_reg[2] as it has constraints that cannot be copied
+INFO: [Physopt 32-736] Net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/RAM_INST[0].u_ram/sram_reg[3]_18[0] has fanout of one; hence not performing Critical-cell optimization
+INFO: [Physopt 32-46] Identified 59 candidate nets for critical-cell optimization.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[47]. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[46]. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[43]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[11]. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[30]. Replicated 3 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[13]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[42]. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[12]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[29]. Replicated 3 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[31]. Replicated 3 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[28]. Replicated 2 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[15]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[14]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[36]. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[36] was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[22]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/tx_frames/q_head[1]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[24]_repN_1. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/tx_frames/q_head[0]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[44]. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[16]_repN_1. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[6]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[21]_repN. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[21]_replica was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[45]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[38]. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[38] was replaced.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[20]_repN. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[20]_replica was replaced.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[39]. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[39] was replaced.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[37]_repN. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[37]_replica was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[1]_repN_1. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[7]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[23]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/v_first_repN. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/v_first_reg_replica was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[41]_repN. Replicated 1 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[5]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff[1]_repN_1. Net driver ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff_reg[1]_replica_1 was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[4]_repN. Replicated 1 times.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[40]_repN. Net driver ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep_reg[40]_replica was replaced.
+INFO: [Physopt 32-601] Processed net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff[0]_repN_1. Net driver ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_eop_ff_reg[0]_replica_1 was replaced.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/u_eop_info_fifo/sram_radr_reg_n_0_[0][0]_repN_11. Replicated 2 times.
+INFO: [Physopt 32-81] Processed net ualink_hifm_optical_i/optical/inst/platform/session/path/rx_frames/p_keep[8]_repN_1. Replicated 1 times.
+INFO: [Physopt 32-232] Optimized 39 nets. Created 37 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 39 nets or cells. Created 37 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.12 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50391 ; free virtual = 120410
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50367 ; free virtual = 120387
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50374 ; free virtual = 120393
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  SLR Replication                                  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |           80  |             83  |                    69  |           0  |           1  |  00:00:18  |
+|  Post Floorplan Control Set                       |            0  |              0  |                     0  |           0  |           1  |  00:00:01  |
+|  Critical Cell                                    |           37  |              0  |                    39  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |          117  |             83  |                   108  |           0  |          11  |  00:00:20  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:23 . Memory (MB): peak = 8503.645 ; gain = 0.000 ; free physical = 50360 ; free virtual = 120380
+Phase 2.12 Physical Synthesis After Floorplan | Checksum: a723fe8c
+----- Checksum: Design: 9f587c67 Context: 07cb8225 
+
+Time (s): cpu = 00:06:16 ; elapsed = 00:02:10 . Memory (MB): peak = 8503.645 ; gain = 1299.812 ; free physical = 50370 ; free virtual = 120389
+
+Phase 2.13 BI inserter
+Phase 2.13 BI inserter | Checksum: f2cf8d83
+----- Checksum: Design: 1e3f0b78 Context: d490820b 
+
+Time (s): cpu = 00:06:27 ; elapsed = 00:02:13 . Memory (MB): peak = 8503.645 ; gain = 1299.812 ; free physical = 50393 ; free virtual = 120412
+Phase 2 Floorplanning | Checksum: f2cf8d83
+----- Checksum: Design: 1e3f0b78 Context: d490820b 
+
+Time (s): cpu = 00:06:28 ; elapsed = 00:02:13 . Memory (MB): peak = 8503.645 ; gain = 1299.812 ; free physical = 50377 ; free virtual = 120397
+
+Phase 3 Global Placement
+
+Phase 3.1 Core Global Placement
+Phase 3.1 Core Global Placement | Checksum: c3b891d9
+----- Checksum: Design: 0242168e Context: c1767b4b 
+
+Time (s): cpu = 00:16:31 ; elapsed = 00:03:41 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47999 ; free virtual = 118018
+Phase 3 Global Placement | Checksum: c3b891d9
+----- Checksum: Design: 0242168e Context: c1767b4b 
+
+Time (s): cpu = 00:16:33 ; elapsed = 00:03:42 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47998 ; free virtual = 118018
+
+***   Global Placement Summary   ***
+
+
+
+Post_GP Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.17|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:  103013300 =   20438200 +   82575100, avg : 1065.01215 = 211.302145 + 853.710003  num:   96725
+
+SLR0:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      1x1|     1.00|      1x1|     1.00|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   83665400 =   14461100 +   69204300, avg : 1427.10402 = 246.667008 + 1180.43701  num:   58626
+
+SLR1:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.17|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      1x1|     1.00|      1x1|     1.00|      2x2|     0.95|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      1x1|     1.00|      1x1|     1.00|      2x2|     0.93|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   19347900 =    5977100 +   13370800, avg : 507.832227 = 156.883383 + 350.948844  num:   38099
+
+
+Phase 4 Detailed Placement
+
+Phase 4.1 Initial Placement Refinement
+Phase 4.1 Initial Placement Refinement | Checksum: 36b764dc
+----- Checksum: Design: 0242168e Context: 34754e4e 
+
+Time (s): cpu = 00:17:00 ; elapsed = 00:03:48 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48035 ; free virtual = 118055
+
+Phase 4.2 Multi-Slice Object Legalization
+Phase 4.2 Multi-Slice Object Legalization | Checksum: 1f0c177d
+----- Checksum: Design: 0242168e Context: 1cca00ef 
+
+Time (s): cpu = 00:17:05 ; elapsed = 00:03:49 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48008 ; free virtual = 118027
+
+Phase 4.3 Slice Legalization
+Phase 4.3 Slice Legalization | Checksum: 1619985e1
+----- Checksum: Design: d3fc6f80 Context: 8d9d1661 
+
+Time (s): cpu = 00:17:13 ; elapsed = 00:03:51 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48011 ; free virtual = 118031
+
+Phase 4.4 Slice Swap
+Phase 4.4 Slice Swap | Checksum: 19065015c
+----- Checksum: Design: d3fc6f80 Context: bc6891dc 
+
+Time (s): cpu = 00:17:35 ; elapsed = 00:03:56 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48006 ; free virtual = 118026
+Phase 4 Detailed Placement | Checksum: 13accbab4
+----- Checksum: Design: d3fc6f80 Context: 66d04b34 
+
+Time (s): cpu = 00:17:50 ; elapsed = 00:04:00 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47982 ; free virtual = 118002
+
+***   Detailed Placement Summary   ***
+
+
+
+Post_DP Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.25|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:  102362800 =   20557300 +   81805500, avg :  1058.2869 = 212.533471 + 845.753425  num:   96725
+
+SLR0:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      1x1|     1.00|      1x1|     1.00|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   83185600 =   14572000 +   68613600, avg : 1418.91993 =  248.55866 + 1170.36127  num:   58626
+
+SLR1:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.25|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   19177200 =    5985300 +   13191900, avg : 503.351794 = 157.098612 + 346.253182  num:   38099
+
+
+Phase 5 Post Place Optimization
+
+Phase 5.1 Core Post Place Optimization
+Phase 5.1 Core Post Place Optimization | Checksum: 11e981409
+----- Checksum: Design: 6b4008e5 Context: b3580b24 
+
+Time (s): cpu = 00:20:01 ; elapsed = 00:04:59 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48002 ; free virtual = 118021
+
+Phase 5.2 Leaf Clock and CLE Clock Legalization
+Phase 5.2 Leaf Clock and CLE Clock Legalization | Checksum: 11e981409
+----- Checksum: Design: 6b4008e5 Context: b3580b24 
+
+Time (s): cpu = 00:20:03 ; elapsed = 00:05:00 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47995 ; free virtual = 118015
+Phase 5 Post Place Optimization | Checksum: 11e981409
+----- Checksum: Design: 6b4008e5 Context: b3580b24 
+
+Time (s): cpu = 00:20:04 ; elapsed = 00:05:00 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48002 ; free virtual = 118022
+
+Phase 6 Commit Placement
+Phase 6 Commit Placement | Checksum: 1a6597e19
+----- Checksum: PlaceDB: 2fadc466 ShapeSum: 5813a5aa Design: 6b4008e5 Context: b3580b24 
+
+Time (s): cpu = 00:20:28 ; elapsed = 00:05:08 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48020 ; free virtual = 118040
+
+Phase 7 Place Remaining
+Phase 7 Place Remaining | Checksum: 00000000
+
+Time (s): cpu = 00:20:28 ; elapsed = 00:05:08 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48005 ; free virtual = 118025
+
+Phase 8 BUFG_FABRIC Optimization
+INFO: [Implflow 47-2863] found 0 BUFG_FABRIC candidates for optimization as follows:
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 11027.723 ; gain = 0.000 ; free physical = 48009 ; free virtual = 118029
+INFO: [Implflow 47-2862] Number of candidate nets identified for BUFG_FABRIC optimization: 0, inserted nets: 0, replicated nets: 0, skipped nets due to netlist constraints: 0, deleted nets due to timing degradation: 0
+Phase 8 BUFG_FABRIC Optimization | Checksum: cc0f1160
+----- Checksum: Design: 6b4008e5 Context: 60cf087b 
+
+Time (s): cpu = 00:20:32 ; elapsed = 00:05:10 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 48009 ; free virtual = 118029
+
+Phase 9 Deposit Clock Trees to RouteDB
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_22 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y0.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y2.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y3.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y4.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y5.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y6.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/pl_clocks/inst/clock_primitive_inst/clk_out2 at Clock Region : X3Y4 with EXTENT_Y2_Y7.LOAD_Y7.TRACK_2 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_19 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_axis_clk_wiz_0/inst/clock_primitive_inst/clk_out1 at Clock Region : X1Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_19 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch3_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_10 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch3_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_10 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch2_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch2_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_5 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch1_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_9 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch1_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_9 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_rx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_6 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_tx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y6.TRACK_12 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/optical/inst/platform/phy/ch0_tx_usr_clk at Clock Region : X0Y6 with EXTENT_Y6_Y7.LOAD_Y7.TRACK_12 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y0.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y1.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y2.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y3.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+INFO: [Constraints 18-12519] VTree for net ualink_hifm_optical_i/cips/inst/pspmc_0/inst/pl0_ref_clk at Clock Region : X3Y2 with EXTENT_Y1_Y4.LOAD_Y4.TRACK_0 is loading from the config file ClockVTree_smaxContained.cfg
+Phase 9 Deposit Clock Trees to RouteDB | Checksum: cc0f1160
+----- Checksum: Design: 6b4008e5 Context: 60cf087b 
+
+Time (s): cpu = 00:20:40 ; elapsed = 00:05:17 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47886 ; free virtual = 117906
+
+Phase 10 Update Clock Tree Type and Deposit
+Phase 10 Update Clock Tree Type and Deposit | Checksum: 15e301f65
+----- Checksum: Design: 6b4008e5 Context: f2f01680 
+
+Time (s): cpu = 00:20:44 ; elapsed = 00:05:18 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47883 ; free virtual = 117903
+
+Phase 11 Placer Reporting
+INFO: [Implflow 47-2776] Post-Placement Estimated Congestion
+
+
+Post_Placement Estimated Congestion
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.26|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:  102501100 =   20602700 +   81898400, avg : 1023.91541 = 205.806787 + 818.108624  num:  100107
+
+SLR0:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      1x1|     1.00|      1x1|     1.00|      2x2|     1.69|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      2x2|     0.92|      1x1|     1.00|      2x2|     2.01|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      8x8|     1.05|      8x8|     1.47|      4x4|     1.48|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      4x4|     1.62|      8x8|     0.96|      4x4|     1.21|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   83259500 =   14599700 +   68659800, avg : 1369.89536 = 240.213564 + 1129.68179  num:   60778
+
+SLR1:
+ _______________________________________________________________________
+|           | Global Congestion |  Long Congestion  | Short Congestion  |
+|           |___________________|___________________|___________________|
+| Direction | Size    | MaxCong | Size    | MaxCong | Size    | MaxCong |
+|___________|_________|_________|_________|_________|_________|_________|
+|      NORTH|      2x2|     0.92|      2x2|     1.26|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|      SOUTH|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|       EAST|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+|       WEST|      1x1|     1.00|      1x1|     1.00|      1x1|     1.00|
+|___________|_________|_________|_________|_________|_________|_________|
+Total net WL:   19241600 =    6003000 +   13238600, avg :  489.24712 =  152.63546 + 336.611661  num:   39329
+
+Phase 11 Placer Reporting | Checksum: 15274e64c
+----- Checksum: Design: 6b4008e5 Context: e734dd67 
+
+Time (s): cpu = 00:20:52 ; elapsed = 00:05:21 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47972 ; free virtual = 117992
+Ending Placer Task | Checksum: 16d8becbd
+
+Time (s): cpu = 00:20:53 ; elapsed = 00:05:21 . Memory (MB): peak = 11027.723 ; gain = 3823.891 ; free physical = 47972 ; free virtual = 117992
+191 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:21:39 ; elapsed = 00:05:44 . Memory (MB): peak = 11027.723 ; gain = 4456.199 ; free physical = 47957 ; free virtual = 117977
+# write_checkpoint $out/placed.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47963 ; free virtual = 117992
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47963 ; free virtual = 117992
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.15 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47959 ; free virtual = 117996
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.43 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47982 ; free virtual = 118023
+Wrote PlaceStorage: Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47875 ; free virtual = 117999
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.23 ; elapsed = 00:00:00.12 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47867 ; free virtual = 118000
+Wrote Device Cache: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.16 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47843 ; free virtual = 118002
+Write Physdb Complete: Time (s): cpu = 00:00:18 ; elapsed = 00:00:06 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47846 ; free virtual = 118005
+INFO: [Common 17-1381] The checkpoint '/home/a7048/ualink-c44-20261203-r1/physical/placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:25 ; elapsed = 00:00:14 . Memory (MB): peak = 11043.730 ; gain = 16.008 ; free physical = 47979 ; free virtual = 118038
+# route_design
+Command: route_design
+INFO: [Vivado_Tcl 4-2300] Running route_design with the Advanced Flow feature set.
+Attempting to get a license for feature 'Implementation' and/or device 'xcvp1502'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvp1502'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+DB_checksum | Checksum: 16d8becbd
+----- Checksum: PlaceDB: 2fadc466 ConstDB: 00000000 ShapeSum: 5813a5aa RouteDB: e5ca82ad 
+Nodegraph reading from file.  Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 48012 ; free virtual = 118071
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ30RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ30RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ30RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ30RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ30TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ30TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ31RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ31RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ31RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ31RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ31TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ31TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ32RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ32RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ32RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ32RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ32TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ32TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ33RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ33RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ33RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ33RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ33TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ33TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ20RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ20RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ20RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ20RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ20TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ20TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ21RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ21RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ21RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ21RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ21TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ21TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ22RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ22RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ22RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ22RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ22TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ22TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ10RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ10RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ10RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ10RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ23RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ23RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ10TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ10TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ23RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ23RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ23TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ23TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ11RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ11RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ11RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ11RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ11TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ11TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ12RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ12RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ12RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ12RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ12TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ12TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ13RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ13RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ13RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ13RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ13TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ13TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ03RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ03RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ00RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ00RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ03RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ03RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ00RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ00RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ03TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ03TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ00TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ00TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ01RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ01RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ01RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ01RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ01TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ01TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ02RXFINEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ02RXFINEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ02RXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ02RXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+INFO: [Route 35-3399] The non-VCC/GND terminal ualink_hifm_optical_i/cips/inst/cpm_0/inst/CPM_INST/IFFCQ02TXPHASEALIGNDONESF is mapped to the CPM5_X0Y0/IFFCQ02TXPHASEALIGNDONESF that is directly connected to the VCC/GND source
+Post Restoration Checksum: NetGraph: 6a71d46d | NumContArr: 9a77d82b | Constraints: 259a24aa | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 1c4539924
+
+Time (s): cpu = 00:02:05 ; elapsed = 00:00:35 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47907 ; free virtual = 117967
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 1c4539924
+
+Time (s): cpu = 00:02:06 ; elapsed = 00:00:36 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47894 ; free virtual = 117953
+
+Phase 2.2 Pre Route Cleanup
+INFO: [Route 35-556] 0 Nets skipped to route as DONT_ROUTE property is set on them
+Phase 2.2 Pre Route Cleanup | Checksum: 1b36530b0
+
+Time (s): cpu = 00:02:07 ; elapsed = 00:00:36 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47902 ; free virtual = 117961
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 264bb2ad4
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:00:47 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47876 ; free virtual = 117935
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 1fc93596d
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:01:03 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47957 ; free virtual = 118017
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.074 | TNS=-0.280 | WHS=-0.338 | THS=-503.770|
+
+
+Phase 2.5 Update Timing for Bus Skew
+
+Phase 2.5.1 Update Timing
+Phase 2.5.1 Update Timing | Checksum: 1a3bddb46
+
+Time (s): cpu = 00:05:23 ; elapsed = 00:01:29 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 48004 ; free virtual = 118064
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.074 | TNS=-0.280 | WHS=-0.278 | THS=-394.669|
+
+Phase 2.5 Update Timing for Bus Skew | Checksum: 1ec646970
+
+Time (s): cpu = 00:05:23 ; elapsed = 00:01:29 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 48028 ; free virtual = 118087
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 108201
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 83985
+  Number of Partially Routed Nets     = 24216
+  Number of Node Overlaps             = 0
+
+INFO: [Route 35-580] Design has 7 pins with tight setup and hold constraints.
+
+The top 5 pins with tight setup and hold constraints:
+
++====================+===================+==============================================================================================================================+=============+=============+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                                                                                          | Hold Slack  | Setup Slack |
++====================+===================+==============================================================================================================================+=============+=============+
+| clkout1_primitive  | clkout1_primitive | ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_dat_ff_reg[2][56]/D | -259.210653 | 748.787254  |
+| clkout1_primitive  | clkout1_primitive | ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_dat_ff_reg[3][39]/D | -264.398281 | 817.622414  |
+| clkout1_primitive  | clkout1_primitive | ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_dat_ff_reg[2][82]/D | -271.536793 | 911.083209  |
+| clkout1_primitive  | clkout1_primitive | ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_dat_ff_reg[3][82]/D | -266.537681 | 919.082588  |
+| clkout1_primitive  | clkout1_primitive | ualink_hifm_optical_i/cips/inst/cpm_0/inst/qdma_0_wrapper_i/AXIST.u_demux/u_h2c_axis_desegmenter/aln_seg_dat_ff_reg[2][49]/D | -226.639152 | 837.883540  |
++--------------------+-------------------+------------------------------------------------------------------------------------------------------------------------------+-------------+-------------+
+
+File with complete list of pins: tight_setup_hold_pins.txt
+
+Phase 2 Router Initialization | Checksum: 1e05a66f0
+
+Time (s): cpu = 00:05:50 ; elapsed = 00:01:36 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47896 ; free virtual = 117956
+
+Phase 3 Global Routing
+
+Phase 3.1 SLL Assignment
+Estimated SLL Demand Per SLR Cut
++===================+=======+
+|      SLR Cut      | [0-1] |
++===================+=======+
+|   North Demand    |   6   |
+|   South Demand    |   0   |
+|     Capacity      | 18870 |
+| North Unreachable |   0   |
+| South Unreachable |   4   |
+| Fully Unreachable |   0   |
+|  North Available  | 18870 |
+|  South Available  | 18866 |
+|     Available     | 18870 |
+| North Utilization | 0.000 |
+| South Utilization | 0.000 |
+|    Utilization    | 0.000 |
++-------------------+-------+
+
+Congested SLL Regions (threshold: 1.000)
++=========+==========+=============+======+
+| SLR Cut | Capacity | Utilization | Area |
++=========+==========+=============+======+
+| [0->1]  |    -     |      -      |  -   |
+| [0<-1]  |    -     |      -      |  -   |
+| [0<->1] |    -     |      -      |  -   |
++---------+----------+-------------+------+
+
+Phase 3.1 SLL Assignment | Checksum: 1d543cc4f
+
+Time (s): cpu = 00:05:52 ; elapsed = 00:01:37 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47911 ; free virtual = 117970
+Phase 3 Global Routing | Checksum: 1d543cc4f
+
+Time (s): cpu = 00:05:52 ; elapsed = 00:01:37 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47904 ; free virtual = 117963
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 22eb8c788
+
+Time (s): cpu = 00:07:16 ; elapsed = 00:02:10 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47957 ; free virtual = 118016
+Phase 4 Initial Routing | Checksum: 1f0f02332
+
+Time (s): cpu = 00:07:20 ; elapsed = 00:02:11 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47957 ; free virtual = 118016
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 3007
+ Number of Nodes with overlaps = 303
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.121 | TNS=-2.027 | WHS=-0.023 | THS=-0.119 |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.121 | TNS=-2.027 | WHS=-0.023 | THS=-0.119 |
+
+Phase 5.1 Global Iteration 0 | Checksum: 195f80445
+
+Time (s): cpu = 00:14:39 ; elapsed = 00:05:17 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47851 ; free virtual = 117910
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 68
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.107 | TNS=-1.350 | WHS=0.010  | THS=0.000  |
+
+Phase 5.2 Global Iteration 1 | Checksum: 254e56c81
+
+Time (s): cpu = 00:16:08 ; elapsed = 00:06:25 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47745 ; free virtual = 117805
+
+Phase 5.3 Global Iteration 2
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+Phase 5.3 Global Iteration 2 | Checksum: 2ae7eced4
+
+Time (s): cpu = 00:16:56 ; elapsed = 00:07:03 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47869 ; free virtual = 117929
+Phase 5 Rip-up And Reroute | Checksum: 2ae7eced4
+
+Time (s): cpu = 00:16:56 ; elapsed = 00:07:04 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47869 ; free virtual = 117929
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+ Number of Nodes with overlaps = 0
+Phase 6.1 Delay CleanUp | Checksum: 3243acca8
+
+Time (s): cpu = 00:17:04 ; elapsed = 00:07:05 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47838 ; free virtual = 117897
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 3243acca8
+
+Time (s): cpu = 00:17:05 ; elapsed = 00:07:06 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47838 ; free virtual = 117897
+Phase 6 Delay and Skew Optimization | Checksum: 3243acca8
+
+Time (s): cpu = 00:17:05 ; elapsed = 00:07:06 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47838 ; free virtual = 117897
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 2de2e1be9
+
+Time (s): cpu = 00:17:19 ; elapsed = 00:07:08 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47849 ; free virtual = 117909
+Phase 7 Post Hold Fix | Checksum: 2de2e1be9
+
+Time (s): cpu = 00:17:20 ; elapsed = 00:07:08 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47849 ; free virtual = 117909
+
+Phase 8 Leaf Clock Prog Delay Opt
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+
+Phase 8.1 Iterative Path-Based Skew Optimization
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+Phase 8.1 Iterative Path-Based Skew Optimization | Checksum: 2bdb7c91e
+
+Time (s): cpu = 00:17:24 ; elapsed = 00:07:09 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47865 ; free virtual = 117925
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+Phase 8 Leaf Clock Prog Delay Opt | Checksum: 2d22128b1
+
+Time (s): cpu = 00:17:25 ; elapsed = 00:07:10 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47843 ; free virtual = 117902
+
+Phase 9 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.90421 %
+  Global Horizontal Routing Utilization  = 0.977922 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+--GLOBAL Congestion:
+Utilization threshold used for congestion level computation: 0.85
+Congestion Report
+North Dir 1x1 Area, Max Cong = 92.1429%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X15Y262 -> INT_X15Y262
+   INT_X15Y261 -> INT_X15Y261
+   INT_X15Y260 -> INT_X15Y260
+   INT_X15Y259 -> INT_X15Y259
+South Dir 1x1 Area, Max Cong = 86.4286%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X15Y267 -> INT_X15Y267
+East Dir 1x1 Area, Max Cong = 92.9688%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X15Y264 -> INT_X15Y264
+   INT_X15Y263 -> INT_X15Y263
+   INT_X15Y262 -> INT_X15Y262
+   INT_X15Y261 -> INT_X15Y261
+   INT_X15Y260 -> INT_X15Y260
+West Dir 2x2 Area, Max Cong = 86.5234%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_X18Y134 -> INT_X19Y135
+
+------------------------------
+Reporting congestion hotspots
+------------------------------
+Direction: North
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 1 Aspect Ratio: 0.25 Sparse Ratio: 1
+Direction: South
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 1 Aspect Ratio: 0.5 Sparse Ratio: 0.5
+Direction: East
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 2 Aspect Ratio: 0.125 Sparse Ratio: 0.5
+Direction: West
+----------------
+Congested clusters found at Level 1
+Effective congestion level: 2 Aspect Ratio: 0.333333 Sparse Ratio: 0.75
+
+Phase 9 Route finalize | Checksum: 2d22128b1
+
+Time (s): cpu = 00:17:30 ; elapsed = 00:07:11 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47852 ; free virtual = 117911
+
+Phase 10 Verifying routed nets
+
+ Verification completed successfully
+Phase 10 Verifying routed nets | Checksum: 2d22128b1
+
+Time (s): cpu = 00:17:31 ; elapsed = 00:07:11 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47905 ; free virtual = 117964
+
+Phase 11 Depositing Routes
+Phase 11 Depositing Routes | Checksum: 286aa918b
+
+Time (s): cpu = 00:18:01 ; elapsed = 00:07:18 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47914 ; free virtual = 117974
+
+Phase 12 Post Process Routing
+INFO: [Route 35-3345] MBUFG*/CLRB_LEAF net route delay summary. Please ensure that the wait time between de-asserting the CLRB_LEAF signal to each MBUFG and enabling the MBUFG output clocks is greater than the delay listed in the table below.
++=============================================================================+================+=================================================================================+====================+
+| MBUFG Cell                                                                  | Site           | CLRB_LEAF Net Name                                                              | Max Pin Delay (ns) |
++=============================================================================+================+=================================================================================+====================+
+| ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_2 | BUFG_GT_X0Y149 | ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_0_core_rx_clrb_leaf_out_0 | 0.312              |
+| ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1   | BUFG_GT_X0Y150 | ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_0_core_rx_clrb_leaf_out_0 | 0.312              |
+| ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_1 | BUFG_GT_X0Y153 | ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_0_core_rx_clrb_leaf_out_0 | 0.312              |
+| ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_1_3 | BUFG_GT_X0Y154 | ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_0_core_rx_clrb_leaf_out_0 | 0.312              |
+| ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_100g_gtm_mbufg_gt_0   | BUFG_GT_X0Y156 | ualink_hifm_optical_i/optical/inst/platform/phy/mrmac_0_core_tx_clrb_leaf_out_0 | 0.167              |
++-----------------------------------------------------------------------------+----------------+---------------------------------------------------------------------------------+--------------------+
+Phase 12 Post Process Routing | Checksum: 286aa918b
+
+Time (s): cpu = 00:18:04 ; elapsed = 00:07:19 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47902 ; free virtual = 117962
+
+Phase 13 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=-0.094 | TNS=-1.231 | WHS=0.010  | THS=0.000  |
+
+WARNING: [Route 35-328] Router estimated timing not met.
+Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
+Phase 13 Post Router Timing | Checksum: 286aa918b
+
+Time (s): cpu = 00:18:04 ; elapsed = 00:07:19 . Memory (MB): peak = 11043.730 ; gain = 0.000 ; free physical = 47901 ; free virtual = 117961
+
+Phase 14 Physical Synthesis in Router
+
+Phase 14.1 Physical Synthesis Initialization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.094 | TNS=-1.219 | WHS=0.010 | THS=0.000 |
+Phase 14.1 Physical Synthesis Initialization | Checksum: 23b08fe98
+
+Time (s): cpu = 00:19:58 ; elapsed = 00:08:24 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47917 ; free virtual = 117977
+
+Phase 14.2 Critical Path Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.094 | TNS=-1.219 | WHS=0.010 | THS=0.000 |
+INFO: [Physopt 32-735] Processed net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_serdes_data3[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=-0.003 | TNS=-0.003 | WHS=0.010 | THS=0.000 |
+INFO: [Physopt 32-735] Processed net ualink_hifm_optical_i/optical/inst/platform/phy/i_mrmac_100g_gtm_DUT/inst/i_mrmac_100g_gtm_top/tx_serdes_data3[0]. Optimization improves timing on the net.
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.003 | TNS=0.000 | WHS=0.010 | THS=0.000 |
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.003 | TNS=0.000 | WHS=0.010 | THS=0.000 |
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.04 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47929 ; free virtual = 117989
+Phase 14.2 Critical Path Optimization | Checksum: 23b08fe98
+
+Time (s): cpu = 00:20:10 ; elapsed = 00:08:26 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47929 ; free virtual = 117989
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47916 ; free virtual = 117976
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.003 | TNS=0.000 | WHS=0.010 | THS=0.000 |
+Phase 14 Physical Synthesis in Router | Checksum: 225702147
+
+Time (s): cpu = 00:20:14 ; elapsed = 00:08:28 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47925 ; free virtual = 117985
+Total Elapsed time in route_design: 508.21 secs
+
+Phase 15 Post-Route Event Processing
+Phase 15 Post-Route Event Processing | Checksum: 163ba6154
+
+Time (s): cpu = 00:20:14 ; elapsed = 00:08:28 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47917 ; free virtual = 117977
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 163ba6154
+
+Time (s): cpu = 00:20:15 ; elapsed = 00:08:28 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47917 ; free virtual = 117977
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+79 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:20:18 ; elapsed = 00:08:31 . Memory (MB): peak = 11051.730 ; gain = 8.000 ; free physical = 47929 ; free virtual = 117989
+# write_checkpoint $out/route.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47909 ; free virtual = 117979
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47909 ; free virtual = 117979
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.66 ; elapsed = 00:00:00.14 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47904 ; free virtual = 117982
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:11 ; elapsed = 00:00:02 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47854 ; free virtual = 117983
+Wrote PlaceStorage: Time (s): cpu = 00:00:12 ; elapsed = 00:00:05 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47795 ; free virtual = 118000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.12 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47788 ; free virtual = 118001
+Wrote Device Cache: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.18 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47756 ; free virtual = 117994
+Write Physdb Complete: Time (s): cpu = 00:00:23 ; elapsed = 00:00:08 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47755 ; free virtual = 117993
+INFO: [Common 17-1381] The checkpoint '/home/a7048/ualink-c44-20261203-r1/physical/route.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:30 ; elapsed = 00:00:16 . Memory (MB): peak = 11051.730 ; gain = 0.000 ; free physical = 47886 ; free virtual = 117999
+# optical_capture_check $chosen
+# optical_native_sites
+# if {[optical_boundary_snapshot] ne $boundary} {error "board/clock/hard-IP properties changed"}
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+WARNING: [Vivado 12-1815] Setting property 'IOSTANDARD' is not allowed for GT terminals.
+# foreach c $targets {
+#  set d [get_pins -leaf -of_objects [get_nets -segments -of_objects [get_pins [list $c/R]]] -filter {DIRECTION == OUT}]
+#  if {[llength $d]!=1 || [get_property REF_NAME [get_cells -of_objects $d]] ne "GND"} {error "remapped R is not GND $c"}
+# }
+# if {![report_route_status -boolean_check ROUTED_FULLY]} {error "not fully routed"}
+report_route_status: Time (s): cpu = 00:00:23 ; elapsed = 00:00:07 . Memory (MB): peak = 11393.730 ; gain = 342.000 ; free physical = 47459 ; free virtual = 117572
+# report_route_status -file $out/route_status.rpt
+# report_timing_summary -report_unconstrained -file $out/timing.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2MHP, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+report_timing_summary: Time (s): cpu = 00:00:29 ; elapsed = 00:00:08 . Memory (MB): peak = 11393.730 ; gain = 0.000 ; free physical = 47480 ; free virtual = 117593
+# report_timing -delay_type min -max_paths 20 -file $out/hold.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2MHP, Temperature grade: E, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type min -sort_by slack.
+# report_timing -delay_type max -max_paths 20 -file $out/setup.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2MHP, Temperature grade: E, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 20 -nworst 1 -delay_type max -sort_by slack.
+# report_bus_skew -file $out/bus_skew.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2MHP, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# report_drc -file $out/drc.rpt
+Command: report_drc -file /home/a7048/ualink-c44-20261203-r1/physical/drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/a7048/ualink-c44-20261203-r1/physical/drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:01:13 ; elapsed = 00:00:17 . Memory (MB): peak = 11393.730 ; gain = 0.000 ; free physical = 47391 ; free virtual = 117505
+# report_cdc -file $out/cdc.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2MHP, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Timing 38-433] Consider using Xilinx recommended XPM_CDC modules to avoid Critical severities
+INFO: [Timing 38-314] The report_cdc command only analyzes and reports clock domain crossing paths where clocks have been defined on both source and destination sides. Ports with no input delay constraint are skipped. Please run check_timing to verify there are no missing clock definitions in your design, nor any unconstrained input port.
+# check_timing -verbose -file $out/check_timing.rpt
+# set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+# set hold [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+# set f [open $out/result.txt w]
+# puts $f "TAG=$tag COMMIT=$commit RESET_R_GND=6 CAPTURE_LOC_BEL_VERIFIED=4468 BOARD_CLOCK_UNCHANGED=1 FULLY_ROUTED=1 SETUP=$setup HOLD=$hold"
+# puts $f "ROUTED_DCP_SHA256=[lindex [exec sha256sum $out/route.dcp] 0]"
+# puts $f "SDF_SIMULATION=NOT_RUN CDC_RDC_BOARD_STANDARD_CORE=NOT_CLOSED"
+# close $f
+# if {$setup<0 || $hold<0} {error "full system setup/hold did not pass"}
+# close_design
+close_design: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 11393.730 ; gain = 0.000 ; free physical = 47419 ; free virtual = 117533
+# puts OPTICAL_RESET_REMAP_PHYSICAL_FINISHED_REQUIRES_REPORT_AND_NEW_SDF_REVIEW
+OPTICAL_RESET_REMAP_PHYSICAL_FINISHED_REQUIRES_REPORT_AND_NEW_SDF_REVIEW
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 16:19:26 2026...

@@ -1,0 +1,223 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec  3 16:19:15 2026
+| Host         : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_drc -file /home/a7048/ualink-c44-20261203-r1/physical/drc.rpt
+| Design       : ualink_hifm_optical_wrapper
+| Device       : xcvp1502-vsva2785-2MHP-e-S
+| Speed File   : -2MHP
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: checkpoint_route
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 34
++------------+----------+------------------------+--------+
+| Rule       | Severity | Description            | Checks |
++------------+----------+------------------------+--------+
+| AVALXA-268 | Warning  | CLK_DOM_COM_WF         | 4      |
+| PDCNXA-2   | Warning  | RAMB36_X9_DINPA_RAMB36 | 29     |
+| RTSTAT-10  | Warning  | No routable loads      | 1      |
++------------+----------+------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+AVALXA-268#1 Warning
+CLK_DOM_COM_WF  
+Cell ualink_hifm_optical_i/control/inst/control/prefetch/reader/out_fifo_tdata_reg_bram_7: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+AVALXA-268#2 Warning
+CLK_DOM_COM_WF  
+Cell ualink_hifm_optical_i/control/inst/control/prefetch/reader/out_fifo_tlast_reg_bram_0: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+AVALXA-268#3 Warning
+CLK_DOM_COM_WF  
+Cell ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine/prefetch/reader/out_fifo_tdata_reg_bram_7: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+AVALXA-268#4 Warning
+CLK_DOM_COM_WF  
+Cell ualink_hifm_optical_i/optical_dma/inst/engine/tx_engine/prefetch/reader/out_fifo_tlast_reg_bram_0: When cell attribute CLOCK_DOMAINS=COMMON, if cell attribute WRITE_MODE_A and WRITE_MODE_B are not READ_FIRST, there may be address collision if the same address appears on both read and write ports resulting in unknown or corrupted data. It is suggested to confirm via unisim simulation with SIM_COLLISION_CHECK != NONE that an address collision never occurs and if so try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. If address collision can be avoided, it is strongly suggested to change this mode to NO_CHANGE for better power characteristics. See the FPGA Memory Resources User Guide for additional information.
+Related violations: <none>
+
+PDCNXA-2#1 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y121: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#2 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y122: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#3 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y123: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#4 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y124: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#5 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y125: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#6 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y128: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#7 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y129: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#8 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y130: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#9 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y131: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#10 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y133: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#11 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y135: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#12 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y136: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#13 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y137: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#14 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y139: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#15 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X0Y140: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#16 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y121: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#17 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y122: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#18 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y123: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#19 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y124: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#20 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y125: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#21 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y126: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#22 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y127: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#23 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y142: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#24 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y143: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#25 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y144: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#26 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y145: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#27 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y147: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#28 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y148: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+PDCNXA-2#29 Warning
+RAMB36_X9_DINPA_RAMB36  
+Site RAMB36_X1Y149: For cell attribute RAMB36.WRITE_WIDTH_A=9, the DINPA[0] pin of the upper and lower BRAM sections must be connected together.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+10641 net(s) have no routable loads. The problem bus(es) and/or net(s) are ualink_hifm_optical_i/c2/inst/S00_AXI_nmu/bd_4107_S00_AXI_nmu_0_top_INST/IF_NOC_AXI_AWREADY,
+ualink_hifm_optical_i/c2/inst/S01_AXI_nmu/bd_4107_S01_AXI_nmu_0_top_INST/IF_NOC_AXI_AWREADY,
+ualink_hifm_optical_i/c2/inst/S01_AXI_nmu/bd_4107_S01_AXI_nmu_0_top_INST/IF_NOC_AXI_BID[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARCACHE[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARLOCK[0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARPROT[2:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARQOS[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARREGION[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_ARUSER[15:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWCACHE[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWLOCK[0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWPROT[2:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWQOS[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWREGION[3:0],
+ualink_hifm_optical_i/cpm_noc/inst/M00_AXI_nsu/bd_ae03_M00_AXI_nsu_0_top_INST/IF_NOC_AXI_AWUSER[15:0]
+ (the first 15 of 994 listed).
+Related violations: <none>
+
+

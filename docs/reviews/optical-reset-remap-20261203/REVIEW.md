@@ -12,3 +12,12 @@ RR02 P1：映射修正使旧DCP/SDF失效。接受从已push注释tag、冻结C3
 ## 提交前复核与必要验证
 
 方法 loader 对原文件 SHA 和唯一边界检查，只读提取 property/opt/GND 断言正文，不复制或修改 HIFM 方法；开始时结束标记同时匹配 no-acc 分支，已收窄为真实非空结果标记并复测。2项专项通过，覆盖原方法正文执行、GND失败检出、方法篡改拒绝和 Tcl 结构；静态合同通过。六个端点driver/INIT按真实DCP冻结，两个state[3]协调复位FF不进入目标。完整输入源等价51+41和4468条LOC/BEL、全部port/clock及原生三个站点在工具运行时核验。未运行实际opt/place/route，不由mock测试宣称物理通过。生产RTL/HIFM模块零修改。
+
+
+## 实际运行后复核
+
+b09557b候选已push/tag，从干净tag运行。真实property-opt成功且六R接GND；4468固定capture逐项核对、全port/clock属性及原生站点一致；108602nets fully routed、0路由错误；setup +0.003/hold +0.010ns，TNS/THS和失败端点0；8个bus-skew均MET（最小1.665ns）。DRC规则/数量与C39一致（4+29+1 warning），check_timing类别逐项一致。原文件未覆盖，没有改约束或关闭检查。完整日志与SHA归档，物理任务exit0。
+
+RR03 P2：C39文稿把112项写成constant_clock，实际原始报告是unconstrained_internal_endpoints=112、constant_clock=0。接受修正文稿并保留原始报告，明确112/5/4项及CDC/RDC仍需后续审查，不自动豁免。
+
+新DCP ae8b019fec98c51568687f6259e88499f6bb8f98531a4d06130d2c79751e6668；旧C43时序失败保留。新DCP的功能/两角尚未运行，下一批须冻结新网表及计数再回放，不能将本次STA当作脉宽后仿通过。当前必要物理验证及文稿/指纹复核完成，未运行项单列。

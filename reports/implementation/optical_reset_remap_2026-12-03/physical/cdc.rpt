@@ -1,0 +1,21 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Thu Dec  3 16:19:16 2026
+| Host              : a7048-Super-Server running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_cdc -file /home/a7048/ualink-c44-20261203-r1/physical/cdc.rpt
+| Design            : ualink_hifm_optical_wrapper
+| Device            : xcvp1502-vsva2785
+| Speed File        : -2MHP  PRODUCTION 2.08 2024-04-15
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+Severity  Source Clock         Destination Clock    CDC Type                 Exceptions               Endpoints  Safe  Unsafe  Unknown  No ASYNC_REG  
+--------  -------------------  -------------------  -----------------------  -----------------------  ---------  ----  ------  -------  ------------  
+Critical  clkout2_primitive    clkout1_primitive_1  Safely Timed             Max Delay Datapath Only         42    28      14        0             0  
+Critical  clkout1_primitive_1  clkout2_primitive    Safely Timed             Max Delay Datapath Only         37    35       2        0             0  
+Info      input port clock     clkout2_primitive    No Common Primary Clock  False Path                       4     4       0        0             0  
+
