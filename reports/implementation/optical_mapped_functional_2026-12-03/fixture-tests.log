@@ -1,0 +1,8 @@
+test_invalid_build_and_Tcl_structure (test_optical_mapped_fixture.MappedFixtureTests.test_invalid_build_and_Tcl_structure) ... ok
+test_negative_only_changes_independent_RX_expectation (test_optical_mapped_fixture.MappedFixtureTests.test_negative_only_changes_independent_RX_expectation) ... ok
+test_port_only_no_deposits_actual_profile_and_wrap (test_optical_mapped_fixture.MappedFixtureTests.test_port_only_no_deposits_actual_profile_and_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.039s
+
+OK

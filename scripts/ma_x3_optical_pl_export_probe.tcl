@@ -7,7 +7,7 @@ if {$stage ni {synth route} || [file exists $out]} {error "explicit stage and fr
 file mkdir $out
 set_param general.maxThreads 4
 open_checkpoint $input_dcp
-set name ualink_hifm_optical_i/optical_dma/inst
+set name ualink_hifm_optical_i/optical_dma
 set cell [get_cells -quiet [list $name]]
 if {[llength $cell]!=1} {error "unique actual optical_dma PL boundary missing"}
 set primitive_types {};set inside [get_cells -hier -filter "NAME =~ ${name}/*"]
