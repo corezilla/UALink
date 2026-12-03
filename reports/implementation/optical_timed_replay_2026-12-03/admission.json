@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-03T07:23:45.112403+00:00",
+  "memory": {
+    "MemTotal": 270294110208,
+    "MemAvailable": 126393929728,
+    "SwapTotal": 8589930496,
+    "SwapFree": 8589930496
+  },
+  "planned_corner_limit_bytes": 25769803776,
+  "planned_parallel_corners": 2,
+  "host_reserve_bytes": 34359738368,
+  "memory_swap_max": 0,
+  "CPUQuota_per_corner": "400%",
+  "other_jobs_preserved": [
+    6375,
+    6376,
+    2470556,
+    2470737
+  ],
+  "admitted": true
+}

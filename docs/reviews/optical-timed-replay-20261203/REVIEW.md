@@ -26,3 +26,11 @@
 73fdb29 候选已 push/tag。实际 DCP 驱动唯一、APP 10 ns/波形0/5已核，fast/slow filter 导出成功。相位 fixture 在实际父级 functional 网表运行至 PASS（6116 字节+92 padding，49.726 us），但 runner 因漏列 C40 原有 RAMB `127` 警告而退出1。保留原日志/输入，不将该次 runner 宣称通过。
 
 TR05 P2：按类型号豁免既漏项又过宽。接受改为读取 SHA 锁定的 C40 原始正例日志，仅 TB 顶层名映射后逐条精确比对已有 BRAM 警告；同号新文字/新层次均拒绝，SDF 与 timing violation 不豁免。必要专项加入同号文本变异拒绝。修正后9项通过；全回归172项（162 PASS/10 skip），后者运行在门禁修正前，涉及功能源码未改。新门禁重新检查已归档实际 F_impl 日志通过仅作为报告复核；正式运行从新候选 tag 重跑，不改旧结果或源树。
+
+
+## TR06 错根诊断格式与错误混入检查
+
+r2 fast 标注成功；同一实际 DUT 的 bad-root 收到 XSim 43-5654（Unable to find instance path /wrong_root/...）和 43-3918（Returning without back annotation）。旧 matcher 只搜索 not found/does not exist，不能识别此实际格式；且没有拒绝同时存在的无关错误。接受提取纯日志检查函数，必须恰有这两项诊断、没有成功标注、没有额外错误/未知警告。拒绝把工具 exit 0 当作标注通过。该修正只涉及负例结果核验，不改变 fixture/SDF/生产代码或正在运行的 r2 两角输入；已有 r2 原始运行身份保留，新核验器可针对原始完整日志验证，不将旧 runner exit 1 重写成0。
+
+
+TR06 修改后验证：完整 bad-root 展开日志仅有环境提示及两项预期未标注警告，没有其他错误、没有 SDF 标注成功；新严格检查函数复核通过。原 r2 runner exit=1 保留，post-review 单列确认，不伪造旧 result.json。10 项专项通过，包含重复诊断、错误根变化、同时出现 Error/Fatal/未知警告或成功标注的拒绝。此补丁仅改 bad-root 核验，正例/黄金负例路径和全部 DUT 输入不变；fast/slow 继续从原 r2 tag 运行，结果不归给后续核验器提交。导出与 F_impl 正负例证据一并追加，时序正例尚运行，不提前写 PASS。

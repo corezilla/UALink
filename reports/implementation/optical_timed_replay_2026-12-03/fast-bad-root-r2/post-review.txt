@@ -1,0 +1,2 @@
+EXPECTED_SDF_ROOT_REJECTION_CONFIRMED_FROM_COMPLETE_LOG
+Original r2 runner exit=1 retained; its old text matcher failed to recognize XSim 43-5654/43-3918. New checker rejects extra errors/warnings and annotation success. No DUT runtime or positive timing acceptance is inferred from this negative.

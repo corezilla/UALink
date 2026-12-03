@@ -1,0 +1,21 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c43-20261203-r1/functional-positive-r2/dut.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_dma_rd
+INFO: [VRFC 10-311] analyzing module axil_register
+INFO: [VRFC 10-311] analyzing module axil_register_rd
+INFO: [VRFC 10-311] analyzing module axil_register_wr
+INFO: [VRFC 10-311] analyzing module fc4_axi_fence
+INFO: [VRFC 10-311] analyzing module fc4_fcp_writer
+INFO: [VRFC 10-311] analyzing module fc4_ram_stream
+INFO: [VRFC 10-311] analyzing module fc4_read_queue
+INFO: [VRFC 10-311] analyzing module rx_engine_mod
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_routed
+INFO: [VRFC 10-311] analyzing module ualink_hifm_prefetch
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_rx
+INFO: [VRFC 10-311] analyzing module ualink_optical_ddr_tx
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_bd
+INFO: [VRFC 10-311] analyzing module xpm_cdc_sync_rst
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/ualink-c43-20261203-r1/functional-positive-r2/tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module ualink_optical_dma_timed_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/a7048/tools/amd/2025.2/data/verilog/src/glbl.v" into library work

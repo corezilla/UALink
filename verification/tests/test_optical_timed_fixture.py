@@ -9,11 +9,20 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
 from prepare_optical_timed_tb import derive
 from prepare_optical_timing_sdf import adapt, CUT, CLOCK
-from run_optical_timed_replay import check_logs, baseline_warnings
+from run_optical_timed_replay import check_logs, baseline_warnings, check_missing_root
 from test_optical_dma import SOURCES
 
 
 class TimedFixtureTests(unittest.TestCase):
+    def test_missing_root_must_skip_annotation_without_unrelated_failures(self):
+        diagnostic=('WARNING: [XSIM 43-5654] Unable to find instance path /wrong_root/inst.ff '
+            'in the HDL hierarchy. Returning without back annotation.\n'
+            'WARNING: [XSIM 43-3918] Unable to determine HDL language type of design hierarchy in SDF. Returning without back annotation.')
+        check_missing_root(diagnostic)
+        for bad in ('',diagnostic+'\nERROR: compiler failed',diagnostic+'\nFatal: compiler failed',diagnostic+'\nWARNING: unrelated',
+                    diagnostic+'\nSDF backannotation was successful',diagnostic+'\n'+diagnostic,
+                    diagnostic.replace('/wrong_root/','/different_root/')):
+            with self.assertRaises(ValueError):check_missing_root(bad)
     def test_log_gate_rejects_timing_and_annotation_warnings_even_with_PASS(self):
         passed='PASS OPTICAL_PHASED 6116_checked_bytes 92_padding_bytes'
         annotation='SDF backannotation was successful'

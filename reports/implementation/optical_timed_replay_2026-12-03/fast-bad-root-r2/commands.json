@@ -1,0 +1,29 @@
+[
+  [
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/xvlog",
+    "--sv",
+    "dut.v",
+    "tb.sv",
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/../data/verilog/src/glbl.v"
+  ],
+  [
+    "/home/a7048/tools/amd/2025.2/Vivado/bin/xelab",
+    "-mt",
+    "4",
+    "-L",
+    "simprims_ver",
+    "-L",
+    "secureip",
+    "work.ualink_optical_dma_timed_tb",
+    "work.glbl",
+    "-s",
+    "replay",
+    "--sdfmin",
+    "/wrong_root=/home/a7048/ualink-c43-20261203-r1/fast-bad-root-r2/dut.sdf",
+    "--transport_int_delays",
+    "--pulse_r",
+    "0",
+    "--pulse_int_r",
+    "0"
+  ]
+]

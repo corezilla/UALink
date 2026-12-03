@@ -1,0 +1,10 @@
+{
+  "commit": "7f3becc3b3f6b9896e0a1395020f6ee24e35a0e0",
+  "tag": "ualink-optical-timed-c43-r2-20261203",
+  "DCP_sha256": "8e93972f9d0da569ff22a026033acb0d42047b9b64c960bc365f37db6161adc8",
+  "mode": "functional",
+  "variant": "negative",
+  "netlist_sha256": "16c49913be1bbb87cd43eed667cb9659e4d7eed50e74c37c54fc6155ed31ead7",
+  "fixture_sha256": "6b70336a912eb7ad8ce4157969fc06418e583cc7147e7a43643bf1c0cdf20036",
+  "scope": "FINAL_PARENT_PL_EXPLICIT_DDR_APP_MODELS_NOT_NOC_PCIE_DDRMC_NATIVE_MAC_BOARD_CORE"
+}

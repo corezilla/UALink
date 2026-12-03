@@ -53,6 +53,25 @@ def check_logs(elaboration, simulation, mode, variant):
     return allowed
 
 
+def check_missing_root(elaboration):
+    # XSim can exit 0 after skipping annotation. Require its exact observed
+    # warning chain and reject any simultaneous unrelated error or warning.
+    if re.search(r'error:|error!|fatal:|timing\s+violation',elaboration,re.I) or 'SDF backannotation was successful' in elaboration:
+        raise ValueError('unexpected error or successful annotation in missing-root negative')
+    missing=0; skipped=0
+    for line in elaboration.splitlines():
+        if not re.match(r'\s*warning:',line,re.I):continue
+        if '[XSIM 43-3431]' in line:continue
+        if re.fullmatch(r'WARNING: \[XSIM 43-5654\] Unable to find instance path /wrong_root/\S+ in the HDL hierarchy\. Returning without back annotation\.',line):
+            missing+=1
+        elif line=='WARNING: [XSIM 43-3918] Unable to determine HDL language type of design hierarchy in SDF. Returning without back annotation.':
+            skipped+=1
+        else:
+            raise ValueError('unreviewed missing-root diagnostic: '+line)
+    if missing!=1 or skipped!=1:
+        raise ValueError('missing-root warning chain not observed exactly once')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--export',required=True);p.add_argument('--filters',required=True)
@@ -107,8 +126,7 @@ def main():
     elaboration=(out/'elaborate.log').read_text()
     if a.variant=='bad-root':
         # A positive process exit alone is not enough to accept a missing root.
-        if not re.search(r'(?:SDF|sdf).*?(?:not found|does not exist|cannot find|could not find)',elaboration):
-            raise ValueError('missing root did not produce the expected SDF diagnostic')
+        check_missing_root(elaboration)
         receipt.update(result='EXPECTED_SDF_ROOT_FAILURE',elaboration_status=status)
     else:
         run('xsim',['replay','--runall'],'simulation.log')
