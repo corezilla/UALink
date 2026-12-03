@@ -83,3 +83,5 @@ C36完成[主机状态/工程自环控制](../../reports/implementation/C36_OPTI
 C38[完整活动工程首轮物理基线](../../reports/implementation/C38_WHOLE_OPTICAL_BASELINE_2026-12-03.md)已完成真实综合/place/route：106982 nets全部布线，setup +0.006ns、hold -0.065ns（4469端点），仍未收敛。新census4468 captures/324组与1条SRL已分类，下一批用HIFM既有方法修复；导出的PL网表/两角SDF尚未运行仿真，不构成完整系统或标准Core通过。
 
 C39[完整活动工程setup/hold修复](../../reports/implementation/C39_WHOLE_OPTICAL_HOLD_2026-12-03.md)已通过：108561 nets全布线，setup0.000/hold+0.010ns，4468捕获位置及8项bus skew/26板脚核验；功能RTL/HIFM未改。新的PL网表/两角SDF已导出但尚无后仿结果；CDC/RDC/板卡/正式Core仍OPEN。
+
+C40[最终布线PL功能回放](../../reports/implementation/C40_MAPPED_FUNCTIONAL_2026-12-03.md)已完成DMA父级6116B+padding/回卷/UNKNOWN及独立黄金参考负例。使用真实映射网表和明确DDR/APP模型；尚未标注SDF，不是NoC/MAC/设备整机后仿，下一阶段先处理相位与SDF命中门禁。

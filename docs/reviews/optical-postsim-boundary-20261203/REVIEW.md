@@ -17,3 +17,7 @@ PB05 实际F_impl首例在6535ns触发“mapped full TX address guard”，未PA
 PB06诊断已证实 addr=00000009fc0000Zz、id=z、size=z；实际c2对应常量/不用的pin亦无net，动态地址位由真实FDRE驱动。接受仅恢复固定profile中原RTL明确定义的常量及已校验64B对齐不变量：C25明确araddr低6位0；原axi_dma_rd给ID/size/burst/cache/prot；原writer给AWID/size/burst、LEN高5位0、WSTRB全1；RX模块给lock/cache/prot/fence常量，合法RX范围要求base/size/offset低6位0。必须核原文件hash，逐bit仅对Z且在白名单mask内恢复，X及动态地址/valid/data等绝不替换；已驱动的错误值保留并让oracle失败。此为原source语义的切分适配，非增加硬件/NoC模型，不提供这些删除常量路径的SDF覆盖。常量适配加独立Z/X/错误值向量和未知动态位拒绝检查后重跑。
 
 PB06修改后5项专项PASS，原source四份hash均核对；独立向量确认仅mask内Z恢复、X/未掩码动态Z和已驱动错误值保留。实际diagnostic-r3使用同一16c49913...parent网表通过6116B数据及padding/回卷/UNKNOWN，未使用SDF、未修改网表；它是定位证据，正式结果仍需新冻结候选与黄金参考负例。所有valid命令字段加isunknown拒绝，避免四态!=将未知当假跳过。准备重跑正式正负例，原失败日志不删。
+
+## 本批修改后复核
+
+原始失败/诊断/新标签正式结果分开保留；父级边界及Z-only常量适配均有实际net/原source证据，未改DUT netlist/布局。正式正例6116B+92B padding PASS，独立黄金负例9246ns唯一准确Fatal且同网表SHA；168回归158 PASS/10 skip。日志门禁修正通过，当前代码与远端执行source hash一致。F_impl本批目标关闭，SDF相位/覆盖仍OPEN，不将功能模拟替换时序/原生NoC/设备/完整Core。
